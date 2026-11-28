@@ -123,7 +123,8 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;text-wrap:balance;margi
 .page canvas{position:absolute;inset:0;display:block}
 .page .pn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#9AA9A7;font-size:13px;font-variant-numeric:tabular-nums}
 .page.ready .pn{display:none}
-.page.err .pn::after{content:" · tap to retry"}
+.page.err .pn::after{content:" · tap to retry" "\A" attr(data-why);white-space:pre-wrap;font-size:11px}
+.page .pn{text-align:center;max-width:90%}
 .anns{position:absolute;inset:0;z-index:1;pointer-events:none}
 .anns i{position:absolute;mix-blend-mode:multiply;border-radius:2px;opacity:.55}
 .anns i.box{opacity:.28;outline:2px solid currentColor;mix-blend-mode:multiply}
@@ -2047,7 +2048,10 @@ function partDoc(i) {
     const part = S.partList[i];
     const p = isEpub()
       ? (part.a ? fetch(blobUrl(part.a)).then(r => { if (!r.ok) throw new Error("load"); return r.json(); }) : localPart(i).then(b => b.text()).then(JSON.parse))
-      : (part.a ? pdfjsLib.getDocument({ url: blobUrl(part.a), isEvalSupported: false }).promise
+      : (part.a ? pdfjsLib.getDocument({ url: blobUrl(part.a), isEvalSupported: false }).promise.catch(async err => {
+                    console.warn("streamed load failed, downloading whole part", err);
+                    const r = await fetch(blobUrl(part.a)); if (!r.ok) throw new Error("download failed (error " + r.status + ")");
+                    return pdfjsLib.getDocument({ data: new Uint8Array(await r.arrayBuffer()), isEvalSupported: false }).promise; })
                 : localPart(i).then(b => b.arrayBuffer()).then(buf => pdfjsLib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise));
     ent = { p, t: 0 };
     p.catch(() => { if (S.parts.get(i) === ent) S.parts.delete(i); });
@@ -2164,7 +2168,7 @@ async function renderPage(p, gen) {
     await pdfjsLib.renderTextLayer({ textContentSource: tc, container: tl, viewport: vp, textDivs: [] }).promise;
     addEndOfContent(tl);
   } catch (e) {
-    if (gen === S.gen) { S.rendered.delete(p); el.classList.add("err"); }
+    if (gen === S.gen) { S.rendered.delete(p); el.classList.add("err"); const pn = el.querySelector(".pn"); if (pn) pn.dataset.why = String((e && (e.message || e.name)) || e).slice(0, 140); }
     console.warn("page", p, e);
   }
 }

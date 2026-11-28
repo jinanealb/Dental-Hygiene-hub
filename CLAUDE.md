@@ -34,6 +34,7 @@ app/local.js              stand-in for the artifact runtime (claude.use db/asset
 app/extras.js             backup/restore, phone QR (Windows app), findChapter, steadier PDF text selection
 app/ink.js                Apple Pencil tools
 app/ipad_patch.py         patches into chairside.html: Pencil button, iPad scroll tuning, restore → "needs file" flow
+app/page_patch.py         book pages: whole-part download fallback when streaming fails; shows why a page failed
 server/                   Go server for this droplet (HTTPS via autocert, password login, REST API, files) + setup.sh
 windows/                  older Windows home-server version (no login; for the .exe package)
 vendor/                   pdf.js 3.11.174, pdf-lib 1.17.1, jszip 3.10.1 (served locally so books open offline)

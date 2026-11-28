@@ -141,6 +141,8 @@ s = rep(s, '    await pdfjsLib.renderTextLayer({ textContentSource: tc, containe
   '    await pdfjsLib.renderTextLayer({ textContentSource: tc, container: tl, viewport: vp, textDivs: [] }).promise;\n    addEndOfContent(tl);')
 import ipad_patch
 s = ipad_patch.apply(s, rep)
+import page_patch
+s = page_patch.apply(s, rep)
 # ---------- scripts ----------
 local = open(os.path.join(D, 'local.js'), encoding='utf-8').read()
 extras = open(os.path.join(D, 'extras.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D, 'ink.js'), encoding='utf-8').read()

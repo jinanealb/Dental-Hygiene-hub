@@ -2,6 +2,10 @@
 
 Newest first. Add a line whenever something meaningful changes.
 
+## 2026-11-28: iPad page loading
+- CDHO Handbook pages showed "tap to retry" on iPad Safari (server version). Added `app/page_patch.py`: if pdf.js streaming
+  a book part fails, the part is downloaded whole and opened from memory; failed pages now show the reason under "tap to retry".
+
 ## 2026-11-28: Moved to her own server
 - DigitalOcean droplet (Toronto, $6/mo, Ubuntu 24.04), app at https://137-184-175-96.sslip.io with password login,
   HTTPS from Let's Encrypt via Go autocert, systemd service `chairside`, firewall (ufw) allows 22/80/443.
