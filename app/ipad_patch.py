@@ -53,4 +53,26 @@ def apply(s, rep):
         await shelfCol().doc(id).update(upd); Object.assign(attach, upd);
         const cur = S.books.find(x => x.id === id); if (cur && cur !== attach) Object.assign(cur, upd);
       } else await idb.put(`${id}/meta`, parts);""")
+    # same book chosen again: say it's already on the shelf (or use the file for a restored book that's missing it)
+    s = rep(s, '''async function addBook(file, where, attach) {
+  const kind = kindOf(file);
+  if (!kind) { toast(`${file.name} isn't a PDF or EPUB file.`); return false; }''', '''async function addBook(file, where, attach) {
+  const kind = kindOf(file);
+  if (!kind) { toast(`${file.name} isn't a PDF or EPUB file.`); return false; }
+  if (!attach) {
+    const same = S.books.find(b => b.bytes === file.size && (b.kind || "pdf") === kind) || S.books.find(b => b.fileName && b.fileName === file.name);
+    if (same) {
+      const pick = await new Promise(res => openSheet(
+        h("h3", {}, "This book is already on your shelf"),
+        h("p", { style: { margin: 0 } }, same.needsFile ? `“${same.title}” is on your shelf but its file wasn't added yet. Use this file for it?` : `“${same.title}” is already there. You don't need to add it again.`),
+        h("div", { class: "row end" },
+          h("button", { class: "btn", onclick: () => { closeSheet(true); res("skip"); } }, "Cancel"),
+          h("button", { class: "btn", onclick: () => { closeSheet(true); res("copy"); } }, "Add a second copy"),
+          same.needsFile ? h("button", { class: "btn primary", onclick: () => { closeSheet(true); res("attach"); } }, "Use this file")
+            : h("button", { class: "btn primary", onclick: () => { closeSheet(true); res("open"); } }, "Open it")), { locked: true }));
+      if (pick === "open") { openBook(same.id); return false; }
+      if (pick === "attach") { if (await addBook(file, S.local ? "cloud" : "device", same)) openBook(same.id); return false; }
+      if (pick !== "copy") return false;
+    }
+  }''')
     return s

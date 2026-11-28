@@ -46,3 +46,8 @@ Newest first. Add a line whenever something meaningful changes.
 After choosing the file for a restored book (needsFile), the upload saved fine but openBook() read the
 book from S.books, which the 2.5 s poll had replaced with a fresh copy still saying needsFile:true.
 Fix (ipad_patch.py): after the update, also patch the current S.books entry.
+
+## 2026-11-28: duplicate book warning
+Adding a file whose size (same kind) or file name matches a shelf book shows "already on your shelf":
+Open it / Add a second copy / Cancel. If that shelf book is a restored one still missing its file, the
+main button is "Use this file", which runs the attach flow for it.
