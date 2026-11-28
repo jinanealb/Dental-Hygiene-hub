@@ -75,4 +75,6 @@ def apply(s, rep):
       if (pick !== "copy") return false;
     }
   }''')
+    # garbled chapter names from some PDFs: rebuild them from the book's own text (app/chapfix.js)
+    s = rep(s, '  S.chapters = buildChapters(S.idx.outline || []);', '  S.chapters = buildChapters(S.idx.outline || []);\n  fixChapterNames(b);')
     return s

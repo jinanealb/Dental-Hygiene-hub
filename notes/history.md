@@ -51,3 +51,8 @@ Fix (ipad_patch.py): after the update, also patch the current S.books entry.
 Adding a file whose size (same kind) or file name matches a shelf book shows "already on your shelf":
 Open it / Add a second copy / Cancel. If that shelf book is a restored one still missing its file, the
 main button is "Use this file", which runs the attach flow for it.
+
+## 2026-11-28: garbled chapter names (Gehrig / Fundamentals of Periodontal Instrumentation)
+That PDF's own chapter list (and some page text) uses a broken small-caps font: "ERGOnOMiCS AnD PERiODOnt AL inSt RUMEnt At iOn".
+app/chapfix.js detects it, rebuilds words using the book's body text as a dictionary, shows Title Case,
+and saves the result on the shelf doc as chapFix {original: fixed}. Only that book triggers it; other books untouched.
