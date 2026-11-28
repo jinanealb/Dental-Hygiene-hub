@@ -1,0 +1,91 @@
+# Chairside Study: project memory
+
+This file is read automatically by Claude Code. Keep it up to date: when something important changes
+(a decision, a new feature, a fixed bug, a preference), add it here or to `notes/history.md`.
+
+## Who this is for
+- Jinane, Dental Hygiene student at Oxford College (Scarborough campus, Toronto), Semester 1: Nov 23 2026 – Apr 9 2027, Group A.
+- Uses an iPhone, an iPad with Apple Pencil, and a Windows laptop (MSI, French keyboard layout).
+- Writes casually and briefly. Answer in plain, short English. No jargon unless asked. Don't make her wait on
+  long explanations; do the work, then say what changed and anything she must check.
+- Look she likes: light theme, **square-ish corners (2–4px), modern but professional**, compact text, colour per class,
+  exams in red. Fonts: Inter / Inter Tight.
+
+## What the app is
+One web app, two halves, in a single file (`app/app.html`):
+1. **Books ("Chairside Study")**: a PDF/EPUB textbook reader with highlights (4 colours: Key point / Definition /
+   Exam likely / Clinical tip), notes, bookmarks, flashcards with spaced repetition, Apple Pencil ink (pen/marker/eraser).
+2. **Semester planner**: Coming up (3-week calendar), Exams, Assignments & deadlines, Week grid, Readings
+   (per week, per-chapter checkboxes, page counts, links into the books), Classes (grade tracker, rules, contacts).
+
+Live at **https://137-184-175-96.sslip.io** (DigitalOcean droplet, Toronto, Ubuntu 24.04, password login).
+An older copy exists as a claude.ai artifact (https://claude.ai/artifact/1u16Yy71LutFZSgm2nwPRs). It is **no longer the
+source of truth**; this repo is. Don't edit both.
+
+## Layout
+```
+chairside.html            base of the Books half (reader, library, flashcards); the build patches it
+semester.template.html    planner DATA: COURSES (grading, dates, lessons, notes, missing), GLOBAL_MISSING, PREP, RULES, CONTACTS, RB
+sessions.json             every class/exam session from the official schedule: {d,c,s,e,k:'class'|'midterm'|'final'|'event', r?, n?} + breaks
+app/build.py              builds app/app.html from the pieces below (string patches with exact-count asserts)
+app/plan.js               planner code (views, router, state, add/edit forms, readings checklist)
+app/plan.css              app shell + planner styles + Pencil toolbar
+app/local.js              stand-in for the artifact runtime (claude.use db/assets/user) → talks to this server's REST API
+app/extras.js             backup/restore, phone QR (Windows app), findChapter, steadier PDF text selection
+app/ink.js                Apple Pencil tools
+app/ipad_patch.py         patches into chairside.html: Pencil button, iPad scroll tuning, restore → "needs file" flow
+server/                   Go server for this droplet (HTTPS via autocert, password login, REST API, files) + setup.sh
+windows/                  older Windows home-server version (no login; for the .exe package)
+vendor/                   pdf.js 3.11.174, pdf-lib 1.17.1, jszip 3.10.1 (served locally so books open offline)
+course-docs/              text extracted from her syllabuses, outlines, handbook, official schedule, calendar exports
+notes/history.md          what was built and why, decisions, known issues
+```
+
+## Everyday commands
+- Build + put live: `./deploy.sh` (builds, keeps the previous live file as `/opt/chairside/app.html.prev`, copies the new one).
+  Refreshing the app shows changes; no restart needed for app changes.
+- Undo the last deploy fast: `cp /opt/chairside/app.html.prev /opt/chairside/app.html`
+- Server program changes (server/main.go) need Go: `apt-get install -y golang-go`, then
+  `cd server && go build -o chairside . && install -m 755 chairside /opt/chairside/chairside && systemctl restart chairside`
+- Logs: `journalctl -u chairside -f` · Status: `systemctl status chairside` · Password: `sudo chairside-password`
+- Commit every working change with a clear message. Push if a remote is set.
+
+## Data: never lose it
+- Lives in `/var/lib/chairside` (owned by user `chairside`): `db.json` (all notes, progress, planner), `blobs/` (book files,
+  covers, chapter lists, search text), `backups/` (daily db copies, 30 kept), `config.json` (password hash + sessions), `certs/`.
+- **Never delete or rewrite files there** unless she explicitly asks. Before any change to stored data, copy `db.json` first.
+- Document paths (the app sees uid `local`): `data/users/local/shelf/books/<bookId>`, `.../marks/<bookId>/<annId>`,
+  `.../cards/<bookId>/<cardId>`, `.../settings`, `.../plan` (planner: done, read, grades, dates, custom{items,readings}, tomb).
+- Checkmarks merge by timestamp with tombstones (`tomb.read`, `tomb.done`) so devices don't undo each other.
+
+## How the build works (read before editing)
+- `build.py` reads `chairside.html`, applies `rep(old,new)` patches that must match **exactly once**, then inlines
+  `local.js` (script 0), `extras.js` + `ink.js` (end of script 1, before `boot()`), and `plan.js` with planner data (script 2).
+  If you change text in chairside.html that a patch targets, update the patch too, or the build stops with "expected 1 of …".
+- Planner data changes (new test date, readings, notes) usually go in `semester.template.html` (COURSES) and the
+  readings list `const RD = [...]` inside `chairside.html` (JSON; each item {d,e,c,n,col,t,s:[[label,bookKey,chapters,optional,pageRange?]],g:[tags],pre}).
+  Reading checkbox ids come from course code + title hash: renaming a reading's title resets its checkmark.
+- Book keys for readings: DW (Darby & Walsh), FPI (Gehrig, "Dental Hygiene Fundamentals" on her shelf), WILK (Wilkins),
+  BI (Brand & Isselhard, "Orofacial Anatomy", its PDF chapter list has no page numbers), FEHR (Fehrenbach & Popowics),
+  HER (Herlihy), SAM (Samaranayake), DL (Davies & Logan), CDHO (Registrants' Handbook), IPAC (CDHO IPAC Guidelines).
+  IPAC page ranges are PDF pages = printed page + 1.
+- Test changes before deploying: at least run the build; if Node is installed (`apt-get install -y nodejs`), check scripts parse:
+  `node -e "const h=require('fs').readFileSync('app/app.html','utf8');for(const m of h.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(m[1]);console.log('ok')"`
+
+## Things that don't exist on this server
+- AI flashcard suggestions and automatic book naming (they used the artifact's built-in Claude). They're hidden here.
+  Could be rebuilt with an Anthropic API key in the server if she wants (costs a little per use).
+- Her Google Calendar ("Dental Hygiene Sem 1") is managed from claude.ai chats with the Google Calendar connector, not from here.
+  Colours there: exams red (11); Theory 9, Clinic & IC 7, Dental Anatomy 3, Histology 1, Micro 10, Stats 5, Psych 4,
+  English 2, Professionalism & A&P 6, admin/closures 8. Exams have reminders 1 week + 1 day before.
+
+## Courses (codes used everywhere)
+DH150 Theory I · DH160 Clinic I (pass/fail, on campus) · DH133 Dental Anatomy · HS132 Histology & Embryology ·
+HS131 Anatomy & Physiology · HS120 Microbiology · HS121 Infection Control · SR134 Statistics & Research ·
+GE120 Psychology · DH110 Professionalism · EN101 College English & Computers. Passing grade is 70% in every theory course.
+
+## Open questions / still missing (ask her or update when known)
+- Test start times for Stats, Micro, Infection Control (set to class times for now).
+- Due dates: Stats Research Paper Critique, Micro pathogenic bacteria assignment, Histology & A&P assignments/tests, English items.
+- Clinic I skill-evaluation dates. Where each exam is held.
+- DH133 final (Mon Mar 8, 8–10) overlaps A&P class (Mon 9–12): she should ask.

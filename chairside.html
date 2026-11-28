@@ -1,0 +1,2386 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Chairside Study</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: a library shelf of books; the reader is a three-pane desk (chapters | pages | notes) that collapses to drawers on a phone. */
+:root{
+  /* Lavender (default) */
+  --bg:#F6F3FF; --bg2:#FFF0F6; --surface:#FFFFFF; --ink:#2E2747; --muted:#746C92; --line:#E5DEFA;
+  --accent:#7556DB; --accent-ink:#FFFFFF; --accent-soft:#EDE7FF; --desk:#EEE9FC; --danger:#C73E5D;
+  --hl-y:#FFE45C; --hl-g:#86E0A2; --hl-p:#FF9EC4; --hl-b:#8CC8FF;
+  --font-display:"Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
+  --font-body:"Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-read:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --r:14px; --shadow:0 2px 4px rgba(60,40,110,.06), 0 10px 30px rgba(60,40,110,.10);
+  color-scheme:light;
+}
+:root[data-pal="blush"]{ --bg:#FFF3F6; --bg2:#FFF8EC; --ink:#3B2430; --muted:#8C6878; --line:#F7D9E2; --accent:#D2456F; --accent-soft:#FFE2EB; --desk:#FCE8EE; --shadow:0 2px 4px rgba(120,40,70,.06), 0 10px 30px rgba(120,40,70,.10) }
+:root[data-pal="mint"]{ --bg:#EFFAF5; --bg2:#F2F7FF; --ink:#1E3A33; --muted:#5C7F77; --line:#CDEDE1; --accent:#1C8F70; --accent-soft:#D5F4E8; --desk:#E1F3EC; --shadow:0 2px 4px rgba(20,90,70,.06), 0 10px 30px rgba(20,90,70,.10) }
+:root[data-pal="peach"]{ --bg:#FFF5EC; --bg2:#FFF0F3; --ink:#3D2A1E; --muted:#8B6E5B; --line:#F6DCC6; --accent:#D9622A; --accent-soft:#FFE5D2; --desk:#FBEADB; --shadow:0 2px 4px rgba(120,70,30,.06), 0 10px 30px rgba(120,70,30,.10) }
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5}
+#libView{background:radial-gradient(1200px 500px at 85% -10%, var(--bg2), transparent 70%), var(--bg)}
+*{box-sizing:border-box}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;text-wrap:balance;margin:0;line-height:1.15}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.ghost{background:transparent;border-color:transparent}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.danger{color:var(--danger)}
+.btn:disabled{opacity:.5;cursor:default}
+.icon{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ib{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:8px;border:1px solid transparent;background:transparent}
+.ib:hover{background:var(--accent-soft)}
+.ib.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- Library ---------- */
+#libView{min-height:100%;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.libHead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand svg{width:30px;height:30px}
+.brand h1{font-size:24px;letter-spacing:-.01em}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:stretch}
+.hero .lead{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.hero .lead h2{font-size:28px}
+.hero .lead p{margin:0;max-width:60ch;color:var(--muted)}
+.dueBox{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 70%,#ff8fb8));color:var(--accent-ink);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:6px;justify-content:space-between}
+.dueBox .big{font-family:var(--font-display);font-size:56px;font-weight:700;line-height:1}
+.dueBox .btn{align-self:flex-start;background:var(--accent-ink);color:var(--accent);border-color:transparent}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:22px 18px}
+.book{display:flex;flex-direction:column;gap:8px;min-width:0}
+.cover{position:relative;aspect-ratio:2/3;border-radius:6px 14px 14px 6px;overflow:hidden;background:var(--accent-soft);box-shadow:var(--shadow);border:0;padding:0;cursor:pointer;display:block;width:100%;transition:transform .18s ease}
+.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:7px;background:linear-gradient(90deg,rgba(0,0,0,.14),rgba(255,255,255,.08));z-index:1}
+.cover:hover{transform:translateY(-3px) rotate(-.6deg)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.gen{display:flex;flex-direction:column;justify-content:flex-end;padding:16px 14px 16px 20px;text-align:left;color:#fff}
+.gen b{font-family:var(--font-display);font-weight:600;font-size:21px;line-height:1.1;text-wrap:balance}
+.gen small{opacity:.85;font-size:12px;margin-top:4px}
+.cover .ribbon{position:absolute;top:10px;right:10px;z-index:2;background:var(--surface);color:var(--accent);font-weight:800;font-size:12px;border-radius:999px;padding:3px 9px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.book .prog2{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.55);z-index:2}
+.book .prog2 i{display:block;height:100%;background:var(--accent)}
+.book h3{font-size:17px;overflow-wrap:anywhere;margin-top:4px}
+.book .sub{font-size:13px;color:var(--muted);line-height:1.3}
+.book .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.book .acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.bar{height:6px;border-radius:99px;background:var(--accent-soft);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.lead .heroRow{display:flex;gap:18px;align-items:center}
+.lead .heroCover{width:92px;flex:none}
+.lead .heroText{display:flex;flex-direction:column;gap:8px;min-width:0}
+.pals{display:flex;gap:6px;align-items:center;padding:4px 6px;background:var(--surface);border-radius:999px;border:1.5px solid var(--line)}
+.pals button{width:22px;height:22px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1.5px var(--line);padding:0}
+.pals button.on{box-shadow:0 0 0 2px var(--ink)}
+.empty{border:2px dashed var(--line);border-radius:22px;background:var(--surface);padding:32px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%}
+.steps div{display:flex;flex-direction:column;gap:4px}
+.steps b{font-family:var(--font-display);font-size:16px}
+.foot{display:flex;gap:16px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:13px}
+.notice{background:var(--accent-soft);border-radius:12px;padding:16px 18px}
+@media (max-width:720px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.hero{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.hero .lead h2{font-size:22px}}
+
+/* ---------- Reader ---------- */
+#readView{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--desk);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.rbar{display:flex;align-items:center;gap:4px;padding:6px max(10px,env(safe-area-inset-right,0px)) 6px max(10px,env(safe-area-inset-left,0px));background:var(--surface);border-bottom:1px solid var(--line);min-height:52px}
+.rbar .ttl{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;padding:0 6px}
+.rbar .sep{width:1px;height:24px;background:var(--line);margin:0 4px}
+.pgbox{display:flex;align-items:center;gap:4px;font-size:14px}
+.pgbox input{width:58px;text-align:center;border:1px solid var(--line);border-radius:6px;padding:4px;background:var(--bg)}
+.modes{display:flex;gap:2px;background:var(--bg);border-radius:9px;padding:2px}
+.rbody{flex:1;display:flex;min-height:0;position:relative}
+#side,#panel{background:var(--surface);display:flex;flex-direction:column;min-height:0;flex:none}
+#side{width:280px;border-right:1px solid var(--line)}
+#panel{width:340px;border-left:1px solid var(--line)}
+#side[hidden],#panel[hidden]{display:none!important}
+.tabs{display:flex;gap:2px;padding:8px;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;border:0;background:transparent;border-radius:7px;padding:6px 4px;font-size:13px;font-weight:600;color:var(--muted)}
+.tabs button.on{background:var(--accent-soft);color:var(--accent)}
+.pane{flex:1;overflow:auto;padding:10px;min-height:0}
+.toc a,.res a,.bml a{display:flex;gap:8px;align-items:baseline;padding:6px 8px;border-radius:6px;color:inherit;text-decoration:none;font-size:14px;cursor:pointer}
+.toc a:hover,.res a:hover,.bml a:hover{background:var(--bg)}
+.toc a.cur{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.toc a span:first-child{flex:1;min-width:0}
+.toc a .num,.bml a .num{color:var(--muted);font-size:12px}
+.toc .lv1{padding-left:20px;font-size:13px}.toc .lv2{padding-left:32px;font-size:13px;color:var(--muted)}
+.res a{flex-direction:column;gap:2px}
+.res mark{background:var(--hl-y);color:#12201F;border-radius:2px}
+.search{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg)}
+#scroller{flex:1;overflow:auto;min-width:0;position:relative;overscroll-behavior:contain}
+#pages{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 12px 40vh;width:max-content;min-width:100%}
+.page{position:relative;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);flex:none;--scale-factor:1}
+.page canvas{position:absolute;inset:0;display:block}
+.page .pn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#9AA9A7;font-size:13px;font-variant-numeric:tabular-nums}
+.page.ready .pn{display:none}
+.page.err .pn::after{content:" · tap to retry"}
+.anns{position:absolute;inset:0;z-index:1;pointer-events:none}
+.anns i{position:absolute;mix-blend-mode:multiply;border-radius:2px;opacity:.55}
+.anns i.box{opacity:.28;outline:2px solid currentColor;mix-blend-mode:multiply}
+.anns i.flash{animation:flash 1.2s ease-out 2}
+@keyframes flash{50%{opacity:1}}
+.pins{position:absolute;inset:0;z-index:3;pointer-events:none}
+.pins button{position:absolute;pointer-events:auto;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50% 50% 50% 4px;border:2px solid #fff;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.3);padding:0}
+.pins button svg{width:14px;height:14px}
+.pins .tag{position:absolute;right:-6px;top:10px;pointer-events:auto;border:0;background:#0D6B66;color:#fff;font-size:11px;font-weight:600;padding:3px 8px 3px 10px;border-radius:4px 0 0 4px}
+.draft{position:absolute;z-index:4;border:2px dashed #0D6B66;background:rgba(13,107,102,.12);pointer-events:none}
+#pages.mode-box .page,#pages.mode-note .page{cursor:crosshair;touch-action:none}
+#pages.mode-box .textLayer,#pages.mode-note .textLayer{pointer-events:none}
+#pages.mode-note .page{cursor:copy;touch-action:auto}
+
+/* pdf.js text layer (3.11) */
+.textLayer{position:absolute;text-align:initial;inset:0;overflow:hidden;opacity:1;line-height:1;-webkit-text-size-adjust:none;text-size-adjust:none;forced-color-adjust:none;transform-origin:0 0;z-index:2}
+.textLayer span,.textLayer br{color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0% 0%}
+.textLayer span.markedContent{top:0;height:0}
+.textLayer ::selection{background:rgba(13,107,102,.32)}
+.textLayer br::selection{background:transparent}
+.textLayer .endOfContent{display:block;position:absolute;inset:100% 0 0;z-index:-1;cursor:default;user-select:none}
+.textLayer.selecting .endOfContent{top:0}
+
+/* EPUB reading view */
+#pages.epub{width:100%;align-items:stretch;padding:16px 12px 30vh;--fz:1}
+.sec{background:var(--surface);color:var(--ink);width:min(780px,100%);margin:0 auto;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:28px clamp(18px,5vw,60px) 40px;font-family:var(--font-read);font-size:calc(18px * var(--fz));line-height:1.7;overflow-wrap:break-word;min-width:0}
+.sec .sechead{display:flex;justify-content:space-between;gap:12px;align-items:center;font-family:var(--font-body);margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.sec h1,.sec h2,.sec h3,.sec h4{font-family:var(--font-display);line-height:1.25;margin:1.4em 0 .5em}
+.sec img{max-width:100%;height:auto;display:block;margin:1em auto;border-radius:4px;background:#fff}
+.sec table{display:block;overflow-x:auto;border-collapse:collapse;font-size:.85em;font-family:var(--font-body);margin:1em 0}
+.sec td,.sec th{border:1px solid var(--line);padding:4px 8px;vertical-align:top}
+.sec a[data-sec],.sec a[href]{color:var(--accent);cursor:pointer}
+.sec pre{white-space:pre-wrap}
+.sec mark.hl{color:#12201F;border-radius:2px;padding:0 1px;cursor:pointer}
+.sec mark.flash{animation:flash2 1s ease-out 2}
+@keyframes flash2{50%{box-shadow:0 0 0 4px var(--accent)}}
+.ipin{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);vertical-align:middle;margin:0 2px;padding:0}
+.ipin svg{width:12px;height:12px}
+.secnav{display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(780px,100%);margin:0 auto}
+.attach{max-width:560px;margin:40px auto;background:var(--surface);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.attach h2{font-size:22px}.attach p{margin:0}
+.choice{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 14px}
+.choice:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.choice:disabled{opacity:.55;cursor:default}
+
+/* notes / cards panel */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:3px 10px 3px 6px;font-size:12px;background:var(--surface)}
+.chip.on{border-color:var(--accent);background:var(--accent-soft)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
+.grp{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.grp h4{margin:0;font-family:var(--font-display);font-size:14px;font-weight:700}
+.item{border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px;cursor:pointer;background:var(--surface);border-left:4px solid var(--c,#ccc)}
+.item:hover{border-color:var(--accent);border-left-color:var(--c,#ccc)}
+.item q{quotes:none;font-size:14px}
+.item .nt{font-size:13px;background:var(--bg);border-radius:6px;padding:6px 8px;white-space:pre-wrap}
+.item .ft{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.card textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:var(--bg);resize:vertical;min-height:44px;font-size:14px}
+.card .row{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.stack{display:flex;flex-direction:column;gap:10px}
+.toggle{display:flex;align-items:center;gap:8px;font-size:14px}
+.toggle input{width:18px;height:18px;accent-color:var(--accent)}
+
+/* floating selection bar, sheet, toast */
+#selbar{position:fixed;z-index:50;display:flex;gap:4px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:var(--shadow)}
+#selbar .sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line)}
+#selbar .sw:hover{transform:scale(1.1)}
+#sheetBack{position:fixed;inset:0;z-index:60;background:rgba(6,14,13,.35);display:flex;align-items:center;justify-content:center;padding:16px}
+#sheet{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);width:min(520px,100%);max-height:calc(100% - 32px);overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+#sheet h3{font-size:18px}
+#sheet textarea,#sheet input[type=text]{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);font-size:15px}
+#sheet textarea{min-height:90px;resize:vertical}
+#sheet .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#sheet .row.end{justify-content:flex-end}
+#sheet blockquote{margin:0;padding:8px 12px;border-left:4px solid var(--c,#ccc);background:var(--bg);border-radius:6px;font-size:14px;max-height:160px;overflow:auto}
+.cpick{display:flex;gap:8px;flex-wrap:wrap}
+.cpick button{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 10px 5px 6px;font-size:13px}
+.cpick button.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(92vw,460px)}
+#toast div{background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;box-shadow:var(--shadow);pointer-events:auto}
+.prog{display:flex;flex-direction:column;gap:10px}
+.prog ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.prog li.done{color:var(--muted)}
+.prog li.now{font-weight:600}
+
+/* ---------- Review ---------- */
+#revView{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.revTop{display:flex;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.revTop .bar{flex:1}
+.revMain{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:16px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.fc{width:min(640px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:28px;display:flex;flex-direction:column;gap:18px;margin-block:auto}
+.fc .q{font-family:var(--font-display);font-size:24px;font-weight:500;line-height:1.3;white-space:pre-wrap}
+.fc .a{font-size:17px;white-space:pre-wrap;border-top:1px solid var(--line);padding-top:16px}
+.fc .src{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grades button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600}
+.grades button small{font-weight:400;color:var(--muted);font-size:12px}
+.grades button:hover{border-color:var(--accent)}
+.grades .again{color:var(--danger)}
+
+/* ---------- Readings ---------- */
+#rdView{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.rdTop{display:flex;align-items:center;gap:8px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:var(--surface);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.rdTop h2{font-size:20px;margin-right:auto}
+.rdNav{display:flex;align-items:center;gap:6px}
+.rdNav b{min-width:128px;text-align:center;font-size:14px}
+.rdMain{flex:1;overflow:auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.rdWrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.rdTests{background:var(--accent-soft);border-radius:12px;padding:10px 14px;font-size:14px}
+.rdCard{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.rdHead{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-family:var(--font-display);font-weight:600;font-size:16px}
+.rdRow{padding:10px 14px;display:flex;flex-direction:column;gap:6px}
+.rdRow+.rdRow{border-top:1px solid var(--line)}
+.rdRow .t{font-weight:700;font-size:14px}
+.rdChips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rdBook{font-size:12px;color:var(--muted);font-weight:700;margin-right:2px}
+.rdCh{border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800}
+.rdCh:hover{background:var(--accent-soft)}
+.rdCh.opt{border-style:dashed;color:var(--muted);border-color:var(--line)}
+.rdTxt{font-size:13px;color:var(--muted)}
+.rdTag{font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--bg);color:var(--muted)}
+.rdTag.ex{background:#FDECEA;color:#B42318}
+.rdWhen{font-size:12px;font-weight:700;color:var(--accent)}
+.rdNote{font-size:13px;color:var(--muted)}
+.rdNote p{margin:0 0 6px}
+
+/* ---------- Phone ---------- */
+@media (max-width:860px){
+  #side,#panel{position:absolute;top:0;bottom:0;z-index:20;box-shadow:var(--shadow);width:min(88vw,360px)}
+  #side{left:0}#panel{right:0}
+  .hideNarrow{display:none!important}
+  .rbar{gap:0}
+  .ib{width:34px;height:34px}
+}
+@media (max-width:480px){ .pgbox .of{display:none} .fc{padding:20px}.fc .q{font-size:20px} }
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-notes" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-bm" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-zin" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-zout" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1" stroke-dasharray="3 2.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c2.5-1 5-1 8 1v13c-3-2-5.5-2-8-1z"/><path d="M20 5.5c-2.5-1-5-1-8 1v13c3-2 5.5-2 8-1z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+</svg>
+
+<section id="libView">
+  <div class="wrap">
+    <header class="libHead">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4c-3 0-5 2.4-5 6 0 4 1.6 6.3 2.4 10.5C7.2 25 7.8 28 9.6 28c2 0 2-5.6 3.4-7.6.9-1.3 2.7-1.3 3.6 0C18 22.4 18 28 20.2 28c1.8 0 2.4-3 3.2-7.5C24.3 16.3 26 14 26 10c0-3.6-2-6-5-6-2.4 0-3.6 1.4-5 1.4S11.4 4 9 4z" fill="var(--accent)"/></svg>
+        <h1>Chairside Study</h1>
+      </div>
+      <div class="pals" id="pals" role="group" aria-label="Color theme"></div>
+      <button class="btn" id="btnReadings"><svg class="icon"><use href="#i-book"/></svg>Readings</button>
+      <button class="btn" id="btnReviewAll"><svg class="icon"><use href="#i-cards"/></svg>Review cards</button>
+      <button class="btn primary" id="btnAdd"><svg class="icon"><use href="#i-plus"/></svg>Add a book</button>
+    </header>
+    <div id="libStatus"></div>
+    <div class="hero" id="hero" hidden>
+      <div class="lead">
+        <div class="heroRow">
+          <div class="heroCover" id="heroCover"></div>
+          <div class="heroText">
+            <span class="label">Pick up where you left off</span>
+            <h2 id="heroTitle">—</h2>
+            <p id="heroMeta"></p>
+            <div><button class="btn primary" id="heroGo">Continue reading</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="dueBox">
+        <span class="label" style="color:inherit;opacity:.8">Flashcards due today</span>
+        <div class="big num" id="dueBig">0</div>
+        <div class="small" id="dueSub" style="opacity:.85"></div>
+        <button class="btn" id="dueGo">Start review</button>
+      </div>
+    </div>
+    <section class="stack">
+      <div class="row" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="label">Your books</span><button class="btn ghost" id="btnCheck">Check my books are complete</button></div>
+      <div class="shelf" id="shelf"></div>
+    </section>
+    <div class="foot" id="foot"></div>
+  </div>
+</section>
+
+<section id="readView" hidden>
+  <header class="rbar">
+    <button class="ib" id="rBack" title="Back to library" aria-label="Back to library"><svg class="icon"><use href="#i-back"/></svg></button>
+    <button class="ib" id="rSide" title="Chapters, bookmarks and search" aria-label="Chapters, bookmarks and search"><svg class="icon"><use href="#i-list"/></svg></button>
+    <div class="ttl" id="rTitle"></div>
+    <div class="pgbox"><input id="pgIn" class="num" inputmode="numeric" aria-label="Page number"><span class="muted num of" id="pgOf"></span></div>
+    <span class="sep hideNarrow"></span>
+    <button class="ib hideNarrow zoomBtn" id="zOut" title="Zoom out" aria-label="Zoom out"><svg class="icon"><use href="#i-zout"/></svg></button>
+    <button class="ib hideNarrow zoomBtn" id="zIn" title="Zoom in" aria-label="Zoom in"><svg class="icon"><use href="#i-zin"/></svg></button>
+    <span class="sep hideNarrow"></span>
+    <div class="modes" role="group" aria-label="Tool">
+      <button class="ib on" data-mode="text" title="Select text to highlight" aria-label="Text highlight tool"><svg class="icon"><use href="#i-text"/></svg></button>
+      <button class="ib" data-mode="box" title="Drag a box to highlight an area (for scanned pages and diagrams)" aria-label="Area highlight tool"><svg class="icon"><use href="#i-box"/></svg></button>
+      <button class="ib" data-mode="note" title="Tap the page to drop a note" aria-label="Note tool"><svg class="icon"><use href="#i-pin"/></svg></button>
+    </div>
+    <button class="ib" id="rBm" title="Bookmark this page" aria-label="Bookmark this page"><svg class="icon"><use href="#i-bm"/></svg></button>
+    <button class="ib" id="rPanel" title="Notes and flashcards" aria-label="Notes and flashcards"><svg class="icon"><use href="#i-notes"/></svg></button>
+  </header>
+  <div class="rbody">
+    <aside id="side">
+      <div class="tabs" id="sideTabs"><button data-t="toc" class="on">Chapters</button><button data-t="bm">Bookmarks</button><button data-t="find">Search</button></div>
+      <div class="pane" id="sidePane"></div>
+    </aside>
+    <div id="scroller"><div id="pages"></div></div>
+    <aside id="panel" hidden>
+      <div class="tabs" id="panelTabs"><button data-t="notes" class="on">My notes</button><button data-t="cards">Flashcards</button></div>
+      <div class="pane" id="panelPane"></div>
+    </aside>
+  </div>
+</section>
+
+<section id="revView" hidden>
+  <div class="revTop">
+    <button class="ib" id="revClose" aria-label="End review"><svg class="icon"><use href="#i-x"/></svg></button>
+    <div class="bar"><i id="revBar" style="width:0"></i></div>
+    <span class="num small muted" id="revCount"></span>
+  </div>
+  <div class="revMain" id="revMain"></div>
+</section>
+
+<section id="rdView" hidden>
+  <div class="rdTop">
+    <button class="ib" id="rdClose" aria-label="Close readings"><svg class="icon"><use href="#i-back"/></svg></button>
+    <h2>Readings</h2>
+    <div class="rdNav"><button class="btn" id="rdPrev" aria-label="Previous week">‹</button><b class="num" id="rdLabel"></b><button class="btn" id="rdNext" aria-label="Next week">›</button></div>
+    <button class="btn ghost" id="rdToday">This week</button>
+  </div>
+  <div class="rdMain"><div class="rdWrap" id="rdBody"></div></div>
+</section>
+
+<div id="selbar" hidden></div>
+<div id="sheetBack" hidden><div id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="toast" aria-live="polite"></div>
+<input type="file" id="fileIn" accept="application/pdf,.pdf,application/epub+zip,.epub" multiple hidden>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+"use strict";
+const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+const PDFLIB = "https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js";
+const MB = 1024 * 1024;
+const PART_MAX = 19 * MB;       // asset limit is 20 MiB; stay below it
+const PART_TARGET = 12 * MB;    // aim for parts this size
+const EPUB_PART = 6 * MB;
+const JSZIP = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
+const isEpub = () => !!(S.book && S.book.kind === "epub");
+const pgl = n => (isEpub() ? "§ " : "p. ") + n;
+const unit = b => b && b.kind === "epub" ? "Section" : "Page";
+const COLORS = [
+  { k: "y", name: "Key point", c: "#FFE45C" },
+  { k: "g", name: "Definition", c: "#86E0A2" },
+  { k: "p", name: "Exam likely", c: "#FF9EC4" },
+  { k: "b", name: "Clinical tip", c: "#8CC8FF" },
+];
+const colorOf = k => COLORS.find(c => c.k === k) || COLORS[0];
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "style" && typeof v === "object") Object.assign(el.style, v);
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "html") el.innerHTML = v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : String(kid));
+  return el;
+}
+const icon = id => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("class", "icon"); const u = document.createElementNS("http://www.w3.org/2000/svg", "use"); u.setAttribute("href", "#i-" + id); s.append(u); return s; };
+const uid36 = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const fmtMB = b => b >= 1024 * MB ? (b / 1024 / MB).toFixed(1) + " GB" : Math.max(1, Math.round(b / MB)) + " MB";
+const DAY = 864e5;
+const pl = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+function toast(msg, ms = 3600) { const d = h("div", {}, msg); $("#toast").append(d); setTimeout(() => d.remove(), ms); }
+function loadScript(src) { return new Promise((res, rej) => { const s = h("script", { src }); s.onload = res; s.onerror = () => rej(new Error("Could not load " + src)); document.head.append(s); }); }
+
+const S = {
+  db: null, user: null, assets: null, sample: null, uid: null,
+  books: [], cardsByBook: {}, settings: { autoSuggest: true },
+  book: null, idx: null, text: null, anns: [], cards: [], unsubs: [],
+  els: [], tops: [], refW: 600, scale: 1, zoom: 1, cur: 1, mode: "text",
+  parts: new Map(), gen: 0, rendered: new Set(), queue: [], busy: 0,
+  sideTab: "toc", panelTab: "notes", noteFilter: null, chapters: [],
+};
+
+/* ---------------- PDF engine ---------------- */
+let pdfReady = null;
+function setupPdf() {
+  if (pdfReady) return pdfReady;
+  pdfReady = new Promise(resolve => {
+    if (!window.pdfjsLib) { resolve(false); return; }
+    let done = false;
+    const finish = (ok, w) => {
+      if (done) return; done = true;
+      if (ok) { pdfjsLib.GlobalWorkerOptions.workerPort = w; resolve(true); return; }
+      try { w && w.terminate(); } catch (e) {}
+      // Fallback: run the PDF engine on the main thread.
+      loadScript(PDFJS + "pdf.worker.min.js").then(() => resolve(true), () => resolve(false));
+    };
+    try {
+      const src = `try{importScripts(${JSON.stringify(PDFJS + "pdf.worker.min.js")});postMessage("__ok")}catch(e){postMessage("__fail")}`;
+      const w = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
+      w.addEventListener("message", e => { if (e.data === "__ok") finish(true, w); else if (e.data === "__fail") finish(false, w); });
+      w.addEventListener("error", () => finish(false, w));
+      setTimeout(() => finish(false, w), 12000);
+    } catch (e) { finish(false); }
+  });
+  return pdfReady;
+}
+
+/* ---------------- Data paths ---------------- */
+const shelfCol = () => S.db.doc(`data/users/${S.uid}/shelf`).collection("books");
+const annCol = id => S.db.doc(`data/users/${S.uid}/marks`).collection(id);
+const cardCol = id => S.db.doc(`data/users/${S.uid}/cards`).collection(id);
+const settingsDoc = () => S.db.doc(`data/users/${S.uid}/settings`);
+const blobUrl = id => "/_blob/" + id;
+
+/* ---------------- Color mood ---------------- */
+const PALS = [["lavender", "#7556DB", "Lavender"], ["blush", "#D2456F", "Rose"], ["mint", "#1C8F70", "Mint"], ["peach", "#D9622A", "Peach"]];
+function applyPal(k) {
+  if (!PALS.some(p => p[0] === k)) k = "lavender";
+  document.documentElement.setAttribute("data-pal", k);
+  try { localStorage.setItem("chairside-pal", k); } catch (e) {}
+  $("#pals").replaceChildren(...PALS.map(([key, c, name]) => h("button", { class: key === k ? "on" : "", title: name, "aria-label": name + " colors", style: { background: c }, onclick: () => { applyPal(key); S.settings.pal = key; if (S.db && S.uid) settingsDoc().set({ ...S.settings }).catch(() => {}); } })));
+}
+try { applyPal(localStorage.getItem("chairside-pal")); } catch (e) { applyPal(); }
+
+/* ---------------- Covers and friendly names ---------------- */
+const COVER_TINTS = [["#7556DB", "#B79CFF"], ["#D2456F", "#FF9EBB"], ["#1C8F70", "#7FD9B9"], ["#D9622A", "#FFB37E"], ["#3A7BD5", "#8FC2FF"]];
+function coverEl(b, big) {
+  if (b.cover) return h("img", { src: blobUrl(b.cover), alt: "", loading: "lazy", onerror: e => { e.target.replaceWith(genCover(b)); } });
+  return genCover(b);
+}
+function genCover(b) {
+  let hsh = 0; for (const ch of b.title || "") hsh = (hsh * 31 + ch.charCodeAt(0)) >>> 0;
+  const [c1, c2] = COVER_TINTS[hsh % COVER_TINTS.length];
+  return h("div", { class: "gen", style: { background: `linear-gradient(160deg, ${c2}, ${c1})`, width: "100%", height: "100%" } }, h("b", {}, b.title), b.sub ? h("small", {}, b.sub) : null);
+}
+async function canvasJpeg(src, w) {
+  const k = w / src.width, c = document.createElement("canvas");
+  c.width = Math.round(src.width * k); c.height = Math.round(src.height * k);
+  const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(src, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, "image/jpeg", 0.85));
+}
+async function renderThumb(pdf, n) {
+  const pg = await pdf.getPage(n), vp1 = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: 420 / vp1.width });
+  const c = document.createElement("canvas"); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+  const x = c.getContext("2d", { alpha: false, willReadFrequently: true });
+  await pg.render({ canvasContext: x, viewport: vp }).promise;
+  return c;
+}
+function looksBlank(c) {
+  const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+  let dark = 0, n = 0;
+  for (let i = 0; i < d.length; i += 4 * 37) { n++; if (d[i] + d[i + 1] + d[i + 2] < 690) dark++; }
+  return dark / n < 0.004;
+}
+/* first non-blank page among the first three (or exactly page `only`) */
+async function pdfCover(pdf, only) {
+  if (only) return canvasJpeg(await renderThumb(pdf, only), 360);
+  let first = null;
+  for (let n = 1; n <= Math.min(3, pdf.numPages); n++) {
+    const c = await renderThumb(pdf, n);
+    if (!first) first = c;
+    if (!looksBlank(c)) return canvasJpeg(c, 360);
+  }
+  return canvasJpeg(first, 360);
+}
+function loadImg(url) { return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error("image")); im.src = url; }); }
+async function imageCover(blobOrUrl) {
+  // data: URLs and blobs load through an <img>; fetch() of a data: URL is blocked inside artifacts
+  const url = typeof blobOrUrl === "string" ? blobOrUrl : URL.createObjectURL(blobOrUrl);
+  try {
+    const im = await loadImg(url);
+    if (!im.naturalWidth) throw new Error("empty image");
+    const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight;
+    c.getContext("2d").drawImage(im, 0, 0);
+    return canvasJpeg(c, 360);
+  } finally { if (typeof blobOrUrl !== "string") URL.revokeObjectURL(url); }
+}
+/* open the PDF piece that holds page n of a stored book (cloud or this device) */
+async function bookPdfPage(b, n) {
+  if (!(await setupPdf())) throw new Error("The PDF engine didn't load.");
+  const list = b.storage === "device" ? await idb.get(`${b.id}/meta`).catch(() => null) : b.parts;
+  if (!list) throw new Error("This book's file isn't on this device. Open the book here and choose the file first.");
+  const part = list.find(x => n >= x.s && n <= x.e);
+  if (!part) throw new Error(`This book has no page ${n}.`);
+  let doc;
+  if (part.a) doc = await pdfjsLib.getDocument({ url: blobUrl(part.a), isEvalSupported: false }).promise;
+  else { const bl = await idb.get(`${b.id}/${part.l}`); if (!bl) throw new Error("This book's file is missing from this device."); doc = await pdfjsLib.getDocument({ data: new Uint8Array(await bl.arrayBuffer()), isEvalSupported: false }).promise; }
+  return { doc, local: n - part.s + 1 };
+}
+async function epubFirstImage(b) {
+  const list = b.storage === "device" ? await idb.get(`${b.id}/meta`).catch(() => null) : b.parts;
+  if (!list) return undefined; // not available here; try again later
+  for (const part of list.slice(0, 2)) {
+    const data = part.a ? await (await fetch(blobUrl(part.a))).json() : JSON.parse(await (await idb.get(`${b.id}/${part.l}`)).text());
+    for (const html of data.sections.slice(0, 12)) { const m = html.match(/src="(data:image\/[^"]+)"/); if (m) return m[1]; }
+  }
+  return null; // book has no pictures
+}
+async function setCover(b, blob) {
+  const r = await S.assets.upload(blob, { type: "image/jpeg" });
+  await shelfCol().doc(b.id).update({ cover: r.id, coverNone: false });
+  if (b.cover) S.assets.delete(b.cover).catch(() => {});
+  b.cover = r.id;
+}
+function tidyTitle(raw) {
+  let t = raw.replace(/\.(pdf|epub)$/i, "").replace(/[_]+/g, " ");
+  t = t.split(/\s--\s|\s-\s(?=[A-Z][a-z]+,)/)[0];
+  t = t.replace(/\((?:[^)]*(?:\d|edition|ed\.|z-lib|library|isbn)[^)]*)\)/gi, "").replace(/\b(z-?library|libgen|isbn[\d\s-]*|ebook|pdf)\b/gi, "").replace(/\b(19|20)\d\d\b/g, "");
+  t = t.replace(/\s+/g, " ").replace(/[\s,;:.-]+$/, "").trim();
+  let sub = "";
+  const m = t.match(/^(.{3,60}?)\s*[:]\s*(.+)$/); if (m) { t = m[1]; sub = m[2]; }
+  if (t === t.toLowerCase()) t = t.replace(/\b([a-z])/g, c => c.toUpperCase());
+  return { name: t.slice(0, 60) || raw.slice(0, 60), sub: sub.slice(0, 70) };
+}
+async function friendlyName(fileName, metaTitle, sampleText) {
+  const base = tidyTitle(fileName);
+  if (!S.sample) return base;
+  try {
+    const r = await S.sample.json(`A dental hygiene student is putting this textbook on a cute study bookshelf. Give it a short, friendly display name.
+File name: ${fileName}
+Title in the file's metadata: ${metaTitle || "(none)"}
+Start of the book: ${(sampleText || "").slice(0, 1200)}
+
+Rules: "name" is 1 to 4 words, the way students refer to the book (for example "Darby & Walsh", "Wilkins", "Orofacial Anatomy", "Human Body"). Prefer the authors' names when the book is commonly known by them. "sub" is a short description of 2 to 6 words (for example "Dental Hygiene Theory & Practice"). No edition numbers, years, publishers or file junk. No emoji.
+Reply with only JSON: {"name": "...", "sub": "..."}`, { modelTier: "quick" });
+    if (r && typeof r.name === "string" && r.name.trim()) return { name: r.name.trim().slice(0, 50), sub: String(r.sub || "").trim().slice(0, 70) };
+  } catch (e) { console.warn(e); }
+  return base;
+}
+
+/* existing books: add a cover and a friendly name once, in the background */
+const upgrading = new Set();
+async function upgradeBooks() {
+  if (!S.assets || S.upgradeRunning) return;
+  S.upgradeRunning = true;
+  try {
+    for (const b of S.books) {
+      if (upgrading.has(b.id)) continue;
+      const needCover = !b.cover && !b.coverNone && !(typeof b.coverTried === "number" && Date.now() - b.coverTried < 6 * 3600e3), needName = !b.named;
+      if (!needCover && !needName) continue;
+      upgrading.add(b.id);
+      const patch = {};
+      if (needName) { const n = await friendlyName(b.fileName || b.title, "", ""); patch.title = n.name; patch.sub = n.sub; patch.named = true; patch.fileName = b.fileName || b.title; }
+      if (needCover) {
+        try {
+          let blob = null;
+          if (b.kind === "epub") {
+            const img = await epubFirstImage(b);
+            if (img) blob = await imageCover(img);
+            else if (img === null) patch.coverNone = true;
+          } else {
+            const list = b.storage === "device" ? await idb.get(`${b.id}/meta`).catch(() => null) : b.parts;
+            if (list) { const { doc } = await bookPdfPage(b, 1); try { blob = await pdfCover(doc); } finally { doc.destroy(); } }
+          }
+          if (blob) patch.cover = (await S.assets.upload(blob, { type: "image/jpeg" })).id;
+        } catch (e) { console.warn("cover", e); patch.coverTried = Date.now(); }
+      }
+      if (Object.keys(patch).length) await shelfCol().doc(b.id).update(patch).catch(() => {});
+    }
+  } finally { S.upgradeRunning = false; }
+}
+
+/* ---------------- Boot ---------------- */
+async function boot() {
+  renderLibrary();
+  setupPdf();
+  const use = n => (window.claude && claude.use ? claude.use(n).catch(() => null) : Promise.resolve(null));
+  const [db, user, assets, sample] = await Promise.all([use("db"), use("user"), use("assets"), use("sample")]);
+  Object.assign(S, { db, user, assets, sample });
+  if (!db || !user) { S.offline = true; renderLibrary(); return; }
+  S.uid = await user.id().catch(() => null);
+  if (!S.uid) { S.offline = true; renderLibrary(); return; }
+  settingsDoc().get().then(s => { if (s.exists) { Object.assign(S.settings, s.data()); if (S.settings.pal) applyPal(S.settings.pal); } }).catch(() => {});
+  S.loading = true; renderLibrary();
+  const timer = setTimeout(() => { if (S.loading) { S.loading = false; S.loadErr = true; renderLibrary(); } }, 10000);
+  shelfCol().onSnapshot(snap => {
+    clearTimeout(timer); S.loading = false; S.loadErr = false;
+    S.books = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.openedAt || 0) - (a.openedAt || 0));
+    if (S.book) { const nb = S.books.find(b => b.id === S.book.id); if (nb) S.book = nb; }
+    renderLibrary(); refreshDue(); upgradeBooks();
+  }, err => { clearTimeout(timer); S.loading = false; S.loadErr = true; renderLibrary(); console.warn(err); });
+  refreshUsage();
+}
+
+async function refreshDue() {
+  if (!S.db) return;
+  await Promise.all(S.books.map(async b => {
+    try { const s = await cardCol(b.id).get(); S.cardsByBook[b.id] = s.docs.map(d => ({ id: d.id, ...d.data() })); } catch (e) {}
+  }));
+  renderLibrary();
+}
+async function refreshUsage() {
+  if (!S.assets) return;
+  try { const r = await S.assets.list(); S.usage = r.usage; renderLibrary(); } catch (e) {}
+}
+const isDue = (c, now = Date.now()) => c.status === "active" && (c.due || 0) <= now;
+
+/* ---------------- Library ---------------- */
+function renderLibrary() {
+  const st = $("#libStatus"); st.replaceChildren();
+  const shelf = $("#shelf"); shelf.replaceChildren();
+  if (S.offline) st.append(h("div", { class: "notice" }, h("b", {}, "Sign in to claude.ai to open your shelf. "), "Your books, highlights and flashcards are saved to your account so they follow you between your laptop and phone."));
+  else if (S.loadErr) st.append(h("div", { class: "notice" }, "Couldn't reach your shelf. Check your connection and ", h("button", { class: "btn", onclick: () => location.reload() }, "reload"), "."));
+  else if (S.db && !S.assets) st.append(h("div", { class: "notice" }, "You can read and study here, but only the owner of this app can add books."));
+
+  const allCards = Object.values(S.cardsByBook).flat();
+  const due = allCards.filter(c => isDue(c)).length;
+  const sugg = allCards.filter(c => c.status === "suggested").length;
+  $("#btnReviewAll").disabled = !allCards.some(c => c.status === "active");
+  $("#btnAdd").disabled = !S.assets;
+
+  const last = S.books[0];
+  $("#hero").hidden = !last;
+  if (last) {
+    $("#heroTitle").textContent = last.title;
+    $("#heroCover").replaceChildren(h("button", { class: "cover", "aria-label": "Open " + last.title, onclick: () => openBook(last.id) }, coverEl(last)));
+    $("#heroMeta").textContent = `${unit(last)} ${last.lastPage || 1} of ${last.pages} · ${Math.round(100 * (last.lastPage || 1) / last.pages)}% through`;
+    $("#heroGo").onclick = () => openBook(last.id);
+    $("#dueBig").textContent = due;
+    $("#dueSub").textContent = sugg ? `${sugg} suggested card${sugg > 1 ? "s" : ""} waiting for your approval` : (allCards.length ? `${pl(allCards.filter(c => c.status === "active").length, "card")} in your deck` : "Highlight as you read and cards get suggested for you");
+    $("#dueGo").disabled = !due;
+    $("#dueGo").onclick = () => startReview(null);
+  }
+
+  if (S.loading) shelf.append(h("p", { class: "muted" }, "Loading your shelf…"));
+  else if (!S.books.length && !S.offline) {
+    shelf.style.display = "block";
+    shelf.append(h("div", { class: "empty" },
+      h("h2", { style: { fontSize: "22px" } }, "Add your first textbook"),
+      h("p", { class: "muted", style: { margin: 0, maxWidth: "62ch" } }, "Add a PDF or EPUB once from your laptop. It's split into small pieces in the cloud, so even an 800-page textbook opens instantly on your phone and only the pages you're reading are loaded."),
+      h("div", { class: "steps" },
+        h("div", {}, h("b", {}, "Read in pieces"), h("span", { class: "muted small" }, "Jump by chapter, page number or search. No more waiting for the whole file.")),
+        h("div", {}, h("b", {}, "Mark it up"), h("span", { class: "muted small" }, "Four highlight colors, notes and bookmarks, synced to every device.")),
+        h("div", {}, h("b", {}, "Turn it into cards"), h("span", { class: "muted small" }, "Your highlights become suggested flashcards. Approve them, then review with spaced repetition."))),
+      h("button", { class: "btn primary", onclick: pickFiles, disabled: !S.assets }, icon("plus"), "Choose PDF or EPUB files")));
+  } else {
+    shelf.style.display = "";
+    for (const b of S.books) shelf.append(bookCard(b));
+  }
+
+  const foot = $("#foot"); foot.replaceChildren();
+  if (S.usage) foot.append(h("span", { class: "num", title: "Books kept on your devices don't use cloud space" }, `Cloud storage: ${fmtMB(S.usage.bytes)} of ${fmtMB(S.usage.maxBytes)} used`));
+  const toShrink = S.books.filter(b => (b.storage || "cloud") === "cloud" && b.kind !== "epub" && !b.shrunk);
+  const todo = cloudTodo();
+  if (todo.shrink.length || todo.move.length) st.append(h("div", { class: "notice", style: { display: "flex", gap: "12px", alignItems: "center", flexWrap: "wrap", justifyContent: "space-between" } },
+    h("span", {}, [todo.move.length ? `${pl(todo.move.length, "book")} ${todo.move.length > 1 ? "aren't" : "isn't"} in the cloud yet, so ${todo.move.length > 1 ? "they don't" : "it doesn't"} open on your iPad.` : "", todo.shrink.length ? ` ${pl(todo.shrink.length, "book")} can be shrunk to free cloud space.` : ""].join("").trim()),
+    h("button", { class: "btn primary", onclick: allToCloudUI }, "Put everything in the cloud")));
+  foot.append(h("span", {}, "Highlight colors: "), ...COLORS.map(c => h("span", { class: "chip" }, h("i", { class: "dot", style: { background: c.c } }), c.name)));
+}
+
+function bookCard(b) {
+  const cards = S.cardsByBook[b.id] || [];
+  const due = cards.filter(c => isDue(c)).length;
+  const pct = Math.round(100 * (b.lastPage || 1) / b.pages);
+  return h("article", { class: "book" },
+    h("button", { class: "cover", "aria-label": "Open " + b.title, onclick: () => openBook(b.id) },
+      coverEl(b),
+      due ? h("span", { class: "ribbon num" }, `${due} due`) : null,
+      h("span", { class: "prog2", title: pct + "% read" }, h("i", { style: { width: pct + "%" } }))),
+    h("h3", {}, b.title),
+    b.sub ? h("div", { class: "sub" }, b.sub) : null,
+    h("div", { class: "meta num" }, h("span", {}, `${unit(b)} ${b.lastPage || 1} of ${b.pages}`), h("span", {}, pl(cards.filter(c => c.status === "active").length, "card")), h("span", {}, b.storage === "device" ? "On your devices" : "Cloud")),
+    h("div", { class: "acts" },
+      due ? h("button", { class: "btn primary", onclick: () => startReview(b.id) }, "Review") : null,
+      h("button", { class: "btn ghost", onclick: () => bookMenu(b) }, "Edit")));
+}
+
+function bookMenu(b) {
+  const inp = h("input", { type: "text", id: "renameIn", value: b.title });
+  const subIn = h("input", { type: "text", id: "subIn", value: b.sub || "", placeholder: "Short description (optional)" });
+  const confirmRow = h("div", { class: "row", hidden: true },
+    h("span", { class: "small", style: { color: "var(--danger)" } }, "This removes the PDF, highlights, notes and flashcards for this book."),
+    h("button", { class: "btn danger", onclick: () => deleteBook(b) }, "Yes, delete it"));
+  const dev = b.storage === "device";
+  const moveConfirm = h("div", { class: "row", hidden: true },
+    h("span", { class: "small" }, "Your phone and other devices will need you to choose the file once more before they can open this book."),
+    h("button", { class: "btn primary", onclick: () => moveToDevice(b) }, "Yes, move it"));
+  const coverMsg = h("span", { class: "small muted" });
+  const pageIn = h("input", { type: "number", id: "coverPage", min: "1", max: String(b.pages), value: "1", style: { width: "70px" }, "aria-label": "Page number for the cover" });
+  const busy = async (fn, label) => { coverMsg.textContent = label; try { await fn(); coverMsg.textContent = "Cover updated."; closeSheet(); } catch (e) { coverMsg.textContent = (e && e.message) || "Couldn't change the cover."; } };
+  const coverBox = h("div", { class: "card" },
+    h("span", { class: "label" }, "Cover"),
+    h("div", { class: "row", style: { alignItems: "flex-start", flexWrap: "nowrap", justifyContent: "flex-start", gap: "14px" } },
+      h("div", { class: "cover", style: { width: "64px", flex: "none", cursor: "default" } }, coverEl(b)),
+      S.assets ? h("div", { class: "stack", style: { gap: "8px" } },
+        b.kind !== "epub" ? h("div", { class: "row" }, h("button", { class: "btn", onclick: () => busy(async () => { const n = Math.max(1, Math.min(b.pages, parseInt(pageIn.value, 10) || 1)); const { doc, local } = await bookPdfPage(b, n); try { await setCover(b, await pdfCover(doc, local)); } finally { doc.destroy(); } }, "Making the cover…") }, "Use page"), pageIn) : null,
+        h("button", { class: "btn", onclick: () => { const fi = h("input", { type: "file", accept: "image/*" }); fi.onchange = () => { const f = fi.files[0]; if (f) busy(async () => setCover(b, await imageCover(f)), "Uploading the picture…"); }; fi.click(); } }, "Use a picture…"),
+        coverMsg) : null));
+  const where = h("div", { class: "card" },
+    h("span", { class: "label" }, "Stored"),
+    h("span", {}, dev ? "On your devices. Uses no cloud space." : `In the cloud. Uses about ${fmtMB(b.storedBytes || b.bytes || 0)} of cloud space.` + (b.shrunk ? " Pictures already shrunk." : "")),
+    S.assets ? h("div", {}, dev
+      ? h("button", { class: "btn", onclick: () => moveToCloud(b) }, "Move to the cloud")
+      : h("div", { class: "row", style: { justifyContent: "flex-start" } },
+          b.kind !== "epub" && !b.shrunk && !S.local ? h("button", { class: "btn primary", onclick: () => { closeSheet(); shrinkBooksUI([b]); } }, "Shrink pictures to save space") : null,
+          h("button", { class: "btn", onclick: () => { moveConfirm.hidden = false; } }, "Keep on my devices instead"))) : null,
+    moveConfirm);
+  openSheet(h("h3", {}, "Edit book"),
+    h("label", { class: "label", for: "renameIn" }, "Name"), inp, h("label", { class: "label", for: "subIn" }, "Description"), subIn, coverBox, where,
+    h("div", { class: "row end" },
+      h("button", { class: "btn danger", style: { marginRight: "auto" }, onclick: () => { confirmRow.hidden = false; } }, "Delete book"),
+      h("button", { class: "btn", onclick: () => runChecks([b]) }, "Check pages"),
+      h("button", { class: "btn", onclick: closeSheet }, "Cancel"),
+      h("button", { class: "btn primary", onclick: async () => { const t = inp.value.trim(); if (t) await shelfCol().doc(b.id).update({ title: t, sub: subIn.value.trim().slice(0, 70), named: true }).catch(() => toast("Couldn't rename. Try again.")); closeSheet(); } }, "Save")),
+    confirmRow);
+}
+
+function moveSheet(title) {
+  const bar = h("i", { style: { width: "0%" } }), msg = h("div", { class: "small muted num" }, "Starting…");
+  openSheet(h("div", { class: "prog" }, h("h3", {}, title), h("div", { class: "bar" }, bar), msg, h("p", { class: "small muted", style: { margin: 0 } }, "Keep this tab open until it finishes.")), { locked: true });
+  return (f, t) => { bar.style.width = Math.round(f * 100) + "%"; msg.textContent = t; };
+}
+function moveFailed(b, msg) {
+  closeSheet(true);
+  openSheet(h("h3", {}, `Couldn't move “${b.title}”`), h("p", { style: { margin: 0 } }, msg), h("div", { class: "row end" }, h("button", { class: "btn primary", onclick: closeSheet }, "OK")));
+}
+/* Upload a device-stored book to the cloud, shrinking PDF pictures on the way. Throws an Error with a readable message. */
+async function moveToCloudCore(b, set) {
+  const meta = await idb.get(`${b.id}/meta`).catch(() => null);
+  if (!meta) throw Object.assign(new Error("Its file isn't on this device. Do this on the computer where you added it."), { notHere: true });
+  const blobs = [];
+  for (const part of meta) { const bl = await idb.get(`${b.id}/${part.l}`).catch(() => null); if (!bl) throw Object.assign(new Error("Part of its file is missing from this device. Open the book and choose the file again."), { notHere: true }); blobs.push(bl); }
+  const total = blobs.reduce((t, x) => t + x.size, 0);
+  const left = S.usage ? S.usage.maxBytes - S.usage.bytes : Infinity;
+  if (total * (b.kind === "epub" ? 1 : 0.5) + 2 * MB > left) throw Object.assign(new Error(`Not enough cloud space: it needs up to ${fmtMB(total)}, ${fmtMB(Math.max(0, left))} is left.`), { noSpace: true });
+  const uploaded = [], parts = [];
+  let after = 0;
+  try {
+    for (let i = 0; i < meta.length; i++) {
+      let blob = blobs[i];
+      if (b.kind !== "epub") { try { set && set(i / meta.length, `Shrinking pictures in piece ${i + 1} of ${meta.length}`); const out = await shrinkPdf(await blob.arrayBuffer()); if (out && out.length < blob.size) blob = new Blob([out], { type: "application/pdf" }); } catch (e) {} }
+      set && set((i + 0.5) / meta.length, `Uploading piece ${i + 1} of ${meta.length}`);
+      const r = await S.assets.upload(blob, { type: b.kind === "epub" ? "application/json" : "application/pdf" });
+      uploaded.push(r.id); parts.push({ a: r.id, s: meta[i].s, e: meta[i].e }); after += blob.size;
+    }
+    await shelfCol().doc(b.id).update({ storage: "cloud", parts, shrunk: b.kind !== "epub", storedBytes: after });
+  } catch (e) {
+    for (const id of uploaded) S.assets.delete(id).catch(() => {});
+    throw Object.assign(new Error(e && e.code === "quota_or_state" ? "Your cloud storage filled up." : "The upload stopped partway (connection problem). It's still on this device."), { noSpace: e && e.code === "quota_or_state" });
+  }
+  idb.delPrefix(b.id + "/").catch(() => {});
+  return { before: total, after };
+}
+async function moveToCloud(b) {
+  const set = moveSheet(`Moving “${b.title}” to the cloud`);
+  try { await moveToCloudCore(b, set); closeSheet(true); toast(`“${b.title}” is now in the cloud and opens on all your devices.`, 5000); refreshUsage(); }
+  catch (e) { moveFailed(b, e.message); }
+}
+
+/* One button: shrink every cloud PDF, then move every device book to the cloud (smallest first, so as many as possible fit) */
+function cloudTodo() {
+  if (S.local || !S.assets) return { shrink: [], move: [] };
+  return {
+    shrink: S.books.filter(b => (b.storage || "cloud") === "cloud" && b.kind !== "epub" && !b.shrunk),
+    move: S.books.filter(b => b.storage === "device").sort((x, y) => (x.bytes || 0) - (y.bytes || 0)),
+  };
+}
+async function allToCloudUI() {
+  const { shrink, move } = cloudTodo();
+  const total = shrink.length + move.length;
+  if (!total) { toast("Everything is already in the cloud and shrunk."); return; }
+  const bar = h("i", { style: { width: "0%" } }), msg = h("div", { class: "small muted num" }, "Starting…");
+  openSheet(h("div", { class: "prog" }, h("h3", {}, "Putting all your books in the cloud"), h("div", { class: "bar" }, bar), msg,
+    h("p", { class: "small muted", style: { margin: 0 } }, "Pictures are shrunk to screen quality; text and layout stay the same. Keep this tab open and the computer awake. If it stops, press the button again: it picks up where it left off.")), { locked: true });
+  let k = 0, before = 0, after = 0;
+  const moved = [], shrunk = [], notHere = [], noSpace = [], failed = [];
+  const step = (b, f, t) => { bar.style.width = Math.round(100 * (k + (f || 0)) / total) + "%"; msg.textContent = `${k + 1} of ${total} · ${b.title}: ${t}`; };
+  for (const b of shrink) {
+    try { const r = await shrinkBook(b, (f, t) => step(b, f, t)); before += r.before; after += r.after; shrunk.push(b); }
+    catch (e) { console.warn(e); failed.push(b); }
+    k++;
+  }
+  try { const r = await S.assets.list(); S.usage = r.usage; } catch (e) {}
+  for (const b of move) {
+    try { const r = await moveToCloudCore(b, (f, t) => step(b, f, t)); before += r.before; after += r.after; moved.push(b); }
+    catch (e) { (e.notHere ? notHere : e.noSpace ? noSpace : failed).push(b); }
+    try { const r = await S.assets.list(); S.usage = r.usage; } catch (e) {}
+    k++;
+  }
+  closeSheet(true); renderLibrary();
+  const names = list => list.map(b => `“${b.title}”`).join(", ");
+  openSheet(...[h("h3", {}, "Done"),
+    moved.length ? h("p", { style: { margin: 0 } }, `Moved to the cloud: ${names(moved)}.`) : null,
+    shrunk.length ? h("p", { style: { margin: 0 } }, `Shrunk: ${names(shrunk)}.`) : null,
+    before ? h("p", { class: "num", style: { margin: 0 } }, `Pictures shrunk from ${fmtMB(before)} to ${fmtMB(after)}.`) : null,
+    S.usage ? h("p", { class: "small muted num", style: { margin: 0 } }, `Cloud storage now: ${fmtMB(S.usage.bytes)} of ${fmtMB(S.usage.maxBytes)} used.`) : null,
+    notHere.length ? h("p", { class: "small", style: { margin: 0 } }, `Not on this device, so they couldn't be moved from here: ${names(notHere)}. Press the button on the computer where you added them.`) : null,
+    noSpace.length ? h("p", { class: "small", style: { margin: 0, color: "var(--danger)" } }, `Didn't fit in the cloud: ${names(noSpace)}. They stay on this device. Delete a book you've finished to make room, then press the button again.`) : null,
+    failed.length ? h("p", { class: "small", style: { margin: 0, color: "var(--danger)" } }, `Stopped partway (connection problem): ${names(failed)}. Press the button again to finish.`) : null,
+    h("div", { class: "row end" }, h("button", { class: "btn primary", onclick: closeSheet }, "OK"))].filter(Boolean));
+}
+async function moveToDevice(b) {
+  const set = moveSheet(`Moving “${b.title}” to this device`);
+  const parts = [];
+  try {
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    for (let i = 0; i < b.parts.length; i++) {
+      set(i / b.parts.length, `Downloading piece ${i + 1} of ${b.parts.length}`);
+      const r = await fetch(blobUrl(b.parts[i].a)); if (!r.ok) throw new Error("download");
+      await idb.put(`${b.id}/${i}`, await r.blob());
+      parts.push({ l: i, s: b.parts[i].s, e: b.parts[i].e });
+    }
+    await idb.put(`${b.id}/meta`, parts);
+    const old = b.parts.map(p => p.a);
+    await shelfCol().doc(b.id).update({ storage: "device", parts: [] });
+    for (const id of old) await S.assets.delete(id).catch(() => {});
+    closeSheet(true); toast(`“${b.title}” is now kept on this device. Cloud space freed.`, 5000); refreshUsage();
+  } catch (e) {
+    idb.delPrefix(b.id + "/").catch(() => {});
+    moveFailed(b, e && e.name === "QuotaExceededError" ? "This device is out of space. Free some up and try again. The book is still in the cloud." : "The download stopped partway. Check your connection and try again. The book is still in the cloud.");
+  }
+}
+
+/* ---------------- Completeness check ---------------- */
+const STOP = new Set("chapter part unit section with from that this their into about other and the for".split(" "));
+const normT = s => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+function pageNumCands(t) {
+  const out = new Set();
+  const add = m => { const v = parseInt(m, 10); if (v >= 1 && v <= 3000) out.add(v); };
+  for (const line of t.split("\n")) { const m = line.match(/^\s*(?:page\s+)?(\d{1,4})\s*$/i); if (m) add(m[1]); }
+  for (const part of [t.slice(0, 90), t.slice(-90)]) for (const m of part.matchAll(/(?:^|\s)(\d{1,4})(?=\s|$)/g)) add(m[1]);
+  return out;
+}
+/* runs of consecutive file pages whose printed numbers advance together (same offset) */
+function numberRuns(texts) {
+  const n = texts.length;
+  const offs = texts.map((t, i) => new Set([...pageNumCands(t)].map(c => c - (i + 1))));
+  const segs = []; let cur = null;
+  const close = () => { if (cur && cur.hits >= 4) segs.push(cur); cur = null; };
+  for (let i = 0; i < n; i++) {
+    if (cur && offs[i].has(cur.off)) { cur.end = i; cur.hits++; continue; }
+    if (cur && i - cur.end <= 3) continue;
+    close();
+    for (const off of offs[i]) if (offs[i + 1] && offs[i + 1].has(off) && offs[i + 2] && offs[i + 2].has(off)) { cur = { off, start: i, end: i, hits: 1 }; break; }
+  }
+  close();
+  // tighten the edges between neighbouring runs
+  for (let k = 1; k < segs.length; k++) {
+    const A = segs[k - 1], B = segs[k];
+    while (B.start - 1 > A.end && offs[B.start - 1].has(B.off)) B.start--;
+    while (A.end + 1 < B.start && offs[A.end + 1].has(A.off)) A.end++;
+  }
+  return segs;
+}
+function findContents(texts) {
+  const lim = Math.min(60, texts.length);
+  const score = t => (t.match(/^.*\S.*\s\d{1,4}\s*$/gm) || []).length;
+  let start = -1;
+  for (let i = 0; i < lim; i++) if (/contents/i.test(texts[i]) && score(texts[i]) >= 5) { start = i; break; }
+  if (start < 0) { let best = -1, bs = 7; for (let i = 0; i < lim; i++) { const sc = score(texts[i]); if (sc > bs) { bs = sc; best = i; } } start = best; }
+  if (start < 0) return null;
+  let s = "", i = start;
+  while (i < texts.length && i < start + 8 && (i === start || score(texts[i]) >= 5) && s.length < 16000) { s += `\n[file page ${i + 1}]\n` + texts[i]; i++; }
+  return s;
+}
+async function checkBook(b, say) {
+  const lines = [], add = (level, text, page) => lines.push({ level, text, page });
+  say("Loading the book's text");
+  const idx = await (await fetch(blobUrl(b.index))).json();
+  const texts = (await (await fetch(blobUrl(b.text))).json()).pages;
+  const n = texts.length;
+  const dead = [];
+  const walk = (items, depth) => { for (const o of items || []) { if (!o.p) dead.push(o.t); if (o.c) walk(o.c, depth + 1); } };
+  walk(idx.outline, 0);
+
+  if (b.kind === "epub") {
+    if (dead.length) add("warn", `The book's own chapter list mentions ${pl(dead.length, "part")} that ${dead.length > 1 ? "aren't" : "isn't"} in the file: ${dead.slice(0, 8).map(t => `“${t}”`).join(", ")}${dead.length > 8 ? "…" : ""}`);
+    const thin = texts.map((t, i) => [t.length, i + 1]).filter(([l]) => l < 40).map(([, p]) => p);
+    if (thin.length) add("info", `${pl(thin.length, "section")} have almost no text (often just a picture, a title page or a divider): ${thin.slice(0, 12).join(", ")}${thin.length > 12 ? "…" : ""}`, thin[0]);
+    if (!dead.length) add("ok", `All ${pl((idx.outline || []).length, "chapter")} in the book's own chapter list are present.`);
+    return { status: dead.length ? "warn" : "ok", lines };
+  }
+
+  const withText = texts.filter(t => t.length > 40).length;
+  if (withText < n * 0.2) { add("info", "Most pages are scanned images, so their page numbers and chapters can't be read automatically. Flip through the Chapters list and the last pages to check it by eye."); return { status: "unknown", lines }; }
+  if (dead.length) add("warn", `The file's chapter list has ${pl(dead.length, "entry", )} pointing to pages that don't exist: ${dead.slice(0, 6).map(t => `“${t}”`).join(", ")}`);
+
+  say("Reading printed page numbers");
+  const segs = numberRuns(texts);
+  const covered = segs.reduce((s, g) => s + g.end - g.start + 1, 0);
+  let problems = 0;
+  for (let k = 1; k < segs.length; k++) {
+    const A = segs[k - 1], B = segs[k], d = B.off - A.off;
+    const lastA = A.end + 1 + A.off, firstB = B.start + 1 + B.off;
+    if (d > 0 && d <= 300) { problems++; add("warn", `About ${pl(d, "printed page")} seem to be missing between printed page ${lastA} and ${firstB} (file pages ${A.end + 1}–${B.start + 1}).`, B.start + 1); }
+    else if (d < 0 && d >= -300) { problems++; add("warn", `Printed page numbers go backwards between file pages ${A.end + 1} and ${B.start + 1} (${lastA} → ${firstB}). Some pages may be repeated or out of order.`, B.start + 1); }
+  }
+  const printedEnd = segs.length ? segs[segs.length - 1].end + 1 + segs[segs.length - 1].off : null;
+  const printedStart = segs.length ? segs[0].start + 1 + segs[0].off : null;
+
+  // compare against the printed table of contents
+  const contents = findContents(texts);
+  let tocChecked = 0;
+  if (contents && S.sample) {
+    say("Asking Claude to read the table of contents");
+    try {
+      const entries = await S.sample.json(`Below is text extracted from the table of contents pages of a textbook. List its main entries (chapters, appendices, glossary, index; skip sub-sections) with the printed page number where each one starts. Ignore the "[file page N]" markers. Reply with only JSON: [{"t": "title without the chapter number", "p": 123}]. At most 150 entries.\n\n${contents}`);
+      const list = (Array.isArray(entries) ? entries : []).filter(e => e && e.t && Number.isFinite(+e.p)).slice(0, 150);
+      const offAt = printed => { let best = null, bd = 1e9; for (const g of segs) { const a = g.start + 1 + g.off, z = g.end + 1 + g.off; const dd = printed < a ? a - printed : printed > z ? printed - z : 0; if (dd < bd) { bd = dd; best = g.off; } } return best; };
+      const missingEnd = [], notFound = [];
+      for (const e of list) {
+        const off = offAt(+e.p); if (off == null) continue;
+        const fp = +e.p - off; // 1-based file page
+        if (fp > n) { missingEnd.push(e); continue; }
+        const words = normT(e.t).split(" ").filter(w => w.length > 3 && !STOP.has(w)).slice(0, 4);
+        if (!words.length) continue;
+        tocChecked++;
+        const win = normT(texts.slice(Math.max(0, fp - 3), Math.min(n, fp + 2)).join(" "));
+        const hits = words.filter(w => win.includes(w)).length;
+        if (hits < Math.min(2, words.length)) notFound.push([e, fp]);
+      }
+      if (missingEnd.length) { problems++; add("warn", `The table of contents lists ${pl(missingEnd.length, "part")} that ${missingEnd.length > 1 ? "start" : "starts"} after the end of this file: ${missingEnd.slice(0, 6).map(e => `“${e.t}” (p. ${e.p})`).join(", ")}${missingEnd.length > 6 ? "…" : ""}. The end of the book looks cut off.`, n); }
+      if (notFound.length > 2 && notFound.length > tocChecked * 0.15) { problems++; add("warn", `${pl(notFound.length, "chapter")} from the table of contents weren't found where expected, for example ${notFound.slice(0, 4).map(([e, fp]) => `“${e.t}” (around file page ${fp})`).join(", ")}. Worth a look.`, notFound[0][1]); }
+      else if (notFound.length) add("info", `${notFound.map(([e, fp]) => `“${e.t}” (around file page ${fp})`).join(", ")} couldn't be confirmed by text. Usually that's just an unusual layout.`, notFound[0][1]);
+      if (list.length && !missingEnd.length && notFound.length <= 2) add("ok", `All ${pl(list.length, "entry")} in the printed table of contents were found in the file.`);
+    } catch (e) { add("info", "Claude couldn't read the table of contents this time, so only page numbers were checked."); }
+  } else if (!contents) add("info", "No printed table of contents was found in the first pages, so chapters couldn't be compared.");
+
+  if (covered < n * 0.3) add("info", "Few pages have readable printed page numbers, so the page-number check is partial.");
+  else if (!problems) add("ok", `Printed page numbers run without gaps${printedStart != null ? ` from ${printedStart} to ${printedEnd}` : ""}.`);
+  const empty = texts.map((t, i) => [t.length, i + 1]).filter(([l]) => l < 20).map(([, p]) => p);
+  if (empty.length && withText > n * 0.5) add("info", `${pl(empty.length, "page")} have no text. They may be blank, full-page pictures or scanned: ${empty.slice(0, 12).join(", ")}${empty.length > 12 ? "…" : ""}.`, empty[0]);
+  return { status: problems || dead.length ? "warn" : covered < n * 0.3 && !tocChecked ? "unknown" : "ok", lines };
+}
+async function runChecks(books) {
+  const out = h("div", { class: "stack" });
+  const status = h("div", { class: "small muted" }, "Starting…");
+  openSheet(h("h3", {}, books.length > 1 ? "Checking your books" : `Checking “${books[0].title}”`), status, out, h("div", { class: "row end" }, h("button", { class: "btn primary", onclick: closeSheet }, "Close")), { noFocus: true });
+  const badge = { ok: ["Looks complete", "var(--accent)"], warn: ["Possibly incomplete", "var(--danger)"], unknown: ["Couldn't fully check", "var(--muted)"] };
+  for (const [k, b] of books.entries()) {
+    const say = t => { status.textContent = `${k + 1} of ${books.length} · ${b.title}: ${t}…`; };
+    let r;
+    try { r = await checkBook(b, say); } catch (e) { console.warn(e); r = { status: "unknown", lines: [{ level: "info", text: "Couldn't load this book's text. Check your connection and try again." }] }; }
+    const [lab, col] = badge[r.status];
+    out.append(h("div", { class: "card" },
+      h("div", { class: "row", style: { justifyContent: "space-between" } }, h("b", {}, b.title), h("span", { class: "chip", style: { color: col, borderColor: col, fontWeight: 700 } }, lab)),
+      ...r.lines.map(l => h("div", { class: "small", style: { display: "flex", gap: "8px", alignItems: "baseline", color: l.level === "info" ? "var(--muted)" : "var(--ink)" } },
+        h("span", { "aria-hidden": "true", style: { color: l.level === "warn" ? "var(--danger)" : l.level === "ok" ? "var(--accent)" : "var(--muted)", fontWeight: 800 } }, l.level === "warn" ? "!" : l.level === "ok" ? "✓" : "i"),
+        h("span", { style: { flex: 1 } }, l.text),
+        l.page ? h("button", { class: "btn ghost small", onclick: () => { closeSheet(); openBook(b.id).then(() => setTimeout(() => goto(l.page), 300)); } }, "Go") : null))));
+  }
+  status.textContent = "Done. “Possibly incomplete” is a hint, not proof: open the page to check.";
+}
+
+/* ---------------- Shrinking pictures to save cloud space ---------------- */
+const SHRINK_MAX = 1800, SHRINK_Q = 0.72;
+async function shrinkPdf(bytes) {
+  if (!window.PDFLib) await loadScript(PDFLIB);
+  const { PDFDocument, PDFName, PDFRawStream, PDFNumber, PDFArray } = PDFLib;
+  const doc = await PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false });
+  const ctx = doc.context;
+  const N = k => PDFName.of(k);
+  let changed = 0;
+  for (const [ref, obj] of ctx.enumerateIndirectObjects()) {
+    try {
+      if (!(obj instanceof PDFRawStream) || obj.contents.length < 120 * 1024) continue;
+      const d = obj.dict;
+      if (d.lookup(N("Subtype")) !== N("Image")) continue;
+      let f = d.lookup(N("Filter"));
+      if (f instanceof PDFArray) f = f.size() === 1 ? f.lookup(0) : null;
+      if (f !== N("DCTDecode")) continue;
+      if (d.has(N("Decode")) || d.has(N("Mask"))) continue;
+      const cs = d.lookup(N("ColorSpace"));
+      if (cs === N("DeviceCMYK")) continue;
+      if (cs instanceof PDFArray) { const n = cs.lookup(1); const nn = n && n.lookup && n.lookup(N("N")); if (cs.lookup(0) !== N("ICCBased") || !nn || nn.asNumber() === 4) continue; }
+      const bm = await createImageBitmap(new Blob([obj.contents], { type: "image/jpeg" }));
+      const k = Math.min(1, SHRINK_MAX / Math.max(bm.width, bm.height));
+      const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(bm.width * k)); c.height = Math.max(1, Math.round(bm.height * k));
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(bm, 0, 0, c.width, c.height); bm.close && bm.close();
+      const jb = await new Promise(r => c.toBlob(r, "image/jpeg", SHRINK_Q));
+      const out = new Uint8Array(await jb.arrayBuffer());
+      if (out.length > obj.contents.length * 0.85) continue;
+      const nd = d.clone(ctx);
+      nd.set(N("Width"), PDFNumber.of(c.width)); nd.set(N("Height"), PDFNumber.of(c.height));
+      nd.set(N("ColorSpace"), N("DeviceRGB")); nd.set(N("BitsPerComponent"), PDFNumber.of(8)); nd.set(N("Filter"), N("DCTDecode"));
+      nd.delete(N("DecodeParms"));
+      ctx.assign(ref, PDFRawStream.of(nd, out));
+      changed++;
+    } catch (e) { /* keep this picture as it is */ }
+  }
+  if (!changed) return null;
+  return doc.save({ useObjectStreams: true });
+}
+async function shrinkBook(b, set) {
+  if (b.kind === "epub" || (b.storage || "cloud") !== "cloud") return { before: 0, after: 0 };
+  let parts = b.parts.slice(), before = 0, after = 0;
+  for (let i = 0; i < parts.length; i++) {
+    set && set(i / parts.length, `Shrinking piece ${i + 1} of ${parts.length}`);
+    const r = await fetch(blobUrl(parts[i].a)); if (!r.ok) throw new Error("download");
+    const buf = await r.arrayBuffer(); before += buf.byteLength;
+    const out = await shrinkPdf(buf);
+    if (!out || out.length > buf.byteLength * 0.92) { after += buf.byteLength; continue; }
+    const up = await S.assets.upload(new Blob([out], { type: "application/pdf" }), { type: "application/pdf" });
+    const old = parts[i].a;
+    parts = parts.map((p, j) => j === i ? { a: up.id, s: p.s, e: p.e } : p);
+    await shelfCol().doc(b.id).update({ parts });   // save after each piece, so space frees up as it goes
+    await S.assets.delete(old).catch(() => {});
+    after += out.length;
+  }
+  await shelfCol().doc(b.id).update({ shrunk: true, storedBytes: after }).catch(() => {});
+  return { before, after };
+}
+async function shrinkBooksUI(books) {
+  const bar = h("i", { style: { width: "0%" } }), msg = h("div", { class: "small muted num" }, "Starting…");
+  openSheet(h("div", { class: "prog" }, h("h3", {}, books.length > 1 ? "Shrinking your books" : `Shrinking “${books[0].title}”`), h("div", { class: "bar" }, bar), msg,
+    h("p", { class: "small muted", style: { margin: 0 } }, "Pictures are resized to screen quality. Text and page layout stay the same. Keep this tab open.")), { locked: true });
+  let before = 0, after = 0, failed = 0;
+  for (const [k, b] of books.entries()) {
+    try { const r = await shrinkBook(b, (f, t) => { bar.style.width = Math.round(100 * (k + f) / books.length) + "%"; msg.textContent = `${b.title}: ${t}`; }); before += r.before; after += r.after; }
+    catch (e) { console.warn(e); failed++; }
+  }
+  closeSheet(true); refreshUsage();
+  openSheet(...[h("h3", {}, "Done"),
+    h("p", { style: { margin: 0 } }, before ? `Saved ${fmtMB(Math.max(0, before - after))} of cloud space (${fmtMB(before)} → ${fmtMB(after)}).` : "These books were already as small as they can get."),
+    failed ? h("p", { class: "small muted", style: { margin: 0 } }, `${pl(failed, "book")} couldn't be finished (connection problem). Run it again to continue where it stopped.`) : null,
+    h("div", { class: "row end" }, h("button", { class: "btn primary", onclick: closeSheet }, "OK"))].filter(Boolean));
+}
+
+async function deleteBook(b) {
+  closeSheet(); toast(`Deleting “${b.title}”…`);
+  try {
+    const ids = [...(b.parts || []).map(p => p.a), b.index, b.text].filter(Boolean);
+    idb.delPrefix(b.id + "/").catch(() => {});
+    for (const id of ids) await S.assets.delete(id).catch(() => {});
+    for (const col of [annCol(b.id), cardCol(b.id)]) {
+      const s = await col.get().catch(() => null);
+      if (s) for (const d of s.docs) await col.doc(d.id).delete().catch(() => {});
+    }
+    await shelfCol().doc(b.id).delete();
+    delete S.cardsByBook[b.id];
+    toast("Book deleted."); refreshUsage();
+  } catch (e) { toast("Couldn't finish deleting. Try again."); }
+}
+
+/* ---------------- Adding a book ---------------- */
+const idb = (() => {
+  let dbp = null;
+  const open = () => dbp || (dbp = new Promise((res, rej) => {
+    const r = indexedDB.open("chairside", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("parts");
+    r.onsuccess = () => res(r.result); r.onerror = () => { dbp = null; rej(r.error); };
+  }));
+  const tx = async (mode, fn) => { const db = await open(); return new Promise((res, rej) => { const t = db.transaction("parts", mode); const r = fn(t.objectStore("parts")); t.oncomplete = () => res(r && r.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); }); };
+  return {
+    put: (k, v) => tx("readwrite", s => s.put(v, k)),
+    get: k => tx("readonly", s => s.get(k)),
+    delPrefix: p => tx("readwrite", s => s.delete(IDBKeyRange.bound(p, p + "￿"))),
+  };
+})();
+
+S.shrinkOnAdd = true;
+const kindOf = f => /\.epub$/i.test(f.name) || f.type === "application/epub+zip" ? "epub" : /\.pdf$/i.test(f.name) || f.type === "application/pdf" ? "pdf" : null;
+function pickFiles() { if (!S.assets) return; S.attachFor = null; $("#fileIn").value = ""; $("#fileIn").click(); }
+$("#btnAdd").onclick = pickFiles;
+$("#fileIn").onchange = async e => {
+  const files = [...e.target.files].filter(f => { if (kindOf(f)) return true; toast(`${f.name} isn't a PDF or EPUB file.`); return false; });
+  if (!files.length) return;
+  if (S.attachFor) { const b = S.attachFor; S.attachFor = null; if (await addBook(files[0], "device", b)) openBook(b.id); return; }
+  chooseStorage(files);
+};
+
+function chooseStorage(files) {
+  const total = files.reduce((s, f) => s + f.size, 0);
+  const left = S.usage ? S.usage.maxBytes - S.usage.bytes : null;
+  const fits = left == null || total * 0.6 + 2 * MB < left;
+  const tight = left != null && total * 1.1 > left;
+  const go = where => { closeSheet(); (async () => { for (const f of files) await addBook(f, where); })(); };
+  const opt = (title, body, where, disabled) => h("button", { class: "choice", disabled, onclick: () => go(where) }, h("b", {}, title), h("span", { class: "small muted" }, body));
+  openSheet(
+    h("h3", {}, files.length > 1 ? `Add ${files.length} books` : `Add “${files[0].name.replace(/\.(pdf|epub)$/i, "")}”`),
+    h("p", { class: "small muted num", style: { margin: 0 } }, `${fmtMB(total)} in total.` + (left != null ? ` Cloud space left: ${fmtMB(Math.max(0, left))} of ${fmtMB(S.usage.maxBytes)}.` : "")),
+    opt("Cloud", fits ? "Opens on all your devices, including your iPad, right away. Uses cloud space." + (tight ? " It may only fit once its pictures are shrunk." : "") : "Not enough cloud space left, even after shrinking. Shrink your other books first (on your shelf), or delete one you've finished.", "cloud", !fits),
+    h("label", { class: "toggle small", for: "shrinkAdd" }, (() => { const c = h("input", { type: "checkbox", id: "shrinkAdd", checked: S.shrinkOnAdd !== false }); c.onchange = () => { S.shrinkOnAdd = c.checked; }; return c; })(), "Shrink pictures to save cloud space (recommended; they stay sharp on screen)"),
+    opt("Keep the file on my devices", "Uses no cloud space. Saved in this browser; on your phone, choose the same file once to read it there. Highlights, notes and flashcards still sync everywhere.", "device", false),
+    h("div", { class: "row end" }, h("button", { class: "btn", onclick: closeSheet }, "Cancel")));
+}
+
+function progressSheet(title, attach) {
+  const steps = ["Reading pages and chapters", "Splitting into small pieces", attach ? "Saving on this device" : "Saving the pieces", "Saving chapters and search index"];
+  const lis = steps.map(s => h("li", {}, s));
+  const bar = h("i", { style: { width: "0%" } });
+  const msg = h("div", { class: "small muted num" }, "Starting…");
+  openSheet(h("div", { class: "prog" }, h("h3", {}, title), h("ol", {}, lis), h("div", { class: "bar" }, bar), msg,
+    h("p", { class: "small muted", style: { margin: 0 } }, "Keep this tab open. A big textbook can take a few minutes; this only happens once per book.")), { locked: true });
+  return {
+    step(i) { lis.forEach((li, j) => { li.className = j < i ? "done" : j === i ? "now" : ""; }); },
+    set(frac, text) { if (frac != null) bar.style.width = Math.round(frac * 100) + "%"; if (text) msg.textContent = text; },
+  };
+}
+
+function joinText(tc) {
+  let out = "";
+  for (const it of tc.items) { if (!("str" in it)) continue; out += it.str; out += it.hasEOL ? "\n" : (it.str && !/\s$/.test(it.str) ? " " : ""); }
+  return out.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+}
+
+async function readOutline(pdf) {
+  let raw; try { raw = await pdf.getOutline(); } catch (e) { return []; }
+  if (!raw) return [];
+  let count = 0;
+  async function walk(items, depth) {
+    const out = [];
+    for (const it of items) {
+      if (count > 1500) break;
+      let p = null;
+      try {
+        let dest = it.dest;
+        if (typeof dest === "string") dest = await pdf.getDestination(dest);
+        if (Array.isArray(dest)) { const ref = dest[0]; p = typeof ref === "number" ? ref + 1 : (await pdf.getPageIndex(ref)) + 1; }
+      } catch (e) {}
+      const node = { t: (it.title || "").trim().slice(0, 160), p };
+      count++;
+      if (depth < 2 && it.items && it.items.length) node.c = await walk(it.items, depth + 1);
+      if (node.t) out.push(node);
+    }
+    return out;
+  }
+  return walk(raw, 0);
+}
+
+/* Many PDFs (often scanned books) give every page one shared bundle of all the book's images.
+   Copying a page would then copy every image, so first trim each page's resources to what it draws. */
+function pruneResources(src) {
+  const { PDFName, PDFDict, PDFArray, PDFRawStream, decodePDFRawStream } = PDFLib;
+  const ctx = src.context;
+  const cats = new Set(["XObject", "Font", "ExtGState", "Pattern", "Shading", "ColorSpace", "Properties"]);
+  for (const page of src.getPages()) {
+    try {
+      const node = page.node, res = node.Resources();
+      if (!res) continue;
+      const contents = node.Contents(), streams = [];
+      if (contents instanceof PDFArray) for (let i = 0; i < contents.size(); i++) streams.push(contents.lookup(i));
+      else if (contents) streams.push(contents);
+      let used = new Set();
+      for (const st of streams) {
+        if (!(st instanceof PDFRawStream)) { used = null; break; }
+        const bytes = decodePDFRawStream(st).decode();
+        let str = "";
+        for (let i = 0; i < bytes.length; i += 8192) str += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+        for (const m of str.matchAll(/\/([^\s\/\[\]<>(){}%]+)/g)) used.add(m[1]);
+      }
+      if (!used) continue;
+      const nres = ctx.obj({});
+      for (const [k, v] of res.entries()) {
+        const sub = cats.has(k.asString().slice(1)) ? res.lookup(k) : null;
+        if (sub instanceof PDFDict) {
+          const nd = ctx.obj({});
+          for (const [kk, vv] of sub.entries()) if (used.has(kk.asString().slice(1))) nd.set(kk, vv);
+          nres.set(k, nd);
+        } else nres.set(k, v);
+      }
+      node.set(PDFName.of("Resources"), nres);
+    } catch (e) { /* leave this page as it was */ }
+  }
+}
+
+async function processPdf(file, P, sink) {
+  P.step(0);
+  const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false }).promise;
+  const n = pdf.numPages, sizes = [], texts = [];
+  let textPages = 0;
+  for (let i = 1; i <= n; i++) {
+    const page = await pdf.getPage(i);
+    const vp = page.getViewport({ scale: 1 });
+    sizes.push([Math.round(vp.width * 10) / 10, Math.round(vp.height * 10) / 10]);
+    let t = ""; try { t = joinText(await page.getTextContent()); } catch (e) {}
+    if (t.length > 40) textPages++;
+    texts.push(t);
+    page.cleanup();
+    if (i % 5 === 0 || i === n) P.set(0.3 * i / n, `Page ${i} of ${n}`);
+  }
+  const outline = await readOutline(pdf);
+  let coverBlob = null, metaTitle = "";
+  try { coverBlob = await pdfCover(pdf); } catch (e) {}
+  try { metaTitle = ((await pdf.getMetadata()).info || {}).Title || ""; } catch (e) {}
+  await pdf.destroy();
+
+  if (file.size <= PART_MAX) {
+    P.step(2); P.set(0.4, "Saving");
+    await sink(file, 1, n);
+  } else {
+    P.step(1); P.set(0.31, "Loading the splitter");
+    if (!window.PDFLib) await loadScript(PDFLIB);
+    const src = await PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true, updateMetadata: false });
+    P.set(0.32, "Sorting out which pictures belong to which page");
+    await new Promise(r => setTimeout(r, 30));
+    pruneResources(src);
+    let rasterP = null;
+    const rasterPage = async s => {
+      rasterP = rasterP || pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false }).promise;
+      const rd = await rasterP, pg = await rd.getPage(s);
+      const vp1 = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: 2200 / Math.max(vp1.width, vp1.height) });
+      const c = document.createElement("canvas"); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+      await pg.render({ canvasContext: c.getContext("2d", { alpha: false }), viewport: vp }).promise;
+      const jpg = await new Promise(r => c.toBlob(r, "image/jpeg", 0.85));
+      const out = await PDFLib.PDFDocument.create();
+      const img = await out.embedJpg(await jpg.arrayBuffer());
+      out.addPage([vp1.width, vp1.height]).drawImage(img, { x: 0, y: 0, width: vp1.width, height: vp1.height });
+      return out.save();
+    };
+    const per = Math.max(1, Math.floor(n * PART_TARGET / file.size));
+    let doneP = 0;
+    const makePart = async (s, e) => {
+      const out = await PDFLib.PDFDocument.create();
+      const pages = await out.copyPages(src, Array.from({ length: e - s + 1 }, (_, k) => s - 1 + k));
+      pages.forEach(p => out.addPage(p));
+      return out.save({ useObjectStreams: true });
+    };
+    const doRange = async (s, e) => {
+      P.step(1); P.set(0.33 + 0.6 * doneP / n, `Preparing pages ${s}–${e}`);
+      let bytes = await makePart(s, e);
+      if (bytes.length > PART_MAX) {
+        if (s < e) { const mid = Math.floor((s + e) / 2); await doRange(s, mid); await doRange(mid + 1, e); return; }
+        P.set(0.33 + 0.6 * doneP / n, `Page ${s} is very large; saving it as a picture`);
+        bytes = await rasterPage(s);
+        if (bytes.length > PART_MAX) throw new Error(`Page ${s} is too large to store, even as a picture.`);
+      }
+      P.step(2); P.set(0.33 + 0.6 * doneP / n, `Saving pages ${s}–${e} of ${n}`);
+      await sink(new Blob([bytes], { type: "application/pdf" }), s, e);
+      doneP += e - s + 1;
+    };
+    for (let s = 1; s <= n; s += per) await doRange(s, Math.min(n, s + per - 1));
+    if (rasterP) rasterP.then(d => d.destroy()).catch(() => {});
+  }
+  return { kind: "pdf", n, index: { v: 1, n, sizes, outline }, texts, textPages, coverBlob, metaTitle };
+}
+
+async function processEpub(file, P, sink) {
+  P.step(0); P.set(0.02, "Opening the EPUB");
+  if (!window.JSZip) await loadScript(JSZIP);
+  let zip;
+  try { zip = await JSZip.loadAsync(file); } catch (e) { throw new Error("This EPUB file couldn't be opened. It may be damaged."); }
+  const get = p => zip.file(p) || zip.file(decodeURIComponent(p)) || null;
+  const xml = s => new DOMParser().parseFromString(s, "application/xml");
+  const parseHtml = s => { let d = new DOMParser().parseFromString(s, "application/xhtml+xml"); if (d.getElementsByTagName("parsererror").length) d = new DOMParser().parseFromString(s, "text/html"); return d; };
+  const res = (base, href) => { try { return decodeURIComponent(new URL(href, "http://e/" + base).pathname.slice(1)); } catch (e) { return base + href; } };
+  const dirOf = p => p.includes("/") ? p.slice(0, p.lastIndexOf("/") + 1) : "";
+  const cf = get("META-INF/container.xml");
+  if (!cf) throw new Error("This EPUB file is damaged: it has no contents file.");
+  const opfPath = xml(await cf.async("text")).getElementsByTagNameNS("*", "rootfile")[0]?.getAttribute("full-path");
+  const encF = get("META-INF/encryption.xml");
+  if (encF) {
+    const refs = [...xml(await encF.async("text")).getElementsByTagNameNS("*", "CipherReference")].map(c => c.getAttribute("URI") || "");
+    if (refs.some(u => !/\.(otf|ttf|woff2?)$/i.test(u))) throw new Error("This EPUB is copy-protected (DRM), so it can only be opened in the app it was bought from.");
+  }
+  const opfF = opfPath && get(opfPath);
+  if (!opfF) throw new Error("This EPUB file is damaged: its chapter list is missing.");
+  const opf = xml(await opfF.async("text")), base = dirOf(opfPath);
+  const man = {};
+  for (const it of opf.getElementsByTagNameNS("*", "item")) man[it.getAttribute("id")] = { path: res(base, it.getAttribute("href") || ""), type: it.getAttribute("media-type") || "", props: it.getAttribute("properties") || "" };
+  const spine = [...opf.getElementsByTagNameNS("*", "itemref")].map(r => man[r.getAttribute("idref")]).filter(x => x && /html|xml/.test(x.type) && get(x.path));
+  const n = spine.length;
+  if (!n) throw new Error("This EPUB has no readable chapters.");
+  const metaTitle = (opf.getElementsByTagNameNS("*", "title")[0]?.textContent || "").trim();
+  const coverMetaId = [...opf.getElementsByTagNameNS("*", "meta")].find(m => m.getAttribute("name") === "cover")?.getAttribute("content");
+  const coverItem = Object.values(man).find(m => /cover-image/.test(m.props)) || (coverMetaId && man[coverMetaId]);
+  const secOf = new Map(spine.map((x, i) => [x.path, i + 1]));
+
+  // chapter list: EPUB 3 nav, else EPUB 2 NCX
+  let outline = [];
+  try {
+    const navItem = Object.values(man).find(m => /\bnav\b/.test(m.props));
+    if (navItem && get(navItem.path)) {
+      const doc = parseHtml(await get(navItem.path).async("text")), dir = dirOf(navItem.path);
+      const navs = [...doc.getElementsByTagName("nav")];
+      const nav = navs.find(x => /toc/.test(x.getAttribute("epub:type") || x.getAttributeNS("http://www.idpf.org/2007/ops", "type") || "")) || navs[0];
+      const walk = (ol, d) => [...ol.children].filter(li => li.localName === "li").map(li => {
+        const a = [...li.children].find(c => c.localName === "a" || c.localName === "span") || li.querySelector("a");
+        const href = a && a.getAttribute("href");
+        const node = { t: (a ? a.textContent : "").replace(/\s+/g, " ").trim().slice(0, 160), p: href ? secOf.get(res(dir, href.split("#")[0])) || null : null };
+        const sub = [...li.children].find(c => c.localName === "ol");
+        if (sub && d < 2) node.c = walk(sub, d + 1);
+        return node;
+      }).filter(o => o.t);
+      const ol = nav && nav.getElementsByTagName("ol")[0];
+      if (ol) outline = walk(ol, 0);
+    }
+    if (!outline.length) {
+      const tocId = opf.getElementsByTagNameNS("*", "spine")[0]?.getAttribute("toc");
+      const ncx = (tocId && man[tocId]) || Object.values(man).find(m => /ncx/.test(m.type));
+      if (ncx && get(ncx.path)) {
+        const d = xml(await get(ncx.path).async("text")), dir = dirOf(ncx.path);
+        const walk = (el, depth) => [...el.children].filter(c => c.localName === "navPoint").map(np => {
+          const lab = [...np.children].find(c => c.localName === "navLabel"), con = [...np.children].find(c => c.localName === "content");
+          const srcA = con && con.getAttribute("src");
+          const node = { t: (lab ? lab.textContent : "").replace(/\s+/g, " ").trim().slice(0, 160), p: srcA ? secOf.get(res(dir, srcA.split("#")[0])) || null : null };
+          if (depth < 2) { const c = walk(np, depth + 1); if (c.length) node.c = c; }
+          return node;
+        }).filter(o => o.t);
+        const map = d.getElementsByTagNameNS("*", "navMap")[0];
+        if (map) outline = walk(map, 0);
+      }
+    }
+  } catch (e) { console.warn(e); }
+
+  // pictures: shrink big ones, embed as data URLs
+  const MIME = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", gif: "image/gif", webp: "image/webp", svg: "image/svg+xml" };
+  const imgCache = new Map();
+  const imgData = path => {
+    if (imgCache.has(path)) return imgCache.get(path);
+    const pr = (async () => {
+      const f = get(path), type = MIME[(path.split(".").pop() || "").toLowerCase()];
+      if (!f || !type) return null;
+      let blob = new Blob([await f.async("uint8array")], { type });
+      if (type !== "image/svg+xml" && type !== "image/gif" && blob.size > 250 * 1024) {
+        try {
+          const bm = await createImageBitmap(blob), k = Math.min(1, 1400 / Math.max(bm.width, bm.height));
+          const c = document.createElement("canvas"); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k);
+          const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(bm, 0, 0, c.width, c.height);
+          const nb = await new Promise(r => c.toBlob(r, "image/jpeg", 0.8));
+          if (nb && nb.size < blob.size) blob = nb;
+        } catch (e) {}
+      }
+      return new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.onerror = () => r(null); fr.readAsDataURL(blob); });
+    })();
+    imgCache.set(path, pr); return pr;
+  };
+
+  // keep only plain reading markup; drop scripts, styles, forms and event handlers
+  const outDoc = document.implementation.createHTMLDocument("");
+  const ALLOWED = new Set("p h1 h2 h3 h4 h5 h6 ul ol li table thead tbody tfoot tr td th caption em strong b i u s sub sup br hr blockquote figure figcaption span div section article a dl dt dd pre code small aside header footer cite q abbr mark".split(" "));
+  const DROP = new Set("script style head title link meta iframe object embed form input button select textarea noscript audio video canvas math template".split(" "));
+  const XL = "http://www.w3.org/1999/xlink";
+  const clean = async (src, out, ctx) => {
+    for (const nd of [...src.childNodes]) {
+      if (nd.nodeType === 3) { out.append(outDoc.createTextNode(nd.data)); continue; }
+      if (nd.nodeType !== 1) continue;
+      const tag = nd.localName.toLowerCase();
+      if (DROP.has(tag)) continue;
+      if (tag === "svg" || tag === "img" || tag === "image") {
+        const im = tag === "svg" ? nd.getElementsByTagNameNS("*", "image")[0] : nd;
+        const href = im && (im.getAttribute("src") || im.getAttribute("href") || im.getAttributeNS(XL, "href"));
+        const data = href && !/^[a-z]+:/i.test(href) ? await imgData(res(ctx.dir, href)) : null;
+        if (data) { const el = outDoc.createElement("img"); el.setAttribute("src", data); el.setAttribute("alt", (im.getAttribute("alt") || "").slice(0, 300)); out.append(el); }
+        continue;
+      }
+      if (!ALLOWED.has(tag)) { await clean(nd, out, ctx); continue; }
+      const el = outDoc.createElement(tag);
+      const id = nd.getAttribute("id"); if (id) el.setAttribute("id", "e-" + id.slice(0, 120));
+      if (tag === "td" || tag === "th") for (const k of ["colspan", "rowspan"]) { const v = parseInt(nd.getAttribute(k), 10); if (v > 1 && v < 100) el.setAttribute(k, String(v)); }
+      if (tag === "a") {
+        const href = nd.getAttribute("href") || nd.getAttributeNS(XL, "href");
+        if (href && /^https?:\/\//i.test(href)) { el.setAttribute("href", href); el.setAttribute("target", "_blank"); el.setAttribute("rel", "noopener"); }
+        else if (href && !/^[a-z]+:/i.test(href)) {
+          const [pth, frag] = href.split("#");
+          const sec = secOf.get(pth ? res(ctx.dir, pth) : ctx.path);
+          if (sec) { el.setAttribute("data-sec", String(sec)); if (frag) el.setAttribute("data-frag", frag.slice(0, 120)); }
+        }
+      }
+      out.append(el);
+      await clean(nd, el, ctx);
+    }
+  };
+
+  const titles = [], texts = [];
+  let cur = [], curSize = 0, curStart = 1;
+  const flush = async endIdx => {
+    if (!cur.length) return;
+    P.step(2); P.set(0.05 + 0.85 * endIdx / n, `Saving chapter files ${curStart}–${endIdx}`);
+    await sink(new Blob([JSON.stringify({ v: 1, sections: cur })], { type: "application/json" }), curStart, endIdx);
+    cur = []; curSize = 0; curStart = endIdx + 1;
+  };
+  for (let i = 0; i < n; i++) {
+    P.step(1); P.set(0.05 + 0.85 * i / n, `Chapter file ${i + 1} of ${n}`);
+    const it = spine[i];
+    const doc = parseHtml(await get(it.path).async("text"));
+    const body = doc.body || doc.getElementsByTagName("body")[0] || doc.documentElement;
+    const box = outDoc.createElement("div");
+    await clean(body, box, { dir: dirOf(it.path), path: it.path });
+    const html = box.innerHTML;
+    titles.push((box.querySelector("h1,h2,h3")?.textContent || "").replace(/\s+/g, " ").trim().slice(0, 100));
+    texts.push((box.textContent || "").replace(/[ \t]+/g, " ").replace(/\n\s*\n\s*\n+/g, "\n\n").trim());
+    if (html.length > PART_MAX - 1024) throw new Error(`Chapter file ${i + 1} is too large to store, even after shrinking its pictures.`);
+    if (cur.length && curSize + html.length > EPUB_PART) await flush(i);
+    cur.push(html); curSize += html.length;
+  }
+  await flush(n);
+  let coverBlob = null;
+  try {
+    if (coverItem && /image/.test(coverItem.type) && get(coverItem.path)) coverBlob = await imageCover(new Blob([await get(coverItem.path).async("uint8array")], { type: coverItem.type })).catch(() => null);
+    if (!coverBlob) { for (const pr of imgCache.values()) { const d = await pr; if (d) { coverBlob = await imageCover(d).catch(() => null); if (coverBlob) break; } } }
+  } catch (e) {}
+  return { kind: "epub", n, index: { v: 1, kind: "epub", n, outline, titles }, texts, textPages: n, coverBlob, metaTitle };
+}
+
+/* where: "cloud" | "device"; attach: an existing device-stored book to add this device's copy to */
+async function addBook(file, where, attach) {
+  const kind = kindOf(file);
+  if (!kind) { toast(`${file.name} isn't a PDF or EPUB file.`); return false; }
+  if (kind === "pdf" && !(await setupPdf())) { toast("The PDF engine didn't load. Check your connection and reload."); return false; }
+  const title = file.name.replace(/\.(pdf|epub)$/i, "").replace(/[_]+/g, " ").trim();
+  const P = progressSheet(attach ? `Adding “${attach.title}” to this device` : `Adding “${title}”`, !!attach);
+  const id = attach ? attach.id : uid36("b");
+  const uploaded = [];
+  const up = async (blob, type) => { const r = await S.assets.upload(blob, { type }); uploaded.push(r.id); return r; };
+  const parts = [];
+  const doShrink = where === "cloud" && kind === "pdf" && !S.local && S.shrinkOnAdd !== false;
+  const sink = async (blob, s, e) => {
+    if (doShrink) { try { P.set(undefined, `Shrinking pictures in pages ${s}–${e}`); const out = await shrinkPdf(await blob.arrayBuffer()); if (out && out.length < blob.size) blob = new Blob([out], { type: "application/pdf" }); } catch (err) { console.warn(err); } }
+    if (where === "cloud") { const r = await up(blob, blob.type || (kind === "pdf" ? "application/pdf" : "application/json")); parts.push({ a: r.id, s, e }); }
+    else { const l = parts.length; await idb.put(`${id}/${l}`, blob); parts.push({ l, s, e }); }
+  };
+  try {
+    if (where === "device" && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    const r = kind === "pdf" ? await processPdf(file, P, sink) : await processEpub(file, P, sink);
+    if (attach) {
+      if (r.n !== attach.pages || (attach.kind || "pdf") !== kind) throw new Error(`This file doesn't match “${attach.title}” (it has ${r.n} ${kind === "epub" ? "chapter files" : "pages"}, the book on your shelf has ${attach.pages}). Choose the same file you added before.`);
+      await idb.put(`${id}/meta`, parts);
+      P.set(1, "Done"); closeSheet(true); toast(`“${attach.title}” is ready on this device.`);
+      return true;
+    }
+    P.step(3); P.set(0.94, "Saving chapters and search index");
+    const idx = await up(new Blob([JSON.stringify(r.index)], { type: "application/json" }), "application/json");
+    let textJson = JSON.stringify({ v: 1, pages: r.texts });
+    if (textJson.length > PART_MAX) textJson = JSON.stringify({ v: 1, pages: r.texts.map(t => t.slice(0, Math.floor(PART_MAX / r.n) - 20)) });
+    const txt = await up(new Blob([textJson], { type: "application/json" }), "application/json");
+    if (where === "device") await idb.put(`${id}/meta`, parts);
+    let cover = null;
+    if (r.coverBlob) try { cover = (await up(r.coverBlob, "image/jpeg")).id; } catch (e) {}
+    P.set(0.97, "Picking a nice name");
+    const nm = await friendlyName(file.name, r.metaTitle, r.texts.slice(0, 3).join("\n"));
+    await shelfCol().doc(id).set({ title: nm.name, sub: nm.sub, named: true, fileName: file.name, cover, kind, storage: where, pages: r.n, parts: where === "cloud" ? parts : [], index: idx.id, text: txt.id, textPages: r.textPages, bytes: file.size, createdAt: Date.now(), openedAt: Date.now(), lastPage: 1 });
+    P.set(1, "Done");
+    closeSheet(true);
+    toast(`“${nm.name}” is on your shelf.` + (kind === "pdf" && r.textPages < r.n * 0.5 ? " Many pages are scanned images: use the box tool to highlight them." : ""), 6000);
+    refreshUsage();
+    return true;
+  } catch (e) {
+    console.error(e);
+    for (const aid of uploaded) S.assets.delete(aid).catch(() => {});
+    if (where === "device" && !attach) idb.delPrefix(id + "/").catch(() => {});
+    closeSheet(true);
+    const code = e && e.code;
+    const msg = code === "quota_or_state" ? "Your cloud storage is full. Add this book with “Keep the file on my devices”, or delete a book you've finished."
+      : code === "rate_limited" ? "Too many uploads at once. Wait a minute and try again."
+      : e && e.name === "QuotaExceededError" ? "This device is out of storage space for books. Free up space on the device, or store this book in the cloud."
+      : /password|encrypt/i.test(e && e.message || "") && kind === "pdf" ? "This PDF is password-protected. Remove the password and try again."
+      : (e && e.message) || "Something went wrong while adding the book.";
+    openSheet(h("h3", {}, `Couldn't add “${attach ? attach.title : title}”`), h("p", { style: { margin: 0 } }, msg), h("div", { class: "row end" }, h("button", { class: "btn primary", onclick: closeSheet }, "OK")));
+    return false;
+  }
+}
+
+/* ---------------- Sheet ---------------- */
+let sheetLocked = false;
+function openSheet(...kids) {
+  let opts = {};
+  if (kids.length && kids[kids.length - 1] && !kids[kids.length - 1].nodeType) opts = kids.pop();
+  sheetLocked = !!opts.locked;
+  $("#sheet").replaceChildren(...kids);
+  $("#sheetBack").hidden = false;
+  hideSelbar();
+  setTimeout(() => { const f = $("#sheet textarea, #sheet input"); if (f && !opts.noFocus) f.focus(); }, 30);
+}
+function closeSheet(force) { if (sheetLocked && force !== true) return; sheetLocked = false; $("#sheetBack").hidden = true; $("#sheet").replaceChildren(); }
+$("#sheetBack").addEventListener("pointerdown", e => { if (e.target.id === "sheetBack") closeSheet(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("#sheetBack").hidden) closeSheet(); else hideSelbar(); } });
+
+/* ---------------- Reader ---------------- */
+async function openBook(id) {
+  const b = S.books.find(x => x.id === id); if (!b) return;
+  if ($("#rdView").hidden) S.backToReadings = false;
+  if (b.kind !== "epub" && !(await setupPdf())) { toast("The PDF engine didn't load. Check your connection and reload."); return; }
+  closeReader(true);
+  S.book = b; S.idx = null; S.text = null; S.anns = []; S.cards = []; S.zoom = 1; S.mode = "text";
+  $("#libView").hidden = true; $("#readView").hidden = false;
+  $("#rTitle").textContent = b.title; $("#pgOf").textContent = `/ ${b.pages}`;
+  $("#pages").replaceChildren(h("p", { class: "muted", style: { padding: "40px" } }, "Opening…"));
+  setMode("text");
+  $("#pages").classList.toggle("epub", b.kind === "epub");
+  $('[data-mode="box"]').hidden = b.kind === "epub";
+  $$(".zoomBtn").forEach(x => x.title = b.kind === "epub" ? (x.id === "zIn" ? "Bigger text" : "Smaller text") : (x.id === "zIn" ? "Zoom in" : "Zoom out"));
+  const narrow = innerWidth <= 860;
+  $("#side").hidden = narrow; $("#panel").hidden = true;
+  syncPanelBtns();
+  try {
+    S.idx = await (await fetch(blobUrl(b.index))).json();
+  } catch (e) { $("#pages").replaceChildren(h("p", { style: { padding: "40px" } }, "Couldn't load this book. Check your connection and try again.")); return; }
+  S.chapters = buildChapters(S.idx.outline || []);
+  S.partList = b.parts || [];
+  if (b.storage === "device") {
+    S.partList = await idb.get(`${b.id}/meta`).catch(() => null);
+    if (!S.partList) { showAttach(b); return; }
+  }
+  if (b.kind === "epub") showSection(b.lastPage || 1);
+  else { buildPages(); goto(b.lastPage || 1, true); }
+  renderSide();
+  S.unsubs.push(annCol(b.id).onSnapshot(snap => {
+    const before = new Set(S.anns.flatMap(annPages));
+    S.anns = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const touched = new Set([...before, ...S.anns.flatMap(annPages)]);
+    touched.forEach(drawAnns);
+    renderSide(); renderPanel(); syncBm();
+  }, e => console.warn(e)));
+  S.unsubs.push(cardCol(b.id).onSnapshot(snap => {
+    S.cards = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    S.cardsByBook[b.id] = S.cards; renderPanel();
+  }, e => console.warn(e)));
+  shelfCol().doc(b.id).update({ openedAt: Date.now() }).catch(() => {});
+}
+
+function showAttach(b) {
+  $("#pages").replaceChildren(h("div", { class: "attach" },
+    h("h2", {}, "This book's file is kept on your devices"),
+    h("p", { class: "muted" }, `To read “${b.title}” here, choose the same ${b.kind === "epub" ? "EPUB" : "PDF"} file from this device once. Your highlights, notes and flashcards are already here.`),
+    h("p", { class: "small muted" }, "On a phone, download the file to the phone first (for example from OneDrive or Google Drive), then choose it here."),
+    S.assets ? h("button", { class: "btn primary", onclick: () => { S.attachFor = b; $("#fileIn").value = ""; $("#fileIn").click(); } }, "Choose the file") : h("p", {}, "Only the owner of this app can add files.")));
+}
+
+function closeReader(silent) {
+  S.unsubs.forEach(u => { try { u(); } catch (e) {} }); S.unsubs = [];
+  for (const [, v] of S.parts) v.p.then(d => d && d.destroy && d.destroy()).catch(() => {});
+  S.parts.clear(); S.rendered.clear(); S.queue = []; S.gen++;
+  flushProgress();
+  clearTimeout(S.sugTimer);
+  if (!silent) { S.book = null; $("#readView").hidden = true; $("#libView").hidden = false; hideSelbar(); renderLibrary(); refreshDue(); if (S.backToReadings) { S.backToReadings = false; openReadings(); } }
+}
+$("#rBack").onclick = () => closeReader();
+
+function buildChapters(outline) {
+  let top = outline.filter(o => o.p);
+  if (top.length <= 2 && outline.some(o => o.c && o.c.length > 2)) top = outline.flatMap(o => o.c || []).filter(o => o.p);
+  return top.map(o => ({ t: o.t, p: o.p })).sort((a, b) => a.p - b.p);
+}
+function chapterOf(p) { let c = null; for (const ch of S.chapters) { if (ch.p <= p) c = ch; else break; } return c; }
+
+function buildPages() {
+  const wrap = $("#pages"); wrap.replaceChildren();
+  const sizes = S.idx.sizes;
+  const ws = sizes.map(s => s[0]).sort((a, b) => a - b);
+  S.refW = ws[Math.floor(ws.length / 2)] || 600;
+  S.els = sizes.map((_, i) => {
+    const el = h("div", { class: "page", "data-p": i + 1 }, h("span", { class: "pn" }, i + 1), h("div", { class: "anns" }), h("div", { class: "pins" }));
+    wrap.append(el); return el;
+  });
+  layout();
+  S.anns.flatMap(annPages).forEach(drawAnns);
+}
+
+function layout() {
+  if (isEpub()) return;
+  const sc = $("#scroller");
+  const avail = Math.min(sc.clientWidth - (innerWidth <= 600 ? 16 : 48), 1000);
+  S.scale = Math.max(0.25, avail / S.refW) * S.zoom;
+  S.idx.sizes.forEach((s, i) => { const el = S.els[i]; el.style.width = Math.floor(s[0] * S.scale) + "px"; el.style.height = Math.floor(s[1] * S.scale) + "px"; el.style.setProperty("--scale-factor", S.scale); });
+  S.gen++;
+  for (const p of S.rendered) unrender(p, true);
+  S.rendered.clear(); S.queue = [];
+  S.tops = S.els.map(el => el.offsetTop);
+}
+function pageAt(y) {
+  const t = S.tops; let lo = 0, hi = t.length - 1;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (t[mid] <= y) lo = mid; else hi = mid - 1; }
+  return lo + 1;
+}
+function goto(p, instant) {
+  if (isEpub()) { showSection(p); if (innerWidth <= 860) { $("#side").hidden = true; $("#panel").hidden = true; syncPanelBtns(); } return; }
+  p = Math.max(1, Math.min(S.els.length, p | 0));
+  $("#scroller").scrollTo({ top: S.tops[p - 1] - 8, behavior: instant ? "auto" : "auto" });
+  updateVisible();
+  if (innerWidth <= 860) { $("#side").hidden = true; $("#panel").hidden = true; syncPanelBtns(); }
+}
+let raf = 0;
+$("#scroller").addEventListener("scroll", () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; updateVisible(); }); hideSelbarIfIdle(); if (pending && !pending.box) { clearTimeout(selT); selT = setTimeout(checkSelection, 150); } }, { passive: true });
+let rsT; addEventListener("resize", () => { clearTimeout(rsT); rsT = setTimeout(() => { if (!S.book || !S.idx || isEpub()) return; const p = S.cur; layout(); goto(p, true); }, 200); });
+
+function updateVisible() {
+  if (!S.book || isEpub() || !S.els.length) return;
+  const sc = $("#scroller"), st = sc.scrollTop, vh = sc.clientHeight;
+  const first = pageAt(st - vh * 0.5), last = pageAt(st + vh * 1.6);
+  const cur = pageAt(st + vh * 0.3);
+  if (cur !== S.cur) { S.cur = cur; onPageChange(); }
+  if (document.activeElement !== $("#pgIn")) $("#pgIn").value = S.cur;
+  const want = [];
+  for (let p = first; p <= last; p++) if (!S.rendered.has(p)) want.push(p);
+  want.sort((a, b) => Math.abs(a - S.cur) - Math.abs(b - S.cur));
+  S.queue = want;
+  pump();
+  for (const p of [...S.rendered]) if (p < first - 4 || p > last + 4) unrender(p);
+}
+function pump() {
+  while (S.busy < 2 && S.queue.length) {
+    const p = S.queue.shift(); if (S.rendered.has(p)) continue;
+    S.busy++; renderPage(p, S.gen).finally(() => { S.busy--; pump(); });
+  }
+}
+
+function partFor(p) { return (S.partList || []).findIndex(x => p >= x.s && p <= x.e); }
+async function localPart(i) {
+  const b = await idb.get(`${S.book.id}/${S.partList[i].l}`);
+  if (!b) throw new Error("This book's file is missing from this device. Go back to your shelf and open it again to re-add it.");
+  return b;
+}
+function partDoc(i) {
+  let ent = S.parts.get(i);
+  if (!ent) {
+    const part = S.partList[i];
+    const p = isEpub()
+      ? (part.a ? fetch(blobUrl(part.a)).then(r => { if (!r.ok) throw new Error("load"); return r.json(); }) : localPart(i).then(b => b.text()).then(JSON.parse))
+      : (part.a ? pdfjsLib.getDocument({ url: blobUrl(part.a), isEvalSupported: false }).promise
+                : localPart(i).then(b => b.arrayBuffer()).then(buf => pdfjsLib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise));
+    ent = { p, t: 0 };
+    p.catch(() => { if (S.parts.get(i) === ent) S.parts.delete(i); });
+    S.parts.set(i, ent);
+    if (S.parts.size > (isEpub() ? 3 : 4)) {
+      const [oi, old] = [...S.parts.entries()].filter(([k]) => k !== i).sort((a, b) => a[1].t - b[1].t)[0];
+      S.parts.delete(oi); old.p.then(d => d && d.destroy && d.destroy()).catch(() => {});
+    }
+  }
+  ent.t = performance.now();
+  return ent.p;
+}
+async function getPage(p) {
+  const i = partFor(p); if (i < 0) throw new Error("page out of range");
+  const doc = await partDoc(i);
+  return doc.getPage(p - S.partList[i].s + 1);
+}
+
+/* ---------------- EPUB sections ---------------- */
+function textNodes(root) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const out = []; let pos = 0, n; while ((n = w.nextNode())) { out.push([n, pos]); pos += n.data.length; } return out; }
+function textOffset(root, node, off) { const r = document.createRange(); r.setStart(root, 0); r.setEnd(node, off); return r.toString().length; }
+function wrapRange(root, start, end, make) {
+  for (const [n, pos] of textNodes(root)) {
+    const len = n.data.length, a = Math.max(start, pos), b = Math.min(end, pos + len);
+    if (a >= b || !n.data.slice(a - pos, b - pos).trim()) continue;
+    if (n.parentNode && /^(TABLE|TBODY|THEAD|TFOOT|TR|UL|OL)$/.test(n.parentNode.nodeName)) continue;
+    let mid = n; if (a > pos) mid = n.splitText(a - pos); if (b < pos + len) mid.splitText(b - a);
+    const m = make(); mid.parentNode.insertBefore(m, mid); m.append(mid);
+  }
+}
+function insertAt(root, off, el) {
+  for (const [n, pos] of textNodes(root)) if (off <= pos + n.data.length) { const rest = n.splitText(Math.max(0, off - pos)); rest.parentNode.insertBefore(el, rest); return; }
+  root.append(el);
+}
+async function showSection(p, frag) {
+  p = Math.max(1, Math.min(S.book.pages, p | 0));
+  const tok = S.secTok = (S.secTok || 0) + 1;
+  S.cur = p; $("#pgIn").value = p; onPageChange();
+  const wrap = $("#pages");
+  if (!$("#secBody")) wrap.replaceChildren(h("p", { class: "muted", style: { padding: "40px" } }, "Loading…"));
+  try {
+    const i = partFor(p); if (i < 0) throw new Error("range");
+    const data = await partDoc(i);
+    if (tok !== S.secTok) return;
+    S.secHtml = data.sections[p - S.partList[i].s] || "";
+  } catch (e) {
+    if (tok !== S.secTok) return;
+    wrap.replaceChildren(h("div", { class: "attach" }, h("p", {}, e && e.message && e.message.length > 20 ? e.message : "Couldn't load this section. Check your connection."), h("button", { class: "btn", onclick: () => showSection(p) }, "Try again")));
+    return;
+  }
+  const n = S.book.pages, ch = chapterOf(p), ttl = (S.idx.titles || [])[p - 1];
+  const nav = () => h("div", { class: "secnav" },
+    h("button", { class: "btn", disabled: p <= 1, onclick: () => goto(p - 1) }, "Previous"),
+    h("span", { class: "small muted num" }, `${p} of ${n}`),
+    h("button", { class: "btn primary", disabled: p >= n, onclick: () => goto(p + 1) }, "Next"));
+  wrap.replaceChildren(h("article", { class: "sec", id: "sec" },
+    h("div", { class: "sechead" }, h("span", { class: "label" }, ch ? ch.t : ttl || `Section ${p}`), h("span", { id: "secBm" })),
+    h("div", { id: "secBody" })), nav());
+  applyMarks();
+  $("#scroller").scrollTop = 0;
+  if (frag) { const t = document.getElementById("e-" + frag); if (t) t.scrollIntoView(); }
+}
+function applyMarks() {
+  const body = $("#secBody"); if (!body || !isEpub()) return;
+  const st = $("#scroller").scrollTop;
+  body.innerHTML = S.secHtml;
+  for (const a of S.anns.filter(x => x.page === S.cur && x.type === "hl" && x.start != null).sort((x, y) => x.start - y.start))
+    wrapRange(body, a.start, a.end, () => h("mark", { class: "hl", "data-a": a.id, style: { background: colorOf(a.color).c } }));
+  for (const a of S.anns.filter(x => x.page === S.cur && (x.note && x.type === "hl" || x.type === "note")))
+    insertAt(body, a.type === "hl" ? a.end : a.off || 0, h("button", { class: "ipin", title: "Open note", "aria-label": "Open note", onclick: ev => { ev.stopPropagation(); editAnn(a); } }, icon("pin")));
+  const bm = S.anns.find(a => a.type === "bm" && a.page === S.cur), slot = $("#secBm");
+  if (slot) slot.replaceChildren(bm ? h("button", { class: "chip", onclick: () => editAnn(bm) }, icon("bm"), bm.label || "Bookmark") : "");
+  $("#scroller").scrollTop = st;
+}
+function caretAt(x, y) {
+  if (document.caretPositionFromPoint) { const c = document.caretPositionFromPoint(x, y); return c && [c.offsetNode, c.offset]; }
+  if (document.caretRangeFromPoint) { const r = document.caretRangeFromPoint(x, y); return r && [r.startContainer, r.startOffset]; }
+  return null;
+}
+function epubClick(e) {
+  const body = $("#secBody"); if (!body || !body.contains(e.target)) return;
+  const link = e.target.closest("a[data-sec]");
+  if (link) { e.preventDefault(); showSection(+link.dataset.sec, link.dataset.frag); return; }
+  if (S.mode === "note") {
+    const c = caretAt(e.clientX, e.clientY); if (!c || !body.contains(c[0])) return;
+    editAnn({ id: uid36("a"), type: "note", page: S.cur, off: textOffset(body, c[0], c[1]), note: "", color: "y", createdAt: Date.now() }, true, true);
+    return;
+  }
+  const sel = getSelection(); if (sel && !sel.isCollapsed) return;
+  const mk = e.target.closest("mark[data-a]");
+  if (mk) { const a = S.anns.find(x => x.id === mk.dataset.a); if (a) editAnn(a); }
+}
+
+async function renderPage(p, gen) {
+  const el = S.els[p - 1]; if (!el) return;
+  S.rendered.add(p); el.classList.remove("err");
+  try {
+    const page = await getPage(p);
+    if (gen !== S.gen || !S.rendered.has(p)) return;
+    const vp = page.getViewport({ scale: S.scale });
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const maxPx = 10e6;
+    if (vp.width * vp.height * dpr * dpr > maxPx) dpr = Math.sqrt(maxPx / (vp.width * vp.height));
+    const c = document.createElement("canvas");
+    c.width = Math.floor(vp.width * dpr); c.height = Math.floor(vp.height * dpr);
+    c.style.width = "100%"; c.style.height = "100%";
+    await page.render({ canvasContext: c.getContext("2d", { alpha: false }), viewport: vp, transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null }).promise;
+    if (gen !== S.gen || !S.rendered.has(p)) return;
+    el.querySelector("canvas")?.remove(); el.prepend(c); el.classList.add("ready");
+    const tc = await page.getTextContent();
+    if (gen !== S.gen || !S.rendered.has(p) || !tc.items.length) return;
+    const tl = h("div", { class: "textLayer" });
+    el.querySelector(".textLayer")?.remove(); el.append(tl);
+    await pdfjsLib.renderTextLayer({ textContentSource: tc, container: tl, viewport: vp, textDivs: [] }).promise;
+  } catch (e) {
+    if (gen === S.gen) { S.rendered.delete(p); el.classList.add("err"); }
+    console.warn("page", p, e);
+  }
+}
+function unrender(p, keep) {
+  const el = S.els[p - 1]; if (!el) return;
+  el.querySelector("canvas")?.remove(); el.querySelector(".textLayer")?.remove(); el.classList.remove("ready");
+  if (!keep) S.rendered.delete(p);
+}
+
+/* page number box, zoom, modes */
+$("#pgIn").addEventListener("keydown", e => { if (e.key === "Enter") { goto(parseInt(e.target.value, 10) || 1); e.target.blur(); } });
+$("#pgIn").addEventListener("focus", e => e.target.select());
+function setZoom(z) {
+  if (isEpub()) { S.zoom = Math.max(0.75, Math.min(1.8, z)); $("#pages").style.setProperty("--fz", S.zoom); return; }
+  if (!S.idx) return; const p = S.cur; S.zoom = Math.max(0.5, Math.min(3, z)); layout(); goto(p, true); }
+$("#zIn").onclick = () => setZoom(S.zoom * 1.2);
+$("#zOut").onclick = () => setZoom(S.zoom / 1.2);
+function setMode(m) {
+  S.mode = m;
+  $$(".modes .ib").forEach(b => b.classList.toggle("on", b.dataset.mode === m));
+  $("#pages").classList.toggle("mode-box", m === "box");
+  $("#pages").classList.toggle("mode-note", m === "note");
+  hideSelbar();
+}
+$$(".modes .ib").forEach(b => b.onclick = () => { setMode(b.dataset.mode); if (b.dataset.mode !== "text") toast(b.dataset.mode === "box" ? "Drag across the page to highlight an area." : "Tap the page where you want a note."); });
+
+/* progress */
+function onPageChange() {
+  syncBm(); markChapter();
+  clearTimeout(S.progT); S.progT = setTimeout(flushProgress, 2500);
+}
+function flushProgress() {
+  clearTimeout(S.progT);
+  if (!S.book || !S.db) return;
+  if (S.cur && S.cur !== S.book.lastPage) { S.book.lastPage = S.cur; shelfCol().doc(S.book.id).update({ lastPage: S.cur }).catch(() => {}); }
+}
+addEventListener("pagehide", flushProgress);
+document.addEventListener("visibilitychange", () => { if (document.hidden) flushProgress(); });
+
+/* ---------------- Annotations ---------------- */
+const annPages = a => a.rects ? [...new Set(a.rects.map(r => r[0]))] : [a.page];
+function drawAnns(p) {
+  if (isEpub()) { if (p === S.cur) applyMarks(); return; }
+  const el = S.els[p - 1]; if (!el) return;
+  const layer = el.querySelector(".anns"), pins = el.querySelector(".pins");
+  layer.replaceChildren(); pins.replaceChildren();
+  for (const a of S.anns) {
+    if (a.type === "hl" || a.type === "box") {
+      const col = colorOf(a.color).c;
+      for (const r of a.rects || []) {
+        if (r[0] !== p) continue;
+        layer.append(h("i", { class: a.type === "box" ? "box" : "", "data-a": a.id, style: { left: r[1] * 100 + "%", top: r[2] * 100 + "%", width: r[3] * 100 + "%", height: r[4] * 100 + "%", background: col, color: col } }));
+      }
+      if (a.note && a.rects && a.rects[0] && a.rects[0][0] === p) {
+        const r = a.rects[0];
+        pins.append(h("button", { title: "Open note", "aria-label": "Open note", style: { left: Math.min(98, (r[1] + r[3]) * 100) + "%", top: r[2] * 100 + "%" }, onclick: ev => { ev.stopPropagation(); editAnn(a); } }, icon("pin")));
+      }
+    } else if (a.type === "note") {
+      pins.append(h("button", { title: "Open note", "aria-label": "Open note", style: { left: a.x * 100 + "%", top: a.y * 100 + "%" }, onclick: ev => { ev.stopPropagation(); editAnn(a); } }, icon("pin")));
+    } else if (a.type === "bm") {
+      pins.append(h("button", { class: "tag", onclick: ev => { ev.stopPropagation(); editAnn(a); } }, a.label || "Bookmark"));
+    }
+  }
+}
+function flashAnn(id, tries = 0) {
+  const els = $$(`.anns i[data-a="${id}"], mark[data-a="${id}"]`);
+  if (!els.length || (isEpub() && tries === 0)) { if (tries < 14) setTimeout(() => flashAnn(id, tries + 1), 250); return; }
+  if (isEpub()) els[0].scrollIntoView({ block: "center" });
+  els.forEach(i => { i.classList.remove("flash"); void i.offsetWidth; i.classList.add("flash"); });
+}
+async function saveAnn(a) {
+  const { id, ...data } = a;
+  try { await annCol(S.book.id).doc(id).set(data); return true; }
+  catch (e) { toast(e && e.code === "quota_exceeded" ? "Your notes storage is full." : "Couldn't save. Check your connection."); return false; }
+}
+async function patchAnn(id, data) { try { await annCol(S.book.id).doc(id).update(data); } catch (e) { toast("Couldn't save. Check your connection."); } }
+async function deleteAnn(a) { try { await annCol(S.book.id).doc(a.id).delete(); } catch (e) { toast("Couldn't delete. Check your connection."); } }
+
+/* text selection -> floating bar */
+let pending = null, selT = 0;
+document.addEventListener("selectionchange", () => { clearTimeout(selT); selT = setTimeout(checkSelection, 280); });
+function pageElOf(node) { const e = node && (node.nodeType === 1 ? node : node.parentElement); return e && e.closest(".page"); }
+function checkSelection() {
+  if (S.mode !== "text" || $("#readView").hidden || !$("#sheetBack").hidden) return;
+  const sel = getSelection();
+  if (!sel.rangeCount || sel.isCollapsed) { if (pending && !pending.box) hideSelbar(); return; }
+  const range = sel.getRangeAt(0);
+  if (!$("#pages").contains(range.commonAncestorContainer)) return;
+  const text = sel.toString().replace(/\s+/g, " ").trim();
+  if (text.length < 2) return;
+  if (isEpub()) {
+    const body = $("#secBody"); if (!body || !body.contains(range.commonAncestorContainer)) return;
+    pending = { type: "hl", epub: true, start: textOffset(body, range.startContainer, range.startOffset), end: textOffset(body, range.endContainer, range.endOffset), text };
+    const lr = [...range.getClientRects()].pop() || range.getBoundingClientRect();
+    showSelbar(lr); return;
+  }
+  const rects = rectsFromRange(range);
+  if (!rects.length) return;
+  pending = { type: "hl", rects, text };
+  const last = range.getClientRects(); const lr = last[last.length - 1] || range.getBoundingClientRect();
+  showSelbar(lr);
+}
+function rectsFromRange(range) {
+  const pages = S.els.map(el => el.getBoundingClientRect ? el : null);
+  const list = [...range.getClientRects()].filter(r => r.width > 1 && r.height > 1);
+  if (!list.length) return [];
+  const hs = list.map(r => r.height).sort((a, b) => a - b), med = hs[Math.floor(hs.length / 2)];
+  const out = [];
+  const cands = new Set();
+  for (const r of list) {
+    if (r.height > med * 2.5) continue;
+    const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    let pg = el && el.closest && el.closest(".page");
+    if (!pg) { for (const p of pageAtRect(r)) { pg = p; break; } }
+    if (!pg) continue;
+    cands.add(pg);
+    const b = pg.getBoundingClientRect();
+    out.push([+pg.dataset.p, (r.left - b.left) / b.width, (r.top - b.top) / b.height, r.width / b.width, r.height / b.height]);
+  }
+  // merge rects on the same line
+  out.sort((a, b) => a[0] - b[0] || a[2] - b[2] || a[1] - b[1]);
+  const merged = [];
+  for (const r of out) {
+    const m = merged[merged.length - 1];
+    if (m && m[0] === r[0] && Math.abs(m[2] - r[2]) < r[4] * 0.5 && r[1] <= m[1] + m[3] + 0.02) {
+      const right = Math.max(m[1] + m[3], r[1] + r[3]); const top = Math.min(m[2], r[2]); const bot = Math.max(m[2] + m[4], r[2] + r[4]);
+      m[3] = right - m[1]; m[2] = top; m[4] = bot - top;
+    } else merged.push(r.slice());
+  }
+  return merged.map(r => r.map((v, i) => i === 0 ? v : Math.round(v * 10000) / 10000));
+}
+function* pageAtRect(r) { const y = r.top + r.height / 2; for (const el of S.els) { const b = el.getBoundingClientRect(); if (y >= b.top && y <= b.bottom) yield el; } }
+
+function showSelbar(r) {
+  const bar = $("#selbar");
+  bar.replaceChildren(
+    ...COLORS.map(c => h("button", { class: "sw", title: c.name, "aria-label": "Highlight as " + c.name, style: { background: c.c }, onpointerdown: e => e.preventDefault(), onclick: () => commitPending(c.k, false) })),
+    h("button", { class: "btn ghost", onpointerdown: e => e.preventDefault(), onclick: () => commitPending(S.settings.lastColor || "y", true) }, icon("pin"), "Note"),
+    pending.text ? h("button", { class: "ib", title: "Copy text", "aria-label": "Copy text", onpointerdown: e => e.preventDefault(), onclick: () => copyText(pending.text) }, icon("copy")) : null,
+    h("button", { class: "ib", title: "Cancel", "aria-label": "Cancel", onclick: () => { getSelection().removeAllRanges(); hideSelbar(); } }, icon("x")));
+  bar.hidden = false;
+  const bw = bar.offsetWidth, bh = bar.offsetHeight;
+  let top = r.bottom + 10; if (top + bh > innerHeight - 12) top = Math.max(60, r.top - bh - 10);
+  let left = Math.min(innerWidth - bw - 12, Math.max(12, r.left + r.width / 2 - bw / 2));
+  Object.assign(bar.style, { top: top + "px", left: left + "px" });
+  bar.dataset.at = Date.now();
+}
+function hideSelbar() { $("#selbar").hidden = true; pending = null; $$(".draft").forEach(d => d.remove()); }
+function hideSelbarIfIdle() { if (!$("#selbar").hidden && pending && pending.box) { hideSelbar(); } }
+async function copyText(t) { try { await navigator.clipboard.writeText(t); toast("Copied."); } catch (e) { toast("Select the text and copy it with your keyboard."); } }
+
+async function commitPending(color, withNote) {
+  if (!pending) return;
+  const a = pending.epub
+    ? { id: uid36("a"), type: "hl", color, page: S.cur, start: pending.start, end: pending.end, text: pending.text, note: "", createdAt: Date.now() }
+    : { id: uid36("a"), type: pending.box ? "box" : "hl", color, rects: pending.rects, text: pending.text || "", page: pending.rects[0][0], note: "", createdAt: Date.now() };
+  getSelection().removeAllRanges(); hideSelbar();
+  S.settings.lastColor = color;
+  S.anns.push(a); drawAnns(a.page);
+  const ok = await saveAnn(a);
+  if (ok) { if (withNote) editAnn(a, true); else scheduleAutoSuggest(); }
+}
+
+/* box + note tools via pointer on pages */
+let drag = null;
+$("#pages").addEventListener("pointerdown", e => {
+  const pg = e.target.closest(".page"); if (!pg || e.target.closest(".pins button")) return;
+  if (S.mode === "box") {
+    e.preventDefault();
+    const b = pg.getBoundingClientRect();
+    drag = { pg, b, x0: e.clientX, y0: e.clientY, el: h("div", { class: "draft" }) };
+    pg.append(drag.el); pg.setPointerCapture(e.pointerId);
+  }
+});
+$("#pages").addEventListener("pointermove", e => {
+  if (!drag) return;
+  const { b, x0, y0, el } = drag;
+  const x = Math.max(b.left, Math.min(b.right, e.clientX)), y = Math.max(b.top, Math.min(b.bottom, e.clientY));
+  Object.assign(el.style, { left: Math.min(x, x0) - b.left + "px", top: Math.min(y, y0) - b.top + "px", width: Math.abs(x - x0) + "px", height: Math.abs(y - y0) + "px" });
+});
+$("#pages").addEventListener("pointerup", e => {
+  if (!drag) return;
+  const { pg, b, el } = drag; drag = null;
+  const r = el.getBoundingClientRect();
+  if (r.width < 12 || r.height < 12) { el.remove(); return; }
+  pending = { box: true, rects: [[+pg.dataset.p, (r.left - b.left) / b.width, (r.top - b.top) / b.height, r.width / b.width, r.height / b.height].map((v, i) => i ? Math.round(v * 10000) / 10000 : v)], text: "" };
+  showSelbar(r);
+});
+$("#pages").addEventListener("click", e => {
+  if (isEpub()) { epubClick(e); return; }
+  const pg = e.target.closest(".page"); if (!pg) return;
+  if (pg.classList.contains("err")) { renderPage(+pg.dataset.p, S.gen); return; }
+  const b = pg.getBoundingClientRect();
+  const fx = (e.clientX - b.left) / b.width, fy = (e.clientY - b.top) / b.height, p = +pg.dataset.p;
+  if (S.mode === "note") {
+    const a = { id: uid36("a"), type: "note", page: p, x: Math.round(fx * 1e4) / 1e4, y: Math.round(fy * 1e4) / 1e4, note: "", color: "y", createdAt: Date.now() };
+    editAnn(a, true, true); return;
+  }
+  if (S.mode !== "text") return;
+  const sel = getSelection(); if (sel && !sel.isCollapsed) return;
+  const hit = S.anns.filter(a => (a.type === "hl" || a.type === "box") && (a.rects || []).some(r => r[0] === p && fx >= r[1] && fx <= r[1] + r[3] && fy >= r[2] - 0.003 && fy <= r[2] + r[4] + 0.003));
+  if (hit.length) editAnn(hit[hit.length - 1]);
+});
+
+/* edit sheet for any annotation */
+function editAnn(a, fresh, isNew) {
+  const ta = h("textarea", { id: "noteTa", placeholder: a.type === "bm" ? "" : "Your note: a mnemonic, a question, why this matters…" }, a.note || "");
+  let color = a.color || "y";
+  const picks = h("div", { class: "cpick" }, COLORS.map(c => h("button", { class: c.k === color ? "on" : "", onclick: ev => { color = c.k; $$(".cpick button", picks).forEach(x => x.classList.remove("on")); ev.currentTarget.classList.add("on"); } }, h("i", { class: "dot", style: { background: c.c } }), c.name)));
+  const ch = chapterOf(a.page);
+  const head = a.type === "bm" ? "Bookmark" : a.type === "note" ? "Note" : a.type === "box" ? "Area highlight" : "Highlight";
+  const lbl = a.type === "bm" ? h("input", { type: "text", id: "bmIn", value: a.label || "", placeholder: "Label, e.g. “Periodontal charting”" }) : null;
+  const card = S.cards.find(c => c.annId === a.id);
+  const save = async () => {
+    if (a.type === "bm") { await patchAnn(a.id, { label: lbl.value.trim().slice(0, 60) }); closeSheet(); return; }
+    const note = ta.value.trim();
+    if (isNew) { if (!note) { closeSheet(); return; } a.note = note; await saveAnn(a); }
+    else await patchAnn(a.id, { note, color });
+    closeSheet();
+    if (fresh && a.type !== "note") scheduleAutoSuggest();
+  };
+  openSheet(
+    h("div", { class: "row" }, h("h3", { style: { marginRight: "auto" } }, head), h("span", { class: "small muted num" }, `${isEpub() ? "Section" : "p."} ${a.page}${ch ? " · " + ch.t : ""}`)),
+    a.type === "hl" ? h("blockquote", { style: { "--c": colorOf(color).c } }, a.text) : null,
+    a.type === "hl" || a.type === "box" ? picks : null,
+    lbl, a.type !== "bm" ? ta : null,
+    card ? h("div", { class: "small muted" }, card.status === "suggested" ? "A flashcard was suggested from this. Approve it in Flashcards." : "There's a flashcard for this highlight.") : null,
+    h("div", { class: "row end" },
+      !isNew ? h("button", { class: "btn danger", style: { marginRight: "auto" }, onclick: async () => { closeSheet(); await deleteAnn(a); toast(head + " deleted."); } }, "Delete") : null,
+      (a.type === "hl" || a.type === "box") && !card && S.sample ? h("button", { class: "btn", onclick: async () => { await save(); suggestCards([a], true); } }, icon("spark"), "Suggest a card") : null,
+      (a.type === "hl" || a.type === "box") ? h("button", { class: "btn", onclick: () => { save(); manualCard(a); } }, "Write a card") : null,
+      h("button", { class: "btn primary", onclick: save }, isNew ? "Save note" : "Done")),
+    { noFocus: !fresh && a.type !== "note" });
+}
+
+/* bookmarks */
+function syncBm() { const has = S.anns.some(a => a.type === "bm" && a.page === S.cur); $("#rBm").classList.toggle("on", has); }
+$("#rBm").onclick = async () => {
+  const ex = S.anns.find(a => a.type === "bm" && a.page === S.cur);
+  if (ex) { await deleteAnn(ex); toast(`Bookmark on page ${S.cur} removed.`); return; }
+  const ch = chapterOf(S.cur);
+  const a = { id: uid36("a"), type: "bm", page: S.cur, label: ch ? ch.t.slice(0, 40) : "Page " + S.cur, createdAt: Date.now() };
+  S.anns.push(a); drawAnns(a.page); syncBm();
+  if (await saveAnn(a)) toast(`Bookmarked page ${S.cur}.`);
+};
+
+/* ---------------- Side panel (chapters / bookmarks / search) ---------------- */
+$("#rSide").onclick = () => { $("#side").hidden = !$("#side").hidden; if (innerWidth <= 860 && !$("#side").hidden) $("#panel").hidden = true; syncPanelBtns(); };
+$("#rPanel").onclick = () => { $("#panel").hidden = !$("#panel").hidden; if (innerWidth <= 860 && !$("#panel").hidden) $("#side").hidden = true; syncPanelBtns(); renderPanel(); if (S.idx) { const p = S.cur; requestAnimationFrame(() => { if (innerWidth > 860 && !isEpub()) { layout(); goto(p, true); } }); } };
+function syncPanelBtns() { $("#rSide").classList.toggle("on", !$("#side").hidden); $("#rPanel").classList.toggle("on", !$("#panel").hidden); }
+$("#sideTabs").onclick = e => { const t = e.target.closest("button"); if (!t) return; S.sideTab = t.dataset.t; $$("#sideTabs button").forEach(b => b.classList.toggle("on", b === t)); renderSide(); };
+$("#panelTabs").onclick = e => { const t = e.target.closest("button"); if (!t) return; S.panelTab = t.dataset.t; $$("#panelTabs button").forEach(b => b.classList.toggle("on", b === t)); renderPanel(); };
+
+function renderSide() {
+  if (!S.book) return;
+  const pane = $("#sidePane");
+  if (S.sideTab === "toc") {
+    const out = h("div", { class: "toc" });
+    const walk = (items, lv) => { for (const o of items) { if (o.p) out.append(h("a", { class: "lv" + lv, "data-p": o.p, onclick: () => goto(o.p) }, h("span", {}, o.t), h("span", { class: "num" }, o.p))); if (o.c) walk(o.c, lv + 1); } };
+    const ol = (S.idx && S.idx.outline) || [];
+    if (ol.length) walk(ol, 0);
+    else if (isEpub()) out.append(...((S.idx && S.idx.titles) || []).map((t, i) => h("a", { "data-p": i + 1, onclick: () => goto(i + 1) }, h("span", {}, t || `Section ${i + 1}`), h("span", { class: "num" }, i + 1))));
+    else out.append(h("p", { class: "muted small" }, "This PDF has no built-in chapter list. Use the bookmark button on chapter openers to build your own, then find them under Bookmarks."),
+      ...Array.from({ length: Math.ceil(S.book.pages / 50) }, (_, i) => { const p = i * 50 + 1; return h("a", { "data-p": p, onclick: () => goto(p) }, h("span", {}, `Pages ${p}–${Math.min(S.book.pages, p + 49)}`), h("span", { class: "num" }, p)); }));
+    pane.replaceChildren(out); markChapter();
+  } else if (S.sideTab === "bm") {
+    const bms = S.anns.filter(a => a.type === "bm").sort((a, b) => a.page - b.page);
+    pane.replaceChildren(bms.length ? h("div", { class: "bml" }, bms.map(a => h("a", { onclick: () => goto(a.page) }, h("span", { style: { flex: 1 } }, a.label || "Bookmark"), h("span", { class: "num" }, "p. " + a.page))))
+      : h("p", { class: "muted small" }, "No bookmarks yet. Tap the bookmark button in the top bar to flag the page you're on."));
+  } else {
+    const inp = h("input", { class: "search", id: "findIn", type: "search", placeholder: "Search this book…", value: S.lastQ || "" });
+    const res = h("div", { class: "res" });
+    pane.replaceChildren(inp, res);
+    let t; inp.oninput = () => { clearTimeout(t); t = setTimeout(() => runSearch(inp.value, res), 250); };
+    if (S.lastQ) runSearch(S.lastQ, res);
+    setTimeout(() => inp.focus(), 30);
+  }
+}
+function markChapter() {
+  const links = $$("#sidePane .toc a"); if (!links.length) return;
+  let best = null; for (const a of links) { const p = +a.dataset.p; if (p <= S.cur && (!best || p >= +best.dataset.p)) best = a; }
+  links.forEach(a => a.classList.toggle("cur", a === best));
+}
+async function runSearch(q, res) {
+  S.lastQ = q; q = q.trim();
+  if (q.length < 2) { res.replaceChildren(h("p", { class: "muted small" }, "Type at least 2 letters. Scanned pages can't be searched.")); return; }
+  if (!S.text) {
+    res.replaceChildren(h("p", { class: "muted small" }, "Loading the search index…"));
+    try { S.text = (await (await fetch(blobUrl(S.book.text))).json()).pages; } catch (e) { res.replaceChildren(h("p", { class: "small" }, "Couldn't load the search index.")); return; }
+  }
+  const ql = q.toLowerCase(), hits = [];
+  for (let i = 0; i < S.text.length && hits.length < 300; i++) {
+    const t = S.text[i], tl = t.toLowerCase(); let k = tl.indexOf(ql), n = 0;
+    while (k >= 0 && n < 3 && hits.length < 300) { hits.push([i + 1, t, k]); n++; k = tl.indexOf(ql, k + ql.length); }
+  }
+  res.replaceChildren(h("p", { class: "muted small num" }, hits.length >= 300 ? "300+ matches" : `${hits.length} match${hits.length === 1 ? "" : "es"}`),
+    ...hits.map(([p, t, k]) => {
+      const s = Math.max(0, k - 50), e = Math.min(t.length, k + q.length + 60);
+      return h("a", { onclick: () => goto(p) }, h("span", { class: "small muted num" }, "Page " + p + (chapterOf(p) ? " · " + chapterOf(p).t : "")),
+        h("span", { class: "small" }, (s ? "…" : "") + t.slice(s, k).replace(/\s+/g, " "), h("mark", {}, t.slice(k, k + q.length)), t.slice(k + q.length, e).replace(/\s+/g, " ") + (e < t.length ? "…" : "")));
+    }));
+}
+
+/* ---------------- Notes + cards panel ---------------- */
+function renderPanel() {
+  if (!S.book || $("#panel").hidden) return;
+  const pane = $("#panelPane");
+  if (S.panelTab === "notes") pane.replaceChildren(...notesView());
+  else pane.replaceChildren(...cardsView());
+}
+function notesView() {
+  const items = S.anns.filter(a => a.type === "hl" || a.type === "box" || a.type === "note").filter(a => !S.noteFilter || a.color === S.noteFilter).sort((a, b) => a.page - b.page || (a.rects?.[0]?.[2] ?? a.y ?? a.start ?? a.off ?? 0) - (b.rects?.[0]?.[2] ?? b.y ?? b.start ?? b.off ?? 0));
+  const chips = h("div", { class: "chips" },
+    h("button", { class: "chip" + (!S.noteFilter ? " on" : ""), onclick: () => { S.noteFilter = null; renderPanel(); } }, "All"),
+    COLORS.map(c => h("button", { class: "chip" + (S.noteFilter === c.k ? " on" : ""), onclick: () => { S.noteFilter = c.k; renderPanel(); } }, h("i", { class: "dot", style: { background: c.c } }), c.name)));
+  const out = [chips];
+  if (!items.length) { out.push(h("p", { class: "muted small", style: { marginTop: "14px" } }, S.anns.length ? "Nothing in this color yet." : "Select text on a page to highlight it. Everything you highlight or note shows up here, grouped by chapter.")); return out; }
+  const groups = new Map();
+  for (const a of items) { const ch = chapterOf(a.page); const k = ch ? ch.t : "Before the first chapter"; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(a); }
+  for (const [k, list] of groups) out.push(h("div", { class: "grp" }, h("h4", {}, k), list.map(a => h("div", { class: "item", style: { "--c": colorOf(a.color).c }, onclick: () => { goto(a.page); flashAnn(a.id); } },
+    a.type === "hl" ? h("q", {}, a.text) : a.type === "box" ? h("span", { class: "small muted" }, "Area highlight") : null,
+    a.note ? h("div", { class: "nt" }, a.note) : null,
+    h("div", { class: "ft num" }, h("span", {}, colorOf(a.color).name), h("span", {}, pgl(a.page)))))));
+  out.push(h("div", { class: "row", style: { marginTop: "16px", display: "flex" } }, h("button", { class: "btn", onclick: () => copyText(notesAsText(items)) }, icon("copy"), "Copy as text")));
+  return out;
+}
+function notesAsText(items) {
+  let s = S.book.title + "\n\n", last = null;
+  for (const a of items) { const ch = chapterOf(a.page); const k = ch ? ch.t : ""; if (k !== last) { s += `\n## ${k}\n`; last = k; } s += `- [${colorOf(a.color).name}, p.${a.page}] ${a.text || (a.type === "box" ? "(area)" : "")}${a.note ? "\n  Note: " + a.note : ""}\n`; }
+  return s;
+}
+function cardsView() {
+  const sugg = S.cards.filter(c => c.status === "suggested");
+  const active = S.cards.filter(c => c.status === "active");
+  const due = active.filter(c => isDue(c)).length;
+  const fresh = S.anns.filter(a => (a.type === "hl" || a.type === "box") && !a.sug && !S.cards.some(c => c.annId === a.id));
+  const out = [];
+  out.push(h("div", { class: "card" },
+    h("div", { class: "row", style: { justifyContent: "space-between", alignItems: "baseline" } }, h("b", { class: "num" }, `${pl(active.length, "card")} · ${due} due`)),
+    h("div", { class: "row", style: { justifyContent: "flex-start" } },
+      h("button", { class: "btn primary", disabled: !due, onclick: () => startReview(S.book.id) }, "Review this book"),
+      h("button", { class: "btn", onclick: () => manualCard(null) }, icon("plus"), "New card"))));
+  if (S.sample) {
+    const auto = h("input", { type: "checkbox", id: "autoSug", checked: S.settings.autoSuggest !== false });
+    auto.onchange = () => { S.settings.autoSuggest = auto.checked; settingsDoc().set({ ...S.settings }).catch(() => {}); };
+    out.push(h("div", { class: "card" },
+      h("label", { class: "toggle", for: "autoSug" }, auto, "Suggest cards automatically as I highlight"),
+      h("button", { class: "btn", disabled: !fresh.length || S.suggesting, onclick: () => suggestCards(fresh.slice(0, 25), true) }, icon("spark"), S.suggesting ? "Writing suggestions…" : fresh.length ? `Suggest from ${Math.min(25, fresh.length)} new highlight${fresh.length > 1 ? "s" : ""}` : "No new highlights to turn into cards")));
+  }
+  out.push(h("span", { class: "label", style: { display: "block", margin: "16px 0 8px" } }, `Suggested · ${sugg.length}`));
+  if (!sugg.length) out.push(h("p", { class: "muted small" }, "Suggested cards land here for you to keep, edit or discard."));
+  for (const c of sugg) {
+    const f = h("textarea", { "aria-label": "Question" }, c.front), b = h("textarea", { "aria-label": "Answer" }, c.back);
+    out.push(h("div", { class: "card", style: { marginBottom: "10px" } },
+      h("span", { class: "small muted num" }, "Question · " + pgl(c.page)), f, h("span", { class: "small muted" }, "Answer"), b,
+      h("div", { class: "row" },
+        h("button", { class: "btn ghost", onclick: () => { goto(c.page); if (c.annId) flashAnn(c.annId); } }, "Show page"),
+        h("button", { class: "btn danger", onclick: () => cardCol(S.book.id).doc(c.id).delete().catch(() => toast("Couldn't discard.")) }, "Discard"),
+        h("button", { class: "btn primary", onclick: () => cardCol(S.book.id).doc(c.id).update({ front: f.value.trim(), back: b.value.trim(), status: "active", due: Date.now() }).then(() => toast("Card added to your deck.")).catch(() => toast("Couldn't save.")) }, "Keep"))));
+  }
+  if (sugg.length > 1) out.push(h("button", { class: "btn", onclick: async () => { for (const c of sugg) await cardCol(S.book.id).doc(c.id).update({ status: "active", due: Date.now() }).catch(() => {}); toast(`${sugg.length} cards added.`); } }, `Keep all ${sugg.length}`));
+  if (active.length) {
+    out.push(h("span", { class: "label", style: { display: "block", margin: "16px 0 8px" } }, "In your deck"));
+    for (const c of active.slice().sort((a, b) => a.page - b.page)) out.push(h("div", { class: "item", style: { "--c": "var(--accent)", marginBottom: "8px" }, onclick: () => manualCard(null, c) }, h("b", { class: "small" }, c.front), h("div", { class: "ft num" }, h("span", {}, c.reps ? `next in ${fmtInterval(Math.max(0, (c.due || 0) - Date.now()))}` : "new"), h("span", {}, pgl(c.page)))));
+  }
+  return out;
+}
+
+function manualCard(a, existing) {
+  const f = h("textarea", { id: "cfFront", placeholder: "Question" }, existing ? existing.front : "");
+  const b = h("textarea", { id: "cfBack", placeholder: "Answer" }, existing ? existing.back : (a && a.text) || "");
+  openSheet(h("h3", {}, existing ? "Edit card" : "New flashcard"), h("label", { class: "label", for: "cfFront" }, "Front"), f, h("label", { class: "label", for: "cfBack" }, "Back"), b,
+    h("div", { class: "row end" },
+      existing ? h("button", { class: "btn danger", style: { marginRight: "auto" }, onclick: () => { cardCol(S.book.id).doc(existing.id).delete().catch(() => {}); closeSheet(); } }, "Delete card") : null,
+      h("button", { class: "btn", onclick: closeSheet }, "Cancel"),
+      h("button", { class: "btn primary", onclick: async () => {
+        const front = f.value.trim(), back = b.value.trim(); if (!front || !back) { toast("Fill in both sides."); return; }
+        try {
+          if (existing) await cardCol(S.book.id).doc(existing.id).update({ front, back });
+          else await cardCol(S.book.id).doc(uid36("c")).set({ front, back, page: a ? a.page : S.cur, annId: a ? a.id : null, status: "active", due: Date.now(), interval: 0, ease: 2.5, reps: 0, lapses: 0, createdAt: Date.now() });
+          closeSheet(); toast(existing ? "Card saved." : "Card added to your deck.");
+        } catch (e) { toast("Couldn't save the card."); }
+      } }, "Save")));
+}
+
+/* ---------------- Flashcard suggestions (Claude) ---------------- */
+function scheduleAutoSuggest() {
+  if (!S.sample || S.settings.autoSuggest === false) return;
+  clearTimeout(S.sugTimer);
+  S.sugTimer = setTimeout(() => {
+    const fresh = S.anns.filter(a => (a.type === "hl" || a.type === "box") && !a.sug && !S.cards.some(c => c.annId === a.id));
+    if (fresh.length) suggestCards(fresh.slice(-12), false);
+  }, 8000);
+}
+async function cropAnn(a) {
+  const r = a.rects[0]; const el = S.els[r[0] - 1]; const c = el && el.querySelector("canvas");
+  if (!c) return null;
+  const sx = r[1] * c.width, sy = r[2] * c.height, sw = r[3] * c.width, sh = r[4] * c.height;
+  const k = Math.min(1, 1400 / Math.max(sw, sh));
+  const out = document.createElement("canvas"); out.width = Math.max(1, sw * k); out.height = Math.max(1, sh * k);
+  out.getContext("2d").drawImage(c, sx, sy, sw, sh, 0, 0, out.width, out.height);
+  return new Promise(res => out.toBlob(res, "image/jpeg", 0.85));
+}
+async function suggestCards(list, manual) {
+  if (!S.sample || S.suggesting || !list.length) return;
+  S.suggesting = true; renderPanel();
+  const book = S.book;
+  try {
+    const caps = await S.sample.limits().catch(() => null);
+    const maxImg = caps && caps.images ? caps.images.maxCount : 0;
+    const textOnes = list.filter(a => a.type === "hl" && a.text);
+    const boxOnes = maxImg ? list.filter(a => a.type === "box").slice(0, maxImg) : [];
+    const images = [], used = [];
+    for (const a of boxOnes) { const bl = await cropAnn(a); if (bl) { images.push(bl); used.push(a); } }
+    const all = [...textOnes, ...used];
+    if (!all.length) { if (manual) toast(list.some(a => a.type === "box") ? "Scroll to the page with the area highlight first, then try again." : "Nothing to suggest from."); return; }
+    let prompt = `You write flashcards for a dental hygiene student preparing for board exams (NBDHE style). Use only the passages given; don't add facts that aren't there.
+For each numbered highlight, write ONE card, or TWO if it holds two separate testable facts. Skip a highlight that has nothing testable (a heading, a fragment).
+Front: a specific question in plain words (definitions, values, sequences, indications/contraindications, signs and symptoms, instrument use). Back: a short, exact answer, at most 35 words.
+The student's color tags: Key point, Definition, Exam likely, Clinical tip. Their own notes give hints on what they care about.
+Book: ${book.title}
+`;
+    all.forEach((a, i) => {
+      const ch = chapterOf(a.page);
+      prompt += `\n${i + 1}. [p.${a.page}${ch ? ", " + ch.t : ""}, ${colorOf(a.color).name}] ` + (a.type === "box" ? `(see image ${used.indexOf(a) + 1})` : `"${a.text.slice(0, 1500)}"`) + (a.note ? `\n   Student note: ${a.note.slice(0, 400)}` : "");
+    });
+    prompt += `\n\nReply with only a JSON array: [{"h": <highlight number>, "front": "...", "back": "..."}]`;
+    const opts = images.length ? { images } : {};
+    const res = await S.sample.json(prompt, opts);
+    const arr = Array.isArray(res) ? res : (res && Array.isArray(res.cards) ? res.cards : []);
+    let n = 0;
+    for (const it of arr) {
+      const a = all[(it.h | 0) - 1]; if (!a || !it.front || !it.back) continue;
+      await cardCol(book.id).doc(uid36("c")).set({ front: String(it.front).slice(0, 500), back: String(it.back).slice(0, 800), page: a.page, annId: a.id, status: "suggested", due: Date.now(), interval: 0, ease: 2.5, reps: 0, lapses: 0, createdAt: Date.now() });
+      n++;
+    }
+    for (const a of all) annCol(book.id).doc(a.id).update({ sug: true }).catch(() => {});
+    toast(n ? `${pl(n, "flashcard")} suggested. Approve ${n > 1 ? "them" : "it"} under Flashcards.` : "No testable facts found in those highlights.", 5000);
+  } catch (e) {
+    const code = e && e.code;
+    if (code === "not_granted") { S.settings.autoSuggest = false; if (manual) toast("Card suggestions are turned off for this app. You can still write cards yourself."); }
+    else if (code === "rate_limited") toast("Too many suggestions in a row. Try again in a minute.");
+    else if (manual) toast("Couldn't get suggestions this time. Try again.");
+    console.warn(e);
+  } finally { S.suggesting = false; renderPanel(); }
+}
+
+/* ---------------- Review (spaced repetition) ---------------- */
+function schedule(c, g) { // g: 0 again, 1 hard, 2 good, 3 easy
+  const now = Date.now(); let { interval = 0, ease = 2.5, reps = 0, lapses = 0 } = c;
+  if (g === 0) { reps = 0; lapses++; interval = 0; ease = Math.max(1.3, ease - 0.2); return { interval, ease, reps, lapses, due: now + 10 * 60e3 }; }
+  if (reps === 0) interval = [0, 1, 1, 3][g];
+  else if (reps === 1) interval = [0, 2, 3, 6][g];
+  else interval = Math.max(interval + 1, Math.round(interval * [0, 1.2, ease, ease * 1.3][g]));
+  ease = Math.max(1.3, ease + [0, -0.15, 0, 0.15][g]);
+  return { interval, ease, reps: reps + 1, lapses, due: now + interval * DAY };
+}
+function fmtInterval(ms) { const m = ms / 60e3; if (m < 60) return Math.max(1, Math.round(m)) + " min"; const d = ms / DAY; if (d < 1) return Math.round(m / 60) + " h"; if (d < 30) return Math.round(d) + " d"; if (d < 365) return Math.round(d / 30) + " mo"; return (d / 365).toFixed(1) + " y"; }
+
+async function startReview(bookId) {
+  const ids = bookId ? [bookId] : S.books.map(b => b.id);
+  const q = [];
+  for (const id of ids) {
+    let cards = S.cardsByBook[id];
+    try { cards = (await cardCol(id).get()).docs.map(d => ({ id: d.id, ...d.data() })); S.cardsByBook[id] = cards; } catch (e) {}
+    (cards || []).filter(c => isDue(c)).forEach(c => q.push({ ...c, bookId: id }));
+  }
+  q.sort((a, b) => (a.due || 0) - (b.due || 0));
+  if (!q.length) { toast("Nothing due right now. Nice work."); return; }
+  S.rev = { q, i: 0, total: q.length, done: 0, again: 0 };
+  $("#revView").hidden = false; hideSelbar();
+  showCard();
+}
+function showCard(revealed) {
+  const R = S.rev, main = $("#revMain");
+  $("#revBar").style.width = Math.round(100 * R.done / R.total) + "%";
+  $("#revCount").textContent = `${R.done} / ${R.total}`;
+  if (R.i >= R.q.length) {
+    main.replaceChildren(h("div", { class: "fc" }, h("span", { class: "label" }, "Session done"), h("div", { class: "q" }, `You reviewed ${R.done} card${R.done === 1 ? "" : "s"}.`),
+      h("p", { class: "muted", style: { margin: 0 } }, R.again ? `${R.again} you marked “Again” will come back in about 10 minutes.` : "Everything is scheduled for later. Come back tomorrow."),
+      h("div", {}, h("button", { class: "btn primary", onclick: endReview }, "Back to studying"))));
+    return;
+  }
+  const c = R.q[R.i], b = S.books.find(x => x.id === c.bookId);
+  const grades = [["Again", 0, "again"], ["Hard", 1], ["Good", 2], ["Easy", 3]].map(([t, g, cls]) => {
+    const s = schedule(c, g);
+    return h("button", { class: cls || "", onclick: () => grade(g) }, t, h("small", { class: "num" }, fmtInterval(s.due - Date.now())));
+  });
+  main.replaceChildren(h("div", { class: "fc" },
+    h("div", { class: "src" }, h("span", { class: "chip" }, (b ? b.title : "Book") + (b && b.kind === "epub" ? " · § " : " · p. ") + c.page), b ? h("button", { class: "btn ghost small", onclick: () => { endReview(); openBook(b.id).then(() => setTimeout(() => goto(c.page), 300)); } }, "Open page") : null),
+    h("div", { class: "q" }, c.front),
+    revealed ? h("div", { class: "a" }, c.back) : null,
+    revealed ? h("div", { class: "grades" }, grades) : h("button", { class: "btn primary", style: { justifyContent: "center", padding: "12px" }, onclick: () => showCard(true) }, "Show answer"),
+    h("span", { class: "small muted" }, revealed ? "Keys: 1 Again · 2 Hard · 3 Good · 4 Easy" : "Key: Space to show the answer")));
+  R.revealed = !!revealed;
+}
+async function grade(g) {
+  const R = S.rev, c = R.q[R.i];
+  const upd = schedule(c, g);
+  R.i++; R.done++; if (g === 0) { R.again++; }
+  showCard();
+  try { await cardCol(c.bookId).doc(c.id).update(upd); const arr = S.cardsByBook[c.bookId]; const k = arr && arr.findIndex(x => x.id === c.id); if (k >= 0) arr[k] = { ...arr[k], ...upd }; }
+  catch (e) { toast("Couldn't save that answer. Check your connection."); }
+}
+function endReview() { S.rev = null; $("#revView").hidden = true; renderLibrary(); renderPanel(); }
+$("#revClose").onclick = endReview;
+$("#btnReviewAll").onclick = () => startReview(null);
+$("#btnCheck").onclick = () => { if (S.books.length) runChecks(S.books); else toast("Add a book first."); };
+document.addEventListener("keydown", e => {
+  if (!S.rev || $("#revView").hidden || e.target.matches("input,textarea")) return;
+  if (!S.rev.revealed && (e.key === " " || e.key === "Enter")) { e.preventDefault(); showCard(true); }
+  else if (S.rev.revealed && /^[1-4]$/.test(e.key)) grade(+e.key - 1);
+});
+
+/* ---------------- Readings (from the Semester 1 planner) ---------------- */
+const RD_BOOKS = {
+  DW: { n: "Darby & Walsh", re: /darby|walsh/i },
+  FPI: { n: "Fundamentals of Periodontal Instrumentation", re: /periodontal instrumentation|gehrig|nield|^dental hygiene fundamentals/i },
+  WILK: { n: "Wilkins", re: /wilkins|clinical practice of the dental hygienist/i },
+  BI: { n: "Brand & Isselhard (Orofacial Structures)", re: /orofacial|isselhard|brand/i },
+  FEHR: { n: "Fehrenbach (Embryology, Histology & Anatomy)", re: /embryology|histology|fehrenbach/i },
+  HER: { n: "Herlihy (The Human Body)", re: /human body|herlihy/i },
+  SAM: { n: "Samaranayake (Microbiology)", re: /microbiology|samaranayake/i },
+  DL: { n: "Davies & Logan (Reading Research)", re: /reading research|davies|logan/i },
+  CDHO: { n: "CDHO Registrants’ Handbook", re: /registrant|cdho handbook/i },
+  IPAC: { n: "CDHO IPAC Guidelines", re: /\bipac\b|infection prevention and control guidelines/i },
+};
+const RD = [{"d": "2026-11-23", "e": 0, "c": "DH110", "n": "Introduction to Professionalism", "col": "#4f46e5", "t": "Course intro: what professionalism is; expected behaviour in the program", "s": [["CDHO Handbook ch 1", "CDHO", [1], []], ["Oxford Student Handbook", null, [], []]], "g": ["Test 1", "Final"], "pre": 0}, {"d": "2026-11-23", "e": 0, "c": "DH110", "n": "Introduction to Professionalism", "col": "#4f46e5", "t": "The dental hygiene profession: 5 roles, process of care (ADPIED), employment settings", "s": [["Darby & Walsh ch 1", "DW", [1], []], ["CDHO Handbook ch 1", "CDHO", [1], []]], "g": ["Test 1", "Final"], "pre": 0}, {"d": "2026-11-23", "e": 0, "c": "GE120", "n": "Introduction to Psychology", "col": "#c026d3", "t": "Communication: levels, listening process, lifespan, intercultural, barriers", "s": [["D&W ch 6, 13", "DW", [6, 13], []], ["Wilkins ch 3, 11", "WILK", [3, 11], []], ["CDHO Handbook ch 9", "CDHO", [9], []], ["CDHO “Culture Sensitivity”", null, [], []]], "g": ["Test", "Final"], "pre": 0}, {"d": "2026-11-24", "e": 0, "c": "DH150", "n": "Dental Hygiene Theory I", "col": "#2563eb", "t": "Course intro, dental equipment, positioning", "s": [["D&W ch 9, 10, 12", "DW", [9, 10, 12], []], ["FPI ch 1, 2, 9", "FPI", [1, 2, 9], []]], "g": ["Quiz 1", "Midterm", "Final"], "pre": 0}, {"d": "2026-11-25", "e": 1, "c": "DH133", "n": "Dental Anatomy", "col": "#7c3aed", "t": "Dentitions; naming and coding teeth (Universal, Palmer, FDI)", "s": [["Ch 2, Ch 4", "BI", [2, 4], []]], "g": ["Test 1", "Midterm"], "pre": 0}, {"d": "2026-11-25", "e": 1, "c": "HS120", "n": "Microbiology", "col": "#15803d", "t": "Basic bacteriology: prokaryotes vs eukaryotes, morphology, bacterial structures", "s": [["Samaranayake ch 2", "SAM", [2], []], ["PPT 1", null, [], []]], "g": ["Test 1", "Midterm"], "pre": 0}, {"d": "2026-11-25", "e": 1, "c": "SR134", "n": "Statistics & Research", "col": "#ea580c", "t": "Intro to research: parts of a research article", "s": [["Davies & Logan", "DL", [], []], ["PPT 1", null, [], []]], "g": ["Test 1", "Midterm", "Final"], "pre": 0}, {"d": "2026-11-26", "e": 0, "c": "DH150", "n": "Dental Hygiene Theory I", "col": "#2563eb", "t": "Positioning, mouth mirror, grasp, fulcrums", "s": [["D&W ch 28", "DW", [28], []], ["FPI ch 1–7", "FPI", [1, 2, 3, 4, 5, 6, 7], []]], "g": ["Quiz 1", "Midterm", "Final"], "pre": 0}, {"d": "2026-11-27", "e": 0, "c": "DH150", "n": "Dental Hygiene Theory I", "col": "#2563eb", "t": "Mouth mirror, instrument design", "s": [["D&W ch 28", "DW", [28], []], ["FPI ch 4, 8", "FPI", [4, 8], []]], "g": ["Quiz 1", "Midterm", "Final"], "pre": 0}, {"d": "2026-11-27", "e": 1, "c": "HS121", "n": "Infection Control", "col": "#0f766e", "t": "Intro to infection prevention and control: guidelines, agencies, cross-contamination, biohazard waste", "s": [["D&W ch 10", "DW", [10], []], ["IPAC pp. 4–26", "IPAC", [], [], [5, 27]], ["Clinic manual", null, [], []]], "g": ["Test", "Final"], "pre": 0}, {"d": "2026-11-30", "e": 0, "c": "DH110", "n": "Introduction to Professionalism", "col": "#4f46e5", "t": "History of dental hygiene; national competencies", "s": [["Darby & Walsh", "DW", [], []], ["Competency document", null, [], []], ["cdho.org", null, [], []]], "g": ["Test 1", "Final"], "pre": 0}, {"d": "2026-12-01", "e": 0, "c": "DH150", "n": "Dental Hygiene Theory I", "col": "#2563eb", "t": "Periodontal probe and probing documentation", "s": [["D&W ch 20", "DW", [20], []], ["FPI ch 12", "FPI", [12], []]], "g": ["Quiz 1", "Midterm", "Final"], "pre": 0}, {"d": "2026-12-01", "e": 0, "c": "DH150", "n": "Dental Hygiene Theory I", "col": "#2563eb", "t": "Explorers", "s": [["D&W ch 28, 30", "DW", [28, 30], []], ["FPI ch 13", "FPI", [13], []]], "g": ["Quiz 1", "Midterm", "Final"], "pre": 0}, {"d": "2026-12-02", "e": 1, "c": "HS120", "n": "Microbiology", "col": "#15803d", "t": "Bacterial taxonomy, physiology, genetics", "s": [["Samaranayake ch 3", "SAM", [3], []], ["PPT 1", null, [], []]], "g": ["Test 1", "Midterm"], "pre": 0}, {"d": "2026-12-02", "e": 1, "c": "SR134", "n": "Statistics & Research", "col": "#ea580c", "t": "Research ethics: falsification, fabrication, plagiarism, conflict of interest", "s": [["Davies & Logan", "DL", [], []], ["PPT 1", null, [], []]], "g": ["Test 1", "Midterm", "Final"], "pre": 0}, {"d": "2026-12-03", "e": 1, "c": "DH133", "n": "Dental Anatomy", "col": "#7c3aed", "t": "Oral cavity landmarks", "s": [["Ch 1", "BI", [1], []]], "g": ["Test 1", "Midterm"], "pre": 0}, {"d": "2026-12-03", "e": 0, "c": "DH150", "n": "Dental Hygiene Theory I", "col": "#2563eb", "t": "Working ends, adaptation, strokes, angulation", "s": [["D&W ch 28, 30", "DW", [28, 30], []], ["FPI ch 9, 10, 11, 14, 16", "FPI", [9, 10, 11, 14, 16], []]], "g": ["Quiz 2", "Midterm", "Final"], "pre": 0}, {"d": "2026-12-04", "e": 1, "c": "HS121", "n": "Infection Control", "col": "#0f766e", "t": "Sharps, hand hygiene, PPE, sterilization, disinfectants, waterlines (+ lab)", "s": [["D&W ch 10", "DW", [10], []], ["IPAC pp. 4–26", "IPAC", [], [], [5, 27]]], "g": ["Test", "Final"], "pre": 0}, {"d": "2026-12-07", "e": 0, "c": "DH110", "n": "Introduction to Professionalism", "col": "#4f46e5", "t": "Roles of other dental professionals and specialties", "s": [["Regulator websites", null, [], []], ["IODA (certification)", null, [], []]], "g": ["Test 2", "Final"], "pre": 0}, {"d": "2026-12-08", "e": 0, "c": "DH150", "n": "Dental Hygiene Theory I", "col": "#2563eb", "t": "Sickle scalers", "s": [["FPI ch 15", "FPI", [15], []]], "g": ["Quiz 2", "Midterm", "Final"], "pre": 0}, {"d": "2026-12-08", "e": 0, "c": "DH150", "n": "Dental Hygiene Theory I", "col": "#2563eb", "t": "Universal curets", "s": [["FPI ch 14, 16, 17", "FPI", [14, 16, 17], []]], "g": ["Quiz 2", "Midterm", "Final"], "pre": 0}, {"d": "2026-12-08", "e": 1, "c": "HS120", "n": "Microbiology", "col": "#15803d", "t": "Basic virology: structure, symmetry, DNA viruses", "s": [["Samaranayake ch 4", "SAM", [4], []], ["PPT 2", null, [], []]], "g": ["Test 1", "Midterm"], "pre": 0}, {"d": "2026-12-09", "e": 1, "c": "HS120", "n": "Microbiology", "col": "#15803d", "t": "RNA viruses, viral replication, prions", "s": [["Samaranayake ch 4", "SAM", [4], []], ["PPT 2", null, [], []]], "g": ["Test 1", "Midterm"], "pre": 0}, {"d": "2026-12-09", "e": 1, "c": "SR134", "n": "Statistics & Research", "col": "#ea580c", "t": "Qualitative research: designs, trustworthiness, sampling, data analysis", "s": [["Davies & Logan", "DL", [], []], ["PPT 2", null, [], []]], "g": ["Test 1", "Midterm", "Final"], "pre": 0}, {"d": "2026-12-11", "e": 0, "c": "DH150", "n": "Dental Hygiene Theory I", "col": "#2563eb", "t": "Area-specific (Gracey) curets", "s": [["FPI ch 14, 16, 19", "FPI", [14, 16, 19], []]], "g": ["Quiz 2", "Final"], "pre": 0}, {"d": "2026-12-11", "e": 1, "c": "HS121", "n": "Infection Control", "col": "#0f766e", "t": "Reprocessing and monitoring; barriers in lab and radiography; operatory set-up (+ lab)", "s": [["D&W ch 10", "DW", [10], []], ["IPAC pp. 27–35", "IPAC", [], [], [28, 36]]], "g": ["Final"], "pre": 0}, {"d": "2026-12-11", "e": 1, "c": "SR134", "n": "Statistics & Research", "col": "#ea580c", "t": "Quantitative research 1: designs, experimental designs, randomization", "s": [["Davies & Logan", "DL", [], []], ["PPT 3", null, [], []]], "g": ["Test 1", "Midterm", "Final"], "pre": 0}, {"d": "2026-12-14", "e": 0, "c": "DH110", "n": "Introduction to Professionalism", "col": "#4f46e5", "t": "Standards of practice: RHPA, Dental Hygiene Act, scope of practice, CDHO, associations", "s": [["CDHO Handbook ch 2, 3", "CDHO", [2, 3], []], ["CDHA, ODHA, IFDH", null, [], []]], "g": ["Test 2", "Assignment: Regulatory Comparison", "Final"], "pre": 0}, {"d": "2026-12-14", "e": 0, "c": "GE120", "n": "Introduction to Psychology", "col": "#c026d3", "t": "Human development: Freud, Erikson, Piaget, Pavlov, Maslow, Rogers, dental anxiety", "s": [["D&W ch 45, 46, 47", "DW", [45, 46, 47], []]], "g": ["Midterm", "Final"], "pre": 0}, {"d": "2026-12-14", "e": 1, "c": "HS121", "n": "Infection Control", "col": "#0f766e", "t": "Environmental cleaning, special considerations, wrap-up (+ lab)", "s": [["D&W ch 10", "DW", [10], []], ["IPAC pp. 34–42 (syllabus: 45–57, older edition)", "IPAC", [], [], [35, 43]]], "g": ["Final"], "pre": 0}, {"d": "2026-12-15", "e": 1, "c": "DH133", "n": "Dental Anatomy", "col": "#7c3aed", "t": "Tooth tissues, surfaces, line and point angles, contours, embrasures", "s": [["Ch 2, Ch 3", "BI", [2, 3], []]], "g": ["Midterm"], "pre": 0}, {"d": "2026-12-15", "e": 0, "c": "DH150", "n": "Dental Hygiene Theory I", "col": "#2563eb", "t": "Vital signs", "s": [["FPI ch 14, 15", "FPI", [14, 15], []]], "g": ["Quiz 2", "Final"], "pre": 0}, {"d": "2026-12-15", "e": 1, "c": "SR134", "n": "Statistics & Research", "col": "#ea580c", "t": "Quasi-experimental and non-experimental designs, cohort studies", "s": [["Davies & Logan", "DL", [], []], ["PPT 3", null, [], []]], "g": ["Test 1", "Midterm", "Final"], "pre": 0}, {"d": "2026-12-16", "e": 1, "c": "HS120", "n": "Microbiology", "col": "#15803d", "t": "Microbial pathogenesis: bacterial and viral disease", "s": [["Samaranayake ch 5", "SAM", [5], []], ["PPT 3", null, [], []]], "g": ["Test 1", "Midterm"], "pre": 0}, {"d": "2026-12-16", "e": 1, "c": "HS132", "n": "Histology & Embryology", "col": "#db2777", "t": "Study of histology and embryology; parts of the cell", "s": [["Ch 7", "FEHR", [7], []]], "g": ["Midterm"], "pre": 1}, {"d": "2026-12-16", "e": 1, "c": "SR134", "n": "Statistics & Research", "col": "#ea580c", "t": "Case-control, correlation designs, surveys, trustworthiness", "s": [["Davies & Logan", "DL", [], []], ["PPT 3", null, [], []]], "g": ["Test 1", "Midterm", "Final"], "pre": 0}, {"d": "2027-01-04", "e": 0, "c": "DH110", "n": "Introduction to Professionalism", "col": "#4f46e5", "t": "Code of ethics, ethical dilemmas, 8-step decision-making model", "s": [["CDHO Code of Ethics", null, [], []], ["CDHO Handbook ch 2, 3", "CDHO", [2, 3], []]], "g": ["Test 2", "Final"], "pre": 0}, {"d": "2027-01-05", "e": 1, "c": "DH160", "n": "Dental Hygiene Clinic I", "col": "#0891b2", "t": "Set-up, seating position, grasp, fulcrum, light, mirror use", "s": [["D&W ch 28", "DW", [28], []], ["FPI ch 1–8", "FPI", [1, 2, 3, 4, 5, 6, 7, 8], []]], "g": [], "pre": 0}, {"d": "2027-01-06", "e": 1, "c": "HS120", "n": "Microbiology", "col": "#15803d", "t": "Basic immunology: innate and adaptive immunity", "s": [["Samaranayake ch 8–9", "SAM", [8, 9], []], ["PPT 4", null, [], []]], "g": ["Midterm"], "pre": 0}, {"d": "2027-01-06", "e": 1, "c": "HS132", "n": "Histology & Embryology", "col": "#db2777", "t": "Basic tissues: epithelial", "s": [["Ch 8", "FEHR", [8], []]], "g": ["Midterm"], "pre": 1}, {"d": "2027-01-06", "e": 1, "c": "SR134", "n": "Statistics & Research", "col": "#ea580c", "t": "Quantitative research 2: sample size, reliability, sensitivity and specificity", "s": [["Davies & Logan", "DL", [], []], ["PPT 4", null, [], []]], "g": ["Midterm", "Final"], "pre": 0}, {"d": "2027-01-08", "e": 0, "c": "DH150", "n": "Dental Hygiene Theory I", "col": "#2563eb", "t": "Advanced fulcrums, instrument sharpening", "s": [["D&W", "DW", [], []], ["FPI ch 21, 23", "FPI", [21, 23], []]], "g": ["Final"], "pre": 0}, {"d": "2027-01-11", "e": 0, "c": "DH110", "n": "Introduction to Professionalism", "col": "#4f46e5", "t": "Record keeping: security, confidentiality, retention, refusal of treatment", "s": [["CDHO Handbook ch 6", "CDHO", [6], []]], "g": ["Final"], "pre": 0}, {"d": "2027-01-13", "e": 1, "c": "HS120", "n": "Microbiology", "col": "#15803d", "t": "Immune responses, immunological memory, vaccination", "s": [["Samaranayake ch 10", "SAM", [10], []], ["PPT 4", null, [], []]], "g": ["Midterm"], "pre": 0}, {"d": "2027-01-13", "e": 1, "c": "HS132", "n": "Histology & Embryology", "col": "#db2777", "t": "Basic tissues: connective, muscle, nerve", "s": [["Ch 8", "FEHR", [8], []]], "g": ["Midterm"], "pre": 1}, {"d": "2027-01-13", "e": 1, "c": "SR134", "n": "Statistics & Research", "col": "#ea580c", "t": "Probability sampling: simple, stratified, cluster, systematic", "s": [["Davies & Logan", "DL", [], []], ["PPT 5", null, [], []]], "g": ["Midterm", "Final"], "pre": 0}, {"d": "2027-01-14", "e": 0, "c": "DH110", "n": "Introduction to Professionalism", "col": "#4f46e5", "t": "Privacy: PIPEDA and PHIPA; wrap-up and exam review", "s": [["CDHO Handbook ch 4", "CDHO", [4], []], ["Clinic manual", null, [], []]], "g": ["Final"], "pre": 0}, {"d": "2027-01-14", "e": 0, "c": "DH110", "n": "Introduction to Professionalism", "col": "#4f46e5", "t": "Informed consent: types, withdrawal, documentation", "s": [["CDHO Handbook ch 5", "CDHO", [5], []]], "g": ["Final"], "pre": 0}, {"d": "2027-01-15", "e": 0, "c": "DH150", "n": "Dental Hygiene Theory I", "col": "#2563eb", "t": "Alternate scalers, oral evacuation", "s": [["FPI ch 20", "FPI", [20], []], ["IPAC Guidelines", "IPAC", [], [], null]], "g": ["Final"], "pre": 0}, {"d": "2027-01-18", "e": 1, "c": "GE120", "n": "Introduction to Psychology", "col": "#c026d3", "t": "Conceptual models and behaviour change: health promotion theories, DH paradigm, SMART goals, motivational interviewing", "s": [["D&W ch 2, 5, 22, 23, 37", "DW", [2, 5, 22, 23, 37], []], ["Wilkins ch 24 (optional: 22, 23, 32)", "WILK", [24], [22, 23, 32]]], "g": ["Midterm", "Final"], "pre": 0}, {"d": "2027-01-19", "e": 1, "c": "DH133", "n": "Dental Anatomy", "col": "#7c3aed", "t": "Gingival unit and periodontium", "s": [["Ch 8", "BI", [8], []]], "g": ["Test 2", "Final"], "pre": 0}, {"d": "2027-01-19", "e": 1, "c": "DH160", "n": "Dental Hygiene Clinic I", "col": "#0891b2", "t": "Sickle scalers (H6/7, 204S, 204SD)", "s": [["D&W ch 28, 30", "DW", [28, 30], []], ["FPI ch 14, 15, 16", "FPI", [14, 15, 16], []]], "g": [], "pre": 0}, {"d": "2027-01-20", "e": 1, "c": "HS120", "n": "Microbiology", "col": "#15803d", "t": "Medical bacteriology 1: streptococci, staphylococci, lactobacilli, corynebacteria", "s": [["Samaranayake ch 11", "SAM", [11], []], ["PPT 5", null, [], []]], "g": ["Midterm"], "pre": 0}, {"d": "2027-01-20", "e": 1, "c": "HS132", "n": "Histology & Embryology", "col": "#db2777", "t": "Embryonic development", "s": [["Ch 3, 4", "FEHR", [3, 4], []]], "g": ["Midterm"], "pre": 1}, {"d": "2027-01-20", "e": 1, "c": "SR134", "n": "Statistics & Research", "col": "#ea580c", "t": "Non-probability sampling in quantitative and qualitative research", "s": [["Davies & Logan", "DL", [], []], ["PPT 5", null, [], []]], "g": ["Midterm", "Final"], "pre": 0}, {"d": "2027-01-25", "e": 1, "c": "GE120", "n": "Introduction to Psychology", "col": "#c026d3", "t": "Abnormal psychology and coping; reducing client anxiety; CDHO Knowledge Network", "s": [["D&W ch 13, 14, 43, 44", "DW", [13, 14, 43, 44], []], ["Wilkins ch 12, 36", "WILK", [12, 36], []]], "g": ["Midterm", "Final"], "pre": 0}, {"d": "2027-01-26", "e": 1, "c": "DH133", "n": "Dental Anatomy", "col": "#7c3aed", "t": "Development, form and eruption of teeth", "s": [["Ch 5", "BI", [5], []]], "g": ["Test 2", "Final"], "pre": 0}, {"d": "2027-01-27", "e": 1, "c": "HS120", "n": "Microbiology", "col": "#15803d", "t": "Propionibacteria, actinomycetes, clostridia, bacillus", "s": [["Samaranayake ch 12–13", "SAM", [12, 13], []], ["PPT 5", null, [], []]], "g": ["Midterm"], "pre": 0}, {"d": "2027-01-27", "e": 1, "c": "HS132", "n": "Histology & Embryology", "col": "#db2777", "t": "Orofacial development: face, lip, palate, tongue, pharyngeal arches", "s": [["Ch 4, 5", "FEHR", [4, 5], []]], "g": ["Midterm"], "pre": 1}, {"d": "2027-01-27", "e": 1, "c": "SR134", "n": "Statistics & Research", "col": "#ea580c", "t": "Mixed methods research", "s": [["Davies & Logan", "DL", [], []], ["PPT 6", null, [], []]], "g": ["Test 2", "Final"], "pre": 0}, {"d": "2027-02-02", "e": 1, "c": "DH133", "n": "Dental Anatomy", "col": "#7c3aed", "t": "Occlusion: curves, centric, Angle’s classes, overjet and overbite", "s": [["Ch 6", "BI", [6], []]], "g": ["Test 2", "Final"], "pre": 0}, {"d": "2027-02-02", "e": 1, "c": "DH160", "n": "Dental Hygiene Clinic I", "col": "#0891b2", "t": "Curets: universal and area-specific", "s": [["D&W ch 28, 30", "DW", [28, 30], []], ["FPI ch 14, 16, 17, 19", "FPI", [14, 16, 17, 19], []]], "g": [], "pre": 0}, {"d": "2027-02-03", "e": 1, "c": "SR134", "n": "Statistics & Research", "col": "#ea580c", "t": "Descriptive statistics: mean, median", "s": [["Davies & Logan", "DL", [], []], ["PPT 7", null, [], []]], "g": ["Test 2", "Final"], "pre": 0}, {"d": "2027-02-08", "e": 1, "c": "GE120", "n": "Introduction to Psychology", "col": "#c026d3", "t": "Leadership and teams: group development, planning, conflict resolution", "s": [["D&W ch 64", "DW", [64], []], ["dentalcare.ca: “Keep Motivation High…” and “6 Improvements for Effective Meetings”", null, [], []]], "g": ["Final"], "pre": 0}, {"d": "2027-02-10", "e": 1, "c": "HS120", "n": "Microbiology", "col": "#15803d", "t": "Medical bacteriology 2: neisseriaceae, enterobacteriaceae, bacteroides, porphyromonas", "s": [["Samaranayake ch 14–17", "SAM", [14, 15, 16, 17], []], ["PPT 6", null, [], []]], "g": ["Test 2", "Final"], "pre": 0}, {"d": "2027-02-10", "e": 1, "c": "HS120", "n": "Microbiology", "col": "#15803d", "t": "Medical bacteriology 3: fusobacteria, spirochetes, mycobacteria, chlamydia, mycoplasmas", "s": [["Samaranayake ch 18–20", "SAM", [18, 19, 20], []], ["PPT 7", null, [], []]], "g": ["Test 2", "Final"], "pre": 0}, {"d": "2027-02-10", "e": 1, "c": "SR134", "n": "Statistics & Research", "col": "#ea580c", "t": "Mode, range, standard deviation", "s": [["Davies & Logan", "DL", [], []], ["PPT 7", null, [], []]], "g": ["Test 2", "Final"], "pre": 0}, {"d": "2027-02-16", "e": 1, "c": "DH133", "n": "Dental Anatomy", "col": "#7c3aed", "t": "Primary (deciduous) teeth", "s": [["Ch 16", "BI", [16], []]], "g": ["Final"], "pre": 0}, {"d": "2027-02-16", "e": 1, "c": "DH133", "n": "Dental Anatomy", "col": "#7c3aed", "t": "Permanent incisors and canines", "s": [["Ch 12, 13", "BI", [12, 13], []]], "g": ["Final"], "pre": 0}, {"d": "2027-02-16", "e": 1, "c": "DH133", "n": "Dental Anatomy", "col": "#7c3aed", "t": "Permanent premolars", "s": [["Ch 14", "BI", [14], []]], "g": ["Final"], "pre": 0}, {"d": "2027-02-16", "e": 1, "c": "DH133", "n": "Dental Anatomy", "col": "#7c3aed", "t": "Permanent molars", "s": [["Ch 15", "BI", [15], []]], "g": ["Final"], "pre": 0}, {"d": "2027-02-17", "e": 1, "c": "HS120", "n": "Microbiology", "col": "#15803d", "t": "Medical virology: papova, adeno, herpes, orthomyxo, paramyxo viruses", "s": [["Samaranayake ch 21", "SAM", [21], []], ["PPT 8", null, [], []]], "g": ["Test 2", "Final"], "pre": 0}, {"d": "2027-02-17", "e": 1, "c": "HS132", "n": "Histology & Embryology", "col": "#db2777", "t": "Dental lamina and enamel organ (bud, cap, bell)", "s": [["Ch 6", "FEHR", [6], []]], "g": ["Final"], "pre": 1}, {"d": "2027-02-17", "e": 1, "c": "HS132", "n": "Histology & Embryology", "col": "#db2777", "t": "Enamel, dentin and pulp formation (in the outline, not the syllabus)", "s": [["Ch 6", "FEHR", [6], []]], "g": ["Final"], "pre": 1}, {"d": "2027-02-17", "e": 1, "c": "SR134", "n": "Statistics & Research", "col": "#ea580c", "t": "Inferential statistics: significance, t-test, ANOVA, chi-square, correlation, effect size, NNT", "s": [["Davies & Logan", "DL", [], []], ["PPT 8", null, [], []]], "g": ["Test 2", "Final"], "pre": 0}, {"d": "2027-02-22", "e": 1, "c": "HS131", "n": "Anatomy & Physiology", "col": "#dc2626", "t": "Intro to the human body: organ systems, anatomical positions, regional terms, body cavities", "s": [["Herlihy ch 1", "HER", [1], []], ["PPT 1", null, [], []]], "g": ["Midterm"], "pre": 0}, {"d": "2027-02-22", "e": 1, "c": "HS131", "n": "Anatomy & Physiology", "col": "#dc2626", "t": "Cells: organelles, active and passive transport, cell division", "s": [["Herlihy ch 3–4", "HER", [3, 4], []], ["PPT 2", null, [], []]], "g": ["Midterm"], "pre": 0}, {"d": "2027-02-23", "e": 1, "c": "DH133", "n": "Dental Anatomy", "col": "#7c3aed", "t": "Root morphology", "s": [["Ch 11", "BI", [11], []]], "g": ["Final"], "pre": 0}, {"d": "2027-02-23", "e": 1, "c": "DH133", "n": "Dental Anatomy", "col": "#7c3aed", "t": "Black’s classification and caries", "s": [["Darby & Walsh ch 17", "DW", [17], []]], "g": ["Final"], "pre": 0}, {"d": "2027-02-23", "e": 1, "c": "DH133", "n": "Dental Anatomy", "col": "#7c3aed", "t": "Dental anomalies", "s": [["Ch 7", "BI", [7], []]], "g": ["Final"], "pre": 0}, {"d": "2027-02-23", "e": 1, "c": "DH160", "n": "Dental Hygiene Clinic I", "col": "#0891b2", "t": "Explorer and periodontal probe", "s": [["D&W ch 28", "DW", [28], []]], "g": [], "pre": 0}, {"d": "2027-02-24", "e": 1, "c": "HS120", "n": "Microbiology", "col": "#15803d", "t": "Picorna, toga, corona viruses; oral mycology", "s": [["Samaranayake ch 21–22", "SAM", [21, 22], []], ["PPT 8", null, [], []]], "g": ["Test 2", "Final"], "pre": 0}, {"d": "2027-02-24", "e": 1, "c": "HS132", "n": "Histology & Embryology", "col": "#db2777", "t": "Root formation and attachment apparatus", "s": [["Ch 13, 14", "FEHR", [13, 14], []]], "g": ["Final"], "pre": 1}, {"d": "2027-02-24", "e": 1, "c": "SR134", "n": "Statistics & Research", "col": "#ea580c", "t": "Research questions: variables, population, PICO, study purpose", "s": [["Davies & Logan", "DL", [], []], ["PPT 9", null, [], []]], "g": ["Final"], "pre": 0}, {"d": "2027-02-26", "e": 1, "c": "HS131", "n": "Anatomy & Physiology", "col": "#dc2626", "t": "Cell cycle, mitosis, stem cells, types of tissues, tissue repair", "s": [["Herlihy ch 6", "HER", [6], []], ["PPT 2", null, [], []]], "g": ["Midterm"], "pre": 0}, {"d": "2027-03-01", "e": 1, "c": "HS131", "n": "Anatomy & Physiology", "col": "#dc2626", "t": "Integumentary system: skin, glands, temperature regulation, burns", "s": [["Herlihy ch 7", "HER", [7], []], ["PPT 3", null, [], []]], "g": ["Midterm"], "pre": 0}, {"d": "2027-03-03", "e": 1, "c": "HS120", "n": "Microbiology", "col": "#15803d", "t": "Viral hepatitis A–E, G", "s": [["Samaranayake ch 29–30", "SAM", [29, 30], []], ["PPT 9", null, [], []]], "g": ["Final"], "pre": 0}, {"d": "2027-03-03", "e": 1, "c": "HS120", "n": "Microbiology", "col": "#15803d", "t": "HIV and AIDS: transmission, clinical features, treatment", "s": [["Samaranayake ch 29–30", "SAM", [29, 30], []], ["PPT 9", null, [], []]], "g": ["Final"], "pre": 0}, {"d": "2027-03-03", "e": 1, "c": "HS132", "n": "Histology & Embryology", "col": "#db2777", "t": "Eruption and exfoliation", "s": [["Ch 6, pp. 68–72", "FEHR", [6], []]], "g": ["Final"], "pre": 1}, {"d": "2027-03-05", "e": 1, "c": "HS131", "n": "Anatomy & Physiology", "col": "#dc2626", "t": "Skeletal system: types of bones, ossification, bone growth, fractures", "s": [["Herlihy ch 8", "HER", [8], []], ["PPT 4", null, [], []]], "g": ["Midterm"], "pre": 0}, {"d": "2027-03-05", "e": 1, "c": "HS131", "n": "Anatomy & Physiology", "col": "#dc2626", "t": "Axial and appendicular skeleton, vertebral disorders, joints", "s": [["Herlihy ch 8", "HER", [8], []], ["PPT 4", null, [], []]], "g": ["Midterm"], "pre": 0}, {"d": "2027-03-08", "e": 1, "c": "HS131", "n": "Anatomy & Physiology", "col": "#dc2626", "t": "Muscular system: muscle types, structure, contraction, neuromuscular junction", "s": [["Herlihy ch 9", "HER", [9], []], ["PPT 5", null, [], []]], "g": ["Midterm"], "pre": 0}, {"d": "2027-03-09", "e": 1, "c": "DH160", "n": "Dental Hygiene Clinic I", "col": "#0891b2", "t": "Comprehensive exam, sharpening, vitals", "s": [["FPI", "FPI", [], []], ["Clinic manual", null, [], []]], "g": [], "pre": 0}, {"d": "2027-03-10", "e": 1, "c": "HS120", "n": "Microbiology", "col": "#15803d", "t": "Oral microbiology, plaque biofilm, calculus, dental caries", "s": [["Samaranayake ch 31–32", "SAM", [31, 32], []], ["PPT 10", null, [], []]], "g": ["Final"], "pre": 0}, {"d": "2027-03-10", "e": 1, "c": "HS132", "n": "Histology & Embryology", "col": "#db2777", "t": "Oral mucous membrane", "s": [["Ch 9", "FEHR", [9], []]], "g": ["Final"], "pre": 1}, {"d": "2027-03-10", "e": 1, "c": "SR134", "n": "Statistics & Research", "col": "#ea580c", "t": "Hypotheses: types, testability, critiquing research questions", "s": [["Davies & Logan", "DL", [], []], ["PPT 9", null, [], []]], "g": ["Final"], "pre": 0}, {"d": "2027-03-12", "e": 1, "c": "HS131", "n": "Anatomy & Physiology", "col": "#dc2626", "t": "Whole-muscle response, muscle terms and names, key skeletal muscles", "s": [["Herlihy ch 9", "HER", [9], []], ["PPT 5", null, [], []]], "g": ["Midterm"], "pre": 0}, {"d": "2027-03-15", "e": 1, "c": "HS131", "n": "Anatomy & Physiology", "col": "#dc2626", "t": "Nervous system 1: divisions, neurons, nerve impulses, brain, CNS protection", "s": [["Herlihy ch 10", "HER", [10], []], ["PPT 6", null, [], []]], "g": ["Midterm"], "pre": 0}, {"d": "2027-03-17", "e": 1, "c": "HS120", "n": "Microbiology", "col": "#15803d", "t": "Periodontal diseases and dentoalveolar infections", "s": [["Samaranayake ch 33–34", "SAM", [33, 34], []], ["PPT 11", null, [], []]], "g": ["Final"], "pre": 0}, {"d": "2027-03-17", "e": 1, "c": "HS132", "n": "Histology & Embryology", "col": "#db2777", "t": "Salivary glands", "s": [["Ch 11", "FEHR", [11], []]], "g": ["Final"], "pre": 1}, {"d": "2027-03-17", "e": 1, "c": "SR134", "n": "Statistics & Research", "col": "#ea580c", "t": "Evidence-informed practice", "s": [["Davies & Logan", "DL", [], []], ["PPT 10", null, [], []]], "g": ["Final"], "pre": 0}, {"d": "2027-03-19", "e": 1, "c": "SR134", "n": "Statistics & Research", "col": "#ea580c", "t": "EIP models, research utilization, literature reviews, systematic reviews", "s": [["Davies & Logan", "DL", [], []], ["PPT 10", null, [], []]], "g": ["Final"], "pre": 0}, {"d": "2027-03-22", "e": 1, "c": "HS131", "n": "Anatomy & Physiology", "col": "#dc2626", "t": "Nervous system 2: spinal cord, spinal cord injuries, cranial and spinal nerves", "s": [["Herlihy ch 11", "HER", [11], []], ["PPT 7", null, [], []]], "g": ["Final"], "pre": 0}, {"d": "2027-03-22", "e": 1, "c": "HS131", "n": "Anatomy & Physiology", "col": "#dc2626", "t": "Blood: components, hemopoiesis, blood cells, clotting, blood types, Rh", "s": [["Herlihy ch 15", "HER", [15], []], ["PPT 8", null, [], []]], "g": ["Final"], "pre": 0}, {"d": "2027-03-24", "e": 1, "c": "HS131", "n": "Anatomy & Physiology", "col": "#dc2626", "t": "The heart: structure, valves, conduction, cardiac cycle, cardiac output", "s": [["Herlihy ch 16–17", "HER", [16, 17], []], ["PPT 9", null, [], []]], "g": ["Final"], "pre": 0}, {"d": "2027-03-24", "e": 1, "c": "HS131", "n": "Anatomy & Physiology", "col": "#dc2626", "t": "Lymphatic system: vessels, organs, drainage", "s": [["Herlihy ch 20", "HER", [20], []], ["PPT 10", null, [], []]], "g": ["Final"], "pre": 0}, {"d": "2027-03-24", "e": 1, "c": "SR134", "n": "Statistics & Research", "col": "#ea580c", "t": "Clinical trials: phases, blinding, designs, causality", "s": [["Davies & Logan", "DL", [], []], ["PPT 11", null, [], []]], "g": ["Final"], "pre": 0}, {"d": "2027-03-29", "e": 1, "c": "HS131", "n": "Anatomy & Physiology", "col": "#dc2626", "t": "Endocrine system: glands, hormones, feedback loops, pituitary, thyroid, adrenal, pancreas", "s": [["Herlihy ch 14", "HER", [14], []], ["PPT 11", null, [], []]], "g": ["Final"], "pre": 0}, {"d": "2027-03-30", "e": 1, "c": "DH160", "n": "Dental Hygiene Clinic I", "col": "#0891b2", "t": "Partner care", "s": [["Clinic manual", null, [], []]], "g": [], "pre": 0}, {"d": "2027-03-31", "e": 1, "c": "HS131", "n": "Anatomy & Physiology", "col": "#dc2626", "t": "Digestive system: tract layers, oral cavity, accessory organs, digestion, nutrition", "s": [["Herlihy ch 23", "HER", [23], []], ["PPT 12", null, [], []]], "g": ["Final"], "pre": 0}, {"d": "2027-03-31", "e": 1, "c": "HS131", "n": "Anatomy & Physiology", "col": "#dc2626", "t": "Respiratory system: upper and lower tract, gas exchange, pulmonary volumes", "s": [["Herlihy ch 22", "HER", [22], []], ["PPT 13", null, [], []]], "g": ["Final"], "pre": 0}, {"d": "2027-04-05", "e": 1, "c": "HS131", "n": "Anatomy & Physiology", "col": "#dc2626", "t": "Urinary system: nephron, urine formation, ADH, dialysis", "s": [["Herlihy ch 24", "HER", [24], []], ["PPT 14", null, [], []]], "g": ["Final"], "pre": 0}];
+const RD_TESTS = [["2026-12-01", "Theory I", "Quiz 1"], ["2026-12-07", "Professionalism", "Test 1"], ["2026-12-10", "Theory I", "Midterm"], ["2026-12-14", "Psych", "Test"], ["2026-12-15", "Dental Anatomy", "Test 1"], ["2026-12-18", "Infection Control", "Final"], ["2026-12-18", "Theory I", "Quiz 2"], ["2027-01-11", "Professionalism", "Test 2"], ["2027-01-14", "Professionalism", "Assignment due"], ["2027-01-18", "Dental Anatomy", "Midterm"], ["2027-01-21", "Theory I", "Final"], ["2027-01-22", "Stats", "Midterm"], ["2027-01-25", "Professionalism", "Final"], ["2027-01-28", "Psych", "Midterm"], ["2027-02-01", "English", "Midterm"], ["2027-02-08", "Micro", "Midterm"], ["2027-02-10", "Histology", "Midterm"], ["2027-02-16", "Dental Anatomy", "Test 2"], ["2027-03-02", "Dental Anatomy", "Bell-ringer + carving"], ["2027-03-08", "Dental Anatomy", "Final"], ["2027-03-16", "Theory I", "Instrument ID"], ["2027-03-18", "A&P", "Midterm"], ["2027-03-23", "English", "Final"], ["2027-03-24", "Micro", "Final"], ["2027-03-25", "Histology", "Final"], ["2027-04-07", "Stats", "Final"], ["2027-04-08", "Psych", "Final"], ["2027-04-09", "A&P", "Final"]];
+const RD_START = "2026-11-23", RD_BREAK = ["2026-12-21", "2027-01-03"];
+const RD_DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], RD_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const rdISO = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const rdPD = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const rdAdd = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const rdMon = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+const rdFmt = s => { const d = rdPD(s); return `${RD_DOW[d.getDay()]} ${RD_MON[d.getMonth()]} ${d.getDate()}`; };
+const rdThisWeek = () => { const t = new Date(), st = rdPD(RD_START); return rdMon(t < st ? st : t); };
+let rdWeek = null;
+function rdIsBreak(mon) { const a = rdISO(mon); return a >= RD_BREAK[0] && a <= RD_BREAK[1]; }
+function rdWeekNo(mon) { let n = 0; for (let d = rdPD(RD_START); d <= mon; d = rdAdd(d, 7)) if (!rdIsBreak(d)) n++; return n; }
+function bookFor(key) {
+  const m = (S.settings.bookMap || {})[key];
+  if (m) { const b = S.books.find(x => x.id === m); if (b) return b; }
+  const re = RD_BOOKS[key] && RD_BOOKS[key].re;
+  return re ? S.books.find(b => re.test(`${b.title || ""} ${b.sub || ""} ${b.fileName || ""}`)) : null;
+}
+function openReadings() { if (!rdWeek) rdWeek = rdThisWeek(); $("#rdView").hidden = false; hideSelbar(); renderReadings(); }
+function closeReadings() { $("#rdView").hidden = true; }
+function renderReadings() {
+  const a = rdISO(rdWeek), end = rdAdd(rdWeek, 6), b = rdISO(end), brk = rdIsBreak(rdWeek);
+  $("#rdLabel").textContent = `${RD_MON[rdWeek.getMonth()]} ${rdWeek.getDate()} – ${RD_MON[end.getMonth()]} ${end.getDate()}`;
+  const rows = RD.filter(r => r.d >= a && r.d <= b);
+  const tests = RD_TESTS.filter(x => x[0] >= a && x[0] <= b);
+  const out = [h("div", { class: "label" }, brk ? "Winter break" : `Week ${rdWeekNo(rdWeek)} of the semester`)];
+  if (tests.length) out.push(h("div", { class: "rdTests" }, h("b", {}, "Tests this week: "), tests.map(x => `${x[1]} ${x[2]} (${rdFmt(x[0]).slice(0, 3)})`).join(" · ")));
+  if (brk) out.push(h("div", { class: "notice" }, "Winter break, no classes. A good time to catch up on readings for the January exams."));
+  const order = []; for (const r of rows) if (!order.includes(r.c)) order.push(r.c);
+  for (const c of order) {
+    const rs = rows.filter(r => r.c === c);
+    out.push(h("div", { class: "rdCard" },
+      h("div", { class: "rdHead" }, h("i", { class: "dot", style: { background: rs[0].col } }), rs[0].n),
+      rs.map(r => h("div", { class: "rdRow" },
+        h("span", { class: "rdWhen" }, `${r.pre ? "Read before class" : "For class"} · ${rdFmt(r.d)}${r.e ? " (≈ estimated)" : ""}`),
+        h("span", { class: "t" }, r.t),
+        h("div", { class: "rdChips" }, r.s.flatMap(([label, key, chs, opt]) => {
+          if (!key) return h("span", { class: "rdTxt" }, label + " ·");
+          const bk = RD_BOOKS[key];
+          const has = !!bookFor(key);
+          return [h("span", { class: "rdBook", title: bk.n }, label.replace(/\s*ch.*$/i, "").replace(/\s*\(optional.*$/i, "") + (chs.length || opt.length ? " ch" : "")),
+            ...(chs.length ? chs.map(n => h("button", { class: "rdCh", title: has ? `Open ${bk.n} at chapter ${n}` : `Choose your copy of ${bk.n}`, onclick: () => rdOpen(key, n) }, n))
+                       : [h("button", { class: "rdCh", onclick: () => rdOpen(key, null) }, "Open")]),
+            ...opt.map(n => h("button", { class: "rdCh opt", title: "Optional", onclick: () => rdOpen(key, n) }, n + "?"))];
+        })),
+        r.g.length ? h("div", { class: "rdChips" }, r.g.map(g => h("span", { class: "rdTag" + (/midterm|final/i.test(g) ? " ex" : "") }, g))) : null))));
+  }
+  if (!rows.length && !brk) out.push(h("div", { class: "notice" }, "No readings with chapters this week."));
+  out.push(h("div", { class: "rdNote" },
+    h("p", {}, "The date is the class where that lesson is taught. Histology says to read before class. The other syllabuses list these as the lesson's readings without saying when, so skim before class and read properly after."),
+    h("p", {}, "Tap a chapter number to open that book at that chapter. A dashed number is optional. ≈ estimated means the syllabus gives no dates, so the week comes from your class schedule."),
+    h("p", {}, "Chapter numbers follow the editions in your syllabuses. If your copy is a different edition, check the chapter title that pops up when it opens.")));
+  $("#rdBody").replaceChildren(...out);
+  $("#rdView .rdMain").scrollTop = 0;
+}
+function rdPick(key, ch) {
+  const bk = RD_BOOKS[key];
+  if (!S.books.length) { openSheet(h("h3", {}, bk.n), h("p", { style: { margin: 0 } }, "This book isn't on your shelf yet. Add it with “Add a book”, then come back here."), h("div", { class: "row end" }, h("button", { class: "btn primary", onclick: closeSheet }, "OK"))); return; }
+  openSheet(h("h3", {}, `Which book is ${bk.n}?`), h("p", { class: "small muted", style: { margin: 0 } }, "Pick it once and it'll be remembered. If it's not on your shelf, add it first."),
+    ...S.books.map(b => h("button", { class: "choice", onclick: () => { S.settings.bookMap = { ...(S.settings.bookMap || {}), [key]: b.id }; if (S.db && S.uid) settingsDoc().set({ ...S.settings }).catch(() => {}); closeSheet(); rdOpen(key, ch); } }, h("b", {}, b.title), b.sub ? h("span", { class: "small muted" }, b.sub) : null)),
+    h("div", { class: "row end" }, h("button", { class: "btn", onclick: closeSheet }, "Cancel")));
+}
+async function rdOpen(key, ch) {
+  const b = bookFor(key);
+  if (!b) { rdPick(key, ch); return; }
+  closeReadings();
+  await openBook(b.id);
+  S.backToReadings = true;
+  if (ch) setTimeout(() => rdJump(ch), 200);
+}
+function rdJump(n) {
+  if (!S.idx || !S.partList) return;
+  const re1 = new RegExp(`^(?:chapter|ch\\.?|module)\\s*${n}\\b`, "i"), re2 = new RegExp(`^${n}(?:[\\s.:\\u2013\\u2014-]|$)`);
+  let hit = null;
+  const walk = items => { for (const o of items || []) { if (hit) return; const t = (o.t || "").trim(); if (o.p && (re1.test(t) || re2.test(t))) { hit = o; return; } walk(o.c); } };
+  walk(S.idx.outline);
+  if (hit) { goto(hit.p); toast(`Chapter ${n}: ${hit.t.replace(re1, "").replace(re2, "").replace(/^[\s.:–—-]+/, "") || hit.t}`, 4500); }
+  else {
+    toast(`Chapter ${n} isn't in this book's chapter list. Pick it from Chapters, or search for it.`, 5000);
+    $("#side").hidden = false; if (innerWidth <= 860) $("#panel").hidden = true;
+    S.sideTab = "toc"; $$("#sideTabs button").forEach(x => x.classList.toggle("on", x.dataset.t === "toc")); syncPanelBtns(); renderSide();
+  }
+}
+$("#btnReadings").onclick = openReadings;
+$("#rdClose").onclick = closeReadings;
+$("#rdPrev").onclick = () => { rdWeek = rdAdd(rdWeek, -7); renderReadings(); };
+$("#rdNext").onclick = () => { rdWeek = rdAdd(rdWeek, 7); renderReadings(); };
+$("#rdToday").onclick = () => { rdWeek = rdThisWeek(); renderReadings(); };
+
+boot();
+</script>
+
+</body></html>

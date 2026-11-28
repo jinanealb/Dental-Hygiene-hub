@@ -1,0 +1,135 @@
+         Microbiology (HS 120) Course Syllabus: November 2026 – April 2027
+
+  Day # / Date          Topic             Learning Outcomes           Required Course
+                                                                          Materials
+Day 1            Basic Bacteriology   Learning Objectives            Book chapter 2
+                                      covered: 1a-1i / 2a            and PowerPoint
+                                      - Prokaryotes and eukaryotes   lecture 1
+                                      - Bacterial morphology
+                                      - External and Internal
+                                      structures of bacteria
+Day 2            Basic Bacteriology   Learning Objectives            Book chapter 3
+                 (cont’d)             covered: 2a                    and PowerPoint
+                                      - Bacterial taxonomy           lecture 1
+                                      - Bacterial physiology
+                                      - Bacterial genetics
+Day 3            Basic Virology       Learning Objectives            Book chapter 4
+                                      covered: 2b                    and PowerPoint
+                                      - Virus structure              lecture 2
+                                      - Virus symmetry
+                                      - DNA viruses
+Day 4            Basic Virology       Learning Objectives            Book chapter 4
+                 (cont’d)             covered: 2b                    and PowerPoint
+                                      - RNA viruses                  lecture 2
+                                      - Viral replication
+                                      - Prions
+Day 5            Microbial            Learning Objectives            Book chapter 5
+                 Pathogenesis         covered: 3a-3q                 and PowerPoint
+                                      - Terminology                  lecture 3
+                                      - Pathogenesis of bacterial
+                                      diseases
+                                      - Pathogenesis of viral
+                                      diseases
+Day 6            Basic Immunology     Learning Objectives            Book chapter 8-9
+                                      covered: 4a-4f                 and PowerPoint
+                                      - Immune system                lecture 4
+                                      - Innate (Natural) immunity
+                                      - Adaptive (Acquired)
+                                      immunity
+Day 7            Basic Immunology     Learning Objectives            Book chapter 10
+                 (cont’d)             covered: 4g-4l                 and PowerPoint
+                                      - Immune responses             lecture 4
+                                      - Immunological memory
+                                      - Immunity and infection
+                                      - Vaccination
+Day 8          Medical                 Learning Objectives            Book chapter 11
+               Bacteriology (Part 1)   covered: 2a / 5d-f / 6d        and PowerPoint
+                                       - Streptococci                 lecture 5
+                                       - Staphylococci
+                                       - Lactobacilli
+                                       - Corynebacteria
+Day 9          Medical                 Learning Objectives            Book chapter 12-
+               Bacteriology (Part 1)   covered: 2a / 5d-f / 6d        13 and PowerPoint
+               (cont’d)                - Propionibacteria             lecture 5
+                                       - Actinomycetes
+                                       - Clostridia
+                                       - Bacillus species
+Midterm Exam   Days 1-9                Learning Objectives
+                                       covered: 1-6
+Day 10         Medical                 Learning Objectives            Book chapter 14-
+               Bacteriology (Part 2)   covered: 2a / 5d-f / 6d        17 and PowerPoint
+                                       - Neisseriaceae                lecture 6
+                                       - Veillonella
+                                       - Parvobacteria
+                                       - Capnocytophaga
+                                       - Enterobacteriaceae
+                                       - Vibrio and Campylobacter
+                                       - Bacteroides
+                                       - Porphyromonas
+Day 11         Medical                 Learning Objectives            Book chapter 18-
+               Bacteriology (Part 3)   covered: 2a / 5d-f / 6d        20 and PowerPoint
+                                       - Fusobacteria                 lecture 7
+                                       - Spirochetes
+                                       - Mycobacteria
+                                       - Legionella
+                                       - Chlamydia
+                                       - Rickettsia
+                                       - Mycoplasmas
+Day 12         Medical Virology        Learning Objectives covered:   Book chapter 21
+               and Mycology            2b / 3d, m-q / 5f / 6d-h       and PowerPoint
+                                       - Papovavirus                  lecture 8
+                                       - Adenovirus
+                                       - Herpesvirus
+                                       - Orthomyxovirus
+                                       - Paramyxovirus
+Day 13         Medical Virology        Learning Objectives covered:   Book chapter 21-
+               and Mycology            2b-c / 3d, m-q / 5f / 6d-h     22 and PowerPoint
+               (cont’d)                - Picornavirus                 lecture 8
+                                       - Togavirus
+                                       - Coronavirus
+                                       - Oral mycology
+ Day 14              Viral Hepatitis and  Learning Objectives              Book chapter 29-
+                     AIDS                 covered: 5a-b / 6a-c             30 and PowerPoint
+                                          - Viral hepatitis                lecture 9
+                                          - Hepatitis A-E, G
+                                          - TTV and SEN viruses
+ Day 15              Viral Hepatitis and Learning Objectives               Book chapter 29-
+                     AIDS (cont’d)        covered: 5a-b / 6a-c             30 and PowerPoint
+                                          - HIV and AIDS                   lecture 9
+                                          - HIV structure and
+                                          transmission
+                                          - Clinical features of HIV
+                                          - HIV treatment and
+                                          prevention
+ Day 16              Oral Microbiology Learning Objectives                 Book chapter 31-
+                     and Dental Caries    covered: 5a-b, f / 6d            32 and PowerPoint
+                                          - Oral microbiology              lecture 10
+                                          - Oral microflora
+                                          - Oral ecosystem
+                                          - Dental plaque biofilm
+                                          - Calculus formation
+                                          - Microbiology of dental
+                                          caries
+                                          - Plaque metabolism
+                                          - Prevention of dental caries
+ Day 17              Microbiology of      Learning Objectives              Book chapter 33-
+                     Periodontal Diseases covered: 5a-b, e                 34 and PowerPoint
+                     and Dentoalveolar    - Microbiology of                lecture 11
+                     Infections           periodontal diseases
+                                          - Dentoalveolar infections
+ Final Exam          Days 10-17           Learning Objectives
+                                          covered: 2,3, 5 and 6
+
+
+Reference: Samaranayake L. (2024). Essential Microbiology for Dentistry. (6th edition).
+Churchill Livingstone Inc., London, United Kingdom. 424 p.
+
+
+
+Assessment breakdown:
+    • Test 1 (10%)
+    • Test 2 (10%)
+    • Midterm exam (35%)
+    • Final exam (35%)
+    • Assignment (10%)
+

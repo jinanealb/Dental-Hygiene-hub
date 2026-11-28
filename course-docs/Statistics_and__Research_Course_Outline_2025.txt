@@ -1,0 +1,223 @@
+ Course Outline
+                                                SR 134
+                               Statistics and Research
+
+
+
+Administrative Information     Program:                 Dental Hygiene
+
+Campus: Mississauga            Course Hours:            Total 40 hours
+Phone: (905) – 592-1153                                 Lecture 40 hours
+                                                        Lab/Clinic 0 hours
+First Created: Nov. 15, 2010
+Revised: May 2023              Days and times:          Refer to program schedule
+                                                        for class times
+
+Author:                        Maximum
+Department of Dental Hygiene   Instructor/Student
+                               Ratio:                   1:50
+
+                               Instructor(s):           Kamyar Motavaze Ph.D.
+                                                        Office: Faculty Office
+Approved by:                                            Phone: (905) –592-1153
+                                                        E-mail: k.motavaze@oxfordedu.ca
+Matilda Berg RDH M.Ed.
+Director of Dental Hygiene     Location:                 Online
+
+
+                               Required textbook(s): Davies B, Logan J., (2021) Reading
+                                      Research: A user-friendly guide for health
+Implementation Date:
+                                      professionals (7th ed.) Toronto, Ontario: Mosby
+January 2025                          Canada.
+
+                               Reference textbook: French Beatty, C. (2021). Community
+                                      oral health practice for the dental hygienist (5th ed.).
+                                      St. Louis: Saunders.
+
+
+
+
+                                                                                1
+PREREQUISITE:                 Program Admission Requirements
+CO-REQUISITE:                 All Courses in Semester I
+
+
+COURSE DESCRIPTION:
+This course will introduce students to basic statistical methodology used in health
+research. Students will develop an understanding of the aspects of the research process,
+the collection of data and systematically assessing the information for validity and
+reliability. Emphasis will be placed on the importance of evidence based decision making
+in dental hygiene research and practice.
+
+THIS COURSE IS INCLUSIVE OF THE FOLLOWING NATIONAL DENTAL HYGIENE
+COMPETENCIES AND THE KEY COMPONENTS OF THE STANDARDS OF
+PRACTICE
+
+Competency               1 2 3 Competency                               1     2         3
+Professionalism          √     Coordinator
+Communicator/Collaborato       Clinical Therapist                       √
+r
+Critical Thinker         √     Oral Health Educator
+Advocate                       Health Promoter                          √
+   1. Introduced      2. Developed 3. Evaluated
+
+
+EVALUATION:
+                              Grading:                       Refer to academic policy
+                              Test # 1                                  10%
+                              Test # 2                                  10%
+                              Assignment – Research Paper Critique      10%
+                              Mid-term Exam:                            35%
+                              Final Exam:                               35%
+
+LEARNING OUTCOMES:
+Upon successful completion of this course students will be able to reliably:
+         •   Describe the various types of research designs
+         •   Describe the various components of a research article
+         •   Describe the components of a research study
+         •   Explain the concept of “literature” from the perspective of professional
+             dental hygiene practice.
+         •   Differentiate between quantitative and qualitative analysis of data
+         •   Discuss methods of statistical analysis.
+                                                                                            2
+          •    Explain the different formats of population sampling
+          •    Describe the different forms of biases associated with various statistical
+               methods
+          •    Explain the importance of evidence based decision making in dental
+               hygiene research and practice.
+          •    Analyze scientific journal articles
+
+
+   LEARNING OBJECTIVES:
+
+1. Describe the various types of research designs
+      a) Describe clinical research
+      b) Explain the terms validity and reliability as they relate to clinical research in
+          dental hygiene
+      c) Describe observational research
+      d) Explain the terms validity and reliability as they relate to observational
+          research in dental hygiene
+      e) Describe experimental research
+      f) Explain the terms validity and reliability as they relate to experimental
+          research in dental hygiene
+
+2. Describe the various components of a research article
+      a. Describe literature reviews, reports, annotated bibliography, systematic
+          reviews, meta-analysis, editorials and clinical observational research
+      b. Describe the difference between quantitative and qualitative research
+      c. Explain the relevance of the different parts of a research article
+                i.   Abstract
+               ii.   Introduction
+             iii.    Review of existing literature
+              iv.    Purpose
+               v.    Methods/design
+              vi.    Findings/results
+             vii.    Analysis/discussions of findings
+            viii.    Recommendations for further research
+
+3. Describe the components of a research study
+      a. Explain the criteria used to initiate the research process (experiences, cultural
+          experiences, social issues and or stimulated by the research of others)
+      b. Describe the process used to narrow a broad topic idea to arrive at a clear and
+          focused topic.
+
+
+
+                                                                                             3
+       c. Identify the meaning of the acronym PICO
+       d. Explain the importance of using a PICO question (population, intervention,
+          comparison and outcome) to explore a specific topic area.
+       e. Identify the meaning of the term hypothesis
+       f. Describe the characteristics of a research hypothesis
+       g. Explain the difference between a null and alternative hypothesis
+       h. Explain the criteria used to make a statistical decision.
+       i. Describe the importance of a research hypothesis as it relates to type I and
+          type II statistical errors.
+
+4. Explain the concept of “literature” from the perspective of professional dental
+   hygiene practice.
+      a. Differentiate between primary, secondary and tertiary resources.
+      b. Explain strategies for accessing credible and relevant literature
+      c. Describe the purpose of literature reviews.
+
+5. Differentiate between quantitative and qualitative analysis of data
+       a. Identify data by their type and scale of measurement
+       b. Explain the strengths of qualitative data
+       c. Provide an example of qualitative data
+       d. Review the strengths of quantitative data
+       e. Provide an example of quantitative data
+       f. Differentiate between discrete and continuous data
+       g. Differentiate between nominal, ordinal, interval and ratio scales.
+       h. Identify the different formats for organizing data
+       i. Explain the strengths and limitations to different approaches of data
+          organization
+       j. Describe the methods used to present a visual summary for the data collected,
+          (pie chart, bar graphs and line graphs).
+
+6. Discuss methods of statistical analysis.
+      a. Describe the different measures central tendency (mean, median, mode)
+      b. Explain the misapplication of the measures of central tendency
+      c. Describe the measures of dispersion (range, variance, standard deviation)
+      d. Explain the misapplication of the measures of dispersion
+      e. Differentiate between descriptive and inferential statistics.
+      f. Differentiate between parametric and non-parametric tests.
+      g. Describe the concept of the central limit theorem as it relates to parametric
+          and non-parametric testing.
+
+
+                                                                                          4
+       h.   Explain the criteria used to determine statistical significance.
+       i.   Explain the term normal distribution as it relates to statistical significance.
+       j.   Differentiate between statistical and clinical significance.
+       k.   Explain the benefits and limitations of correlation designs.
+
+7. Explain the statistical tests which would be appropriate for comparisons of more than
+   two groups.
+      a. Define the statistical methods for association between variables
+      b. Explain common statistical errors specific to descriptive and inferential
+          statistics.
+
+8. Explain the different formats of population sampling
+      a. Explain the difference between a population and a sample as related to research
+      b. Explain the difference between simple sample, stratified random sample,
+          multistage cluster sample, accidental sampling, convenience sampling,
+          purposive sampling, quota sampling and snowball sampling.
+      c. Describe the approaches to random sampling and its strengths and challenges.
+      d. Identify the strengths and limitations of non random sampling techniques.
+      e. Identify a topic and determine the type of study available
+      f. Identify the criteria used to determine an appropriate sample size
+      g. Describe the importance of an experimental group and control group as they
+          relate to sampling and research design.
+      h. Explain the difference between dependant and independent variables.
+
+9. Describe the different forms of biases associated with various statistical methods
+      a. Explain the effects of biases on study outcomes
+      b. Describe appropriate measures that can help prevent the presence and effects
+          of biases.
+
+10. Explain the importance of evidence based decision making in dental hygiene research
+    and practice.
+       a. Describe the evidence based decision making model.
+       b. Explain the principles of evidence based decision making
+       c. Describe the skills and abilities needed to apply the evidence based decision
+           making process
+
+11. Analyze a scientific journal article relating to dentistry
+       a. Identify the research design
+
+
+
+                                                                                              5
+b.   Explain the type of sampling
+c.   Classify the data collected
+d.   Identify the dependant and independent variables
+e.   Identify the limitations surrounding the data collected.
+f.   Identify the measures of central tendencies
+g.   Describe the significance of conclusions drawn
+
+
+
+
+                                                                6
+

@@ -1,0 +1,184 @@
+    Statistics and Research (SR 134) Course Syllabus: November 2026 – April 2027
+
+  Day # / Date          Topic            Learning Outcomes           Required Course
+                                                                        Materials
+Day 1            Introduction to     Learning objectives covered:   Textbook and
+                 Research            2a – 2c, 11a – 11g             PowerPoint lecture 1
+                                     - Components of a research
+                                     article
+                                     - Title
+                                     - Abstract
+                                     - Introduction
+                                     - Materials and methods
+Day 2            Introduction to     Learning objectives covered:   Textbook and
+                 Research (cont’d)   2a – 2c, 11a – 11g             PowerPoint lecture 1
+                                     - Research ethics
+                                     - Data falsification
+                                     - Data fabrication
+                                     - Unintentional plagiarism
+                                     - Intentional plagiarism
+                                     - Conflict of interest
+Day 3            Qualitative         Learning objectives covered:   Textbook and
+                 Research            5a – 5j                        PowerPoint lecture 2
+                                     - Qualitative design methods
+                                     - Common qualitative
+                                     designs
+                                     - Aspects of trustworthiness
+                                     - Sample and setting
+                                     - Data collection
+                                     - Data analysis and results
+Day 4            Quantitative        Learning objectives covered:   Textbook and
+                 Research (Part 1)   5a – 5j                        PowerPoint lecture 3
+                                     - Quantitative design
+                                     methods
+                                     - Common quantitative
+                                     designs
+                                     - Experimental designs
+                                     - Randomization
+Day 5            Quantitative        Learning objectives covered:   Textbook and
+                 Research (Part 1)   5a – 5j                        PowerPoint lecture 3
+                 (cont’d)            - Quasi-experimental design
+                                     - Non-experimental designs
+                                     - Cohort studies
+Day 6            Quantitative        Learning objectives covered:   Textbook and
+                 Research (Part 1)   5a – 5j                        PowerPoint lecture 3
+                 (cont’d)            - Case control studies
+                                     - Correlation designs
+                                     - Surveys
+                                     - Aspects of trustworthiness
+Day 7          Quantitative          Learning objectives covered:     Textbook and
+               Research (Part 2)     5a – 5j                          PowerPoint lecture 4
+                                     - Sample
+                                     - Sample size
+                                     - Data collection
+                                     - Reliability in quantitative
+                                     methods
+                                     - Sensitivity and specificity
+                                     - Data analysis and results
+Day 8          Probability and       Learning objectives covered:     Textbook and
+               Non probability       8a – 8h                          PowerPoint lecture 5
+               Sampling Methods      - Probability sampling
+                                     - Stratified random sampling
+                                     - Simple random sampling
+                                     - Cluster random sampling
+                                     - Systematic random
+                                     sampling
+Day 9          Probability and       Learning objectives covered:     Textbook and
+               Non probability       8a – 8h                          PowerPoint lecture 5
+               Sampling Methods      - Nonprobability sampling in
+               (cont’d)              quantitative research
+                                     - Nonprobability sampling in
+                                     qualitative research
+                                     - Study excerpts
+Midterm Exam   Days 1-9              Learning objectives covered:
+                                     2, 5, 8 and 11
+Day 10         Mixed Research        Learning objectives covered:     Textbook and
+                                     5a – 5j                          PowerPoint lecture 6
+                                     - Mixed methods research
+                                     - Data collection and analysis
+                                     - Discussion
+                                     - Acknowledgements
+                                     - Citations
+Day 11         Essentials of         Learning objectives covered:     Textbook and
+               Statistics (Part 1)   6a – 6k, 7a – 7b                 PowerPoint lecture 7
+                                     - Statistical procedures
+                                     - Descriptive statistics
+                                     - Mean
+                                     - Median
+Day 12         Essentials of         Learning objectives covered:     Textbook and
+               Statistics (Part 1)   6a – 6k, 7a – 7b                 PowerPoint lecture 7
+               (cont’d)              - Mode
+                                     - Range
+                                     - Standard deviation
+Day 13   Essentials of         Learning objectives covered:    Textbook and
+         Statistics (Part 2)   6a – 6k, 7a – 7b                PowerPoint lecture 8
+                               - Inferential statistics
+                               - Statistical significance
+                               - Clinical significance
+                               - T-test
+                               - Analysis of variance
+                               - Chi-square test
+                               - Correlation
+                               - Effect size
+                               - Meta-analysis
+                               - Number needed to treat
+Day 14   Developing            Learning objectives covered:    Textbook and
+         Research Questions    3a – 3i                         PowerPoint lecture 9
+         and Hypothesis        - Research question
+                               development process
+                               - Variables
+                               - Population
+                               - Research question
+                               examples
+                               - Developing a research
+                               question
+                               - PICO
+                               - Study purpose
+Day 15   Developing            Learning objectives covered:    Textbook and
+         Research Questions    3a – 3i                         PowerPoint lecture 9
+         and Hypothesis        - Hypothesis
+         (cont’d)              - Relationship statement
+                               - Types of hypothesis
+                               - Testability and feasibility
+                               - Hypothesis examples
+                               - Critiquing research
+                               questions and hypothesis
+Day 16   Evidence-Informed     Learning objectives covered:    Textbook and
+         Practice and          4a – 4c, 10a – 10c              PowerPoint lecture 10
+         Literature Review     - Dissemination
+                               - Evidence in practice
+                               - Conceptually-driven
+                               evidence
+                               - Decision-driven evidence
+                               - Evidence-informed practice
+                               - EIP in organizational
+                               settings
+                               - EIP resistors and
+                               facilitators
+ Day 17              Evidence-Informed     Learning objectives covered:   Textbook and
+                     Practice and          4a – 4c, 10a – 10c             PowerPoint lecture 10
+                     Literature Review     - EIP models
+                     (cont’d)              - EIP process steps
+                                           - Research utilization
+                                           - Barriers to research
+                                           utilization
+                                           - Facilitating research
+                                           utilization
+                                           - Literature review
+                                           - Conceptual or theoretical
+                                           framework
+                                           - Systematic reviews
+                                           - Types of literature
+                                           - Sources and journals
+ Day 18              Clinical Trial        Learning objectives covered:   Textbook and
+                                           1a – 1f                        PowerPoint lecture 11
+                                           - Phases of clinical trial
+                                           - Efficacy, toxicity and
+                                           safety
+                                           - Endpoints
+                                           - Blinding
+                                           - Clinical trial designs
+                                           - Parallel and cross-over
+                                           designs
+                                           - Factorial design
+                                           - Experimental and
+                                           observational studies
+                                           - Multicentre studies
+                                           - Causality assessment
+                                           - Cross-sectional and
+                                           longitudinal studies
+ Final Exam          Days 10-18            Learning objectives covered:
+                                           1, 3-7 and 10
+
+
+Reference: Davies B, and Logan J. (2021). Reading research: A user-friendly guide for health
+professionals. (7th edition). Elsevier Inc. Toronto, Canada. 96 p.
+
+
+Assessment breakdown:
+    • Test 1 (10%)
+    • Test 2 (10%)
+    • Midterm exam (35%)
+    • Final exam (35%)
+    • Assignment (10%)
+

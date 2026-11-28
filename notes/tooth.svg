@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#C4B2FF"/><stop offset="1" stop-color="#7B5CE6"/></linearGradient>
+    <linearGradient id="th" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEE9FF"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#3B2290" flood-opacity=".28"/></filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <circle cx="830" cy="170" r="190" fill="#fff" opacity=".10"/>
+  <circle cx="150" cy="900" r="160" fill="#fff" opacity=".08"/>
+  <!-- tooth -->
+  <g filter="url(#sh)">
+    <path transform="translate(197 70) scale(21)" fill="url(#th)" d="M9 4c-3 0-5 2.4-5 6 0 4 1.6 6.3 2.4 10.5C7.2 25 7.8 28 9.6 28c2 0 2-5.6 3.4-7.6.9-1.3 2.7-1.3 3.6 0C18 22.4 18 28 20.2 28c1.8 0 2.4-3 3.2-7.5C24.3 16.3 26 14 26 10c0-3.6-2-6-5-6-2.4 0-3.6 1.4-5 1.4S11.4 4 9 4z"/>
+  </g>
+  <!-- shine -->
+  <path d="M330 220 q-40 30 -38 95" stroke="#fff" stroke-width="22" stroke-linecap="round" fill="none" opacity=".9"/>
+  <!-- face -->
+  <ellipse cx="432" cy="330" rx="30" ry="38" fill="#2E2747"/>
+  <ellipse cx="592" cy="330" rx="30" ry="38" fill="#2E2747"/>
+  <circle cx="442" cy="316" r="11" fill="#fff"/><circle cx="602" cy="316" r="11" fill="#fff"/>
+  <ellipse cx="375" cy="392" rx="40" ry="22" fill="#FF9EC4" opacity=".85"/>
+  <ellipse cx="649" cy="392" rx="40" ry="22" fill="#FF9EC4" opacity=".85"/>
+  <path d="M482 382 q30 34 60 0" stroke="#2E2747" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <!-- open book -->
+  <g filter="url(#sh)">
+    <path d="M512 742 C430 700 320 698 228 730 L228 902 C320 872 430 872 512 916 C594 872 704 872 796 902 L796 730 C704 698 594 700 512 742 Z" fill="#FF8FB4"/>
+    <path d="M512 726 C432 684 330 682 246 712 L246 872 C330 846 432 846 512 888 Z" fill="#FFF8EF"/>
+    <path d="M512 726 C592 684 694 682 778 712 L778 872 C694 846 592 846 512 888 Z" fill="#FFFDF8"/>
+    <path d="M512 726 L512 888" stroke="#F2D9C9" stroke-width="6"/>
+    <path d="M300 752 C360 734 420 738 470 760 M300 792 C360 774 420 778 470 800 M300 832 C360 814 420 818 470 840" stroke="#E7D7F5" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <path d="M554 760 C604 738 664 734 724 752 M554 800 C604 778 664 774 724 792" stroke="#E7D7F5" stroke-width="12" stroke-linecap="round" fill="none"/>
+  </g>
+  <!-- sparkles -->
+  <path d="M215 250 l14 38 38 14 -38 14 -14 38 -14 -38 -38 -14 38 -14z" fill="#FFE27A"/>
+  <path d="M818 420 l10 27 27 10 -27 10 -10 27 -10 -27 -27 -10 27 -10z" fill="#fff"/>
+  <path d="M790 210 l7 19 19 7 -19 7 -7 19 -7 -19 -19 -7 19 -7z" fill="#FFE27A"/>
+</svg>

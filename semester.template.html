@@ -1,0 +1,931 @@
+<title>Dental Hygiene Semester 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: phone-first app shell. Sticky header, one scrolling view per tab, fixed bottom tab bar. Single light theme (chosen by the user). */
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --ink:#131a26; --muted:#5a6476; --faint:#8a93a3; --line:#e2e6ee;
+  --accent:#0d5c70; --accent-soft:#e3f0f3; --warn:#b45309; --warn-soft:#fdf3e2; --bad:#b42318; --bad-soft:#fdecea; --good:#147a43; --good-soft:#e5f4ec;
+  --display:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:12px; --nav-h:56px; --hdr:46px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:13.5px;line-height:1.4;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px}
+.brand{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:-.01em}
+.brand small{display:block;font-family:var(--body);font-weight:500;font-size:11px;color:var(--muted);letter-spacing:0}
+.sync{font-size:11.5px;color:var(--faint);text-align:right;white-space:nowrap}
+main{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 24px)}
+main .wrap{padding-block:12px;display:flex;flex-direction:column;gap:14px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:20px;font-weight:800}
+h2{font-size:15px;font-weight:700}
+h3{font-size:13.5px;font-weight:700}
+.eyebrow{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sub{color:var(--muted);font-size:12.5px}
+.num{font-variant-numeric:tabular-nums}
+section.block{display:flex;flex-direction:column;gap:8px}
+.row-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:11px 12px}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.list>*+*{border-top:1px solid var(--line)}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);font-weight:600;font-size:12.5px}
+/* class chip */
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--c) 12%,white);color:color-mix(in srgb,var(--c) 85%,black);white-space:nowrap}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.pill{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--bg);color:var(--muted);white-space:nowrap}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.good{background:var(--good-soft);color:var(--good)}
+.pill.accent{background:var(--accent-soft);color:var(--accent)}
+/* hero */
+.hero{background:var(--accent);color:#fff;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.hero .eyebrow{color:#bfe2ea}
+.hero h2{font-size:16px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:#d9eef2}
+.hero .count{font-family:var(--display);font-weight:800;font-size:28px;line-height:1}
+.hero .count small{font-size:14px;font-weight:600;margin-left:4px}
+.hero-grid{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+/* event row */
+.ev{display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:center;padding:8px 12px;border-left:4px solid var(--c,transparent)}
+.ev .day{text-align:center;line-height:1.05}
+.ev .day b{display:block;font-family:var(--display);font-size:17px;font-weight:800}
+.ev .day span{font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ev .what{min-width:0;display:flex;flex-direction:column;gap:3px}
+.ev .what .t{font-weight:600}
+.ev .what .m{font-size:11.5px;color:var(--muted)}
+.ev .when{text-align:right;font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.ev.soon .when{color:var(--bad)}
+.ev.past{opacity:.5}
+.ev.exam .what .t::after{content:"";}
+.kind{font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.kind.exam{color:var(--bad)}.kind.test{color:var(--warn)}.kind.assignment{color:var(--accent)}.kind.event,.kind.skill{color:var(--muted)}
+/* class session rows */
+.ses{display:grid;grid-template-columns:80px 1fr;gap:8px;padding:7px 12px;align-items:start}
+.ses .tm{font-size:11.5px;font-weight:600;color:var(--muted)}
+.ses .nm{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ses .nm b{font-weight:600}
+.ses .nm span{font-size:11.5px;color:var(--muted)}
+.ses.hl{background:color-mix(in srgb,var(--c) 7%,white)}
+/* tabs inside a view */
+.seg{display:flex;background:#e9edf3;border-radius:11px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;padding:5px 8px;border-radius:9px;font-weight:600;font-size:12.5px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(19,26,38,.08)}
+.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;white-space:nowrap;color:var(--muted)}
+.filters button[aria-pressed="true"]{border-color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,var(--ink)) 10%,white);color:var(--ink)}
+/* todo rows */
+.todo{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:9px 12px;align-items:start}
+.todo .cb{width:22px;height:22px;border-radius:7px;border:2px solid #b9c1ce;background:var(--surface);display:grid;place-items:center;margin-top:1px;padding:0}
+.todo .cb[aria-checked="true"]{background:var(--good);border-color:var(--good)}
+.todo .cb svg{opacity:0}
+.todo .cb[aria-checked="true"] svg{opacity:1}
+.todo .body{min-width:0;display:flex;flex-direction:column;gap:3px}
+.todo .line1{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.todo .t{font-weight:600}
+.todo.done .t{text-decoration:line-through;color:var(--muted)}
+.todo .line2{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:11.5px;color:var(--muted)}
+.dateform{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:4px;padding:10px;border-radius:10px;background:var(--bg)}
+.dateform label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.dateform input{border:1px solid var(--line);border-radius:8px;padding:5px 7px;background:var(--surface);font-size:16px;min-width:0}
+.dateform input[type=text]{width:100%}
+.dateform .full{flex-basis:100%}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:6px 11px;font-weight:600;font-size:12.5px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.small{padding:4px 9px;font-size:12.5px}
+/* week */
+.weeknav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.weeknav .btn{min-width:44px}
+.dayblock{display:flex;flex-direction:column;gap:6px}
+.dayhead{display:flex;align-items:baseline;gap:8px;font-family:var(--display);font-weight:700}
+.dayhead.today{color:var(--accent)}
+.dayhead .pill{font-family:var(--body)}
+.empty{padding:12px 14px;color:var(--faint);font-size:13.5px}
+/* classes grid */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.ccard{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;display:flex;flex-direction:column;gap:4px;border-top:4px solid var(--c)}
+.ccard .nm{font-family:var(--display);font-weight:700;font-size:14px}
+.ccard .ln{font-size:11.5px;color:var(--muted)}
+.ccard .grade{font-family:var(--display);font-weight:800;font-size:18px;color:var(--ink)}
+/* detail */
+.dhead{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--c) 10%,white);border:1px solid color-mix(in srgb,var(--c) 25%,white)}
+.dhead h1{font-size:19px}
+.dhead .chip{align-self:flex-start}
+.kv{display:grid;grid-template-columns:70px 1fr;gap:5px 10px;font-size:12.5px}
+.kv dt{color:var(--muted);font-size:11.5px;font-weight:600;padding-top:1px}
+.kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.copy{border:1px solid var(--line);background:var(--surface);border-radius:7px;font-size:11.5px;font-weight:600;padding:2px 7px;margin-left:6px;color:var(--muted)}
+.gt{width:100%;border-collapse:collapse;font-size:12.5px}
+.gt th{text-align:left;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--line)}
+.gt td{padding:5px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.gt td.w,.gt th.w{text-align:right;width:58px;padding-right:10px}
+.gt td.g,.gt th.g{text-align:right;width:86px}
+.gt input{width:70px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;text-align:right;font-size:16px;background:var(--surface)}
+.gsum{display:flex;flex-wrap:wrap;gap:10px}
+.stat{flex:1 1 130px;background:var(--bg);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.stat b{font-family:var(--display);font-size:18px;font-weight:800}
+.stat span{font-size:12px;color:var(--muted)}
+.lesson{padding:7px 12px;display:flex;flex-direction:column;gap:3px}
+.lesson .t{font-weight:600}
+.lesson .r{font-size:11.5px;color:var(--muted)}
+.lesson .tags{display:flex;flex-wrap:wrap;gap:5px}
+.note{display:flex;gap:8px;padding:8px 12px;font-size:12.5px;align-items:flex-start}
+.note .ic{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:1px}
+.note.miss .ic{background:var(--warn-soft);color:var(--warn)}
+.note.info .ic{background:var(--accent-soft);color:var(--accent)}
+.note.conf .ic{background:var(--bad-soft);color:var(--bad)}
+details.fold{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+details.fold>summary{list-style:none;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;cursor:pointer}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s;flex:none}
+details.fold[open]>summary::after{transform:rotate(-135deg)}
+details.fold .inner{border-top:1px solid var(--line)}
+details.fold .inner>*+*{border-top:1px solid var(--line)}
+.excard{display:flex;flex-direction:column}
+.excard .topics{padding:2px 12px 10px 64px;display:flex;flex-direction:column;gap:4px;font-size:12.5px}
+.excard .topics li{margin:0}
+.excard .topics ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.excard .topics .r{color:var(--muted);font-size:11.5px}
+.excard>summary>.ev{flex:1;min-width:0}
+.month{font-family:var(--display);font-weight:700;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+/* sticky class switcher */
+.stick{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hdr));z-index:5;background:var(--bg);margin-inline:-4px;padding:6px 4px;display:flex;flex-direction:column;gap:6px}
+.filters{flex-wrap:wrap;overflow:visible}
+.filters .n{font-size:10px;font-weight:700;margin-left:4px;color:var(--faint)}
+.filters button[aria-pressed="true"] .n{color:var(--ink)}
+/* week grid */
+.wgrid{display:grid;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.wgrid .hd{font-size:10.5px;font-weight:700;text-align:center;padding:5px 0 4px;border-bottom:1px solid var(--line);color:var(--muted);line-height:1.15}
+.wgrid .hd b{display:block;font-family:var(--display);font-size:14px;color:var(--ink)}
+.wgrid .hd.today{background:var(--accent-soft);color:var(--accent)}.wgrid .hd.today b{color:var(--accent)}
+.wgrid .allday{border-bottom:1px solid var(--line);padding:2px;display:flex;flex-direction:column;gap:2px;min-height:6px;border-left:1px solid var(--line)}
+.wgrid .axis{position:relative;font-size:9.5px;color:var(--faint);text-align:right;padding-right:3px}
+.wgrid .axis span{position:absolute;right:3px;transform:translateY(-50%)}
+.wgrid .col{position:relative;border-left:1px solid var(--line);background-image:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--ph))}
+.wgrid .col.today{background-color:#f3f9fa}
+.wgrid .col.brk{background-color:#f6f7f9}
+.blk{position:absolute;border-radius:6px;padding:2px 4px;font-size:10px;line-height:1.2;overflow:hidden;text-decoration:none;color:color-mix(in srgb,var(--c) 80%,black);background:color-mix(in srgb,var(--c) 15%,white);border-left:3px solid var(--c)}
+.blk b{display:block;font-weight:700;font-size:10.5px;overflow-wrap:anywhere}
+.blk.exam{background:var(--c);color:#fff;border-left-color:color-mix(in srgb,var(--c) 70%,black)}
+.blk.item{background:#fff;border:1.5px dashed var(--c);border-left-width:3px;border-left-style:solid}
+.adl{display:block;font-size:9.5px;font-weight:700;border-radius:5px;padding:1px 3px;text-decoration:none;background:color-mix(in srgb,var(--c) 15%,white);color:color-mix(in srgb,var(--c) 80%,black);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.brklabel{position:absolute;inset:8px 2px auto;text-align:center;font-size:9.5px;color:var(--faint);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+/* readings */
+.rcard{display:flex;flex-direction:column}
+.rcard .rh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);border-left:4px solid var(--c)}
+.rcard .rh h3{font-size:14px}
+.rbooks{padding:8px 12px;display:flex;flex-direction:column;gap:4px;font-size:12.5px;border-bottom:1px solid var(--line)}
+.rbooks .bk{display:flex;gap:6px;align-items:baseline}
+.rnext{padding:8px 12px;background:var(--warn-soft);font-size:12.5px;border-bottom:1px solid var(--line)}
+.rrow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:7px 12px;align-items:baseline}
+.rrow+.rrow{border-top:1px solid var(--line)}
+.rrow .rt{font-size:12.5px;font-weight:600;min-width:0}
+.rrow .rc{font-size:12px;color:var(--accent);font-weight:600;text-align:right;max-width:48vw;min-width:0}
+.rrow .rtags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px}
+.rnone{padding:9px 12px;font-size:12.5px;color:var(--muted)}
+/* bottom nav */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+nav.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);height:var(--nav-h)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--faint);font-size:10.5px;font-weight:600;position:relative}
+nav.tabs a svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs a[aria-current="page"]{color:var(--accent)}
+nav.tabs .badge{position:absolute;top:7px;left:calc(50% + 7px);background:var(--bad);color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:0 5px;line-height:16px;min-width:16px;text-align:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 12px);background:var(--ink);color:#fff;padding:9px 14px;border-radius:10px;font-size:13.5px;z-index:20}
+@media (min-width:640px){h1{font-size:22px}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="brand">Semester 1 · Dental Hygiene<small id="todayLabel">Oxford College</small></div>
+  <div class="sync" id="sync">Saving on this device</div>
+</div></header>
+
+<main><div class="wrap" id="view" aria-live="polite"></div></main>
+
+<nav class="tabs" aria-label="Sections"><div class="in">
+  <a href="#today" data-tab="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Coming up</a>
+  <a href="#exams" data-tab="exams"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12.5h6M9.5 16h6"/></svg>Exams</a>
+  <a href="#todo" data-tab="todo"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>To-do<span class="badge" id="todoBadge" hidden></span></a>
+  <a href="#week" data-tab="week"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Week</a>
+  <a href="#readings" data-tab="readings"><svg viewBox="0 0 24 24"><path d="M4 5.5c2.5-1 5-1 8 1v13c-3-2-5.5-2-8-1z"/><path d="M20 5.5c-2.5-1-5-1-8 1v13c3-2 5.5-2 8-1z"/></svg>Readings</a>
+  <a href="#classes" data-tab="classes"><svg viewBox="0 0 24 24"><path d="M4 6.5 12 3l8 3.5-8 3.5z"/><path d="M7 8.3v5.2c0 1.6 2.2 3 5 3s5-1.4 5-3V8.3"/></svg>Classes</a>
+</div></nav>
+
+<script>
+const CAL = /*SESSIONS*/;
+
+/* ---------- Course data (from your outlines + syllabuses) ---------- */
+const COURSES = [
+{code:'DH150',cite:'AMA',ab:'Theory',name:'Dental Hygiene Theory I',short:'Theory I',color:'#2563eb',
+ prof:'Engy Saad, RDH',email:'e.saad@oxfordedu.ca',office:'Faculty office · (905) 592-1153',where:'Online (Zoom)',
+ books:['Darby & Walsh, Dental Hygiene: Theory and Practice','Gehrig, Fundamentals of Periodontal Instrumentation (8th ed.)'],
+ grading:[{k:'t1',label:'Quiz 1',w:7.5,type:'test',def:{d:'2026-12-01',s:'14:00',e:'17:00',note:'During class. Covers L1–L6.'}},{k:'t2',label:'Quiz 2',w:7.5,type:'test',def:{d:'2026-12-18',s:'14:00',e:'17:00',note:'During class. Covers L7–L11.'}},{k:'a1',label:'Assignment: Instrument Identification (on campus)',w:10,type:'assignment',def:{d:'2027-03-16',s:'08:30',e:'09:00',tent:true,note:'Syllabus: on campus, date TBD. Your calendar shows an Instrument ID Exam for Group A at this time.'}},{k:'mid',label:'Midterm exam',w:35,type:'midterm'},{k:'fin',label:'Final exam',w:40,type:'final'}],
+ lessonNote:'From this year\u2019s syllabus (Nov 2026 – Jan 2027).',
+ lessons:[
+  {t:'L1 · Course intro, dental equipment, positioning',r:'D&W ch 9, 10, 12 · FPI ch 1, 2, 9',on:['t1','mid','fin'],d:'2026-11-24'},
+  {t:'L2 · Positioning, mouth mirror, grasp, fulcrums',r:'D&W ch 28 · FPI ch 1–7',on:['t1','mid','fin'],d:'2026-11-26'},
+  {t:'L3–4 · Mouth mirror, instrument design',r:'D&W ch 28 · FPI ch 4, 8',on:['t1','mid','fin'],d:'2026-11-27'},
+  {t:'L5 · Periodontal probe and probing documentation',r:'D&W ch 20 · FPI ch 12',on:['t1','mid','fin'],d:'2026-12-01'},
+  {t:'L6 · Explorers',r:'D&W ch 28, 30 · FPI ch 13',on:['t1','mid','fin'],d:'2026-12-01'},
+  {t:'L7 · Working ends, adaptation, strokes, angulation',r:'D&W ch 28, 30 · FPI ch 9, 10, 11, 14, 16',on:['t2','mid','fin'],d:'2026-12-03'},
+  {t:'L8 · Sickle scalers',r:'FPI ch 15',on:['t2','mid','fin'],d:'2026-12-08'},
+  {t:'L9 · Universal curets',r:'FPI ch 14, 16, 17',on:['t2','mid','fin'],d:'2026-12-08'},
+  {t:'L10 · Area-specific (Gracey) curets',r:'FPI ch 14, 16, 19',on:['t2','fin'],d:'2026-12-11'},
+  {t:'L11 · Vital signs',r:'FPI ch 14, 15',on:['t2','fin'],d:'2026-12-15'},
+  {t:'L12 · Advanced fulcrums, instrument sharpening',r:'D&W · FPI ch 21, 23',on:['fin'],d:'2027-01-08'},
+  {t:'L13 · Alternate scalers, oral evacuation',r:'FPI ch 20 · CDHO IPAC document',on:['fin'],d:'2027-01-15'}],
+ notes:[['info','This year\u2019s syllabus confirms: Quiz 1 7.5%, Quiz 2 7.5%, one assignment 10%, midterm 35%, final 40%.'],['info','Midterm covers L1–L9. Final covers all readings to date.'],['info','Pre-clinic starts Thu Dec 17 with instrument pick-up.']],
+ missing:['Instrument ID assignment date (syllabus says TBD, on campus). Calendar shows Mar 16 for Group A and Mar 25 with no group.']},
+
+{code:'DH160',ab:'Clinic',name:'Dental Hygiene Clinic I',short:'Clinic I',color:'#0891b2',
+ prof:'Jenna Kuzik, RDH (lead)',email:'j.kuzik@oxfordedu.ca',office:'PH 209 · (416) 439-8668',where:'Pre-clinic lab / clinic (on campus)',
+ books:['Gehrig, Sroda & Saccuzzo, Fundamentals of Periodontal Instrumentation (8th ed.)','Reference: Darby & Walsh (6th ed.), Wilkins (13th ed.), Oxford Clinic Manual (2024)'],
+ passFail:true,
+ grading:[],
+ skills:[
+  {k:'pickup',label:'Instrument pick-up (on campus)',def:{d:'2026-12-17',s:'09:00',e:'11:00'}},
+  {k:'ev1',label:'Evaluation: seating, grasp, fulcrum, mirror'},
+  {k:'ev2',label:'Evaluation: sickles (H6/7, 204S, 204SD)'},
+  {k:'ev3',label:'Evaluation: curets (4R/4L, Gracey 1/2, 13/14, 7/8, 11/12)'},
+  {k:'ev4',label:'Evaluation: explorer and probe'},
+  {k:'comp',label:'Comprehensive exam'},
+  {k:'sharp',label:'Sharpening review, vitals, medical histories'},
+  {k:'chair',label:'Chair set-up (Group A)',def:{d:'2027-03-19',s:'13:00',e:'15:00'}},
+  {k:'partner',label:'Partner care (Group A)',def:{d:'2027-04-02',s:'13:00',e:'17:00',note:'Also Tue Apr 6, 8:00 AM–12:00 PM'}}],
+ lessonNote:'Order of skills comes from last year’s Clinic I syllabus. Each evaluation has a 2nd attempt if needed. Practise 1 hour a day.',
+ lessons:[
+  {t:'Set-up, seating position, grasp, fulcrum, light, mirror use',r:'D&W ch 28 · FPI ch 1–8',on:[],d:'2027-01-05',est:true},
+  {t:'Sickle scalers (H6/7, 204S, 204SD)',r:'D&W ch 28, 30 · FPI ch 14, 15, 16',on:[],d:'2027-01-19',est:true},
+  {t:'Curets: universal and area-specific',r:'D&W ch 28, 30 · FPI ch 14, 16, 17, 19',on:[],d:'2027-02-02',est:true},
+  {t:'Explorer and periodontal probe',r:'D&W ch 28',on:[],d:'2027-02-23',est:true},
+  {t:'Comprehensive exam, sharpening, vitals',r:'FPI · Clinic manual',on:[],d:'2027-03-09',est:true},
+  {t:'Partner care',r:'Clinic manual',on:[],d:'2027-03-30',est:true}],
+ notes:[['info','Graded Complete, Instructor Assisted or Incomplete for each skill (see the clinic manual). You pass by completing every Semester I skill.'],['info','Uniform: approved blue scrubs, white lab coat, all-white running shoes and white socks. Immunizations and CPR level C must be on file before clinic.']],
+ missing:['Dates of each skill evaluation']},
+
+{code:'DH133',cite:'AMA',ab:'Anatomy',name:'Dental Anatomy',short:'Dental Anatomy',color:'#7c3aed',
+ prof:'Joanne Tracey, RDH, BSc',email:'j.tracey@oxfordedu.ca',office:'PH 207 · (416) 439-8668',where:'Online (bell-ringer and models drop-off on campus Mar 2)',
+ books:['Brand & Isselhard, Anatomy of Orofacial Structures (9th ed.)','Reference: Darby & Walsh (6th ed.) · Fehrenbach & Popowics (6th ed.)'],
+ grading:[{k:'t1',label:'Test 1',w:5,type:'test',def:{d:'2026-12-15',s:'15:30',e:'16:30',note:'Modules 1 & 2.'}},{k:'t2',label:'Test 2',w:10,type:'test',def:{d:'2027-02-16',s:'15:30',e:'16:30',note:'Modules 4–6.'}},{k:'carve',label:'Assignment: Dental Anatomy Carving',w:15,type:'assignment',def:{d:'2027-03-02',s:'23:59',e:null,note:'Part I models: drop off on campus Mar 2, 3:30–5:30. Part II written: submit on Canvas by midnight Mar 2.'}},{k:'mid',label:'Midterm exam',w:30,type:'midterm',fmt:'Modules 1–3'},{k:'bell',label:'Tooth ID bell-ringer (on campus)',w:10,type:'test',def:{d:'2027-03-02',s:'15:30',e:'17:30',note:'On campus. Same visit as the carving models drop-off.'}},{k:'fin',label:'Final exam',w:30,type:'final',fmt:'Modules 4–13'}],
+ lessonNote:'Module numbers and what each test covers come from the prof’s Important Dates.',
+ lessons:[
+  {t:'1 · Dentitions; naming and coding teeth (Universal, Palmer, FDI)',r:'Ch 2, Ch 4',on:['t1','mid'],d:'2026-11-25',est:true},
+  {t:'2 · Oral cavity landmarks',r:'Ch 1',on:['t1','mid'],d:'2026-12-03',est:true},
+  {t:'3 · Tooth tissues, surfaces, line and point angles, contours, embrasures',r:'Ch 2, Ch 3',on:['mid'],d:'2026-12-15',est:true},
+  {t:'4 · Gingival unit and periodontium',r:'Ch 8',on:['t2','fin'],d:'2027-01-19',est:true},
+  {t:'5 · Development, form and eruption of teeth',r:'Ch 5',on:['t2','fin'],d:'2027-01-26',est:true},
+  {t:'6 · Occlusion: curves, centric, Angle’s classes, overjet and overbite',r:'Ch 6',on:['t2','fin'],d:'2027-02-02',est:true},
+  {t:'7 · Primary (deciduous) teeth',r:'Ch 16',on:['fin'],d:'2027-02-16',est:true},
+  {t:'8 · Permanent incisors and canines',r:'Ch 12, 13',on:['fin'],d:'2027-02-16',est:true},
+  {t:'9 · Permanent premolars',r:'Ch 14',on:['fin'],d:'2027-02-16',est:true},
+  {t:'10 · Permanent molars',r:'Ch 15',on:['fin'],d:'2027-02-16',est:true},
+  {t:'11 · Root morphology',r:'Ch 11',on:['fin'],d:'2027-02-23',est:true},
+  {t:'12 · Black’s classification and caries',r:'Darby & Walsh ch 17',on:['fin'],d:'2027-02-23',est:true},
+  {t:'13 · Dental anomalies',r:'Ch 7',on:['fin'],d:'2027-02-23',est:true}],
+ notes:[['info','Course outline revised July 2026: Test 1 5%, Test 2 10%, carving assignment 15%, midterm 30%, tooth ID bell-ringer 10%, final 30%.']],
+ missing:['The final (Mon Mar 8, 8–10) overlaps your A&P class (Mon 9–12). Check with the profs.']},
+
+{code:'HS132',cite:'AMA',ab:'Histo',name:'Histology & Embryology',short:'Histology',color:'#db2777',
+ prof:'Joanne Tracey, RDH, BSc',email:'j.tracey@oxfordedu.ca',office:'PH 207 · (416) 439-8668',where:'Online',
+ books:['Fehrenbach & Popowics, Illustrated Dental Embryology, Histology, and Anatomy (6th ed.)','Bath-Balogh & Fehrenbach, Student Workbook (6th ed.)'],
+ grading:[{k:'t1',label:'Test 1',w:10,type:'test'},{k:'t2',label:'Test 2',w:10,type:'test'},{k:'a1',label:'Assignment: Developmental Disturbances',w:10,type:'assignment'},{k:'mid',label:'Midterm exam',w:35,type:'midterm',fmt:'100 multiple choice · 2 hours'},{k:'fin',label:'Final exam',w:35,type:'final',fmt:'100 multiple choice · 2 hours · material after the midterm'}],
+ lessonNote:'Do the readings before each class.',
+ lessons:[
+  {t:'M1 · Study of histology and embryology; parts of the cell',r:'Ch 7',on:['mid'],d:'2026-12-16',est:true},
+  {t:'M2 · Basic tissues: epithelial',r:'Ch 8',on:['mid'],d:'2027-01-06',est:true},
+  {t:'M3 · Basic tissues: connective, muscle, nerve',r:'Ch 8',on:['mid'],d:'2027-01-13',est:true},
+  {t:'M4 · Embryonic development',r:'Ch 3, 4',on:['mid'],d:'2027-01-20',est:true},
+  {t:'M5 · Orofacial development: face, lip, palate, tongue, pharyngeal arches',r:'Ch 4, 5',on:['mid'],d:'2027-01-27',est:true},
+  {t:'M6 · Dental lamina and enamel organ (bud, cap, bell)',r:'Ch 6',on:['fin'],d:'2027-02-17',est:true},
+  {t:'Enamel, dentin and pulp formation (in the outline, not the syllabus)',r:'Ch 6',on:['fin'],d:'2027-02-17',est:true},
+  {t:'M6 · Root formation and attachment apparatus',r:'Ch 13, 14',on:['fin'],d:'2027-02-24',est:true},
+  {t:'M6 · Eruption and exfoliation',r:'Ch 6, pp. 68–72',on:['fin'],d:'2027-03-03',est:true},
+  {t:'M7 · Oral mucous membrane',r:'Ch 9',on:['fin'],d:'2027-03-10',est:true},
+  {t:'M8 · Salivary glands',r:'Ch 11',on:['fin'],d:'2027-03-17',est:true}],
+ notes:[],
+ missing:['Test 1, Test 2 and assignment dates','What each test covers (the syllabus only mentions the midterm and final)']},
+
+{code:'HS131',cite:'AMA',ab:'A&P',name:'Anatomy & Physiology',short:'A&P',color:'#dc2626',
+ prof:'Joanne Tracey, RDH, BSc',email:'j.tracey@oxfordedu.ca',office:'PH 207 · (416) 439-8668',where:'Online + room HS 117',
+ books:['Brand & Isselhard, Anatomy of Orofacial Structures (9th ed.)','Herlihy, The Human Body in Health and Illness (8th ed.)'],
+ grading:[{k:'t1',label:'Test 1',w:10,type:'test'},{k:'t2',label:'Test 2',w:10,type:'test'},{k:'a1',label:'Assignment: Structural & Functional Organization of the Human Body',w:10,type:'assignment'},{k:'mid',label:'Midterm exam',w:35,type:'midterm',fmt:'Days 1–9'},{k:'fin',label:'Final exam',w:35,type:'final',fmt:'Days 10–17'}],
+ lessonNote:'From this year’s syllabus (Day 1–17). Midterm = Days 1–9, final = Days 10–17. Dates are estimated from your schedule.',
+ lessons:[
+  {t:'Day 1 · Intro to the human body: organ systems, anatomical positions, regional terms, body cavities',r:'Herlihy ch 1 · PPT 1',on:['mid'],d:'2027-02-22',est:true},
+  {t:'Day 2 · Cells: organelles, active and passive transport, cell division',r:'Herlihy ch 3–4 · PPT 2',on:['mid'],d:'2027-02-22',est:true},
+  {t:'Day 3 · Cell cycle, mitosis, stem cells, types of tissues, tissue repair',r:'Herlihy ch 6 · PPT 2',on:['mid'],d:'2027-02-26',est:true},
+  {t:'Day 4 · Integumentary system: skin, glands, temperature regulation, burns',r:'Herlihy ch 7 · PPT 3',on:['mid'],d:'2027-03-01',est:true},
+  {t:'Day 5 · Skeletal system: types of bones, ossification, bone growth, fractures',r:'Herlihy ch 8 · PPT 4',on:['mid'],d:'2027-03-05',est:true},
+  {t:'Day 6 · Axial and appendicular skeleton, vertebral disorders, joints',r:'Herlihy ch 8 · PPT 4',on:['mid'],d:'2027-03-05',est:true},
+  {t:'Day 7 · Muscular system: muscle types, structure, contraction, neuromuscular junction',r:'Herlihy ch 9 · PPT 5',on:['mid'],d:'2027-03-08',est:true},
+  {t:'Day 8 · Whole-muscle response, muscle terms and names, key skeletal muscles',r:'Herlihy ch 9 · PPT 5',on:['mid'],d:'2027-03-12',est:true},
+  {t:'Day 9 · Nervous system 1: divisions, neurons, nerve impulses, brain, CNS protection',r:'Herlihy ch 10 · PPT 6',on:['mid'],d:'2027-03-15',est:true},
+  {t:'Day 10 · Nervous system 2: spinal cord, spinal cord injuries, cranial and spinal nerves',r:'Herlihy ch 11 · PPT 7',on:['fin'],d:'2027-03-22',est:true},
+  {t:'Day 11 · Blood: components, hemopoiesis, blood cells, clotting, blood types, Rh',r:'Herlihy ch 15 · PPT 8',on:['fin'],d:'2027-03-22',est:true},
+  {t:'Day 12 · The heart: structure, valves, conduction, cardiac cycle, cardiac output',r:'Herlihy ch 16–17 · PPT 9',on:['fin'],d:'2027-03-24',est:true},
+  {t:'Day 13 · Lymphatic system: vessels, organs, drainage',r:'Herlihy ch 20 · PPT 10',on:['fin'],d:'2027-03-24',est:true},
+  {t:'Day 14 · Endocrine system: glands, hormones, feedback loops, pituitary, thyroid, adrenal, pancreas',r:'Herlihy ch 14 · PPT 11',on:['fin'],d:'2027-03-29',est:true},
+  {t:'Day 15 · Digestive system: tract layers, oral cavity, accessory organs, digestion, nutrition',r:'Herlihy ch 23 · PPT 12',on:['fin'],d:'2027-03-31',est:true},
+  {t:'Day 16 · Respiratory system: upper and lower tract, gas exchange, pulmonary volumes',r:'Herlihy ch 22 · PPT 13',on:['fin'],d:'2027-03-31',est:true},
+  {t:'Day 17 · Urinary system: nephron, urine formation, ADH, dialysis',r:'Herlihy ch 24 · PPT 14',on:['fin'],d:'2027-04-05',est:true}],
+ notes:[],
+ missing:['Test 1, Test 2 and assignment dates (not in the syllabus)']},
+
+{code:'HS120',cite:'AMA',ab:'Micro',name:'Microbiology',short:'Micro',color:'#15803d',
+ prof:'Kamyar Motavaze, PhD',email:'k.motavaze@oxfordedu.ca',office:'PH 207 · (416) 439-8668',where:'Online',
+ books:['Samaranayake, Essential Microbiology for Dentistry (6th ed., 2024)','Reference: Darby & Walsh (6th ed.)'],
+ grading:[{k:'t1',label:'Test 1',w:10,type:'test',fmt:'L1–L3',def:{d:'2027-01-13',s:'15:00',e:'17:00',note:'Covers lectures 1–3 (PPT 1–3). Time not given; set to your class time.'}},{k:'t2',label:'Test 2',w:10,type:'test',fmt:'L6–L8',def:{d:'2027-03-03',s:'12:30',e:'15:30',note:'Covers lectures 6–8 (PPT 6–8). Time not given; set to your class time.'}},{k:'a1',label:'Assignment: Analysis of Pathogenic Bacteria',w:10,type:'assignment'},{k:'mid',label:'Midterm exam',w:35,type:'midterm',fmt:'L1–L5 (Days 1–9)'},{k:'fin',label:'Final exam',w:35,type:'final',fmt:'L6–L11 (Days 10–17)'}],
+ lessonNote:'From this year’s syllabus (Day 1–17). L = lecture (PPT) number. Test 1 = L1–L3, midterm = L1–L5, Test 2 = L6–L8, final = L6–L11. Dates are estimated from your schedule.',
+ lessons:[
+  {t:'Day 1 · Basic bacteriology: prokaryotes vs eukaryotes, morphology, bacterial structures',r:'Samaranayake ch 2 · PPT 1',on:['t1','mid'],d:'2026-11-25',est:true},
+  {t:'Day 2 · Bacterial taxonomy, physiology, genetics',r:'Samaranayake ch 3 · PPT 1',on:['t1','mid'],d:'2026-12-02',est:true},
+  {t:'Day 3 · Basic virology: structure, symmetry, DNA viruses',r:'Samaranayake ch 4 · PPT 2',on:['t1','mid'],d:'2026-12-08',est:true},
+  {t:'Day 4 · RNA viruses, viral replication, prions',r:'Samaranayake ch 4 · PPT 2',on:['t1','mid'],d:'2026-12-09',est:true},
+  {t:'Day 5 · Microbial pathogenesis: bacterial and viral disease',r:'Samaranayake ch 5 · PPT 3',on:['t1','mid'],d:'2026-12-16',est:true},
+  {t:'Day 6 · Basic immunology: innate and adaptive immunity',r:'Samaranayake ch 8–9 · PPT 4',on:['mid'],d:'2027-01-06',est:true},
+  {t:'Day 7 · Immune responses, immunological memory, vaccination',r:'Samaranayake ch 10 · PPT 4',on:['mid'],d:'2027-01-13',est:true},
+  {t:'Day 8 · Medical bacteriology 1: streptococci, staphylococci, lactobacilli, corynebacteria',r:'Samaranayake ch 11 · PPT 5',on:['mid'],d:'2027-01-20',est:true},
+  {t:'Day 9 · Propionibacteria, actinomycetes, clostridia, bacillus',r:'Samaranayake ch 12–13 · PPT 5',on:['mid'],d:'2027-01-27',est:true},
+  {t:'Day 10 · Medical bacteriology 2: neisseriaceae, enterobacteriaceae, bacteroides, porphyromonas',r:'Samaranayake ch 14–17 · PPT 6',on:['t2','fin'],d:'2027-02-10',est:true},
+  {t:'Day 11 · Medical bacteriology 3: fusobacteria, spirochetes, mycobacteria, chlamydia, mycoplasmas',r:'Samaranayake ch 18–20 · PPT 7',on:['t2','fin'],d:'2027-02-10',est:true},
+  {t:'Day 12 · Medical virology: papova, adeno, herpes, orthomyxo, paramyxo viruses',r:'Samaranayake ch 21 · PPT 8',on:['t2','fin'],d:'2027-02-17',est:true},
+  {t:'Day 13 · Picorna, toga, corona viruses; oral mycology',r:'Samaranayake ch 21–22 · PPT 8',on:['t2','fin'],d:'2027-02-24',est:true},
+  {t:'Day 14 · Viral hepatitis A–E, G',r:'Samaranayake ch 29–30 · PPT 9',on:['fin'],d:'2027-03-03',est:true},
+  {t:'Day 15 · HIV and AIDS: transmission, clinical features, treatment',r:'Samaranayake ch 29–30 · PPT 9',on:['fin'],d:'2027-03-03',est:true},
+  {t:'Day 16 · Oral microbiology, plaque biofilm, calculus, dental caries',r:'Samaranayake ch 31–32 · PPT 10',on:['fin'],d:'2027-03-10',est:true},
+  {t:'Day 17 · Periodontal diseases and dentoalveolar infections',r:'Samaranayake ch 33–34 · PPT 11',on:['fin'],d:'2027-03-17',est:true}],
+ notes:[['info','From your prof: Test 1 Jan 13 (L1–L3), midterm Feb 8 (L1–L5), Test 2 Mar 3 (L6–L8), final Mar 24 (L6–L11).']],
+ missing:['Analysis of Pathogenic Bacteria assignment due date','Test start times (set to your class times for now)']},
+
+{code:'HS121',cite:'AMA',ab:'Inf. Ctrl',name:'Infection Control',short:'Infection Control',color:'#0f766e',
+ prof:'Brenda Wong, RDH, MScD',email:'b.wong@oxfordedu.ca',office:'PH 207 · (416) 439-8668',where:'Online + labs on campus',
+ books:['Samaranayake, Essential Microbiology for Dentistry (5th ed.)','Reference: Darby & Walsh (5th ed.) ch 10','CDHO IPAC Guidelines · Clinic Manual'],
+ grading:[{k:'test',label:'Test',w:15,type:'test',fmt:'Online · Respondus LockDown Browser + webcam',def:{d:'2026-12-11',s:'09:00',e:'10:30',note:'Lessons 1a and 1b. Online with Respondus LockDown Browser and a webcam. Time not given; set to your class time.'}},{k:'a1',label:'Assignment: Preventing & Correcting Infection Control Breaches',w:35,type:'assignment',def:{d:'2026-12-11',s:'23:59',note:'Due by 11:59 PM on Canvas.'}},{k:'pho',label:'Public Health Ontario IPAC modules',w:5,type:'assignment',def:{d:'2026-12-11',s:'23:59',note:'Due by 11:59 PM on Canvas.'}},{k:'lab',label:'Lab (on campus)',w:null,type:'event',def:{d:'2026-12-14',s:'09:00',e:'11:00'}},{k:'fin',label:'Final exam',w:45,type:'final',fmt:'All lessons (1a–2b)'}],
+ lessonNote:'From this year’s syllabus (lessons 1a–2b). Test = 1a–1b, final = everything. Dates are estimated from your schedule.',
+ lessons:[
+  {t:'1a · Intro to infection prevention and control: guidelines, agencies, cross-contamination, biohazard waste',r:'D&W ch 10 · CDHO IPAC pp. 4–26 · Clinic manual',on:['test','fin'],d:'2026-11-27',est:true},
+  {t:'1b · Sharps, hand hygiene, PPE, sterilization, disinfectants, waterlines (+ lab)',r:'D&W ch 10 · CDHO IPAC pp. 4–26',on:['test','fin'],d:'2026-12-04',est:true},
+  {t:'2a · Reprocessing and monitoring; barriers in lab and radiography; operatory set-up (+ lab)',r:'D&W ch 10 · CDHO IPAC pp. 27–35',on:['fin'],d:'2026-12-11',est:true},
+  {t:'2b · Environmental cleaning, special considerations, wrap-up (+ lab)',r:'D&W ch 10 · CDHO IPAC pp. 45–57 (pp. 34–42 in the Nov 2026 edition)',on:['fin'],d:'2026-12-14',est:true}],
+ notes:[['conf','Busy Friday Dec 11: the test, the 35% assignment and the PHO modules are all due that day. Start the assignment and modules early.'],['info','The test runs online with Respondus LockDown Browser and a webcam. Canvas has a Respondus practice quiz (0%): do it before Dec 11 to check your set-up.'],['info','Grading (Canvas): test 15%, assignment 35%, PHO modules 5%, final 45%.']],
+ missing:['Test start time (set to your class time for now)']},
+
+{code:'SR134',ab:'Stats',name:'Statistics & Research',short:'Stats',color:'#ea580c',
+ prof:'Kamyar Motavaze, PhD',email:'k.motavaze@oxfordedu.ca',office:'Faculty office · (905) 592-1153',where:'Online',
+ books:['Davies & Logan, Reading Research (7th ed.)','Reference: French Beatty, Community Oral Health Practice (5th ed.)'],
+ grading:[{k:'t1',label:'Test 1',w:10,type:'test',fmt:'L1–L3 · about 30 questions',def:{d:'2027-01-06',s:'12:30',e:'14:30',note:'Covers lectures 1–3 (PPT 1–3), about 30 questions. Time not given; set to your class time.'}},{k:'t2',label:'Test 2',w:10,type:'test',fmt:'L6–L8',def:{d:'2027-03-17',s:'16:00',e:'17:00',note:'Covers lectures 6–8 (PPT 6–8). Time not given; set to your class time.'}},{k:'a1',label:'Assignment: Research Paper Critique',w:10,type:'assignment'},{k:'mid',label:'Midterm exam',w:35,type:'midterm',fmt:'L1–L5 (Days 1–9)'},{k:'fin',label:'Final exam',w:35,type:'final',fmt:'L1–L11 · whole course'}],
+ lessonNote:'From this year’s syllabus (Day 1–18). L = lecture (PPT) number. Test 1 = L1–L3, midterm = L1–L5, Test 2 = L6–L8, final = L1–L11. Dates are estimated from your schedule.',
+ lessons:[
+  {t:'Day 1 · Intro to research: parts of a research article',r:'Davies & Logan · PPT 1',on:['t1','mid','fin'],d:'2026-11-25',est:true},
+  {t:'Day 2 · Research ethics: falsification, fabrication, plagiarism, conflict of interest',r:'Davies & Logan · PPT 1',on:['t1','mid','fin'],d:'2026-12-02',est:true},
+  {t:'Day 3 · Qualitative research: designs, trustworthiness, sampling, data analysis',r:'Davies & Logan · PPT 2',on:['t1','mid','fin'],d:'2026-12-09',est:true},
+  {t:'Day 4 · Quantitative research 1: designs, experimental designs, randomization',r:'Davies & Logan · PPT 3',on:['t1','mid','fin'],d:'2026-12-11',est:true},
+  {t:'Day 5 · Quasi-experimental and non-experimental designs, cohort studies',r:'Davies & Logan · PPT 3',on:['t1','mid','fin'],d:'2026-12-15',est:true},
+  {t:'Day 6 · Case-control, correlation designs, surveys, trustworthiness',r:'Davies & Logan · PPT 3',on:['t1','mid','fin'],d:'2026-12-16',est:true},
+  {t:'Day 7 · Quantitative research 2: sample size, reliability, sensitivity and specificity',r:'Davies & Logan · PPT 4',on:['mid','fin'],d:'2027-01-06',est:true},
+  {t:'Day 8 · Probability sampling: simple, stratified, cluster, systematic',r:'Davies & Logan · PPT 5',on:['mid','fin'],d:'2027-01-13',est:true},
+  {t:'Day 9 · Non-probability sampling in quantitative and qualitative research',r:'Davies & Logan · PPT 5',on:['mid','fin'],d:'2027-01-20',est:true},
+  {t:'Day 10 · Mixed methods research',r:'Davies & Logan · PPT 6',on:['t2','fin'],d:'2027-01-27',est:true},
+  {t:'Day 11 · Descriptive statistics: mean, median',r:'Davies & Logan · PPT 7',on:['t2','fin'],d:'2027-02-03',est:true},
+  {t:'Day 12 · Mode, range, standard deviation',r:'Davies & Logan · PPT 7',on:['t2','fin'],d:'2027-02-10',est:true},
+  {t:'Day 13 · Inferential statistics: significance, t-test, ANOVA, chi-square, correlation, effect size, NNT',r:'Davies & Logan · PPT 8',on:['t2','fin'],d:'2027-02-17',est:true},
+  {t:'Day 14 · Research questions: variables, population, PICO, study purpose',r:'Davies & Logan · PPT 9',on:['fin'],d:'2027-02-24',est:true},
+  {t:'Day 15 · Hypotheses: types, testability, critiquing research questions',r:'Davies & Logan · PPT 9',on:['fin'],d:'2027-03-10',est:true},
+  {t:'Day 16 · Evidence-informed practice',r:'Davies & Logan · PPT 10',on:['fin'],d:'2027-03-17',est:true},
+  {t:'Day 17 · EIP models, research utilization, literature reviews, systematic reviews',r:'Davies & Logan · PPT 10',on:['fin'],d:'2027-03-19',est:true},
+  {t:'Day 18 · Clinical trials: phases, blinding, designs, causality',r:'Davies & Logan · PPT 11',on:['fin'],d:'2027-03-24',est:true}],
+ notes:[['info','From your prof: Test 1 Jan 6 (L1–L3, about 30 questions), midterm Jan 22 (L1–L5), Test 2 Mar 17 (L6–L8), final Apr 7 (L1–L11, the whole course).'],['conf','The syllabus said the final covers Days 10–18 only. Your prof now says L1–L11, so study the whole course.']],
+ missing:['Research Paper Critique due date','Test start times (set to your class times for now)']},
+
+{code:'GE120',cite:'APA 7',ab:'Psych',name:'Introduction to Psychology',short:'Psych',color:'#c026d3',
+ prof:'Geraldine Paradero, BA, RDH',email:'g.paradero@oxfordedu.ca',office:'Virtual office hours',where:'Online (Zoom)',
+ books:['Darby & Walsh, Dental Hygiene: Theory and Practice','Wilkins, Clinical Practice of the Dental Hygienist (13th ed.)','Readings posted on Canvas (CDHO handbook, guidelines)'],
+ grading:[{k:'test',label:'Test (open book)',w:25,type:'test',def:{d:'2026-12-14',s:'14:30',e:'16:30',note:'During class. Covers L1 (communication).'}},{k:'mid',label:'Midterm exam',w:35,type:'midterm',fmt:'Lessons 2–4'},{k:'fin',label:'Final exam',w:40,type:'final',fmt:'Cumulative: lessons 1–6'}],
+ lessonNote:'From this year’s syllabus. Dates up to Jan 11 come from the lecture map; later ones are estimated (page 12 of the map is missing from your file).',
+ lessons:[
+  {t:'L1 · Communication: levels, listening process, lifespan, intercultural, barriers',r:'D&W ch 6, 13 · Wilkins ch 3, 11 · CDHO Handbook ch 9 · CDHO “Culture Sensitivity”',on:['test','fin'],d:'2026-11-23'},
+  {t:'L2 · Human development: Freud, Erikson, Piaget, Pavlov, Maslow, Rogers, dental anxiety',r:'D&W ch 45, 46, 47',on:['mid','fin'],d:'2026-12-14'},
+  {t:'L3 · Conceptual models and behaviour change: health promotion theories, DH paradigm, SMART goals, motivational interviewing',r:'D&W ch 2, 5, 22, 23, 37 · Wilkins ch 24 (optional: 22, 23, 32)',on:['mid','fin'],d:'2027-01-18',est:true},
+  {t:'L4 · Abnormal psychology and coping; reducing client anxiety; CDHO Knowledge Network',r:'D&W ch 13, 14, 43, 44 · Wilkins ch 12, 36',on:['mid','fin'],d:'2027-01-25',est:true},
+  {t:'L5 · Self-concept and goal setting',r:'',on:['fin'],d:'2027-02-01',est:true},
+  {t:'L6 · Leadership and teams: group development, planning, conflict resolution',r:'D&W ch 64 · dentalcare.ca: “Keep Motivation High…” and “6 Improvements for Effective Meetings”',on:['fin'],d:'2027-02-08',est:true}],
+ notes:[['info','New prof this year: Geraldine Paradero. Test = L1 only, midterm = L2–L4, final = everything.']],
+ missing:['Page 12 of the lecture map (after Jan 11) is missing from your file']},
+
+{code:'DH110',cite:'APA 7',ab:'Prof.',name:'Introduction to Professionalism',short:'Professionalism',color:'#4f46e5',
+ prof:'Matilda Berg, RDH, MEd',email:'m.berg@oxfordedu.ca',office:'PH 209 · (416) 439-8668',where:'Online',
+ books:['Gadbury-Amyot & Pieren, Darby & Walsh Dental Hygiene (6th ed.)','CDHO Registrant Handbook (cdho.org, 2025)'],
+ grading:[{k:'t1',label:'Test 1',w:15,type:'test',def:{d:'2026-12-07',s:'12:00',e:'14:00',note:'During class. Covers lectures 1–2.'}},{k:'t2',label:'Test 2',w:25,type:'test',def:{d:'2027-01-11',s:'12:00',e:'14:00',note:'During class. Covers lectures 3–5.'}},{k:'a1',label:'Assignment: Regulatory Comparison',w:20,type:'assignment',def:{d:'2027-01-14',s:null,e:null,note:'Comparison assignment due.'}},{k:'fin',label:'Final exam',w:40,type:'final',fmt:'75 multiple choice · all lectures, readings, CDHO handbook'}],
+ lessonNote:'From this year’s syllabus (Scarborough, Nov 2026).',
+ lessons:[
+  {t:'Nov 23 · Course intro: what professionalism is; expected behaviour in the program',r:'CDHO Handbook ch 1 · Oxford Student Handbook',on:['t1','fin'],d:'2026-11-23'},
+  {t:'Nov 23 · The dental hygiene profession: 5 roles, process of care (ADPIED), employment settings',r:'Darby & Walsh ch 1 · CDHO Handbook ch 1',on:['t1','fin'],d:'2026-11-23'},
+  {t:'Nov 30 · History of dental hygiene; national competencies',r:'Darby & Walsh · Competency document · cdho.org',on:['t1','fin'],d:'2026-11-30'},
+  {t:'Dec 7 · Roles of other dental professionals and specialties',r:'Regulator websites · IODA (certification)',on:['t2','fin'],d:'2026-12-07'},
+  {t:'Dec 14 · Standards of practice: RHPA, Dental Hygiene Act, scope of practice, CDHO, associations',r:'CDHO Handbook ch 2, 3 · CDHA, ODHA, IFDH',on:['t2','a1','fin'],d:'2026-12-14'},
+  {t:'Jan 4 · Code of ethics, ethical dilemmas, 8-step decision-making model',r:'CDHO Code of Ethics · CDHO Handbook ch 2, 3',on:['t2','fin'],d:'2027-01-04'},
+  {t:'Jan 11 · Record keeping: security, confidentiality, retention, refusal of treatment',r:'CDHO Handbook ch 6',on:['fin'],d:'2027-01-11'},
+  {t:'Jan 14 · Privacy: PIPEDA and PHIPA; wrap-up and exam review',r:'CDHO Handbook ch 4 · Clinic manual',on:['fin'],d:'2027-01-14'},
+  {t:'Informed consent: types, withdrawal, documentation',r:'CDHO Handbook ch 5',on:['fin'],d:'2027-01-14'}],
+ notes:[['info','This year’s syllabus confirms the outline: Test 2 is 25% and the assignment 20%.'],['info','Tests are written during class time. Exact start time not given.']],
+ missing:['Final exam location']},
+
+{code:'EN101',cite:'APA 7 (and AMA)',ab:'English',name:'College English & Computers',short:'English',color:'#b45309',
+ prof:'Noor Mohamed Ahmed, RPN',email:'n.ahmed@oxfordedu.ca',office:'Faculty office · (905) 592-1153',where:'Online',
+ books:['Purdue Online Writing Lab (OWL): APA style guide (free online)','Reference: a college dictionary and thesaurus'],
+ grading:[{k:'gram',label:'Grammar test',w:10,type:'test'},{k:'apa',label:'Assignment: APA / outline exercise',w:10,type:'assignment'},{k:'essay',label:'Essay',w:20,type:'assignment'},{k:'sum',label:'Assignment: summary',w:5,type:'assignment'},{k:'ppt',label:'PowerPoint presentation',w:5,type:'assignment'},{k:'mid',label:'Midterm exam',w:25,type:'midterm'},{k:'fin',label:'Final exam',w:25,type:'final'}],
+ lessonNote:'No syllabus, so these are the course units from the outline. Which units each exam covers isn’t confirmed.',
+ lessons:[
+  {t:'Reading college-level material; rhetorical modes',r:'',on:[]},
+  {t:'Grammar and punctuation: fragments, run-ons, agreement, modifiers, parallelism',r:'',on:[]},
+  {t:'Summaries (cut an 800–1000 word article to a third, third person)',r:'',on:[]},
+  {t:'APA and AMA citation; avoiding plagiarism',r:'',on:[]},
+  {t:'The college essay: thesis, outline, paragraphs, rhetorical modes',r:'',on:[]},
+  {t:'Judging research articles',r:'',on:[]},
+  {t:'Business writing: letters, memos, email',r:'',on:[]},
+  {t:'Computers and the internet: history, literacy, software',r:'',on:[]},
+  {t:'MS Word, Excel and PowerPoint skills; presenting',r:'',on:[]},
+  {t:'Internet, wikis, building a website',r:'',on:[]}],
+ notes:[['info','New outline (revised March 2026): new prof Noor Mohamed Ahmed. Same grading.']],
+ missing:['Dates for the grammar test, APA exercise, essay, summary and presentation','No syllabus: week-by-week topics']}
+];
+const GLOBAL_MISSING=[
+ 'Where each exam is held. Online exams use Respondus; only A&P lists a room (HS 117).',
+ 'Your calendars call your section "Morning". Not sure what that means for you yet.'
+];
+const PREP=[
+ {id:'prep-respondus',t:'Install Respondus LockDown Browser on your laptop',d:'Online exams run through Canvas with Respondus. A phone can\u2019t be your main testing device.',url:'https://download.respondus.com/lockdown/canvas.php?ID=783154266'},
+ {id:'prep-training',t:'Do the mandatory Respondus training',d:'Required before your first assessment. Your first exam is Dec 10.'},
+ {id:'prep-camera',t:'Set up your phone as the second camera',d:'It scans a QR code at exam start and sits to your right, showing you from head to seat.'},
+ {id:'prep-immun',t:'Hand in immunization records',d:'Mumps, measles, rubella, TB (2-step Mantoux), hepatitis B. No clinic without them. Clinic starts Jan 5.'},
+ {id:'prep-cpr',t:'CPR level C up to date',d:'Give proof to the clinic lead or clinical coordinator.'},
+ {id:'prep-uniform',t:'Clinic uniform from the Oxford vendor',d:'Blue scrubs, white lab coat, all-white running shoes, white socks.'}
+];
+const RULES=[
+ ['Passing',['70% overall in every theory course (B-, GPA 2.7). Below that is a fail.','Clinic and lab skills are Complete, Instructor Assisted or Incomplete. You must complete them all.','You can\u2019t move to Semester 2 until every Semester 1 course is passed.','Fail 1–2 courses: you may be allowed a supplemental exam ($250 each, max 2 in the whole program). Fail 3 or more: you may have to repeat the semester or be removed.','The 2 weeks between semesters are for supplementals and remediation, not vacation.']],
+ ['Missing a test or exam',['Only excused for illness or a death in the family.','Get an Attending Physician\u2019s Statement from reception (no other doctor\u2019s note is accepted) and hand it in within 2 working days of coming back.','Rewrite fee: $25 for a quiz, $50 for a midterm or final. You write it on your first day back.','Maximum 2 make-ups per semester. Otherwise the grade is 0.','Tell your instructor and the Program Director.']],
+ ['Late work',['Minus 15% per day late.','Not accepted at all 3 days after the due date.','Extensions must be approved before the deadline.','In-class tests, presentations and assignments can\u2019t be rescheduled.']],
+ ['Exams on campus',['Starts on time. No entry after 30 minutes, and nobody leaves in the first 30 minutes.','Phone handed to the invigilator. Being seen with a phone during a test means a 0.','Only a blank sheet and one pen or pencil on the desk. Water only.','No washroom breaks, so go before.','Bring your student ID. Backpacks, caps and coats stay in your locker.']],
+ ['Exams online (Respondus)',['Laptop or desktop with webcam and mic, Windows 10+ (not S mode) or macOS 10.15+. Chrome recommended.','Phone as second camera, scanned in by QR code.','Photo ID ready. Quiet, well-lit room, nobody else in it.','No headphones or earbuds, no caps or hoodies, no notes unless the prof allows them.','No entry after 30 minutes. Do a system check 24 hours before each exam.']],
+ ['Attendance',['Tell the college and your instructor before class if you\u2019ll be absent, with the reason and your return date.','More than 15 minutes late can count as absent.','Check your attendance on the learning platform and report errors in writing within 2 days.','28 days absent (weekends included) means losing your funding.']],
+ ['Grades',['Request a review of a marked test within 3 business days (after that it costs $25).','Final grades come out within 2 weeks of the course ending.','Grade questions go to the Academic Coordinator within 30 days.']],
+ ['Every day',['Phones only in the lounge and hallways. Zero tolerance in class and clinic.','Theory classes: business casual. No caps. Scent-free.','Recording lectures isn\u2019t allowed.','Instructors answer email within 2 business days. Email is the official way to reach them.']]
+];
+const CONTACTS=[['Program Director','Anna Ness','a.ness@oxfordedu.ca'],['Clinic I lead','Jenna Kuzik','j.kuzik@oxfordedu.ca'],['Clinical Coordinator','Charu Rastogi','c.rastogi@oxfordedu.ca'],['Campus Manager','Madhi Karamifar','m.karamifar@oxfordedu.ca'],['Admin support','Lakeisha Newton','l.newton@oxfordedu.ca'],['Admin support','Kamila Mirza','k.mirza@oxfordedu.ca']];
+const EVENT_NAMES={'LAB ON CAMPUS':'Lab (on campus)','Instrument Pick-Up On Campus':'Instrument pick-up (on campus)','Bell Ringer Drop Off - On Campus':'Bell ringer drop-off (on campus)'};
+
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C=Object.fromEntries(COURSES.map(c=>[c.code,c]));
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const today0=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const daysUntil=s=>Math.round((pd(s)-today0())/864e5);
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const fmtD=s=>{const d=pd(s);return `${DOW[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}`};
+const fmtT=t=>{if(!t)return '';let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${String(m).padStart(2,'0')} ${ap}`};
+const fmtR=(s,e)=>s?(e?`${fmtT(s)} – ${fmtT(e)}`:fmtT(s)):'';
+const rel=s=>{const n=daysUntil(s);if(n===0)return 'Today';if(n===1)return 'Tomorrow';if(n===-1)return 'Yesterday';if(n<0)return `${-n} days ago`;if(n<31)return `in ${n} days`;if(n<60)return `in ${Math.round(n/7)} weeks`;return `in ${Math.round(n/30.4)} months`};
+const chip=code=>`<span class="chip" style="--c:${C[code].color}">${esc(C[code].short)}</span>`;
+const KIND_LABEL={midterm:'Midterm',final:'Final exam',test:'Test',assignment:'Assignment',event:'Event',skill:'Clinic skill',assess:'Exam'};
+const kindClass=k=>(k==='midterm'||k==='final'||k==='assess')?'exam':k;
+
+/* ---------- state ---------- */
+const PASS=70;
+let state={done:{},grades:{}};
+let dateOverrides={};
+let store={mode:'local',canEditDates:true};
+function loadLocal(){try{const s=JSON.parse(localStorage.getItem('dh-state')||'null');if(s)state={...state,...s};const d=JSON.parse(localStorage.getItem('dh-dates')||'null');if(d)dateOverrides=d}catch(e){}}
+function saveLocal(){try{localStorage.setItem('dh-state',JSON.stringify(state));localStorage.setItem('dh-dates',JSON.stringify(dateOverrides))}catch(e){}}
+let saveTimer=null,stateRef=null,datesCol=null;
+function saveState(){saveLocal();if(!stateRef)return;clearTimeout(saveTimer);saveTimer=setTimeout(()=>{stateRef.set({done:state.done,grades:state.grades}).then(()=>setSync('Saved')).catch(()=>setSync('Couldn’t save online. Kept on this device.'))},500)}
+async function saveDate(id,val){
+  if(val)dateOverrides[id]=val;else delete dateOverrides[id];
+  saveLocal();
+  if(datesCol){try{if(val)await datesCol.doc(id).set(val);else await datesCol.doc(id).delete();setSync('Saved')}catch(e){setSync('Couldn’t save online. Kept on this device.')}}
+  rebuild();render();
+}
+function setSync(t){$('#sync').textContent=t}
+async function initStore(){
+  if(!window.claude?.use)return;
+  const timeout=new Promise(r=>setTimeout(()=>r(null),10000));
+  try{
+    const [db,user]=await Promise.all([Promise.race([claude.use('db'),timeout]),Promise.race([claude.use('user'),timeout])]);
+    if(!db||!user)return;
+    const uid=await user.id();
+    const canEdit=await user.canEdit().catch(()=>false);
+    store.canEditDates=!!canEdit;
+    datesCol=db.collection('dates');
+    datesCol.onSnapshot(q=>{const m={};q.docs.forEach(d=>{if(d.exists)m[d.id]=d.data()});
+      // keep local-only dates the first time, push them up once
+      if(canEdit){for(const[k,v]of Object.entries(dateOverrides)){if(!m[k]){datesCol.doc(k).set(v).catch(()=>{});m[k]=v}}}
+      dateOverrides=m;saveLocal();rebuild();render()},()=>{});
+    if(uid){
+      stateRef=db.collection('data/users/'+uid).doc('state');
+      let first=true;
+      stateRef.onSnapshot(s=>{
+        if(s.exists){const d=s.data();state={done:d.done||{},grades:d.grades||{}};saveLocal();render()}
+        else if(first){stateRef.set({done:state.done,grades:state.grades}).catch(()=>{})}
+        first=false;
+      },()=>{});
+    }
+    store.mode='db';setSync('Synced to your account');
+  }catch(e){}
+}
+
+/* ---------- build items ---------- */
+let ITEMS=[],SESS=[];
+function rebuild(){
+  SESS=CAL.sessions.map(s=>({...s,n:s.n&&(EVENT_NAMES[s.n]||s.n)}));
+  const examOf=(code,k)=>SESS.find(s=>s.c===code&&s.k===k);
+  ITEMS=[];
+  for(const c of COURSES){
+    for(const g of c.grading){
+      const id=`${c.code}-${g.k}`;
+      let it={id,code:c.code,key:g.k,title:g.label,type:g.type,w:g.w,fmt:g.fmt,d:null,s:null,e:null,room:null,note:'',tent:false};
+      if(g.type==='midterm'||g.type==='final'){const s=examOf(c.code,g.type);if(s){Object.assign(it,{d:s.d,s:s.s,e:s.e,room:s.r||null,src:'calendar'})}}
+      if(g.def&&!it.d)Object.assign(it,{d:g.def.d,s:g.def.s,e:g.def.e,tent:!!g.def.tent,note:g.def.note||'',src:'calendar'});
+      if(dateOverrides[id])Object.assign(it,{d:dateOverrides[id].d||null,s:dateOverrides[id].s||null,e:dateOverrides[id].e||null,note:dateOverrides[id].note||it.note,tent:false,src:'you'});
+      ITEMS.push(it);
+    }
+    for(const sk of (c.skills||[])){
+      const id=`${c.code}-${sk.k}`;
+      let it={id,code:c.code,key:sk.k,title:sk.label,type:'skill',w:null,d:null,s:null,e:null,note:'',tent:false};
+      if(sk.def)Object.assign(it,{d:sk.def.d,s:sk.def.s,e:sk.def.e,note:sk.def.note||'',src:'calendar'});
+      if(dateOverrides[id])Object.assign(it,{d:dateOverrides[id].d||null,s:dateOverrides[id].s||null,e:dateOverrides[id].e||null,note:dateOverrides[id].note||it.note,src:'you'});
+      ITEMS.push(it);
+    }
+  }
+}
+const isExam=it=>it.type==='midterm'||it.type==='final';
+const dated=()=>ITEMS.filter(i=>i.d).sort((a,b)=>(a.d+(a.s||'')).localeCompare(b.d+(b.s||'')));
+const checkable=it=>it.type!=='midterm'&&it.type!=='final';
+
+/* ---------- views ---------- */
+function evRow(it,opts={}){
+  const d=pd(it.d),n=daysUntil(it.d),c=C[it.code];
+  const cls=['ev',kindClass(it.type)];if(n<0)cls.push('past');if(n>=0&&n<=3&&it.type!=='skill'&&it.type!=='event')cls.push('soon');
+  const meta=[fmtR(it.s,it.e),it.room,it.w?`${it.w}%`:null].filter(Boolean).join(' · ');
+  return `<div class="${cls.join(' ')}" style="--c:${c.color}">
+    <div class="day"><span>${MON[d.getMonth()]}</span><b class="num">${d.getDate()}</b><span>${DOW[d.getDay()]}</span></div>
+    <div class="what"><div class="kind ${kindClass(it.type)}">${KIND_LABEL[it.type]||''}${it.tent?' · probably':''}</div><div class="t">${esc(c.short)} · ${esc(it.title)}</div><div class="m num">${esc(meta)}</div></div>
+    <div class="when">${state.done[it.id]?'<span class="pill good">Done</span>':esc(rel(it.d))}</div></div>`;
+}
+function sessionsOn(ds){return SESS.filter(s=>s.d===ds&&s.k==='class').sort((a,b)=>(a.s||'').localeCompare(b.s||''))}
+function nextClassOf(code){const t=iso(today0());return SESS.find(s=>s.c===code&&s.k==='class'&&s.d>=t)}
+
+function viewToday(){
+  const t=iso(today0());
+  const all=dated();
+  const exams=all.filter(i=>(isExam(i)||i.id==='DH150-a1')&&i.d>=t);
+  const nextExam=exams[0];
+  const horizon=iso(addDays(today0(),21));
+  const soon=all.filter(i=>i.d>=t&&i.d<=horizon&&!state.done[i.id]);
+  const tba=ITEMS.filter(i=>!i.d&&checkable(i)&&i.type!=='event');
+  const first=SESS.filter(s=>s.k==='class')[0];
+  const start=first?first.d:null;
+  let todayHtml='';
+  const todays=sessionsOn(t);
+  if(start&&t<start){
+    const firstDay=SESS.filter(s=>s.d===start&&s.k==='class');
+    todayHtml=`<section class="block"><div class="row-head"><h2>First day of classes</h2><span class="pill accent">${esc(rel(start))}</span></div>
+      <div class="list">${firstDay.map(s=>sesRow(s,true)).join('')}</div><div class="sub">${esc(fmtD(start))}. Your semester runs until Fri, Apr 9.</div></section>`;
+  }else{
+    const nextDay=todays.length?t:(SESS.find(s=>s.k==='class'&&s.d>t)||{}).d;
+    const list=todays.length?todays:(nextDay?sessionsOn(nextDay):[]);
+    todayHtml=`<section class="block"><div class="row-head"><h2>${todays.length?'Classes today':'Next classes'}</h2>${nextDay&&!todays.length?`<span class="sub">${esc(fmtD(nextDay))}</span>`:''}</div>
+      ${list.length?`<div class="list">${list.map(s=>sesRow(s,true)).join('')}</div>`:'<div class="card sub">No more classes this semester.</div>'}</section>`;
+  }
+  const hero=nextExam?`<div class="hero" style="--c:${C[nextExam.code].color}">
+      <div class="eyebrow">Next exam</div>
+      <div class="hero-grid"><div><h2>${esc(C[nextExam.code].name)}</h2><div class="sub" style="color:#d9eef2">${esc(nextExam.title)}${nextExam.w?` · ${nextExam.w}%`:''}</div></div>
+      <div class="count num">${Math.max(0,daysUntil(nextExam.d))}<small>${daysUntil(nextExam.d)===1?'day':'days'}</small></div></div>
+      <div class="meta num"><span>${esc(fmtD(nextExam.d))}</span><span>${esc(fmtR(nextExam.s,nextExam.e))}</span>${nextExam.room?`<span>${esc(nextExam.room)}</span>`:''}</div></div>`:'';
+  const missingCount=GLOBAL_MISSING.length+COURSES.reduce((a,c)=>a+c.missing.length,0);
+  return `<div class="row-head"><h1>Coming up</h1><span class="sub">${esc(fmtD(t))}</span></div>
+    ${hero}
+    <section class="block"><div class="row-head"><h2>Next 3 weeks</h2><a class="linkbtn" href="#exams">All exams</a></div>
+      ${soon.length?`<div class="list">${soon.map(i=>evRow(i)).join('')}</div>`:'<div class="card sub">Nothing with a date in the next 3 weeks.</div>'}
+    </section>
+    ${PREP.some(p=>!state.done[p.id])?`<section class="block"><div class="row-head"><h2>Get ready</h2><a class="linkbtn" href="#rules">Program rules</a></div><div class="list">${PREP.filter(p=>!state.done[p.id]).slice(0,3).map(prepRow).join('')}</div>${PREP.filter(p=>!state.done[p.id]).length>3?`<a class="linkbtn" href="#rules">${PREP.filter(p=>!state.done[p.id]).length-3} more</a>`:''}</section>`:''}
+    ${tba.length?`<a href="#todo" class="card" style="text-decoration:none;display:flex;justify-content:space-between;align-items:center;gap:12px;color:inherit"><div><h3>${tba.length} tests, assignments and clinic checks have no date yet</h3><div class="sub">Add each date in To-do as soon as your profs announce it.</div></div><span class="pill warn">TBA</span></a>`:''}
+    ${todayHtml}
+    <details class="fold"><summary><span>What’s still missing <span class="pill warn">${missingCount}</span></span></summary><div class="inner">
+      ${GLOBAL_MISSING.map(m=>`<div class="note miss"><span class="ic">?</span><div>${esc(m)}</div></div>`).join('')}
+      ${COURSES.filter(c=>c.missing.length).map(c=>c.missing.map(m=>`<div class="note miss"><span class="ic">?</span><div>${chip(c.code)} ${esc(m)}</div></div>`).join('')).join('')}
+    </div></details>`;
+}
+function sesRow(s,showCode){
+  const c=C[s.c];
+  return `<div class="ses" style="--c:${c.color}"><div class="tm num">${esc(fmtR(s.s,s.e))}</div><div class="nm"><b>${showCode?chip(s.c)+' ':''}${esc(c.name)}</b>${s.r?`<span>${esc(s.r)}</span>`:''}</div></div>`;
+}
+
+let examFilter='all';
+function examsFor(it){
+  const c=C[it.code];
+  return c.lessons.filter(l=>l.on&&l.on.includes(it.key));
+}
+function viewExams(){
+  const t=iso(today0());
+  const list=dated().filter(i=>i.type!=='skill'&&i.type!=='event'&&(examFilter==='all'||i.code===examFilter));
+  const upcoming=list.filter(i=>i.d>=t),past=list.filter(i=>i.d<t);
+  const tbaExams=ITEMS.filter(i=>!i.d&&(i.type==='test'||isExam(i))&&(examFilter==='all'||i.code===examFilter));
+  const filt=`<div class="filters" role="group" aria-label="Filter by class"><button aria-pressed="${examFilter==='all'}" data-ef="all">All classes</button>${COURSES.map(c=>`<button aria-pressed="${examFilter===c.code}" data-ef="${c.code}" style="--c:${c.color}">${esc(c.short)}</button>`).join('')}</div>`;
+  const group=arr=>{let out='',m=null;for(const it of arr){const mm=it.d.slice(0,7);if(mm!==m){m=mm;out+=`<div class="month">${MONL[+mm.slice(5)-1]} ${mm.slice(0,4)}</div>`}out+=exCard(it)}return out};
+  return `<h1>Exams</h1><div class="stick">${filt}</div>
+    ${upcoming.length?`<div style="display:flex;flex-direction:column;gap:8px">${group(upcoming)}</div>`:'<div class="card sub">No upcoming exams with a date.</div>'}
+    ${tbaExams.length?`<section class="block"><h2>Tests with no date yet</h2><div class="list">${tbaExams.map(i=>`<div class="todo" style="grid-template-columns:1fr"><div class="body"><div class="line1">${chip(i.code)}<span class="t">${esc(i.title)}</span>${i.w?`<span class="pill">${i.w}%</span>`:''}</div>${examsFor(i).length?`<div class="line2">Covers: ${esc(examsFor(i).map(l=>l.t.split(' · ')[0]).join(', '))}</div>`:''}</div></div>`).join('')}</div><div class="sub">Add dates in To-do when you get them.</div></section>`:''}
+    ${past.length?`<details class="fold"><summary>Past exams (${past.length})</summary><div class="inner">${past.map(i=>evRow(i)).join('')}</div></details>`:''}`;
+}
+function exCard(it){
+  const topics=examsFor(it),c=C[it.code];
+  let body;
+  if(topics.length){body=`<ul>${topics.map(l=>`<li>${esc(l.t)}${l.r?`<div class="r">${esc(l.r)}</div>`:''}</li>`).join('')}</ul>`}
+  else if(c.lessons.length&&!c.passFail){body=`<div class="r">${esc(c.lessonNote)}</div><ul>${c.lessons.map(l=>`<li>${esc(l.t)}</li>`).join('')}</ul>`}
+  else body=`<div class="r">No topic list for this one.</div>`;
+  const fmt=it.fmt?`<div><span class="pill accent">${esc(it.fmt)}</span></div>`:'';
+  const note=it.note?`<div class="r">${esc(it.note)}</div>`:'';
+  return `<details class="fold excard" style="--c:${c.color}"><summary style="padding:0 14px 0 0">${evRow(it)}</summary><div class="topics"><div class="eyebrow">What’s on it</div>${fmt}${note}${body}</div></details>`;
+}
+
+let todoTab='open',editing=null,todoClass='all';
+function todoRow(it){
+  const done=!!state.done[it.id],c=C[it.code];
+  const n=it.d?daysUntil(it.d):null;
+  const due=it.d?`<span class="num">${esc(fmtD(it.d))}${it.s?' · '+esc(fmtT(it.s)):''}</span><span class="pill ${n<0?'':n<=3?'bad':n<=10?'warn':''}">${esc(rel(it.d))}</span>${it.tent?'<span class="pill warn">probably</span>':''}`:'<span class="pill warn">Date TBA</span>';
+  const form=editing===it.id?`<form class="dateform" data-form="${it.id}">
+      <label>Date<input type="date" id="f-d-${it.id}" value="${it.d||''}" required></label>
+      <label>Start<input type="time" id="f-s-${it.id}" value="${it.s||''}"></label>
+      <label>End<input type="time" id="f-e-${it.id}" value="${it.e||''}"></label>
+      <label class="full">Note<input type="text" id="f-n-${it.id}" value="${esc(it.note||'')}" placeholder="Room, format, what to bring"></label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="submit">Save date</button><button class="btn" type="button" data-cancel>Cancel</button>${dateOverrides[it.id]?'<button class="btn" type="button" data-clear="'+it.id+'">Remove my date</button>':''}</div></form>`:'';
+  const canEdit=store.canEditDates;
+  return `<div class="todo ${done?'done':''}">
+    <button class="cb" role="checkbox" aria-checked="${done}" aria-label="Mark ${esc(c.short+' '+it.title)} done" data-done="${it.id}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+    <div class="body"><div class="line1">${chip(it.code)}<span class="kind ${kindClass(it.type)}">${KIND_LABEL[it.type]}</span>${it.w?`<span class="pill">${it.w}%</span>`:''}</div>
+      <div class="t">${esc(it.title)}</div>
+      <div class="line2">${due}${canEdit&&editing!==it.id?`<button class="linkbtn" data-edit="${it.id}">${it.d?'Change date':'Add date'}</button>`:''}</div>
+      ${it.note&&editing!==it.id?`<div class="line2">${esc(it.note)}</div>`:''}
+      ${form}</div></div>`;
+}
+function viewTodo(){
+  const items=ITEMS.filter(checkable);
+  const inC=i=>todoClass==='all'||i.code===todoClass;
+  const open=items.filter(i=>!state.done[i.id]&&inC(i)),done=items.filter(i=>state.done[i.id]&&inC(i));
+  const cnt=code=>items.filter(i=>!state.done[i.id]&&i.code===code).length;
+  const sortD=(a,b)=>(a.d+(a.s||'')).localeCompare(b.d+(b.s||''));
+  let body='';
+  if(todoTab==='open'){
+    const withDate=open.filter(i=>i.d).sort(sortD),noDate=open.filter(i=>!i.d);
+    if(todoClass==='all'){
+      body=`${withDate.length?`<section class="block"><h2>Has a date</h2><div class="list">${withDate.map(todoRow).join('')}</div></section>`:''}
+      ${noDate.length?`<section class="block"><div class="row-head"><h2>Date TBA</h2><span class="pill warn">${noDate.length}</span></div>
+      ${COURSES.filter(c=>noDate.some(i=>i.code===c.code)).map(c=>`<div class="list">${noDate.filter(i=>i.code===c.code).map(todoRow).join('')}</div>`).join('')}</section>`:''}`;
+    }else{
+      const c=C[todoClass];
+      body=`<div class="row-head"><h2>${esc(c.name)}</h2><a class="linkbtn" href="#class-${c.code}">Class page ›</a></div>
+        ${open.length?`<div class="list">${[...withDate,...noDate].map(todoRow).join('')}</div>`:''}`;
+    }
+    if(!open.length)body+='<div class="card sub">Nothing left to do here.</div>';
+  }else body=done.length?`<div class="list">${done.map(todoRow).join('')}</div>`:'<div class="card sub">Nothing checked off yet.</div>';
+  return `<h1>To-do</h1>
+    <div class="stick"><div class="filters" role="group" aria-label="Choose a class"><button aria-pressed="${todoClass==='all'}" data-tc="all">All<span class="n">${items.filter(i=>!state.done[i.id]).length}</span></button>${COURSES.filter(c=>items.some(i=>i.code===c.code)).map(c=>`<button aria-pressed="${todoClass===c.code}" data-tc="${c.code}" style="--c:${c.color}">${esc(c.short)}<span class="n">${cnt(c.code)}</span></button>`).join('')}</div>
+    <div class="seg" role="group"><button aria-pressed="${todoTab==='open'}" data-tt="open">To do (${open.length})</button><button aria-pressed="${todoTab==='done'}" data-tt="done">Done (${done.length})</button></div></div>
+    ${body}
+    <div class="sub">Midterms and finals are in Exams. Dates you add save to your account.</div>`;
+}
+
+const RB={DH150:'D&W = Darby & Walsh, Dental Hygiene: Theory and Practice · FPI = Gehrig, Fundamentals of Periodontal Instrumentation',
+ DH160:'D&W = Darby & Walsh · FPI = Gehrig, Fundamentals of Periodontal Instrumentation',
+ DH133:'Chapter numbers are from Brand & Isselhard (9th ed.) unless it says Darby & Walsh.',
+ HS132:'Chapter numbers are from Fehrenbach & Popowics (6th ed.). Do each reading before class.',
+ HS121:'D&W = Darby & Walsh · CDHO IPAC = CDHO infection prevention and control guidelines (cdho.org)',
+ GE120:'D&W = Darby & Walsh · Wilkins = Clinical Practice of the Dental Hygienist (13th ed.)',
+ DH110:'CDHO Handbook = CDHO Registrant Handbook, free on cdho.org',
+ HS131:'Chapter numbers are from Herlihy, The Human Body in Health and Illness (8th ed.). PPT = PowerPoint lecture on Canvas.',
+ HS120:'Chapter numbers are from Samaranayake, Essential Microbiology for Dentistry (6th ed.). PPT = PowerPoint lecture on Canvas.',
+ SR134:'Textbook = Davies & Logan, Reading Research (7th ed.). The syllabus gives lecture numbers, not chapters.'};
+let readWeek=null;
+const SEM_START='2026-11-23';
+function semWeekNo(mon){const breaks=new Set(CAL.breaks);let n=0;for(let d=pd(SEM_START);d<=mon;d=addDays(d,7)){const ds=iso(d);const brk=[0,1,2,3,4].every(i=>breaks.has(iso(addDays(d,i))));if(!brk)n++}return n}
+function viewReadings(){
+  if(!readWeek){const t=today0();readWeek=mondayOf(t<pd(SEM_START)?pd(SEM_START):t)}
+  const a=iso(readWeek),end=addDays(readWeek,6),b=iso(end),t=iso(today0());
+  const breaks=new Set(CAL.breaks);
+  const isBreak=[0,1,2,3,4].every(i=>breaks.has(iso(addDays(readWeek,i))));
+  const rows=[];
+  for(const c of COURSES)for(const l of c.lessons){if(l.r&&l.d&&l.d>=a&&l.d<=b)rows.push({c,l})}
+  rows.sort((x,y)=>x.l.d.localeCompare(y.l.d)||COURSES.indexOf(x.c)-COURSES.indexOf(y.c));
+  const tests=ITEMS.filter(i=>i.d&&i.d>=a&&i.d<=b&&(i.type==='test'||isExam(i)||i.id==='DH150-a1')).sort((x,y)=>(x.d+(x.s||'')).localeCompare(y.d+(y.s||'')));
+  const label=`${MON[readWeek.getMonth()]} ${readWeek.getDate()} – ${MON[end.getMonth()]} ${end.getDate()}`;
+  const wn=isBreak?null:semWeekNo(readWeek);
+  const tagPills=(c,l)=>(l.on||[]).map(k=>{const gi=c.grading.find(x=>x.k===k);return gi?`<span class="pill ${gi.type==='test'?'warn':'bad'}">${esc(gi.label.replace(' exam','').replace(/ \(.*\)/,''))}</span>`:''}).join('');
+  let byClass='';
+  const order=[];for(const r of rows){if(!order.includes(r.c))order.push(r.c)}
+  for(const c of order){
+    const rs=rows.filter(r=>r.c===c);
+    byClass+=`<div class="list rcard" style="--c:${c.color}">
+      <div class="rh"><h3>${esc(c.name)}</h3><a class="linkbtn" href="#class-${c.code}">Class ›</a></div>
+      ${rs.map(({l})=>`<div class="rrow"><div class="rt">${esc(l.t.replace(/^(?:[A-Z][a-z]{2} \d+|[A-Za-z]*\d+(?:–\d+)?[ab]?) · /,''))}</div><div class="rc">${esc(l.r)}</div><div class="rtags"><span class="pill">${c.code==='HS132'?'Read before class':'For class'} · ${DOW[pd(l.d).getDay()]} ${MON[pd(l.d).getMonth()]} ${pd(l.d).getDate()}</span>${l.est?'<span class="pill" title="Week estimated from your schedule">≈ estimated</span>':''}${tagPills(c,l)}</div></div>`).join('')}
+      ${RB[c.code]?`<div class="rnone" style="border-top:1px solid var(--line);font-size:11.5px">${esc(RB[c.code])}</div>`:''}
+    </div>`;
+  }
+  const noCh=COURSES.filter(c=>!c.lessons.some(l=>l.r)).map(c=>c.short).join(', ');
+  return `<div class="row-head"><h1>Readings</h1><span class="sub">${wn?`Week ${wn}`:isBreak?'Winter break':''}</span></div>
+    <div class="weeknav"><button class="btn" data-rw="-1" aria-label="Previous week">‹</button><div style="text-align:center"><b class="num">${label}</b><div><button class="linkbtn" data-rw="0">This week</button></div></div><button class="btn" data-rw="1" aria-label="Next week">›</button></div>
+    ${tests.length?`<div class="card" style="background:var(--warn-soft);border-color:transparent;padding:9px 12px;font-size:12.5px"><b>Tests this week:</b> ${tests.map(i=>`${esc(C[i.code].short)} ${esc(i.title.replace(' exam',''))} (${DOW[pd(i.d).getDay()]})`).join(' · ')}</div>`:''}
+    ${isBreak?'<div class="card sub">Winter break. No classes. Good time to catch up on readings for the January exams.</div>':''}
+    ${byClass||(!isBreak?'<div class="card sub">No readings with chapter numbers this week.</div>':'')}
+    <a class="card" href="https://claude.ai/artifact/1u16Yy71LutFZSgm2nwPRs" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px"><span style="font-size:12.5px"><b>Open these chapters in your books</b><br><span class="sub">Chairside Study has the same weekly list, with chapter buttons.</span></span><span class="pill accent">Open ›</span></a>
+    <div class="sub">The date is the class where that lesson is taught. Histology says to read before class; the other syllabuses don’t say, so skim before and read properly after. ≈ estimated means the syllabus doesn’t give dates, so the week is worked out from your schedule and test dates. ${noCh?`No chapter lists yet for ${esc(noCh)}.`:''}</div>`;
+}
+
+let weekStart=null;
+function mondayOf(d){const x=new Date(d);const dow=(x.getDay()+6)%7;return addDays(x,-dow)}
+const toH=t=>{const[h,m]=t.split(':').map(Number);return h+m/60};
+function lanes(bl){bl.sort((a,b)=>a.a-b.a||b.b-a.b);const ends=[];for(const x of bl){let l=ends.findIndex(e=>e<=x.a+1e-6);if(l<0){l=ends.length;ends.push(0)}ends[l]=x.b;x.lane=l}
+  for(const x of bl){x.n=1+Math.max(...bl.filter(y=>y.a<x.b&&y.b>x.a).map(y=>y.lane))}return bl}
+function viewWeek(){
+  if(!weekStart){const t=today0();const first=pd(SESS.filter(s=>s.k==='class')[0].d);weekStart=mondayOf(t<first?first:t)}
+  const t=iso(today0()),breaks=new Set(CAL.breaks);
+  const days=[];
+  for(let i=0;i<7;i++){const d=addDays(weekStart,i),ds=iso(d);
+    const ses=sessionsOn(ds),its=ITEMS.filter(x=>x.d===ds);
+    if(i>=5&&!ses.length&&!its.length)continue;
+    const timed=its.filter(x=>x.s);
+    const bl=[...ses.filter(s=>!timed.some(x=>x.code===s.c&&toH(x.s)<toH(s.e)&&(x.e?toH(x.e):toH(x.s)+1)>toH(s.s))).map(s=>({a:toH(s.s),b:toH(s.e),code:s.c,lab:fmtShort(s.s,s.e),cls:'',room:s.r})),
+      ...its.filter(x=>x.s).map(x=>({a:toH(x.s),b:x.e?toH(x.e):toH(x.s)+1,code:x.code,lab:(x.type==='midterm'?'MIDTERM':x.type==='final'?'FINAL':x.title.replace('Assignment: ','')),cls:(isExam(x)||x.type==='test'||x.id==='DH150-a1')?'exam':'item',tm:fmtShort(x.s,x.e)}))];
+    days.push({d,ds,bl:lanes(bl),allday:its.filter(x=>!x.s),brk:breaks.has(ds)});
+  }
+  let H0=9,H1=17;for(const d of days)for(const x of d.bl){H0=Math.min(H0,Math.floor(x.a));H1=Math.max(H1,Math.ceil(x.b))}
+  const PH=34,hgt=(H1-H0)*PH,n=days.length;
+  const cols=`34px repeat(${n},minmax(0,1fr))`;
+  let html=`<div class="wgrid" style="grid-template-columns:${cols};--ph:${PH}px"><div class="hd"></div>`;
+  for(const d of days)html+=`<div class="hd ${d.ds===t?'today':''}">${DOW[d.d.getDay()]}<b class="num">${d.d.getDate()}</b></div>`;
+  const anyAll=days.some(d=>d.allday.length);
+  if(anyAll){html+=`<div class="axis" style="font-size:9px;padding-top:3px">due</div>`;for(const d of days)html+=`<div class="allday">${d.allday.map(x=>`<a class="adl" href="#todo" style="--c:${C[x.code].color}">${esc(C[x.code].ab)}: ${esc(x.title)}</a>`).join('')}</div>`}
+  html+=`<div class="axis" style="height:${hgt}px">${Array.from({length:H1-H0},(_,i)=>`<span style="top:${i*PH+ (i?0:7)}px">${((H0+i)%12)||12}${H0+i<12?'a':'p'}</span>`).join('')}</div>`;
+  for(const d of days){
+    html+=`<div class="col ${d.ds===t?'today':''} ${d.brk?'brk':''}" style="height:${hgt}px">${d.brk&&!d.bl.length?'<div class="brklabel">Break</div>':''}`;
+    for(const x of d.bl){const c=C[x.code];const top=(x.a-H0)*PH,h=Math.max((x.b-x.a)*PH-2,16),w=100/x.n;
+      html+=`<a class="blk ${x.cls}" href="#class-${x.code}" style="--c:${c.color};top:${top+1}px;height:${h}px;left:calc(${x.lane*w}% + 2px);width:calc(${w}% - 4px)" title="${esc(c.name)}"><b>${esc(x.cls?x.lab:c.ab)}</b>${x.cls?esc(c.ab)+' ':''}<span class="num">${esc(x.cls?(x.tm||''):x.lab)}</span>${x.room?`<br>${esc(x.room)}`:''}</a>`}
+    html+=`</div>`;
+  }
+  html+=`</div>`;
+  const end=addDays(weekStart,6);
+  const label=`${MON[weekStart.getMonth()]} ${weekStart.getDate()} – ${MON[end.getMonth()]} ${end.getDate()}`;
+  let mins=0;for(const d of days)for(const s of sessionsOn(d.ds)){mins+=(toH(s.e)-toH(s.s))*60}
+  const dueList=ITEMS.filter(x=>x.d&&x.d>=iso(weekStart)&&x.d<=iso(end)).sort((a,b)=>(a.d+(a.s||'')).localeCompare(b.d+(b.s||'')));
+  return `<div class="row-head"><h1>Week</h1><span class="sub num">${mins?`${+(mins/60).toFixed(1)} h of class`:'No classes'}</span></div>
+    <div class="weeknav"><button class="btn" data-wk="-1" aria-label="Previous week">‹</button><div style="text-align:center"><b class="num">${label}</b><div><button class="linkbtn" data-wk="0">This week</button></div></div><button class="btn" data-wk="1" aria-label="Next week">›</button></div>
+    ${html}
+    <div class="legend"><span><i style="background:#dbe4f5;border-left:3px solid #2563eb"></i>Class</span><span><i style="background:#2563eb"></i>Exam or test</span><span><i style="border:1.5px dashed #2563eb"></i>Other dated item</span><span>Tap a block to open the class</span></div>
+    ${dueList.length?`<section class="block"><h2>Due this week</h2><div class="list">${dueList.map(x=>evRow(x)).join('')}</div></section>`:''}`;
+}
+function fmtShort(s,e){const f=t=>{let[h,m]=t.split(':').map(Number);h=h%12||12;return m?`${h}:${String(m).padStart(2,'0')}`:`${h}`};return s?(e?`${f(s)}–${f(e)}`:f(s)):''}
+
+const SCALE=[[90,'A+',4.0],[86,'A',4.0],[80,'A-',3.7],[77,'B+',3.3],[73,'B',3.0],[70,'B-',2.7],[0,'F',0]];
+const letter=v=>{const r=SCALE.find(x=>Math.round(v)>=x[0]);return r?r[1]:'F'};
+function courseGrade(c){
+  const g=c.grading.filter(x=>x.w&&state.grades[`${c.code}-${x.k}`]!==undefined&&state.grades[`${c.code}-${x.k}`]!=='');
+  if(!g.length)return null;
+  const sw=g.reduce((a,x)=>a+x.w,0),sg=g.reduce((a,x)=>a+x.w*Number(state.grades[`${c.code}-${x.k}`]),0);
+  return {avg:sg/sw,earned:sg/100,doneW:sw};
+}
+function viewClasses(){
+  return `<h1>Classes</h1><a class="card" href="#rules" style="text-decoration:none;color:inherit;display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h3>Program rules and get-ready checklist</h3><div class="sub">Passing grade, missed exams, late work, online exams, contacts</div></div><span class="pill ${PREP.every(p=>state.done[p.id])?'good':'warn'}">${PREP.filter(p=>state.done[p.id]).length}/${PREP.length}</span></a>
+    <div class="cgrid">${COURSES.map(c=>{const n=nextClassOf(c.code);const g=courseGrade(c);
+      const nx=SESS.filter(s=>s.c===c.code&&(s.k==='midterm'||s.k==='final')&&s.d>=iso(today0()))[0];
+      return `<a class="ccard" href="#class-${c.code}" style="--c:${c.color};text-decoration:none;color:inherit">
+        <div class="row-head"><span class="eyebrow">${c.code}</span>${g?`<span class="grade num">${g.avg.toFixed(1)}%</span>`:c.passFail?'<span class="pill">Pass/fail</span>':''}</div>
+        <div class="nm">${esc(c.name)}</div>
+        <div class="ln">${esc(c.prof)}</div>
+        <div class="ln num">${n?`Next class: ${esc(fmtD(n.d))}, ${esc(fmtT(n.s))}`:'No more classes'}</div>
+        ${nx?`<div class="ln num">${nx.k==='midterm'?'Midterm':'Final'}: ${esc(fmtD(nx.d))}</div>`:''}
+      </a>`}).join('')}</div>`;
+}
+function pattern(code){
+  const m={};for(const s of SESS.filter(s=>s.c===code&&s.k==='class')){const k=pd(s.d).getDay()+'|'+s.s+'|'+s.e;m[k]=(m[k]||0)+1}
+  return Object.entries(m).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,4).map(([k,n])=>{const[d,s,e]=k.split('|');return `${DOW[d]} ${fmtR(s,e)} (${n}×)`});
+}
+function viewClass(code){
+  const c=C[code];if(!c)return viewClasses();
+  const cls=SESS.filter(s=>s.c===code&&s.k==='class');
+  const first=cls[0],last=cls[cls.length-1];
+  const g=courseGrade(c);
+  const totalW=c.grading.reduce((a,x)=>a+(x.w||0),0);
+  let need='';
+  if(g&&totalW){const remW=totalW-g.doneW;if(remW>0){const req=(PASS*totalW/100-g.earned)/remW*100;need=req<=0?`You’ve already secured ${PASS}%.`:req>100?`${PASS}% is out of reach. Talk to your prof.`:`To finish at ${PASS}%, average <b class="num">${req.toFixed(1)}%</b> on the remaining ${remW}%.`}else need=`Final mark: ${g.avg.toFixed(1)}%`}
+  const gradeTable=c.passFail?`<div class="card sub">Pass or fail, so there’s nothing to calculate. Track your skill evaluations in To-do.</div>`:
+   `<div class="card" style="display:flex;flex-direction:column;gap:12px">
+     <div style="overflow-x:auto"><table class="gt"><thead><tr><th>Item</th><th class="w">Weight</th><th class="g">Your mark</th></tr></thead><tbody>
+     ${c.grading.filter(x=>x.type!=='event'||x.w).map(x=>{const id=`${c.code}-${x.k}`;return `<tr><td>${esc(x.label)}</td><td class="w num">${x.w==null?'?':x.w+'%'}</td><td class="g"><input inputmode="decimal" type="number" min="0" max="100" step="0.1" id="g-${id}" data-grade="${id}" value="${state.grades[id]??''}" placeholder="%" aria-label="Mark for ${esc(x.label)}" ${x.w==null?'disabled':''}></td></tr>`}).join('')}
+     </tbody></table></div>
+     ${c.grading.some(x=>x.w==null&&x.type!=='event')?'<div class="sub">Weights unknown until you get the course outline.</div>':''}
+     <div class="gsum"><div class="stat"><b class="num">${g?g.avg.toFixed(1)+'%':'–'}${g?` <small style="font-size:12px" class="pill ${g.avg>=70?'good':'bad'}">${letter(g.avg)}</small>`:''}</b><span>Current average (on ${g?g.doneW:0}% graded)</span></div>
+     <div class="stat"><b class="num">${g?g.earned.toFixed(1):'–'}<small style="font-size:13px"> / ${totalW||'?'}</small></b><span>Points earned so far</span></div></div>
+     ${need?`<div class="sub">${need}</div>`:''}
+     <div class="sub">You need <b>70%</b> overall to pass every theory course (handbook). <a class="linkbtn" href="#rules">Grade scale</a></div>
+   </div>`;
+  const its=ITEMS.filter(i=>i.code===code&&(i.d||checkable(i)));
+  return `<div><a class="linkbtn" href="#classes">‹ All classes</a></div>
+    <div class="dhead" style="--c:${c.color}"><span class="chip" style="--c:${c.color}">${c.code}</span><h1>${esc(c.name)}</h1>
+      <dl class="kv"><dt>Prof</dt><dd>${esc(c.prof)}</dd>
+      ${c.email?`<dt>Email</dt><dd><span class="num">${esc(c.email)}</span><button class="copy" data-copy="${esc(c.email)}">Copy</button></dd>`:''}
+      ${c.office?`<dt>Office</dt><dd class="num">${esc(c.office)}</dd>`:''}
+      <dt>Where</dt><dd>${esc(c.where)}</dd>
+      <dt>Schedule</dt><dd class="num">${pattern(code).map(esc).join('<br>')||'–'}${first?`<br><span class="sub">${esc(fmtD(first.d))} to ${esc(fmtD(last.d))}</span>`:''}</dd>
+      ${c.cite?`<dt>Citations</dt><dd>${esc(c.cite)} <span class="sub">(prof may say otherwise)</span></dd>`:''}
+      <dt>Books</dt><dd>${c.books.map(esc).join('<br>')}</dd></dl></div>
+    ${c.missing.length||c.notes.length?`<section class="block"><h2>Heads-up</h2><div class="list">
+      ${c.notes.map(([k,t])=>`<div class="note ${k}"><span class="ic">${k==='conf'?'!':'i'}</span><div>${esc(t)}</div></div>`).join('')}
+      ${c.missing.map(m=>`<div class="note miss"><span class="ic">?</span><div><b>Missing:</b> ${esc(m)}</div></div>`).join('')}</div></section>`:''}
+    <section class="block"><h2>Dates</h2><div class="list">${its.map(i=>i.d?evRow(i):`<div class="ev" style="--c:${c.color}"><div class="day"><span>TBA</span></div><div class="what"><div class="kind ${kindClass(i.type)}">${KIND_LABEL[i.type]}</div><div class="t">${esc(i.title)}</div><div class="m">${i.w?i.w+'%':''}</div></div><div class="when"><a class="linkbtn" href="#todo">Add</a></div></div>`).join('')}</div></section>
+    <section class="block"><h2>${c.passFail?'Skills':'Grades'}</h2>${gradeTable}</section>
+    <section class="block"><h2>Topics and readings</h2><div class="sub">${esc(c.lessonNote||'')}</div><div class="list">
+      ${c.lessons.map(l=>`<div class="lesson"><div class="t">${esc(l.t)}</div>${l.r?`<div class="r">${esc(l.r)}</div>`:''}${l.on&&l.on.length?`<div class="tags">${l.on.map(k=>{const gi=c.grading.find(x=>x.k===k);return gi?`<span class="pill ${gi.type==='test'?'warn':'bad'}">${esc(gi.label.replace(' exam',''))}</span>`:''}).join('')}</div>`:''}</div>`).join('')}
+    </div></section>`;
+}
+
+function prepRow(p){const done=!!state.done[p.id];return `<div class="todo ${done?'done':''}"><button class="cb" role="checkbox" aria-checked="${done}" aria-label="${esc(p.t)}" data-done="${p.id}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button><div class="body"><div class="t">${esc(p.t)}</div><div class="line2">${esc(p.d)}</div>${p.url?`<div class="line2"><a class="linkbtn" href="${p.url}" target="_blank" rel="noopener">Download link from the handbook ›</a></div>`:''}</div></div>`}
+function viewRules(){
+  return `<div><a class="linkbtn" href="#classes">‹ Classes</a></div><h1>Program rules</h1><div class="sub">From the Dental Hygiene Student Handbook, 2026/2027.</div>
+  <section class="block"><div class="row-head"><h2>Get ready</h2><span class="pill ${PREP.every(p=>state.done[p.id])?'good':'warn'}">${PREP.filter(p=>state.done[p.id]).length}/${PREP.length}</span></div><div class="list">${PREP.map(prepRow).join('')}</div></section>
+  ${RULES.map(([h,arr],i)=>`<details class="fold" ${i<2?'open':''}><summary>${esc(h)}</summary><div class="inner"><ul style="margin:0;padding:8px 12px 10px 28px;display:flex;flex-direction:column;gap:5px;font-size:12.5px">${arr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>`).join('')}
+  <section class="block"><h2>Grade scale</h2><div class="card" style="overflow-x:auto"><table class="gt"><thead><tr><th>Mark</th><th>Letter</th><th class="w">GPA</th></tr></thead><tbody>
+   ${[['90–100','A+','4.0'],['86–89','A','4.0'],['80–85','A-','3.7'],['77–79','B+','3.3'],['73–76','B','3.0'],['70–72','B-','2.7'],['69 or below','F','0.0']].map(r=>`<tr><td class="num">${r[0]}</td><td>${r[1]}</td><td class="w num">${r[2]}</td></tr>`).join('')}</tbody></table></div></section>
+  <section class="block"><h2>Who to contact</h2><div class="card"><dl class="kv">${CONTACTS.map(c=>`<dt>${esc(c[0])}</dt><dd>${esc(c[1])}<br><span class="num">${esc(c[2])}</span><button class="copy" data-copy="${esc(c[2])}">Copy</button></dd>`).join('')}</dl></div></section>
+  <section class="block"><h2>Citation styles</h2><div class="card sub">APA 7: English, Psychology, Professionalism.<br>AMA 11: Dental Anatomy, A&amp;P, Microbiology, Infection Control, Histology, Theory I.<br>Each instructor confirms which one they want.</div></section>`;
+}
+
+/* ---------- router ---------- */
+function route(){return (location.hash||'#today').slice(1)}
+function render(){
+  const r=route();
+  let html,tab=r;
+  if(r.startsWith('class-')){html=viewClass(r.slice(6));tab='classes'}
+  else if(r==='rules'){html=viewRules();tab='classes'}
+  else html=({today:viewToday,exams:viewExams,todo:viewTodo,week:viewWeek,classes:viewClasses,readings:viewReadings}[r]||viewToday)();
+  if(!['today','exams','todo','week','classes','readings'].includes(tab))tab='today';
+  const v=$('#view');
+  const active=document.activeElement;const aid=active&&active.id;const sel=active&&active.selectionStart;
+  v.innerHTML=html;
+  if(aid){const el=document.getElementById(aid);if(el){el.focus();try{if(sel!=null)el.setSelectionRange(sel,sel)}catch(e){}}}
+  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const t=iso(today0()),h=iso(addDays(today0(),7));
+  const urgent=ITEMS.filter(i=>checkable(i)&&!state.done[i.id]&&i.d&&i.d>=t&&i.d<=h).length;
+  const b=$('#todoBadge');b.hidden=!urgent;b.textContent=urgent;
+}
+let lastRoute=null;
+window.addEventListener('hashchange',()=>{editing=null;render();if(route()!==lastRoute)window.scrollTo(0,0);lastRoute=route()});
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-done],[data-edit],[data-cancel],[data-clear],[data-tt],[data-tc],[data-rw],[data-ef],[data-wk],[data-copy]');
+  if(!t)return;
+  if(t.dataset.done){const id=t.dataset.done;if(state.done[id])delete state.done[id];else state.done[id]=true;saveState();render();toast(state.done[id]?'Marked done':'Moved back to to-do')}
+  else if(t.dataset.edit){editing=t.dataset.edit;render();const el=document.getElementById('f-d-'+editing);if(el)el.focus()}
+  else if(t.hasAttribute('data-cancel')){editing=null;render()}
+  else if(t.dataset.clear){const id=t.dataset.clear;editing=null;saveDate(id,null);toast('Date removed')}
+  else if(t.dataset.tt){todoTab=t.dataset.tt;render()}
+  else if(t.dataset.rw){const n=+t.dataset.rw;readWeek=n===0?mondayOf(today0()<pd(SEM_START)?pd(SEM_START):today0()):addDays(readWeek,7*n);render();window.scrollTo({top:0})}
+  else if(t.dataset.tc){todoClass=t.dataset.tc;editing=null;render();window.scrollTo({top:0})}
+  else if(t.dataset.ef){examFilter=t.dataset.ef;render();window.scrollTo({top:0})}
+  else if(t.dataset.wk){const n=+t.dataset.wk;weekStart=n===0?mondayOf(today0()):addDays(weekStart,7*n);render()}
+  else if(t.dataset.copy){const v=t.dataset.copy;navigator.clipboard?.writeText(v).then(()=>toast('Email copied'),()=>toast(v))}
+});
+document.addEventListener('submit',e=>{
+  const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();
+  const id=f.dataset.form;const d=$('#f-d-'+id).value;if(!d)return;
+  const val={d,s:$('#f-s-'+id).value||null,e:$('#f-e-'+id).value||null,note:$('#f-n-'+id).value.trim()};
+  editing=null;saveDate(id,val);toast('Date saved');
+});
+document.addEventListener('change',e=>{
+  const g=e.target.closest('[data-grade]');
+  if(g){const v=g.value.trim();if(v==='')delete state.grades[g.dataset.grade];else state.grades[g.dataset.grade]=Math.max(0,Math.min(100,Number(v)));saveState();render();return}
+});
+let toastT=null;
+function toast(msg){let el=$('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=msg;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true},1800)}
+
+const setHdr=()=>document.documentElement.style.setProperty('--hdr',$('header.top').offsetHeight+'px');window.addEventListener('resize',setHdr);
+loadLocal();rebuild();
+$('#todayLabel').textContent='Oxford College · Nov 2026 – Apr 2027';
+render();setHdr();lastRoute=route();
+initStore();
+</script>

@@ -1,0 +1,39 @@
+# History and decisions
+
+Newest first. Add a line whenever something meaningful changes.
+
+## 2026-11-28: Moved to her own server
+- DigitalOcean droplet (Toronto, $6/mo, Ubuntu 24.04), app at https://137-184-175-96.sslip.io with password login,
+  HTTPS from Let's Encrypt via Go autocert, systemd service `chairside`, firewall (ufw) allows 22/80/443.
+- Why: on iPad, Safari/Chrome/Claude app blocked the artifact's book files (third-party cookies), and the artifact's
+  1 GB cloud cap didn't fit all books. Own server = same-origin cookies, no cap, full-screen home-screen app with the tooth icon.
+- Migration path: old artifact → Books → "Back up or move my data" → Download a backup → restore here.
+  Restored books are marked `needsFile` until she opens each one and picks the original PDF/EPUB once
+  (attach rebuilds chapter list, search text and cover on the server; marks/cards keep their book id).
+- Claude Code installed on the server for future changes; this repo holds everything.
+
+## 2026-11-28: iPad work
+- Apple Pencil: Pencil tool in the reader (pen, marker, eraser, colours, 3 sizes, undo). Pencil draws, finger scrolls
+  (touchstart with touchType "stylus" is preventDefault'ed). Strokes saved as marks with type "ink", flat point list
+  `d=[x,y,pressure,…]` normalized to 0..10000 (flat because some stores reject nested arrays).
+- Smoother scrolling on iOS: lower canvas pixel cap (4.5 MP), keep ±2 pages rendered, render 1 page at a time while flinging,
+  `contain: layout paint` on pages.
+- Book files load from the URL the platform gives per device (artifact only); clear error with a Safari tip on 401/403.
+
+## 2026-11-27
+- Steadier PDF text selection (PDF.js-style end-of-content element moved after the selection focus).
+- Highlight colour bar docked at top/bottom of the reader so it never covers the text.
+- Readings: per-chapter checklist lines with page counts (PDF exact from chapter list; EPUB estimated at 3000 chars/page),
+  "Open" jumps to the chapter. findChapter() prefers real chapter entries over quick-reference lists and ends a chapter at
+  the next chapter-like heading. CDHO Handbook and IPAC Guidelines linked as books.
+- Add your own readings, tests/exams and deadlines (+ Add buttons; stored in plan.custom).
+- Fixed planner saving in the artifact (set() on an existing doc was refused; now update() first, new doc `plan`).
+- Course dates added from her notes: Stats (Test 1 Jan 6, Midterm Jan 22, Test 2 Mar 17, Final Apr 7 L1–L11),
+  Micro (Test 1 Jan 13, Midterm Feb 8, Test 2 Mar 3, Final Mar 24 L6–L11), Infection Control (Test Dec 11 online with
+  Respondus, both assignments due Dec 11 11:59 PM, Final Dec 18).
+
+## 2026-11-25: Planner merged into Chairside Study
+- The separate "Dental Hygiene Semester 1" artifact was merged into Chairside Study as tabs.
+- To-do renamed "Assignments & deadlines" (only things handed in / checked off). "Get ready" removed from Coming up
+  (kept as a checklist in Program rules). Coming up has a 3-week calendar. Square, modern, professional restyle.
+- Windows home version (Go .exe + same app.html) built as an alternative; mostly superseded by the server.
