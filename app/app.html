@@ -1845,6 +1845,7 @@ async function addBook(file, where, attach) {
           if (r.coverBlob) try { upd.cover = (await up(r.coverBlob, "image/jpeg")).id; } catch (e) {}
         }
         await shelfCol().doc(id).update(upd); Object.assign(attach, upd);
+        const cur = S.books.find(x => x.id === id); if (cur && cur !== attach) Object.assign(cur, upd);
       } else await idb.put(`${id}/meta`, parts);
       P.set(1, "Done"); closeSheet(true); toast(where === "cloud" ? `“${attach.title}” is saved on your computer and opens on your phone too.` : `“${attach.title}” is ready on this device.`);
       return true;

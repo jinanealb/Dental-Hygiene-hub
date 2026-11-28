@@ -41,3 +41,8 @@ Newest first. Add a line whenever something meaningful changes.
 - To-do renamed "Assignments & deadlines" (only things handed in / checked off). "Get ready" removed from Coming up
   (kept as a checklist in Program rules). Coming up has a 3-week calendar. Square, modern, professional restyle.
 - Windows home version (Go .exe + same app.html) built as an alternative; mostly superseded by the server.
+
+## 2026-11-28: re-adding a restored book showed "add the book" again
+After choosing the file for a restored book (needsFile), the upload saved fine but openBook() read the
+book from S.books, which the 2.5 s poll had replaced with a fresh copy still saying needsFile:true.
+Fix (ipad_patch.py): after the update, also patch the current S.books entry.

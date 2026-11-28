@@ -51,5 +51,6 @@ def apply(s, rep):
           if (r.coverBlob) try { upd.cover = (await up(r.coverBlob, "image/jpeg")).id; } catch (e) {}
         }
         await shelfCol().doc(id).update(upd); Object.assign(attach, upd);
+        const cur = S.books.find(x => x.id === id); if (cur && cur !== attach) Object.assign(cur, upd);
       } else await idb.put(`${id}/meta`, parts);""")
     return s
