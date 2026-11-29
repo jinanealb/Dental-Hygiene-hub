@@ -107,3 +107,9 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - Fixed backup(): pruning now only counts db-20* files (would otherwise have deleted other files in backups/).
 - Tested in headless Chromium on a copy of the data: all pens, eraser, undo, lasso move, blank pages, reopen, book Pencil,
   her existing CDHO Handbook handwriting renders.
+
+## 2026-11-29 · Microbiology readings opened the wrong place
+- Samaranayake numbers its parts like chapters ("2 Basic immunology" holds chapters 8–10), and findChapter preferred the
+  part over "2 Bacterial structure and taxonomy". Entries that contain numbered chapters are now penalised.
+  Checked all 124 reading chapter links: only SAM ch 2–5 changed (all were wrong before).
+- FPI "not available" on iPad = the home-screen app was still running an old copy; fully closing it fixed it.
