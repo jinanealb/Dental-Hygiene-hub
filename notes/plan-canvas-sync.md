@@ -1,6 +1,6 @@
 # Plan: Canvas sync (for Claude on the server)
 
-Status: **planned, not built.** When Jinane says "fais la synchro Canvas" / "do the Canvas sync", build this.
+Status: **built Nov 29 2026** (see CLAUDE.md "Canvas sync"). Original plan below. When Jinane says "fais la synchro Canvas" / "do the Canvas sync", build this.
 Work in small steps, test each, deploy, commit. Explain progress to her in short plain French (she writes in French or English).
 
 ## Goal

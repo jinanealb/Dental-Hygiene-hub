@@ -55,9 +55,14 @@ func main() {
 	flag.StringVar(&domain, "domain", "", "web address for HTTPS, e.g. study.example.com")
 	flag.StringVar(&plainHTTP, "http", "", "serve plain HTTP on this address instead (testing only), e.g. :8080")
 	setPw := flag.Bool("set-password", false, "set the login password and exit")
+	dry := flag.Bool("canvas-dry-run", false, "read Canvas once, print a summary, save nothing")
 	flag.Parse()
 	blobDir = filepath.Join(dataDir, "blobs")
 	must(os.MkdirAll(blobDir, 0o700))
+	if *dry {
+		canvasDryRun()
+		return
+	}
 	loadCfg()
 	if *setPw {
 		setPassword()
@@ -74,6 +79,7 @@ func main() {
 		}
 	}()
 	ver = time.Now().UnixMilli()
+	canvasStart()
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/login", handleLogin)
@@ -90,6 +96,7 @@ func main() {
 	})))
 	mux.Handle("/api/doc", auth(http.HandlerFunc(handleDoc)))
 	mux.Handle("/api/col", auth(http.HandlerFunc(handleCol)))
+	mux.Handle("/api/canvas/sync", auth(http.HandlerFunc(handleCanvasSync)))
 	mux.Handle("/api/assets", auth(http.HandlerFunc(handleAssets)))
 	mux.Handle("/api/assets/", auth(http.HandlerFunc(handleAssetDelete)))
 	mux.Handle("/_blob/", auth(http.HandlerFunc(serveBlob)))

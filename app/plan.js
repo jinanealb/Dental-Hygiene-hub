@@ -31,8 +31,8 @@ const semMonday=()=>{const t=today0();return mondayOf(t<pd(SEM_START)?pd(SEM_STA
 
 /* ---------- state: one private doc per person, plus a copy in this browser ---------- */
 const PASS=70;
-let P={done:{},grades:{},read:{},dates:{},custom:{items:[],readings:[]},tomb:{read:{},done:{}}};
-const fixP=()=>{P.done=P.done||{};P.read=P.read||{};P.grades=P.grades||{};P.dates=P.dates||{};P.custom=P.custom||{};P.custom.items=P.custom.items||[];P.custom.readings=P.custom.readings||[];P.tomb=P.tomb||{};P.tomb.read=P.tomb.read||{};P.tomb.done=P.tomb.done||{}};
+let P={done:{},grades:{},read:{},dates:{},custom:{items:[],readings:[]},tomb:{read:{},done:{}},cv:{seen:'',news:'',dis:{}}};
+const fixP=()=>{P.done=P.done||{};P.read=P.read||{};P.grades=P.grades||{};P.dates=P.dates||{};P.custom=P.custom||{};P.custom.items=P.custom.items||[];P.custom.readings=P.custom.readings||[];P.tomb=P.tomb||{};P.tomb.read=P.tomb.read||{};P.tomb.done=P.tomb.done||{};P.cv=P.cv||{};P.cv.dis=P.cv.dis||{};P.cv.seen=P.cv.seen||'';P.cv.news=P.cv.news||''};
 let semRef=null,saveT=null,dirty=false,saving=false,exists=false,gen=0,errShown=false;
 const syncLabel=()=>S.server?'Saved on your server':S.local?'Saved on your computer':'Synced to your account';
 function setSync(t){const el=$('#sync');if(el)el.textContent=t}
@@ -41,12 +41,13 @@ function saveLocal(){try{localStorage.setItem('cs-sem',JSON.stringify(P))}catch(
 /* checkmarks merge by time, so a phone and a laptop never undo each other's ticks */
 const ts=v=>v===true?1:(+v||0);
 function mergeTicks(L,R,LT,RT){const on={},off={};for(const k of new Set([...Object.keys(L||{}),...Object.keys(R||{}),...Object.keys(LT||{}),...Object.keys(RT||{})])){const a=Math.max(ts((L||{})[k]),ts((R||{})[k])),b=Math.max(ts((LT||{})[k]),ts((RT||{})[k]));if(a>b)on[k]=a;else if(b)off[k]=b}return [on,off]}
-function norm(d){const x={done:d.done||{},grades:d.grades||{},read:d.read||{},dates:d.dates||{},custom:d.custom||{},tomb:d.tomb||{}};x.custom.items=x.custom.items||[];x.custom.readings=x.custom.readings||[];x.tomb.read=x.tomb.read||{};x.tomb.done=x.tomb.done||{};return x}
+function norm(d){const x={done:d.done||{},grades:d.grades||{},read:d.read||{},dates:d.dates||{},custom:d.custom||{},tomb:d.tomb||{}};x.custom.items=x.custom.items||[];x.custom.readings=x.custom.readings||[];x.tomb.read=x.tomb.read||{};x.tomb.done=x.tomb.done||{};x.cv=d.cv||{};x.cv.dis=x.cv.dis||{};return x}
 function mergeState(L,R){
   const [read,tr]=mergeTicks(L.read,R.read,L.tomb.read,R.tomb.read),[done,td]=mergeTicks(L.done,R.done,L.tomb.done,R.tomb.done);
-  return {done,read,tomb:{read:tr,done:td},grades:R.grades,dates:R.dates,custom:R.custom};
+  const mx=(a,b)=>((a||'')>(b||'')?a:b)||'';
+  return {done,read,tomb:{read:tr,done:td},grades:R.grades,dates:R.dates,custom:R.custom,cv:{seen:mx(L.cv&&L.cv.seen,R.cv&&R.cv.seen),news:mx(L.cv&&L.cv.news,R.cv&&R.cv.news),dis:{...(L.cv&&L.cv.dis),...(R.cv&&R.cv.dis)}}};
 }
-const payload=()=>({done:P.done,grades:P.grades,read:P.read,dates:P.dates,custom:P.custom,tomb:P.tomb});
+const payload=()=>({done:P.done,grades:P.grades,read:P.read,dates:P.dates,custom:P.custom,tomb:P.tomb,cv:P.cv});
 function save(){
   saveLocal();
   if(!semRef){setSync('Saved in this browser');return}
@@ -70,6 +71,7 @@ window.planStoreReady=function(){
   if(semRef)return;
   if(!S.db||!S.uid){setSync(S.offline?'Not signed in · saved in this browser':'Saved in this browser');return}
   semRef=S.db.doc(`data/users/${S.uid}/plan`);
+  S.db.doc(`data/users/${S.uid}/canvas`).onSnapshot(s=>{CV=s.exists?s.data():null;rebuild();render()},()=>{});
   let first=true;
   semRef.onSnapshot(async s=>{
     if(!s.exists){
@@ -94,6 +96,127 @@ window.planGetState=()=>P;
 window.planSetState=v=>{const mergeArr=(a,b)=>{const m=new Map((a||[]).map(x=>[x.id,x]));for(const x of (b||[]))m.set(x.id,x);return [...m.values()]};
   P={done:{...P.done,...(v.done||{})},grades:{...P.grades,...(v.grades||{})},read:{...P.read,...(v.read||{})},dates:{...P.dates,...(v.dates||{})},
      custom:{items:mergeArr(P.custom.items,v.custom&&v.custom.items),readings:mergeArr(P.custom.readings,v.custom&&v.custom.readings)},tomb:P.tomb};fixP();save();rebuild();render()};
+
+/* ---------- Canvas: a read-only copy the server fetches every 30 min (doc data/users/<uid>/canvas) ----------
+   Her own dates (P.dates) and marks (P.grades) always win. Nothing here is written back to Canvas. */
+let CV=null,CVX={grade:{},undated:{},code:{}};
+const TZF=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const tor=x=>{if(!x)return null;const t=new Date(x);if(isNaN(t))return null;const o={};for(const p of TZF.formatToParts(t))o[p.type]=p.value;return {d:`${o.year}-${o.month}-${o.day}`,t:`${o.hour==='24'?'00':o.hour}:${o.minute}`}};
+const LOCKTXT=/\s*[-–:]?\s*requires\s+respondus\s+lockdown\s+browser\s*(\+|and)?\s*(webcam)?/i;
+const cvName=n=>String(n||'').replace(LOCKTXT,'').trim();
+const STOP=new Set('a an and the of on in for to with assignment assignments campus due submit exercise'.split(' '));
+const words0=t=>String(t||'').toLowerCase().replace(LOCKTXT,' ').replace(/\d+(\.\d+)?\s*%/g,' ').replace(/[^a-z0-9]+/g,' ').split(' ').filter(Boolean).map(w=>w==='quiz'?'test':w).filter(w=>!STOP.has(w));
+function cvScore(x,it,code){
+  const cw=new Set(words0(C[code].name)),A=words0(x.name).filter(w=>!cw.has(w)),B=words0(it.title).filter(w=>!cw.has(w));
+  const na=A.filter(w=>/^\d+$/.test(w)),nb=B.filter(w=>/^\d+$/.test(w));
+  if(na.length&&nb.length&&na.join()!==nb.join())return -1;
+  const tb=new Set(B.filter(w=>!/^\d+$/.test(w)));const common=[...new Set(A.filter(w=>!/^\d+$/.test(w)))].filter(w=>tb.has(w)).length;
+  if(!common)return -1;
+  return common+(na.length&&nb.length?1:0);
+}
+const cvDone=x=>!!x&&(x.submitted||x.state==='graded'||x.excused);
+const isDone=it=>!!P.done[it.id]||cvDone(it.cv);
+function cvTimes(x){
+  const due=tor(x.dueAt);if(!due)return null;
+  const un=tor(x.unlockAt);
+  if(x.kind==='quiz'&&un&&un.d===due.d&&new Date(x.dueAt)-new Date(x.unlockAt)<=6*36e5)return {d:due.d,s:un.t,e:due.t};
+  return {d:due.d,s:due.t,e:null};
+}
+function applyCanvas(){
+  CVX={grade:{},undated:{},code:{}};
+  if(!CV||!Array.isArray(CV.items))return;
+  for(const c of (CV.courses||[]))if(c.mapped&&C[c.mapped])CVX.code[c.id]=c.mapped;
+  const ov=P.dates||{};
+  const xs=CV.items.filter(x=>CVX.code[x.cid]&&!x.ungraded);
+  // pair Canvas items with planner items of the same class and kind (best word match, one to one)
+  const pairs=[];
+  for(const x of xs){if(!x.dueAt&&!cvDone(x)&&x.score==null)continue;const code=CVX.code[x.cid],quiz=x.kind==='quiz';
+    for(const it of ITEMS){if(it.code!==code||it.canvas||it.custom||it.type==='event'||(quiz?!isTest(it):!isDeadline(it)))continue;
+      const sc=cvScore(x,it,code);if(sc<=0)continue;
+      const t=cvTimes(x),dist=t&&it.d?Math.abs(pd(t.d)-pd(it.d))/864e5:500;
+      pairs.push({x,it,sc,dist})}}
+  pairs.sort((a,b)=>b.sc-a.sc||a.dist-b.dist);
+  const usedX=new Set(),usedI=new Set();
+  for(const p of pairs){if(usedX.has(p.x)||usedI.has(p.it))continue;usedX.add(p.x);usedI.add(p.it);
+    const it=p.it,x=p.x,t=cvTimes(x);it.cv=x;
+    if(t){if(it.mine){if(t.d!==it.d)it.cvDiff=t.d}
+      else{if(it.d&&it.d!==t.d)it.cvWas=it.d;Object.assign(it,{d:t.d,s:t.s,e:t.e,tent:false,cvDate:true})}}}
+  for(const x of xs){if(usedX.has(x))continue;const code=CVX.code[x.cid],t=cvTimes(x);
+    if(!t){(CVX.undated[code]=CVX.undated[code]||[]).push(x);continue}
+    const id=`cv-${x.cid}-${x.id}`;
+    const it={id,code,key:id,title:cvName(x.name),type:x.kind==='quiz'?'test':'assignment',w:null,d:t.d,s:t.s,e:t.e,room:null,note:'',tent:false,canvas:true,cvDate:true,cv:x};
+    if(ov[id])Object.assign(it,{d:ov[id].d||it.d,s:ov[id].s||null,e:ov[id].e||null,note:ov[id].note||'',mine:true,cvDate:false});
+    ITEMS.push(it)}
+  for(const it of ITEMS){const x=it.cv;if(x&&x.score!=null&&x.points>0)CVX.grade[it.id]=Math.round(x.score/x.points*1000)/10}
+}
+const cvURL=u=>/^https:\/\//.test(u||'')?u:'';
+function cvBits(it){
+  const x=it.cv;let o='';
+  if(it.cvDiff)o+=`<span class="pill warn">Canvas says ${esc(fmtD(it.cvDiff))}</span>`;
+  if(!x)return o;
+  if(it.cvWas)o+=`<span class="pill warn">Moved · was ${esc(fmtD(it.cvWas))}</span>`;
+  if(it.canvas)o+='<span class="pill cvt">From Canvas</span>';
+  const g=CVX.grade[it.id];
+  if(g!=null)o+=`<span class="pill good num">Mark ${g}%</span>`;
+  else if(x.excused)o+='<span class="pill">Excused</span>';
+  else if(x.submitted)o+='<span class="pill good">Submitted ✓</span>';
+  else if(x.missing)o+='<span class="pill bad">Missing</span>';
+  else if(x.dueAt&&isDeadline(it)){const h=(new Date(x.dueAt)-Date.now())/36e5;if(h>0&&h<24)o+='<span class="pill bad">Not submitted</span>'}
+  if(x.lockdown)o+='<span class="pill">LockDown + webcam</span>';
+  if(x.timeLimit)o+=`<span class="pill num">${x.timeLimit} min</span>`;
+  if(x.kind==='quiz'&&x.unlockAt){const u=tor(x.unlockAt);if(u&&u.d!==it.d&&new Date(x.unlockAt)>Date.now())o+=`<span class="pill num">Opens ${esc(fmtD(u.d))}</span>`}
+  if(cvURL(x.url))o+=`<a class="linkbtn" href="${esc(x.url)}" target="_blank" rel="noopener">Open in Canvas ›</a>`;
+  return o;
+}
+const cvAnns=()=>(CV&&CV.announcements||[]).filter(a=>CVX.code[a.cid]);
+const cvNew=(k,since)=>{const v=CV&&CV.firstSeen&&CV.firstSeen[k];return !!v&&v!=='initial'&&v>(since||'')};
+const cvAgo=s=>{const m=(Date.now()-new Date(s))/6e4;if(!(m>=0))return '';if(m<2)return 'just now';if(m<60)return `${Math.round(m)} min ago`;if(m<1440)return `${Math.round(m/60)} h ago`;return `${Math.round(m/1440)} days ago`};
+function cvStatus(){
+  if(!CV)return document.documentElement.classList.contains('server')?`<div class="cvstat sub">Canvas: not connected.</div>`:'';
+  const bad=CV.ok===false;
+  return `<div class="cvstat sub">${bad?`<span style="color:var(--bad)">Canvas: last sync failed ${esc(cvAgo(CV.failedAt))} (${esc(CV.error||'')}).</span> Showing data from ${esc(cvAgo(CV.syncedAt))}.`:`Canvas: synced ${esc(cvAgo(CV.syncedAt))}. Updates every 30 min.`}
+    <button class="linkbtn" data-cvsync>Sync now</button></div>`;
+}
+function cvTodayCard(){
+  if(!CV||!Array.isArray(CV.items))return '';
+  const t=iso(today0()),tm=iso(addDays(today0(),1));
+  const due=ITEMS.filter(i=>(i.d===t||i.d===tm)&&(isTest(i)||isDeadline(i))&&!isDone(i)).sort(byDate);
+  const grades=ITEMS.filter(i=>i.cv&&CVX.grade[i.id]!=null&&cvNew(`g:${i.cv.cid}/${i.cv.id}`,P.cv.seen));
+  const anns=cvAnns().filter(a=>cvNew('n:'+a.id,P.cv.news));
+  const ch=(CV.changes||[]).filter(c=>CVX.code[c.cid]&&!P.cv.dis[`${c.cid}/${c.id}/${c.at}`]&&(Date.now()-new Date(c.at))<30*864e5);
+  if(!due.length&&!grades.length&&!anns.length&&!ch.length)return '';
+  const row=(code,html)=>`<div class="cvl">${chip(code)}<div>${html}</div></div>`;
+  return `<section class="pcard cvtoday"><div class="row-head"><h3>Today</h3>${grades.length||ch.length?'<button class="linkbtn" data-cvseen>Got it ✕</button>':''}</div>
+    ${due.map(i=>{const late=i.cv&&isDeadline(i)&&!cvDone(i.cv);return row(i.code,`<b>${esc(i.title.replace(/^Assignment: /,''))}</b> <span class="sub num">${i.d===t?'today':'tomorrow'}${i.s?' · '+esc(fmtT(i.e||i.s)):''}</span> ${late?'<span class="pill bad">Not submitted</span>':''}`)}).join('')}
+    ${grades.map(i=>row(i.code,`New mark: <b>${esc(i.title.replace(/^Assignment: /,''))}</b> <span class="pill good num">${CVX.grade[i.id]}%</span>`)).join('')}
+    ${ch.map(c=>row(CVX.code[c.cid],`<b>${esc(cvName(c.name))}</b> moved${c.from?` from ${esc(fmtD(tor(c.from).d))}`:''} to ${c.to?esc(fmtD(tor(c.to).d)):'no date'} <button class="linkbtn" data-cvdis="${esc(c.cid+'/'+c.id+'/'+c.at)}" aria-label="Dismiss">✕</button>`)).join('')}
+    ${anns.length?`<a class="cvl" href="#news" style="text-decoration:none"><span class="pill accent num">${anns.length}</span><div>new announcement${anns.length>1?'s':''} on Canvas ›</div></a>`:''}</section>`;
+}
+function annRow(a,showClass=true){
+  const code=CVX.code[a.cid],nw=cvNew('n:'+a.id,P.cv.news),p=tor(a.postedAt);
+  return `<details class="fold ann"><summary><span class="at">${showClass?chip(code)+' ':''}${nw?'<span class="pill accent">New</span> ':''}<b>${esc(a.title)}</b><span class="sub num">${p?esc(fmtD(p.d)):''}${a.author?' · '+esc(a.author):''}</span></span></summary>
+    <div class="inner"><div class="atext">${esc(a.text||'')}</div>${cvURL(a.url)?`<a class="linkbtn" href="${esc(a.url)}" target="_blank" rel="noopener">Open in Canvas ›</a>`:''}</div></details>`;
+}
+let newsFilter='all';
+function viewNews(){
+  const all=cvAnns(),list=all.filter(a=>newsFilter==='all'||CVX.code[a.cid]===newsFilter);
+  const html=`<div><a class="linkbtn" href="#classes">‹ Classes</a></div><div class="row-head"><h1>Announcements</h1><span class="sub">From Canvas</span></div>
+    <div class="stick">${filterBar('nf',newsFilter,COURSES.filter(c=>all.some(a=>CVX.code[a.cid]===c.code)))}</div>
+    ${list.length?`<div class="list">${list.map(a=>annRow(a,newsFilter==='all')).join('')}</div>`:'<div class="pcard sub">No announcements in the last 60 days.</div>'}
+    ${cvStatus()}`;
+  // opening this page marks them read
+  const newest=all.reduce((m,a)=>{const v=CV.firstSeen&&CV.firstSeen['n:'+a.id];return v&&v!=='initial'&&v>m?v:m},'');
+  if(newest&&newest>(P.cv.news||'')){P.cv.news=new Date().toISOString();save()}
+  return html;
+}
+function cvClassBlock(code){
+  if(!CV)return '';
+  const cid=Object.keys(CVX.code).find(k=>CVX.code[k]===code);if(!cid)return '';
+  const sc=CV.scores&&CV.scores[cid],anns=cvAnns().filter(a=>a.cid===cid).slice(0,5),und=CVX.undated[code]||[];
+  return `<section class="block"><div class="row-head"><h2>Canvas</h2>${sc!=null?`<span class="sub">Canvas total: <b class="num">${sc}%</b></span>`:''}</div>
+    ${und.length?`<div class="list">${und.map(x=>`<div class="todo nocb"><div class="body"><div class="line1"><span class="kind ${x.kind==='quiz'?'test':'assignment'}">${x.kind==='quiz'?'Test':'Assignment'}</span></div><div class="t">${esc(cvName(x.name))}</div><div class="line2"><span class="pill warn">No date on Canvas</span>${cvBits({cv:x,id:'',d:null})}</div></div></div>`).join('')}</div>`:''}
+    ${anns.length?`<div class="list">${anns.map(a=>annRow(a,false)).join('')}</div><a class="linkbtn" href="#news">All announcements ›</a>`:'<div class="sub">No announcements.</div>'}</section>`;
+}
 
 /* ---------- items ---------- */
 let ITEMS=[],SESS=[];
@@ -122,6 +245,7 @@ function rebuild(){
       ITEMS.push(it);
     }
   }
+  applyCanvas();
 }
 const isTest=it=>it.type==='test'||it.type==='midterm'||it.type==='final';
 const isDeadline=it=>it.type==='assignment'||it.type==='skill';
@@ -175,8 +299,8 @@ function evRow(it){
   const meta=[fmtR(it.s,it.e),it.room,it.w?`${it.w}%`:null].filter(Boolean).join(' · ');
   return `<div class="${cls.join(' ')}" style="--c:${c.color}">
     <div class="day"><span>${MON[d.getMonth()]}</span><b class="num">${d.getDate()}</b><span>${DOW[d.getDay()]}</span></div>
-    <div class="what"><div class="kind ${kindClass(it.type)}">${KIND_LABEL[it.type]||''}${it.tent?' · probably':''}</div><div class="t">${esc(c.short)} · ${esc(it.title)}</div>${meta?`<div class="m num">${esc(meta)}</div>`:''}</div>
-    <div class="when">${P.done[it.id]?'<span class="pill good">Done</span>':esc(rel(it.d))}</div></div>`;
+    <div class="what"><div class="kind ${kindClass(it.type)}">${KIND_LABEL[it.type]||''}${it.tent?' · probably':''}</div><div class="t">${esc(c.short)} · ${esc(it.title)}</div>${meta?`<div class="m num">${esc(meta)}</div>`:''}${it.cv||it.cvDiff?`<div class="m cvm">${cvBits(it)}</div>`:''}</div>
+    <div class="when">${isDone(it)?'<span class="pill good">Done</span>':esc(rel(it.d))}</div></div>`;
 }
 function sesRow(s){
   const c=C[s.c];
@@ -193,7 +317,7 @@ function dateForm(it){
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="submit">Save date</button><button class="btn" type="button" data-cancel>Cancel</button>${P.dates[it.id]?`<button class="btn" type="button" data-clear="${it.id}">Remove my date</button>`:''}</div></form>`;
 }
 function itemRow(it,{check=true,showClass=true}={}){
-  const done=!!P.done[it.id],c=C[it.code];
+  const done=!!isDone(it),c=C[it.code];
   const n=it.d?daysUntil(it.d):null;
   const verb=isDeadline(it)?(it.type==='skill'?'On':'Due'):'';
   const due=it.d?`<span class="due num">${verb?verb+' ':''}${esc(fmtD(it.d))}${it.s?' · '+esc(fmtT(it.s)):''}</span><span class="pill ${done||n<0?'':n<=3?'bad':n<=10?'warn':''}">${esc(rel(it.d))}</span>${it.tent?'<span class="pill warn">probably</span>':''}`:'<span class="pill warn">Date TBA</span>';
@@ -201,7 +325,7 @@ function itemRow(it,{check=true,showClass=true}={}){
     ${check?`<button class="cb" role="checkbox" aria-checked="${done}" aria-label="Mark ${esc(c.short+' '+it.title)} done" data-done="${it.id}">${CHECK}</button>`:''}
     <div class="body"><div class="line1">${showClass?chip(it.code):''}<span class="kind ${kindClass(it.type)}">${KIND_LABEL[it.type]}</span>${it.w?`<span class="pill num">${it.w}%</span>`:''}</div>
       <div class="t">${esc(it.title.replace(/^Assignment: /,''))}</div>
-      <div class="line2">${due}${it.custom?`<button class="linkbtn" data-iedit="${it.id}">Edit</button><span class="pill accent">Added by you</span>`:editing!==it.id?`<button class="linkbtn" data-edit="${it.id}">${it.d?'Change date':'Add date'}</button>`:''}</div>
+      <div class="line2">${due}${cvBits(it)}${it.custom?`<button class="linkbtn" data-iedit="${it.id}">Edit</button><span class="pill accent">Added by you</span>`:editing!==it.id?`<button class="linkbtn" data-edit="${it.id}">${it.d?'Change date':'Add date'}</button>`:''}</div>
       ${it.note&&editing!==it.id?`<div class="line2">${esc(it.note)}</div>`:''}
       ${dateForm(it)}</div></div>`;
 }
@@ -219,7 +343,7 @@ function viewToday(){
       <div class="meta num"><span>${esc(fmtD(nextExam.d))}</span><span>${esc(fmtR(nextExam.s,nextExam.e))}</span>${nextExam.room?`<span>${esc(nextExam.room)}</span>`:''}</div></a>`:'';
   const wk=semMonday(),rs=readingsIn(iso(wk),iso(addDays(wk,6))),rd=rs.filter(x=>rowState(x).done).length;
   const in7=iso(addDays(today0(),7));
-  const dl=ITEMS.filter(i=>isDeadline(i)&&i.d&&i.d>=t&&i.d<=in7&&!P.done[i.id]);
+  const dl=ITEMS.filter(i=>isDeadline(i)&&i.d&&i.d>=t&&i.d<=in7&&!isDone(i));
   const ex21=all.filter(i=>isTest(i)&&i.d>=t&&i.d<=iso(addDays(today0(),21)));
   const pct=rs.length?Math.round(rd/rs.length*100):0;
   const tiles=`<div class="tiles">
@@ -229,7 +353,7 @@ function viewToday(){
   const tba=ITEMS.filter(i=>!i.d&&(isDeadline(i)||isTest(i)));
   const missingCount=GLOBAL_MISSING.length+COURSES.reduce((a,c)=>a+c.missing.length,0);
   return `<div class="row-head"><h1>Coming up</h1><span class="sub">${esc(fmtD(t))}</span></div>
-    ${hero}${tiles}
+    ${cvTodayCard()}${hero}${tiles}
     ${cal3()}
     ${tba.length?`<a href="#deadlines" class="pcard" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><h3>${tba.length} tests and deadlines have no date yet</h3><div class="sub">Add each date as soon as your profs announce it.</div></div><span class="pill warn">TBA</span></a>`:''}
     <details class="fold"><summary><span>What’s still missing <span class="pill warn">${missingCount}</span></span></summary><div class="inner">
@@ -300,8 +424,8 @@ let dlTab='open',dlClass='all';
 function viewDeadlines(){
   const items=ITEMS.filter(isDeadline);
   const inC=i=>dlClass==='all'||i.code===dlClass;
-  const open=items.filter(i=>!P.done[i.id]&&inC(i)).sort(byDate),done=items.filter(i=>P.done[i.id]&&inC(i)).sort(byDate);
-  const cnt=code=>items.filter(i=>!P.done[i.id]&&(code==='all'||i.code===code)).length;
+  const open=items.filter(i=>!isDone(i)&&inC(i)).sort(byDate),done=items.filter(i=>isDone(i)&&inC(i)).sort(byDate);
+  const cnt=code=>items.filter(i=>!isDone(i)&&(code==='all'||i.code===code)).length;
   const sc=dlClass==='all';
   let body='';
   if(dlTab==='open'){
@@ -449,14 +573,16 @@ function viewReadings(){
 /* ---------- Classes, class page, rules ---------- */
 const SCALE=[[90,'A+'],[86,'A'],[80,'A-'],[77,'B+'],[73,'B'],[70,'B-'],[0,'F']];
 const letter=v=>{const r=SCALE.find(x=>Math.round(v)>=x[0]);return r?r[1]:'F'};
+const markOf=id=>P.grades[id]!==undefined&&P.grades[id]!==''?Number(P.grades[id]):CVX.grade[id];
 function courseGrade(c){
-  const g=c.grading.filter(x=>x.w&&P.grades[`${c.code}-${x.k}`]!==undefined&&P.grades[`${c.code}-${x.k}`]!=='');
+  const g=c.grading.filter(x=>x.w&&markOf(`${c.code}-${x.k}`)!=null);
   if(!g.length)return null;
-  const sw=g.reduce((a,x)=>a+x.w,0),sg=g.reduce((a,x)=>a+x.w*Number(P.grades[`${c.code}-${x.k}`]),0);
+  const sw=g.reduce((a,x)=>a+x.w,0),sg=g.reduce((a,x)=>a+x.w*markOf(`${c.code}-${x.k}`),0);
   return {avg:sg/sw,earned:sg/100,doneW:sw};
 }
 function viewClasses(){
   return `<h1>Classes</h1>
+    ${CV?`<a class="pcard" href="#news" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h3>Announcements</h3><div class="sub">All your classes, from Canvas</div></div>${(()=>{const n=cvAnns().filter(a=>cvNew('n:'+a.id,P.cv.news)).length;return n?`<span class="pill accent num">${n} new</span>`:'<span class="linkbtn">Open ›</span>'})()}</a>`:''}
     <a class="pcard" href="#rules" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h3>Program rules</h3><div class="sub">Passing grade, missed exams, late work, online exams, contacts, handbook checklist</div></div><span class="linkbtn">Open ›</span></a>
     <div class="cgrid">${COURSES.map(c=>{const n=nextClassOf(c.code);const g=courseGrade(c);
       const nx=ITEMS.filter(i=>i.code===c.code&&isTest(i)&&i.d&&i.d>=iso(today0())).sort(byDate)[0];
@@ -464,7 +590,8 @@ function viewClasses(){
         <div class="row-head"><span class="eyebrow">${c.code}</span>${g?`<span class="grade num">${g.avg.toFixed(1)}%</span>`:c.passFail?'<span class="pill">Pass/fail</span>':''}</div>
         <div class="nm">${esc(c.name)}</div><div class="ln">${esc(c.prof)}</div>
         <div class="ln num">${n?`Next class: ${esc(fmtD(n.d))}, ${esc(fmtT(n.s))}`:'No more classes'}</div>
-        ${nx?`<div class="ln num" style="color:var(--exam)">${esc(shortT(nx))}: ${esc(fmtD(nx.d))}</div>`:''}</a>`}).join('')}</div>`;
+        ${nx?`<div class="ln num" style="color:var(--exam)">${esc(shortT(nx))}: ${esc(fmtD(nx.d))}</div>`:''}</a>`}).join('')}</div>
+    ${cvStatus()}`;
 }
 function pattern(code){
   const m={};for(const s of SESS.filter(s=>s.c===code&&s.k==='class')){const k=pd(s.d).getDay()+'|'+s.s+'|'+s.e;m[k]=(m[k]||0)+1}
@@ -479,8 +606,9 @@ function viewClass(code){
   const gradeTable=c.passFail?`<div class="pcard sub">Pass or fail, so there’s nothing to calculate. Track your clinic checks in Deadlines.</div>`:
    `<div class="pcard" style="display:flex;flex-direction:column;gap:12px">
      <div style="overflow-x:auto"><table class="gt"><thead><tr><th>Item</th><th class="w">Weight</th><th class="g">Your mark</th></tr></thead><tbody>
-     ${c.grading.filter(x=>x.type!=='event'||x.w).map(x=>{const id=`${c.code}-${x.k}`;return `<tr><td>${esc(x.label)}</td><td class="w num">${x.w==null?'?':x.w+'%'}</td><td class="g"><input inputmode="decimal" type="number" min="0" max="100" step="0.1" id="g-${id}" data-grade="${id}" value="${P.grades[id]??''}" placeholder="%" aria-label="Mark for ${esc(x.label)}" ${x.w==null?'disabled':''}></td></tr>`}).join('')}
+     ${c.grading.filter(x=>x.type!=='event'||x.w).map(x=>{const id=`${c.code}-${x.k}`;return `<tr><td>${esc(x.label)}</td><td class="w num">${x.w==null?'?':x.w+'%'}</td><td class="g"><input inputmode="decimal" type="number" min="0" max="100" step="0.1" id="g-${id}" data-grade="${id}" value="${P.grades[id]??''}" placeholder="${CVX.grade[id]!=null?CVX.grade[id]:'%'}" aria-label="Mark for ${esc(x.label)}" ${x.w==null?'disabled':''}></td></tr>`}).join('')}
      </tbody></table></div>
+     ${c.grading.some(x=>CVX.grade[`${c.code}-${x.k}`]!=null)?'<div class="sub">Grey marks come from Canvas. Type your own to replace one.</div>':''}
      ${c.grading.some(x=>x.w==null&&x.type!=='event')?'<div class="sub">Weights unknown until you get the course outline.</div>':''}
      <div class="gsum"><div class="stat"><b class="num">${g?g.avg.toFixed(1)+'%':'–'}${g?` <span class="pill ${g.avg>=70?'good':'bad'}">${letter(g.avg)}</span>`:''}</b><span>Current average (on ${g?g.doneW:0}% graded)</span></div>
      <div class="stat"><b class="num">${g?g.earned.toFixed(1):'–'}<small style="font-size:13px"> / ${totalW||'?'}</small></b><span>Points earned so far</span></div></div>
@@ -501,6 +629,7 @@ function viewClass(code){
       ${c.missing.map(m=>`<div class="note miss"><span class="ic">?</span><div><b>Missing:</b> ${esc(m)}</div></div>`).join('')}</div></section>`:''}
     <section class="block"><div class="row-head"><h2>Tests and deadlines</h2><span style="display:flex;gap:12px"><button class="linkbtn" data-add="exam" data-code="${code}">+ Test</button><button class="linkbtn" data-add="deadline" data-code="${code}">+ Deadline</button></span></div><div class="list">${its.map(i=>isDeadline(i)?itemRow(i,{showClass:false}):(i.d&&editing!==i.id?evRow(i):itemRow(i,{check:false,showClass:false}))).join('')}</div></section>
     <section class="block"><h2>${c.passFail?'Skills':'Grades'}</h2>${gradeTable}</section>
+    ${cvClassBlock(code)}
     <section class="block"><h2>Topics and readings</h2><div class="sub">${esc(c.lessonNote||'')}</div><div class="list">
       ${c.lessons.map(l=>`<div class="lesson"><div class="t">${esc(l.t)}</div>${l.r?`<div class="r">${esc(l.r)}</div>`:''}${l.on&&l.on.length?`<div class="tags">${l.on.map(k=>{const gi=c.grading.find(x=>x.k===k);return gi?`<span class="pill ${gi.type==='test'?'warn':'bad'}">${esc(gi.label.replace(' exam',''))}</span>`:''}).join(' ')}</div>`:''}</div>`).join('')}
     </div></section>`;
@@ -573,16 +702,16 @@ const TABS=['today','exams','deadlines','week','readings','classes','library'];
 function route(){let r=(location.hash||'#today').slice(1);if(r==='todo')r='deadlines';return r||'today'}
 function render(){
   const r=route();
-  let tab=r.startsWith('class-')||r==='rules'?'classes':r;
+  let tab=r.startsWith('class-')||r==='rules'||r==='news'?'classes':r;
   if(!TABS.includes(tab))tab='today';
   $$('#appNav a').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const t=iso(today0()),h7=iso(addDays(today0(),7));
-  const urgent=ITEMS.filter(i=>isDeadline(i)&&!P.done[i.id]&&i.d&&i.d>=t&&i.d<=h7).length;
+  const urgent=ITEMS.filter(i=>isDeadline(i)&&!isDone(i)&&i.d&&i.d>=t&&i.d<=h7).length;
   const b=$('#dlBadge');if(b){b.hidden=!urgent;b.textContent=urgent}
   const lib=tab==='library';
   $('#libView').hidden=!lib;$('#planView').hidden=lib;
   if(lib)return;
-  const html=r.startsWith('class-')?viewClass(r.slice(6)):r==='rules'?viewRules():({today:viewToday,exams:viewExams,deadlines:viewDeadlines,week:viewWeek,readings:viewReadings,classes:viewClasses}[tab])();
+  const html=r.startsWith('class-')?viewClass(r.slice(6)):r==='rules'?viewRules():r==='news'?viewNews():({today:viewToday,exams:viewExams,deadlines:viewDeadlines,week:viewWeek,readings:viewReadings,classes:viewClasses}[tab])();
   const v=$('#pv');
   const active=document.activeElement,aid=active&&active.id,sel=active&&active.selectionStart;
   v.innerHTML=html;
@@ -594,7 +723,7 @@ window.addEventListener('hashchange',()=>{editing=null;render();if(route()!==las
 
 const pv=$('#pv');
 pv.addEventListener('click',e=>{
-  const t=e.target.closest('[data-rl],[data-add],[data-iedit],[data-cedit],[data-cbo],[data-done],[data-rd],[data-rdo],[data-cday],[data-edit],[data-cancel],[data-clear],[data-tt],[data-tc],[data-rw],[data-ef],[data-wk],[data-copy]');
+  const t=e.target.closest('[data-rl],[data-add],[data-iedit],[data-cedit],[data-cbo],[data-done],[data-rd],[data-rdo],[data-cday],[data-edit],[data-cancel],[data-clear],[data-tt],[data-tc],[data-rw],[data-ef],[data-wk],[data-copy],[data-cvsync],[data-cvseen],[data-cvdis],[data-nf]');
   if(!t)return;
   const d=t.dataset;
   if(d.rl){const id=d.rid,x=ROWS.get(id);if(!x)return;const st=rowState(x),l=st.L.find(y=>y.k===d.rl);if(!l)return;
@@ -605,6 +734,7 @@ pv.addEventListener('click',e=>{
   else if(d.iedit){const x=P.custom.items.find(y=>y.id===d.iedit);if(x)itemForm(isTest(x)?'exam':'deadline',x)}
   else if(d.cedit){const x=P.custom.readings.find(y=>y.id===d.cedit);if(x)readingForm(x)}
   else if(d.cbo){openOwnBook(d.cbo,d.ch?+d.ch:null,d.pg)}
+  else if(d.done&&!P.done[d.done]&&ITEMS.some(i=>i.id===d.done&&cvDone(i.cv))){toast('Canvas shows this as handed in.',2200)}
   else if(d.done){const id=d.done;if(P.done[id]){delete P.done[id];P.tomb.done[id]=Date.now()}else{P.done[id]=Date.now();delete P.tomb.done[id]}save();render();toast(P.done[id]?'Marked done':'Moved back to to do',1800)}
   else if(d.rd){const id=d.rd,x=ROWS.get(id);const st=x?rowState(x):{done:!!P.read[id],L:[]};if(st.done){tickOff(id);st.L.forEach(l=>tickOff(l.k))}else{tickOn(id);st.L.filter(l=>!l.opt).forEach(l=>tickOn(l.k))}save();render()}
   else if(d.rdo!==undefined&&d.pg){const b=bookFor(d.rdo);if(b)openOwnBook(b.id,null,+d.pg);else rdPick(d.rdo,null)}
@@ -618,6 +748,10 @@ pv.addEventListener('click',e=>{
   else if(d.rw){const n=+d.rw;readWeek=n===0?semMonday():addDays(readWeek,7*n);render();window.scrollTo({top:0})}
   else if(d.ef){examFilter=d.ef;render();window.scrollTo({top:0})}
   else if(d.wk){const n=+d.wk;weekStart=n===0?mondayOf(today0()):addDays(weekStart,7*n);render()}
+  else if(t.hasAttribute('data-cvsync')){t.disabled=true;t.textContent='Syncing…';fetch('/api/canvas/sync',{method:'POST'}).then(r=>r.json()).then(j=>{toast(j.ok?'Canvas synced':'Canvas sync failed: '+(j.error||''),3000);render()},()=>{toast('Couldn’t reach the server');render()})}
+  else if(t.hasAttribute('data-cvseen')){P.cv.seen=new Date().toISOString();for(const c of (CV&&CV.changes||[]))P.cv.dis[`${c.cid}/${c.id}/${c.at}`]=1;save();render()}
+  else if(d.cvdis){P.cv.dis[d.cvdis]=1;save();render()}
+  else if(d.nf){newsFilter=d.nf;render()}
   else if(d.copy){const v=d.copy;navigator.clipboard?.writeText(v).then(()=>toast('Email copied',1800),()=>toast(v))}
 });
 pv.addEventListener('submit',e=>{

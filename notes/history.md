@@ -60,3 +60,10 @@ and saves the result on the shelf doc as chapFix {original: fixed}. Only that bo
 ## 2026-11-29: "isn't a PDF or EPUB file" for Windows short names
 Her laptop sometimes gives the browser 8.3 short names (DENTAL~1, ILLUST~1.EPU), so the extension check failed.
 The file chooser now looks inside the file (%PDF- / zip with application/epub+zip) and renames it to .pdf/.epub.
+
+## 2026-11-29 · Canvas sync
+- Server reads Canvas every 30 min (read-only), stores doc `canvas`. App shows Canvas dates, submitted status, marks,
+  LockDown/time-limit pills, "Today" card, announcements page, sync status in Classes.
+- First sync found: DH110 Test 1 is **Dec 14** 11:50–12:45 on Canvas (planner had Dec 7). DH150 Quiz/Test 1 is Dec 1, 2:00–2:40 PM.
+  DH150 also has a Canvas "Quiz 1 (LockDown)" open until Apr 9 (probably the LockDown practice quiz).
+- Several courses have an undated "Quiz 1" on Canvas (likely practice/placeholder); shown only on class pages.

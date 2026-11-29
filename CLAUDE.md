@@ -85,9 +85,24 @@ DH150 Theory I · DH160 Clinic I (pass/fail, on campus) · DH133 Dental Anatomy 
 HS131 Anatomy & Physiology · HS120 Microbiology · HS121 Infection Control · SR134 Statistics & Research ·
 GE120 Psychology · DH110 Professionalism · EN101 College English & Computers. Passing grade is 70% in every theory course.
 
+## Canvas sync (built Nov 29 2026)
+- `server/canvas.go`: every 30 min (and "Sync now" in Classes → `POST /api/canvas/sync`) reads her Canvas, **GET only**,
+  and saves it to doc `data/users/local/canvas` (courses, items, announcements, scores, changes, firstSeen).
+- Token: `/etc/chairside/canvas.env` (root:chairside, 640), loaded by systemd `EnvironmentFile`. Never print/log/commit it.
+  Expires Apr 30 2027. To rotate: new token in Canvas, rerun the `read -rsp` command in `notes/plan-canvas-sync.md`, restart.
+  Check without saving anything: `sudo -u chairside sh -c 'set -a; . /etc/chairside/canvas.env; /opt/chairside/chairside -canvas-dry-run'`.
+- Courses map by the code in the Canvas name ("[DH 150]" → DH150). DH100 (entrance exam) is ignored.
+- App (`plan.js`, "Canvas" block): Canvas items are matched to COURSES grading items by words (quiz≈test, numbers must agree,
+  one to one). Matched → Canvas date replaces the planner's default (pill "Moved · was …"); her own date (`plan.dates`) wins
+  (pill "Canvas says …"). Unmatched dated items appear as "From Canvas"; undated ones only on the class page.
+  Submitted/graded on Canvas = shown done. Canvas mark fills the grade table in grey; her typed mark wins.
+  Coming up has a "Today" card (due today/tomorrow, new marks, moved dates, new announcements). `#news` = all announcements.
+  Seen/dismissed state lives in `plan.cv` {seen, news, dis}.
+- Mapping dropdown from the plan was skipped: Canvas names carry exact codes.
+- Previous server binary kept as `/opt/chairside/chairside.prev`.
+
 ## Planned work
-- **Canvas sync** (read-only: dates, grades, submitted status, announcements). Full plan: `notes/plan-canvas-sync.md`.
-  She has confirmed the "New Access Token" button exists in her Canvas. Start when she asks.
+- Maybe later: Google Calendar feed (.ics) from the server; see "Later" in `notes/plan-canvas-sync.md`.
 
 ## Open questions / still missing (ask her or update when known)
 - Test start times for Stats, Micro, Infection Control (set to class times for now).
