@@ -2987,14 +2987,36 @@ function inkPathD(d, H) {
   }
   return s + `L${X(n - 1)} ${Y(n - 1)}`;
 }
+/* Ballpoint (pen strokes with st:"ball"): a filled outline whose width follows the Pencil's pressure a little,
+   like a real ballpoint: thin, even, dark, with small rounded ends. Points are lightly smoothed for drawing only. */
+function ballPathD(d, H, w) {
+  const n = d.length / 3; if (!n) return "";
+  const P = []; for (let i = 0; i < n; i++) P.push([d[i * 3] / 10, d[i * 3 + 1] / 10000 * H, d[i * 3 + 2] / 100]);
+  const Q = P.map((p, i) => { if (i === 0 || i === n - 1) return p; const a = P[i - 1], c = P[i + 1]; return [(a[0] + 2 * p[0] + c[0]) / 4, (a[1] + 2 * p[1] + c[1]) / 4, (a[2] + 2 * p[2] + c[2]) / 4]; });
+  let pr = Q[0][2];
+  const R = Q.map(q => { pr += (q[2] - pr) * 0.35; return w / 2 * (0.7 + 0.6 * Math.min(1, Math.max(0, pr) / 0.6)); });
+  const f = v => v.toFixed(2);
+  if (n === 1 || Q.every(q => Math.hypot(q[0] - Q[0][0], q[1] - Q[0][1]) < 0.3)) { const r = R[0], [x, y] = Q[0]; return `M${f(x - r)} ${f(y)}a${f(r)} ${f(r)} 0 1 0 ${f(2 * r)} 0a${f(r)} ${f(r)} 0 1 0 ${f(-2 * r)} 0Z`; }
+  const L = [], Rt = [];
+  for (let i = 0; i < n; i++) {
+    const a = Q[Math.max(0, i - 1)], c = Q[Math.min(n - 1, i + 1)];
+    let tx = c[0] - a[0], ty = c[1] - a[1]; const len = Math.hypot(tx, ty) || 1; tx /= len; ty /= len;
+    L.push([Q[i][0] - ty * R[i], Q[i][1] + tx * R[i]]); Rt.push([Q[i][0] + ty * R[i], Q[i][1] - tx * R[i]]);
+  }
+  const side = pts => { let s = ""; for (let i = 1; i < pts.length - 1; i++) s += `Q${f(pts[i][0])} ${f(pts[i][1])} ${f((pts[i][0] + pts[i + 1][0]) / 2)} ${f((pts[i][1] + pts[i + 1][1]) / 2)}`; return s + `L${f(pts[pts.length - 1][0])} ${f(pts[pts.length - 1][1])}`; };
+  const re = Rt.slice().reverse(), r1 = R[n - 1], r0 = R[0];
+  return `M${f(L[0][0])} ${f(L[0][1])}` + side(L) + `A${f(r1)} ${f(r1)} 0 0 1 ${f(re[0][0])} ${f(re[0][1])}` + side(re) + `A${f(r0)} ${f(r0)} 0 0 1 ${f(L[0][0])} ${f(L[0][1])}Z`;
+}
+const inkD = (a, H) => a.st === "ball" ? ballPathD(a.d, H, a.w * 1000) : inkPathD(a.d, H);
 function inkStyle(path, a) {
+  if (a.st === "ball") { path.setAttribute("fill", a.color); path.setAttribute("stroke", "none"); return; }
   const hl = a.tool === "hl";
   let pr = 0.5; if (!hl && a.d.length >= 3) { let t = 0; for (let i = 2; i < a.d.length; i += 3) t += a.d[i]; pr = t / (a.d.length / 3) / 100; }
   const w = a.w * 1000 * (hl ? 1 : 0.55 + pr * 0.9);
   path.setAttribute("fill", "none");
   path.setAttribute("stroke", hl ? colorOf(a.color).c : a.color);
   path.setAttribute("stroke-width", w.toFixed(2));
-  path.setAttribute("stroke-linecap", hl ? "butt" : "round");
+  path.setAttribute("stroke-linecap", "round");
   path.setAttribute("stroke-linejoin", "round");
   if (hl) { path.setAttribute("stroke-opacity", "0.38"); path.style.mixBlendMode = "multiply"; }
 }
@@ -3003,7 +3025,7 @@ function inkSvg(p) {
   const svg = document.createElementNS(SVGNS, "svg");
   svg.setAttribute("class", "inkL"); svg.setAttribute("viewBox", `0 0 1000 ${H.toFixed(1)}`); svg.setAttribute("preserveAspectRatio", "none");
   for (const a of S.anns) if (a.type === "ink" && a.page === p && a.d) {
-    const path = document.createElementNS(SVGNS, "path"); path.setAttribute("d", inkPathD(a.d, H)); path.dataset.a = a.id; inkStyle(path, a); svg.append(path);
+    const path = document.createElementNS(SVGNS, "path"); path.setAttribute("d", inkD(a, H)); path.dataset.a = a.id; inkStyle(path, a); svg.append(path);
   }
   return svg;
 }
@@ -3057,9 +3079,10 @@ $("#pages").addEventListener("pointerdown", e => {
   try { pg.setPointerCapture(e.pointerId); } catch (err) {}
   if (INK.tool === "eraser") { inkCur = { erase: true, pg, p }; eraseAt(pg, p, e); return; }
   const hl = INK.tool === "hl";
-  const a = { id: uid36("a"), type: "ink", page: p, tool: hl ? "hl" : "pen", color: hl ? INK.hl : INK.pen, w: Math.round((hl ? 0.02 : 0.0026) * INK.size * 10000) / 10000, d: inkPt(b, e), createdAt: Date.now() };
+  const a = { id: uid36("a"), type: "ink", page: p, tool: hl ? "hl" : "pen", color: hl ? INK.hl : INK.pen, w: Math.round((hl ? 0.02 : 0.0019) * INK.size * 10000) / 10000, d: inkPt(b, e), createdAt: Date.now() };
+  if (!hl) a.st = "ball";
   const svg = inkLayerSvg(pg, p), path = document.createElementNS(SVGNS, "path");
-  inkStyle(path, a); path.setAttribute("d", inkPathD(a.d, 1000 * pageAspect(p))); svg.append(path);
+  inkStyle(path, a); path.setAttribute("d", inkD(a, 1000 * pageAspect(p))); svg.append(path);
   inkCur = { a, pg, b, path, H: 1000 * pageAspect(p) };
 }, true);
 $("#pages").addEventListener("pointermove", e => {
@@ -3070,17 +3093,18 @@ $("#pages").addEventListener("pointermove", e => {
   for (const ev of (e.getCoalescedEvents ? e.getCoalescedEvents() : [e])) {
     const q = inkPt(b, ev), n = a.d.length;
     const dx = q[0] - a.d[n - 3], dy = q[1] - a.d[n - 2];
-    if (dx * dx + dy * dy < 400) continue;   // skip points closer than ~0.2% of the page
-    if (a.tool === "hl") { q[1] = a.d[1] + Math.round((q[1] - a.d[1]) * 0.15); }   // marker stays roughly on its line
+    if (dx * dx + dy * dy < (a.st === "ball" ? 36 : 400)) continue;   // skip points closer than ~0.06% (pen) / 0.2% (marker) of the page
     a.d.push(...q);
   }
-  path.setAttribute("d", inkPathD(a.d, H));
+  // draw slightly ahead of the Pencil (predicted points, not saved) so the ink keeps up with the tip
+  const pred = a.st === "ball" && e.getPredictedEvents ? e.getPredictedEvents().slice(0, 2).map(ev => inkPt(b, ev)).flat() : [];
+  path.setAttribute("d", inkD(pred.length ? { ...a, d: a.d.concat(pred) } : a, H));
 }, true);
 async function inkEnd() {
   const cur = inkCur; inkCur = null;
   if (!cur || cur.erase) { if (cur) S.anns = S.anns.filter(a => !a._gone); return; }
   const { a } = cur;
-  if (a.d.length > 1500 * 3) a.d.length = 1500 * 3;
+  if (a.d.length > 3000 * 3) a.d.length = 3000 * 3;
   S.anns.push(a); INK.undo.push(a.id); if (INK.undo.length > 50) INK.undo.shift(); renderInkbar();
   if (!(await saveAnn(a))) { S.anns = S.anns.filter(x => x.id !== a.id); drawAnns(a.page); }
 }

@@ -76,3 +76,9 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   db.json copied first to backups/db-before-chapadd-*.json.
 - iPad: double tap (finger or Pencil, e.g. while highlighting) zoomed the page. plan.css sets `touch-action:manipulation`
   everywhere (box mode keeps `none`). Pinch zoom still works.
+
+## 2026-11-29 · freehand marker, ballpoint pen
+- Pencil Marker used to be held to a straight line (vertical movement scaled to 15%). Now fully freehand, round ends.
+- Pen is now a ballpoint: new strokes saved with `st:"ball"`, drawn as a filled outline (width 0.0019 × size of page width,
+  ±30% from smoothed Pencil pressure, light point smoothing, small round ends), finer point spacing, predicted points
+  drawn ahead of the tip while writing (not saved), up to 3000 points per stroke. Old pen strokes look the same as before.
