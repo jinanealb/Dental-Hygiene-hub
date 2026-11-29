@@ -30,10 +30,13 @@ Out of scope for now: downloading slides (she imports slides into GoodNotes via 
 She creates it in Canvas: **Account → Settings → + New Access Token**, purpose "Chairside hub", **expiry Apr 30 2027**.
 Then she quits Claude (`/exit`) and runs this in the terminal. It asks for the token without showing it:
 ```
-sudo install -d -m 750 -o root -g chairside /etc/chairside && sudo sh -c 'read -rsp "Canvas token: " T; echo; printf "CANVAS_BASE=https://oxfordedu.instructure.com\nCANVAS_TOKEN=%s\n" "$T" > /etc/chairside/canvas.env; chown root:chairside /etc/chairside/canvas.env; chmod 640 /etc/chairside/canvas.env; echo saved'
+sudo install -d -m 750 -o root -g chairside /etc/chairside && sudo bash -c 'read -rsp "Canvas token: " T; echo; printf "CANVAS_BASE=https://oxfordedu.instructure.com\nCANVAS_TOKEN=%s\n" "$T" > /etc/chairside/canvas.env; chown root:chairside /etc/chairside/canvas.env; chmod 640 /etc/chairside/canvas.env; echo saved'
 ```
 Add `EnvironmentFile=-/etc/chairside/canvas.env` to `[Service]` in `/etc/systemd/system/chairside.service`
 (and to `server/setup.sh` so a reinstall keeps it), then `systemctl daemon-reload && systemctl restart chairside`.
+Use **bash**, not sh: `sh` (dash) has no `read -s`, so the token isn't saved and she may paste it at the shell prompt
+(happened once on 2026-11-29: that token was revoked). Check it's saved without printing it:
+`sudo bash -c 'source /etc/chairside/canvas.env; echo "length: ${#CANVAS_TOKEN}"'` (expect ~60–70, not 0).
 Verify with a call to `/api/v1/users/self/profile` from the server **without printing the token** (print only her name).
 
 ## Step 2: server side (Go, new file `server/canvas.go`)
