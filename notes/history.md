@@ -67,3 +67,12 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - First sync found: DH110 Test 1 is **Dec 14** 11:50–12:45 on Canvas (planner had Dec 7). DH150 Quiz/Test 1 is Dec 1, 2:00–2:40 PM.
   DH150 also has a Canvas "Quiz 1 (LockDown)" open until Apr 9 (probably the LockDown practice quiz).
 - Several courses have an undated "Quiz 1" on Canvas (likely practice/placeholder); shown only on class pages.
+
+## 2026-11-29 · missing FPI modules + no double-tap zoom
+- Gehrig's PDF chapter list skips Modules 9, 14, 22, 25, so readings like "FPI ch 14, 16" couldn't open/count them
+  and the reader's chapter list lacked them (Module 8 also ran on through 9). app/chapfix.js now finds gaps in numbered
+  chapter lists, locates the title page + running header in the page text, and saves `chapAdd {title: page}` on the
+  shelf doc (`{}` = checked). Used by the reader and by Readings (plan.js bookData). Found: 9→p230, 14→338, 22→581, 25→657.
+  db.json copied first to backups/db-before-chapadd-*.json.
+- iPad: double tap (finger or Pencil, e.g. while highlighting) zoomed the page. plan.css sets `touch-action:manipulation`
+  everywhere (box mode keeps `none`). Pinch zoom still works.

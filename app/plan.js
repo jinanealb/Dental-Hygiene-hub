@@ -267,6 +267,9 @@ function bookData(b){
   if(b.id in IDX)return IDX[b.id];
   if(!busy.has(b.id)){busy.add(b.id);(async()=>{
     try{const r=await fetch(blobUrl(b.index));IDX[b.id]=r.ok?await r.json():null;
+      const ol=IDX[b.id]&&IDX[b.id].outline;
+      if(ol&&b.chapAdd)chapMerge(ol,b.chapAdd);
+      else if(ol&&b.text&&chapGaps(ol).length){const t=await fetch(blobUrl(b.text));if(t.ok){const add=chapFindGaps(ol,(await t.json()).pages||[]);chapMerge(ol,add);shelfCol().doc(b.id).update({chapAdd:add}).catch(()=>{})}}
       if(IDX[b.id]&&b.kind==='epub'&&b.text){const t=await fetch(blobUrl(b.text));if(t.ok){const j=await t.json();TXL[b.id]=(j.pages||[]).map(x=>(x||'').length)}}}
     catch(e){IDX[b.id]=null}
     busy.delete(b.id);clearTimeout(rrT);rrT=setTimeout(()=>{const r=route();if(r==='readings'||r==='today')render()},200);

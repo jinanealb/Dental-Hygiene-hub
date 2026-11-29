@@ -315,3 +315,7 @@ html.server #btnPhone{display:none!important}
 #pv .ann summary .at{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-size:12.5px}
 #pv .ann .atext{white-space:pre-line;font-size:12.5px;line-height:1.45;padding:8px 12px;overflow-wrap:anywhere}
 #pv .ann .inner .linkbtn{display:inline-block;margin:0 12px 10px}
+/* no double-tap zoom (iPad/iPhone): a double tap with the finger or Pencil, e.g. while highlighting, used to zoom the whole page.
+   Pinch zoom and scrolling still work; the reader's own zoom buttons are unchanged. */
+*{touch-action:manipulation}
+#pages.mode-note .page{touch-action:manipulation}
