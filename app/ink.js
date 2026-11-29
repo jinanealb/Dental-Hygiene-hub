@@ -163,6 +163,62 @@ const STICKERS = {
   review: [0.42, '<rect x="4" y="4" width="152" height="52" rx="10" fill="#e9e1ff" stroke="#7c3aed" stroke-width="4"/><text x="80" y="39" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="24" text-anchor="middle" fill="#6d3fd6">REVIEW</text>', 160],
   ask: [0.42, '<rect x="4" y="4" width="152" height="52" rx="10" fill="#dff1ff" stroke="#2563eb" stroke-width="4"/><text x="80" y="39" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="22" text-anchor="middle" fill="#1d4fa8">ASK PROF?</text>', 160],
 };
+/* dental drawings to write on (outline style); [height/width, svg body, viewBox width, size factor, label] */
+const DL = 'stroke="#3b3950" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"';
+const DENTAL = {
+  molar: [1.0, `<path d="M24 50C19 42 17 34 19 27c2-7 5-11 9-12 4 4 9 4 12 0 4 4 10 4 13 0 4 4 9 4 12 0 5 1 8 5 10 12 2 7 0 15-5 23z" fill="#fff" ${DL}/><path d="M24 50q26 6 51 0" fill="none" ${DL}/><path d="M26 51c-1 15 1 32 7 46 4 3 8 2 9-2 1-12 3-24 8-33 5 9 9 20 12 31 2 4 7 4 9 0 3-14 4-28 4-42" fill="#fff8ee" ${DL}/><path d="M40 15c1 6 0 11-2 15M53 15c0 6 1 11 3 15" fill="none" stroke="#3b3950" stroke-width="1.3"/>`, 100, 1.5, "Molar (side)"],
+  premolar: [1.42, `<path d="M30 44c-5-8-6-16-3-23 3-7 9-13 13-17 4 4 10 10 13 17 3 7 2 15-3 23z" fill="#fff" ${DL} transform="translate(0 0)"/><path d="M30 44q10 5 20 0" fill="none" ${DL}/><path d="M31 45c-1 22 2 44 7 62 1 3 3 3 4 0 5-18 8-40 8-62" fill="#fff8ee" ${DL}/>`, 80, 1.4, "Premolar (side)"],
+  incisor: [1.12, `<path d="M28 82c-2-12-1-22 2-30h22c3 8 4 18 2 30-4 3-8 4-13 4s-9-1-13-4z" fill="#fff" ${DL}/><path d="M30 52q11-9 22 0" fill="none" ${DL}/><path d="M30 52c0-20 3-34 8-46 2-4 5-4 6 0 5 12 8 26 8 46" fill="#fff8ee" ${DL}/>`, 80, 1.4, "Incisor (front)"],
+  incisorSide: [1.12, `<path d="M33 52c-3 9-3 19 0 27 2 4 5 6 8 7 3-4 5-10 6-16 1-6 3-10 6-12-1-2-2-4-4-6z" fill="#fff" ${DL}/><path d="M33 52q8 4 16 2" fill="none" ${DL}/><path d="M33 52c-1-18 1-32 6-46 2-3 4-3 5 0 4 13 6 28 5 48" fill="#fff8ee" ${DL}/>`, 80, 1.4, "Incisor (side)"],
+  molarTop: [0.86, `<path d="M18 30c2-14 14-20 32-20s30 6 32 20c2 12 1 26-4 34-6 8-18 12-28 12S28 72 22 64c-5-8-6-22-4-34z" fill="#fff" ${DL}/><path d="M24 44c10-3 20 4 26 1s14-5 26-1M40 12c2 10 0 22 6 31M64 13c-2 10 0 20-6 31M50 45c0 9 2 18 0 30" fill="none" stroke="#3b3950" stroke-width="1.5"/><circle cx="50" cy="45" r="2" fill="#3b3950"/>`, 100, 1.3, "Molar (chewing side)"],
+};
+function archSVG(upper) {
+  // 16 teeth around a horseshoe, sized by real crown widths; front teeth at the top for the upper arch
+  const sizes = [8.6, 6.6, 7.6, 7, 6.6, 10.4, 9.2, 8.6], total = sizes.reduce((a, b) => a + b, 0), out = [];
+  const pt = t => { const a = t * Math.PI * 0.56; return [100 + 74 * Math.sin(a), 22 + 118 * (1 - Math.cos(a)) / (1 - Math.cos(Math.PI * 0.56))]; };
+  const samples = []; for (let i = 0; i <= 400; i++) samples.push(pt(i / 400));
+  const lens = [0]; for (let i = 1; i < samples.length; i++) lens.push(lens[i - 1] + Math.hypot(samples[i][0] - samples[i - 1][0], samples[i][1] - samples[i - 1][1]));
+  const L = lens[lens.length - 1], at = d => { let i = lens.findIndex(x => x >= d); if (i < 1) i = 1; const f = (d - lens[i - 1]) / (lens[i] - lens[i - 1] || 1); return [samples[i - 1][0] + (samples[i][0] - samples[i - 1][0]) * f, samples[i - 1][1] + (samples[i][1] - samples[i - 1][1]) * f]; };
+  for (const side of [1, -1]) {
+    let d = 0;
+    sizes.forEach((w, i) => {
+      const len = w / total * L * 0.97, c = d + len / 2; d += len / 0.97;
+      const [x0, y] = at(c), [xa, ya] = at(Math.max(0, c - 1)), [xb, yb] = at(Math.min(L, c + 1));
+      const x = 100 + (x0 - 100) * side, ang = Math.atan2(yb - ya, (xb - xa) * side) * 180 / Math.PI, r = len / 2 - 0.6;
+      const yy = upper ? y : 170 - y, a2 = upper ? ang : -ang;
+      let shape;
+      if (i < 2) shape = `<ellipse rx="${r}" ry="${r * 0.42}" />`;
+      else if (i === 2) shape = `<path d="M${-r} 0Q${-r} ${-r * 0.75} 0 ${-r * 0.8}Q${r} ${-r * 0.75} ${r} 0Q${r} ${r * 0.7} 0 ${r * 0.75}Q${-r} ${r * 0.7} ${-r} 0z"/>`;
+      else if (i < 5) shape = `<rect x="${-r}" y="${-r * 0.85}" width="${2 * r}" height="${1.7 * r}" rx="${r * 0.55}"/><path d="M${-r * 0.55} 0H${r * 0.55}" stroke-width="1"/>`;
+      else shape = `<rect x="${-r}" y="${-r * 0.95}" width="${2 * r}" height="${1.9 * r}" rx="${r * 0.4}"/><path d="M${-r * 0.65} 0H${r * 0.65}M0 ${-r * 0.7}V${r * 0.7}" stroke-width="1"/>`;
+      out.push(`<g transform="translate(${x.toFixed(1)} ${yy.toFixed(1)}) rotate(${a2.toFixed(1)})" fill="#fff" stroke="#3b3950" stroke-width="1.6" stroke-linejoin="round">${shape}</g>`);
+    });
+  }
+  return `<text x="100" y="${upper ? 92 : 86}" font-family="Inter,Arial,sans-serif" font-size="11" fill="#8b8a99" text-anchor="middle">${upper ? "Upper (maxillary)" : "Lower (mandibular)"}</text>` + out.join("");
+}
+function quadSVG() {
+  // one quadrant: central incisor (1) to third molar (8), side by side, numbered
+  const ws = [8.6, 6.6, 7.6, 7, 6.6, 10.4, 9.2, 8.6], k = 186 / ws.reduce((a, b) => a + b, 0), out = []; let x = 7;
+  ws.forEach((w, i) => {
+    const W = w * k, cx = x + W / 2, r = W / 2 - 1; x += W;
+    let sh;
+    if (i < 2) sh = `<rect x="${cx - r}" y="18" width="${2 * r}" height="20" rx="${r * 0.5}"/>`;
+    else if (i === 2) sh = `<path d="M${cx - r} 30Q${cx - r} 16 ${cx} 14Q${cx + r} 16 ${cx + r} 30Q${cx + r} 42 ${cx} 43Q${cx - r} 42 ${cx - r} 30z"/>`;
+    else if (i < 5) sh = `<rect x="${cx - r}" y="15" width="${2 * r}" height="28" rx="${r * 0.55}"/><path d="M${cx - r * 0.5} 29H${cx + r * 0.5}" stroke-width="1"/>`;
+    else sh = `<rect x="${cx - r}" y="12" width="${2 * r}" height="34" rx="${r * 0.4}"/><path d="M${cx - r * 0.6} 29H${cx + r * 0.6}M${cx} 17V41" stroke-width="1"/>`;
+    out.push(`<g fill="#fff" stroke="#3b3950" stroke-width="1.6">${sh}</g><text x="${cx}" y="58" font-family="Inter,Arial,sans-serif" font-size="9" fill="#8b8a99" text-anchor="middle">${i + 1}</text>`);
+  });
+  return out.join("");
+}
+Object.assign(STICKERS, {
+  ...Object.fromEntries(Object.entries(DENTAL).map(([k, v]) => [k, v])),
+  quadrant: [0.32, quadSVG(), 200, 3.4, "Quadrant (1–8)"],
+  archUpper: [0.88, archSVG(true), 200, 3.8, "Upper arch"],
+  archLower: [0.88, archSVG(false), 200, 3.8, "Lower arch"],
+});
+// older stickers that may already be on pages: still drawn, just not offered in the tray any more
+const STK_HIDDEN = new Set(["brush", "bulb", "flower", "arrow"]);
+const STK_ORDER = ["tooth", "molar", "premolar", "incisor", "incisorSide", "molarTop", "quadrant", "archUpper", "archLower", "star", "heart", "check", "sparkle", "exam", "important", "review", "ask"];
 const STK_IMG = {};
 const stkSrc = k => { const [r, body, vw] = STICKERS[k]; const W = vw || 100, H = Math.round(W * r) || 100; return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W * 2}" height="${H * 2}">${body}</svg>`); };
 for (const k in STICKERS) { const im = new Image(); im.onload = () => { for (const nb of InkStore.nbs.values()) for (const sf of nb.surfaces) if ((nb.pages.get(sf.key) || []).some(s => s.t === "stk")) sf.redraw(); }; im.src = stkSrc(k); STK_IMG[k] = im; }
@@ -384,7 +440,7 @@ function inkInput(cfg) {
     liveCanvases(sf);
     if (tool === "washi") { const s = { id: uid36("k"), t: "washi", c: INKP.washi, w: Math.round(0.03 * INKP.size.washi * 1e5) / 1e5, d: [Math.round(x), Math.round(y), 50, Math.round(x), Math.round(y), 50] }; cur = { mode: "shape", sf, r, s }; return; }
     if (tool === "sticker") {
-      const k = STICKERS[INKP.sticker] ? INKP.sticker : "tooth", [ar, , vw] = STICKERS[k], W = 850 * INKP.size.sticker * (vw ? 1.7 : 1), H = W * ar;
+      const k = STICKERS[INKP.sticker] ? INKP.sticker : "tooth", [ar, , vw, f] = STICKERS[k], W = 850 * INKP.size.sticker * (f || (vw ? 1.7 : 1)), H = W * ar;
       const s = { id: uid36("k"), t: "stk", c: k, w: 0, d: [] }; stkCorners(s, x, y, W, H);
       cur = { mode: "shape", sf, r, s, W, H }; liveFull(); return;
     }
@@ -576,7 +632,7 @@ function inkToolbar(opts) {
         t === "hl" ? null : h("button", { class: "sw more", title: "More colours", "aria-label": "More colours", onclick: ev => { ev.stopPropagation(); openPop(ev.currentTarget); } }, "+")];
     } else if (t === "rainbow") mid = [h("span", { class: "tbHint" }, "Colours change as you write 🌈")];
     else if (t === "washi") mid = Object.entries(WASHI).map(([k, w]) => { const c = h("canvas", { width: 88, height: 30 }); drawWashi(c.getContext("2d"), { t: "washi", c: k, w: 0.23, d: [700, 1550, 50, 9300, 1550, 50] }, 0.0094); return h("button", { class: "wsw" + (INKP.washi === k ? " on" : ""), title: w.n, "aria-label": w.n, onclick: () => { INKP.washi = k; saveInkPrefs(); inkToolbarSync(); } }, c); });
-    else if (t === "sticker") mid = Object.keys(STICKERS).map(k => h("button", { class: "stk" + (INKP.sticker === k ? " on" : ""), title: k, "aria-label": "Sticker " + k, onclick: () => { INKP.sticker = k; saveInkPrefs(); inkToolbarSync(); } }, h("img", { src: STK_IMG[k].src, alt: "" })));
+    else if (t === "sticker") mid = STK_ORDER.filter(k => STICKERS[k]).map(k => h("button", { class: "stk" + (INKP.sticker === k ? " on" : ""), title: STICKERS[k][4] || k, "aria-label": "Sticker " + (STICKERS[k][4] || k), onclick: () => { INKP.sticker = k; saveInkPrefs(); inkToolbarSync(); } }, h("img", { src: STK_IMG[k].src, alt: "" })));
     else if (t === "eraser") mid = [h("span", { class: "tbHint" }, "Touch a stroke to erase it")];
     else if (t === "lasso") mid = [h("span", { class: "tbHint" }, "Circle writing to select it")];
     const sizes = isPen ? SIZES.map(([v, n]) => h("button", { class: "sz" + (INKP.size[t] === v ? " on" : ""), title: n, "aria-label": n, onclick: () => { INKP.size[t] = v; saveInkPrefs(); inkToolbarSync(); } }, h("i", { style: { width: 3 + v * 5 + "px", height: 3 + v * 5 + "px" } }))) : [];

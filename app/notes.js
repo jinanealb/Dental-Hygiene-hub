@@ -19,41 +19,49 @@ const lecSort=(a,b)=>(a.mpos||0)-(b.mpos||0)||String(a.module).localeCompare(Str
 const lecNew=f=>!NBS['cv'+f.id]&&!NBSEEN.ids[f.id]&&(f.firstSeen||'')>(NBSEEN.all||'');
 const lecName=n=>String(n||'').replace(/\.(pdf|pptx?|docx?)$/i,'').replace(/[_]+/g,' ').trim();
 const KINDTXT={pdf:'PDF',pptx:'PowerPoint',ppt:'PowerPoint',docx:'Word',doc:'Word'};
+const thumbOf=f=>f&&f.thumb?`<img loading="lazy" decoding="async" src="${esc(blobUrl(f.thumb))}" alt="">`:'';
 function lecCard(f){
   const id='cv'+f.id,nb=NBS[id],ink=INKLIST[id],ready=!!f.blob;
   const upd=nb&&f.blob&&nb.blob&&nb.blob!==f.blob;
   return `<button class="lec${ready?'':' off'}" ${ready?`data-nbopen="${id}"`:`data-nbwait="${esc(f.kind)}"`} style="--c:${C[f.code].color}">
-    <span class="lk k-${esc(f.kind)}">${KINDTXT[f.kind]||'File'}</span>
+    <span class="th">${thumbOf(f)||`<i class="ph">${KINDTXT[f.kind]||'File'}</i>`}<span class="flags">${lecNew(f)?'<span class="pill new">New</span>':''}${ink?'<span class="pill ink">✎</span>':''}</span></span>
     <span class="lt">${esc(lecName(f.name))}</span>
-    <span class="lm">${lecNew(f)?'<span class="pill new">New</span>':''}${upd?'<span class="pill">New version</span>':''}${ink?'<span class="pill ink">✎ Notes</span>':''}${!ready?`<span class="sub">${f.status==='failed'?'Couldn’t download yet':f.status==='convfailed'?'Couldn’t convert this file':f.kind==='pdf'?'Downloading…':'Converting to PDF…'}</span>`:''}</span>
+    <span class="lm"><span class="lk k-${esc(f.kind)}">${KINDTXT[f.kind]||'File'}</span>${upd?'<span class="pill">New version</span>':''}${!ready?`<span class="sub">${f.status==='failed'?'Couldn’t download yet':f.status==='convfailed'?'Couldn’t convert this file':f.kind==='pdf'?'Downloading…':'Converting to PDF…'}</span>`:''}</span>
   </button>`;
 }
 function ownCard(id,nb){
-  return `<button class="lec own" data-nbopen="${id}" style="--c:${C[nb.code]?C[nb.code].color:'#888'}"><span class="lk k-${nb.kind==='blank'?'blank':'pdf'}">${nb.kind==='blank'?'Notebook':'PDF'}</span><span class="lt">${esc(nb.title||'Notebook')}</span><span class="lm">${INKLIST[id]?'<span class="pill ink">✎ Notes</span>':''}</span></button>`;
+  const th=nb.kind==='blank'?'<i class="ph paper"></i>':nb.thumb?`<img loading="lazy" src="${esc(blobUrl(nb.thumb))}" alt="">`:'<i class="ph">PDF</i>';
+  return `<button class="lec own" data-nbopen="${id}" style="--c:${C[nb.code]?C[nb.code].color:'#888'}"><span class="th">${th}<span class="flags">${INKLIST[id]?'<span class="pill ink">✎</span>':''}</span></span><span class="lt">${esc(nb.title||'Notebook')}</span><span class="lm"><span class="lk">${nb.kind==='blank'?'Notebook':'PDF'}</span></span></button>`;
 }
 function viewNotes(code){
   refreshInkList();
-  if(code&&C[code])notesFilter=code;
   const L=lecList(),own=Object.entries(NBS).filter(([id,nb])=>!id.startsWith('cv')&&nb.kind);
-  const codes=COURSES.map(c=>c.code).filter(c=>notesFilter==='all'||c===notesFilter);
-  const count=c=>c==='all'?L.length+own.length:L.filter(f=>f.code===c).length+own.filter(([,n])=>n.code===c).length;
-  const recent=Object.entries(NBS).filter(([,n])=>n.openedAt).sort((a,b)=>b[1].openedAt-a[1].openedAt).slice(0,4);
   const nNew=L.filter(lecNew).length;
   const sync=LEC&&LEC.syncedAt?`Lectures from Canvas · checked ${cvAgo(LEC.syncedAt)}`:'Lectures appear here once the server has read Canvas.';
-  const sections=codes.map(c=>{
-    const fs=L.filter(f=>f.code===c).sort(lecSort),mine=own.filter(([,n])=>n.code===c);
-    if(notesFilter==='all'&&!fs.length&&!mine.length)return '';
+  if(code&&C[code]){
+    const c=code,fs=L.filter(f=>f.code===c).sort(lecSort),mine=own.filter(([,n])=>n.code===c);
     const mods=[];for(const f of fs){const m=f.module||'Files';let g=mods.find(x=>x.m===m);if(!g){g={m,fs:[]};mods.push(g)}g.fs.push(f)}
-    return `<section class="block nbShelf" style="--c:${C[c].color}"><div class="row-head"><h2>${chip(c)} ${esc(C[c].name)}</h2>
-      <span style="display:flex;gap:12px"><button class="linkbtn" data-nbnew="${c}">+ Notebook</button><button class="linkbtn" data-nbpdf="${c}">+ PDF</button></span></div>
-      ${mine.length?`<div class="lecs">${mine.map(([id,nb])=>ownCard(id,nb)).join('')}</div>`:''}
-      ${mods.map(g=>`<div class="mod">${esc(g.m)}</div><div class="lecs">${g.fs.map(lecCard).join('')}</div>`).join('')}
-      ${!fs.length&&!mine.length?'<div class="sub">Nothing on Canvas for this class yet. New lectures show up here by themselves.</div>':''}
-    </section>`}).join('');
+    const cn=fs.filter(lecNew).length;
+    return `<div><a class="linkbtn" href="#notes">‹ All classes</a></div>
+      <div class="nbHead" style="--c:${C[c].color}"><div>${chip(c)}<h1>${esc(C[c].name)}</h1><div class="sub">${fs.length} lecture${fs.length===1?'':'s'}${cn?` · <b>${cn} new</b>`:''}</div></div>
+        <span class="acts"><button class="btn" data-nbnew="${c}">+ Notebook</button><button class="btn" data-nbpdf="${c}">+ PDF</button></span></div>
+      ${mine.length?`<section class="block"><h2>My notebooks</h2><div class="lecs">${mine.map(([id,nb])=>ownCard(id,nb)).join('')}</div></section>`:''}
+      ${mods.map(g=>`<section class="block"><h2 class="mod">${esc(g.m)}</h2><div class="lecs">${g.fs.map(lecCard).join('')}</div></section>`).join('')}
+      ${!fs.length&&!mine.length?'<div class="pcard sub">Nothing on Canvas for this class yet. New lectures show up here by themselves within 30 minutes.</div>':''}`;
+  }
+  const recent=Object.entries(NBS).filter(([,n])=>n.openedAt).sort((a,b)=>b[1].openedAt-a[1].openedAt).slice(0,4);
+  const folders=COURSES.map(c=>{
+    const fs=L.filter(f=>f.code===c.code).sort(lecSort),mine=own.filter(([,n])=>n.code===c.code),n=fs.length+mine.length,nn=fs.filter(lecNew).length;
+    const pv=fs.filter(f=>f.thumb).slice(-3).reverse();
+    return `<a class="folder${n?'':' empty'}" href="#notes-${c.code}" style="--c:${c.color}">
+      <span class="ftab"></span>
+      <span class="fpv">${pv.map((f,i)=>`<img loading="lazy" src="${esc(blobUrl(f.thumb))}" alt="" style="--i:${i}">`).join('')}</span>
+      <span class="fname">${esc(c.name)}</span>
+      <span class="fmeta">${n?`${n} lecture${n===1?'':'s'}`:'Nothing yet'}${nn?` <span class="pill new">${nn} new</span>`:''}</span>
+    </a>`}).join('');
   return `<h1>Notes</h1><div class="sub">${esc(sync)}${nNew?` · <b>${nNew} new</b> <button class="linkbtn" data-nbseenall>Mark all as seen</button>`:''}</div>
-    ${filterBar('nf2',notesFilter,COURSES,count)}
-    ${recent.length&&notesFilter==='all'?`<section class="block"><h2>Recently opened</h2><div class="lecs">${recent.map(([id,nb])=>id.startsWith('cv')&&LEC&&LEC.files[id.slice(2)]?lecCard(LEC.files[id.slice(2)]):ownCard(id,nb)).join('')}</div></section>`:''}
-    ${sections||'<div class="sub">No lectures yet.</div>'}`;
+    ${recent.length?`<section class="block"><h2>Recently opened</h2><div class="lecs">${recent.map(([id,nb])=>id.startsWith('cv')&&LEC&&LEC.files[id.slice(2)]?lecCard(LEC.files[id.slice(2)]):ownCard(id,nb)).join('')}</div></section>`:''}
+    <section class="block"><h2>Classes</h2><div class="folders">${folders}</div></section>`;
 }
 function classNotesBlock(code){
   const fs=lecList().filter(f=>f.code===code).sort(lecSort),own=Object.entries(NBS).filter(([id,nb])=>!id.startsWith('cv')&&nb.code===code);

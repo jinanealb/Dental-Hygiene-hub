@@ -120,3 +120,10 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - Glitter pen, washi tape, 13 stickers (tooth, toothbrush, star, heart, check, bulb, flower, sparkles, arrow, EXAM!,
   IMPORTANT, REVIEW, ASK PROF?), shape snapping, paper styles, offline start (service worker), auto-update check.
 - Fixed: notebook opening twice at app start (race between start-up render and lecture list arriving).
+
+## 2026-11-29 · Dental stickers, class folders with previews
+- Stickers: replaced toothbrush/bulb/flower/arrow in the tray (still drawn if already placed) with outline drawings to
+  write on: molar side, premolar side, incisor front + side, molar chewing side, quadrant 1–8, upper + lower arch
+  (arches generated from real crown widths, `archSVG`).
+- Notes home = one folder per class (count, new, 3 preview images); `#notes-CODE` = that class's lectures by week as cards
+  with first-page previews. Server makes previews with pdftoppm (poppler-utils): blob `<pdf blob>t`, JPEG 420 px, `thumb` field.

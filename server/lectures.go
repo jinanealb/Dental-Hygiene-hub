@@ -198,6 +198,11 @@ func lecturesSync() error {
 			} else {
 				e["blob"], e["status"], e["blobUpdatedAt"], e["conv"] = bid, "ok", upd, true
 			}
+			if b, ok := e["blob"].(string); ok && b != "" {
+				if t := b + "t"; fileExists(filepath.Join(blobDir, t)) || lecThumb(b, t) == nil {
+					e["thumb"] = t
+				}
+			}
 			files[fid] = e
 		}
 		var mods []cvModule
@@ -245,6 +250,33 @@ func lecturesSync() error {
 	ver++
 	persist()
 	return nil
+}
+
+func fileExists(p string) bool { _, err := os.Stat(p); return err == nil }
+
+// lecThumb renders page 1 of a lecture PDF as a small JPEG (for the Notes shelf).
+func lecThumb(bid, tid string) error {
+	if _, err := exec.LookPath("pdftoppm"); err != nil {
+		return err
+	}
+	work := filepath.Join(dataDir, "convert", tid)
+	os.MkdirAll(filepath.Dir(work), 0o700)
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	out := work + "-out"
+	if err := exec.CommandContext(ctx, "pdftoppm", "-jpeg", "-jpegopt", "quality=80", "-f", "1", "-l", "1", "-scale-to", "420", "-singlefile", filepath.Join(blobDir, bid), out).Run(); err != nil {
+		return err
+	}
+	defer os.Remove(out + ".jpg")
+	b, err := os.ReadFile(out + ".jpg")
+	if err != nil || len(b) == 0 {
+		return fmt.Errorf("no thumbnail")
+	}
+	if err := os.WriteFile(filepath.Join(blobDir, tid+".part"), b, 0o600); err != nil {
+		return err
+	}
+	os.WriteFile(filepath.Join(blobDir, tid+".type"), []byte("image/jpeg"), 0o600)
+	return os.Rename(filepath.Join(blobDir, tid+".part"), filepath.Join(blobDir, tid))
 }
 
 // lecConvert downloads a PowerPoint/Word file and turns it into a PDF with LibreOffice (headless, one at a time).
