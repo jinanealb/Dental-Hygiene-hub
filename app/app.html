@@ -1480,7 +1480,15 @@ const kindOf = f => /\.epub$/i.test(f.name) || f.type === "application/epub+zip"
 function pickFiles() { if (!S.assets) return; S.attachFor = null; $("#fileIn").value = ""; $("#fileIn").click(); }
 $("#btnAdd").onclick = pickFiles;
 $("#fileIn").onchange = async e => {
-  const files = [...e.target.files].filter(f => { if (kindOf(f)) return true; toast(`${f.name} isn't a PDF or EPUB file.`); return false; });
+  const files = [];
+  for (let f of e.target.files) {
+    if (!kindOf(f)) {
+      let head = ""; try { head = new TextDecoder("latin1").decode(await f.slice(0, 1024).arrayBuffer()); } catch (err) {}
+      const k = head.includes("%PDF-") ? "pdf" : head.startsWith("PK") && head.includes("application/epub+zip") ? "epub" : null;
+      if (k) f = new File([f], f.name.replace(/\.[^.]{0,4}$/, "") + "." + k, { type: k === "pdf" ? "application/pdf" : "application/epub+zip", lastModified: f.lastModified });
+    }
+    if (kindOf(f)) files.push(f); else toast(`${f.name} isn't a PDF or EPUB file.`);
+  }
   if (!files.length) return;
   if (S.attachFor) { const b = S.attachFor; S.attachFor = null; if (await addBook(files[0], S.local ? "cloud" : "device", b)) openBook(b.id); return; }
   if (S.local) { (async () => { for (const f of files) await addBook(f, "cloud"); })(); return; }

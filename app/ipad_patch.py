@@ -75,6 +75,17 @@ def apply(s, rep):
       if (pick !== "copy") return false;
     }
   }''')
+    # Windows short names (ILLUST~1.EPU) hide the real extension: look inside the file instead
+    s = rep(s, '''  const files = [...e.target.files].filter(f => { if (kindOf(f)) return true; toast(`${f.name} isn't a PDF or EPUB file.`); return false; });''',
+      '''  const files = [];
+  for (let f of e.target.files) {
+    if (!kindOf(f)) {
+      let head = ""; try { head = new TextDecoder("latin1").decode(await f.slice(0, 1024).arrayBuffer()); } catch (err) {}
+      const k = head.includes("%PDF-") ? "pdf" : head.startsWith("PK") && head.includes("application/epub+zip") ? "epub" : null;
+      if (k) f = new File([f], f.name.replace(/\\.[^.]{0,4}$/, "") + "." + k, { type: k === "pdf" ? "application/pdf" : "application/epub+zip", lastModified: f.lastModified });
+    }
+    if (kindOf(f)) files.push(f); else toast(`${f.name} isn't a PDF or EPUB file.`);
+  }''')
     # garbled chapter names from some PDFs: rebuild them from the book's own text (app/chapfix.js)
     s = rep(s, '  S.chapters = buildChapters(S.idx.outline || []);', '  S.chapters = buildChapters(S.idx.outline || []);\n  fixChapterNames(b);')
     return s

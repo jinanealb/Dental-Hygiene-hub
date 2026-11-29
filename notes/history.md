@@ -56,3 +56,7 @@ main button is "Use this file", which runs the attach flow for it.
 That PDF's own chapter list (and some page text) uses a broken small-caps font: "ERGOnOMiCS AnD PERiODOnt AL inSt RUMEnt At iOn".
 app/chapfix.js detects it, rebuilds words using the book's body text as a dictionary, shows Title Case,
 and saves the result on the shelf doc as chapFix {original: fixed}. Only that book triggers it; other books untouched.
+
+## 2026-11-29: "isn't a PDF or EPUB file" for Windows short names
+Her laptop sometimes gives the browser 8.3 short names (DENTAL~1, ILLUST~1.EPU), so the extension check failed.
+The file chooser now looks inside the file (%PDF- / zip with application/epub+zip) and renames it to .pdf/.epub.
