@@ -5,6 +5,9 @@ const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platfo
 const SVGNS = "http://www.w3.org/2000/svg";
 const INK_PENS = [["#1F2A44", "Black"], ["#2563EB", "Blue"], ["#C62828", "Red"], ["#15803D", "Green"], ["#7C3AED", "Purple"]];
 const INK = { tool: "pen", pen: "#1F2A44", hl: "y", size: 1, undo: [] };
+/* Stroke stabilization (like Procreate's StreamLine): 0 = off, 1 = very smooth. The drawn point follows the
+   Pencil and keeps this share of its lag every 1/60 s, so wobbles are smoothed out; the stroke catches up at the end. */
+const INK_STAB = 0.55;
 try { Object.assign(INK, JSON.parse(localStorage.getItem("cs-ink") || "{}"), { undo: [] }); } catch (e) {}
 const saveInkPrefs = () => { try { localStorage.setItem("cs-ink", JSON.stringify({ tool: INK.tool, pen: INK.pen, hl: INK.hl, size: INK.size })); } catch (e) {} };
 
@@ -116,27 +119,31 @@ $("#pages").addEventListener("pointerdown", e => {
   if (!hl) a.st = "ball";
   const svg = inkLayerSvg(pg, p), path = document.createElementNS(SVGNS, "path");
   inkStyle(path, a); path.setAttribute("d", inkD(a, 1000 * pageAspect(p))); svg.append(path);
-  inkCur = { a, pg, b, path, H: 1000 * pageAspect(p) };
+  inkCur = { a, pg, b, path, H: 1000 * pageAspect(p), sm: { x: a.d[0], y: a.d[1], t: e.timeStamp }, raw: a.d.slice(0, 3) };
 }, true);
 $("#pages").addEventListener("pointermove", e => {
   if (!inkCur) return;
   e.preventDefault();
   if (inkCur.erase) { eraseAt(inkCur.pg, inkCur.p, e); return; }
-  const { a, b, path, H } = inkCur;
+  const { a, b, path, H, sm } = inkCur;
   for (const ev of (e.getCoalescedEvents ? e.getCoalescedEvents() : [e])) {
-    const q = inkPt(b, ev), n = a.d.length;
+    const r = inkPt(b, ev); inkCur.raw = r;
+    const keep = Math.pow(INK_STAB, Math.min(4, Math.max(0, ev.timeStamp - sm.t) / 16.7)); sm.t = ev.timeStamp;
+    sm.x += (r[0] - sm.x) * (1 - keep); sm.y += (r[1] - sm.y) * (1 - keep);
+    const q = [Math.round(sm.x), Math.round(sm.y), r[2]], n = a.d.length;
     const dx = q[0] - a.d[n - 3], dy = q[1] - a.d[n - 2];
     if (dx * dx + dy * dy < (a.st === "ball" ? 36 : 400)) continue;   // skip points closer than ~0.06% (pen) / 0.2% (marker) of the page
     a.d.push(...q);
   }
-  // draw slightly ahead of the Pencil (predicted points, not saved) so the ink keeps up with the tip
-  const pred = a.st === "ball" && e.getPredictedEvents ? e.getPredictedEvents().slice(0, 2).map(ev => inkPt(b, ev)).flat() : [];
-  path.setAttribute("d", inkD(pred.length ? { ...a, d: a.d.concat(pred) } : a, H));
+  path.setAttribute("d", inkD(a, H));
 }, true);
 async function inkEnd() {
   const cur = inkCur; inkCur = null;
   if (!cur || cur.erase) { if (cur) S.anns = S.anns.filter(a => !a._gone); return; }
   const { a } = cur;
+  // catch up: finish the stroke where the Pencil lifted
+  if (cur.raw && a.d.length >= 3) { const n = a.d.length, x0 = a.d[n - 3], y0 = a.d[n - 2], [x1, y1, p1] = cur.raw, dist = Math.hypot(x1 - x0, y1 - y0);
+    if (dist > 6) { const k = Math.min(4, Math.ceil(dist / 30)); for (let i = 1; i <= k; i++) a.d.push(Math.round(x0 + (x1 - x0) * i / k), Math.round(y0 + (y1 - y0) * i / k), p1); } }
   if (a.d.length > 3000 * 3) a.d.length = 3000 * 3;
   S.anns.push(a); INK.undo.push(a.id); if (INK.undo.length > 50) INK.undo.shift(); renderInkbar();
   if (!(await saveAnn(a))) { S.anns = S.anns.filter(x => x.id !== a.id); drawAnns(a.page); }

@@ -82,3 +82,6 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - Pen is now a ballpoint: new strokes saved with `st:"ball"`, drawn as a filled outline (width 0.0019 × size of page width,
   ±30% from smoothed Pencil pressure, light point smoothing, small round ends), finer point spacing, predicted points
   drawn ahead of the tip while writing (not saved), up to 3000 points per stroke. Old pen strokes look the same as before.
+- Stroke stabilization 55% (`INK_STAB` in ink.js) for pen and marker: drawn point keeps 55% of its lag per 1/60 s
+  (time-based, so the same feel at 60/120/240 Hz), stroke catches up to the lift point at the end. Saved points are the
+  smoothed ones. Predicted points removed (they fought the smoothing).
