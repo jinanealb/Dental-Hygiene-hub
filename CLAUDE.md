@@ -126,6 +126,9 @@ GE120 Psychology · DH110 Professionalism · EN101 College English & Computers. 
 - Notes home = class folders; each folder (#notes-CODE) has "My notebooks" (own blank notebooks/PDFs + New notebook tile)
   above "Lectures from Canvas" by week, with first-page previews (pdftoppm → blob `<pdf blob>t`).
 - Server is 1 GB RAM + 2 GB swap: headless-browser tests can get reaped; run small tests one at a time.
+- Side by side (Nov 29): notebook screen holds panes NBV (main, in the address) and NB2 ("Side by side" → picker sheet).
+  Pane functions take V; toolbar/zoom/find/pages/PDF act on ACT() = last touched pane (purple bar). Left/right when the
+  iPad is sideways, stacked when upright; divider drag saves the split in localStorage `cs-split`.
 
 ## Planned work
 - Maybe later: Google Calendar feed (.ics) from the server; see "Later" in `notes/plan-canvas-sync.md`.

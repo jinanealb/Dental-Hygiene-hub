@@ -132,3 +132,9 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - Save as PDF with writing (tested: 52-page export, ink in the right place), slide-text search across lectures
   (tested: "pulse" → 16 slides, opens at the slide), page grid, Find in this lecture.
 - Each class folder starts with "My notebooks" (her own notebooks) and a New notebook tile.
+
+## 2026-11-29 · Two documents side by side
+- For practice paper + answer key: "Side by side" in a notebook opens a second lecture/notebook/PDF beside it (picker lists
+  the same class first, with search). Each side scrolls/zooms on its own, you can write on both; pens, zoom, find, pages and
+  Save as PDF act on the side last touched. Sideways = left/right; upright = stacked; drag the divider to resize.
+- Tested: two lectures open, writing on the right side saved to that lecture, undo, rotate to portrait, close one side.
