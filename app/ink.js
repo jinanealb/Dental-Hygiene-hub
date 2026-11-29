@@ -446,8 +446,8 @@ function inkToolbar(opts) {
     const sizes = isPen ? SIZES.map(([v, n]) => h("button", { class: "sz" + (INKP.size[t] === v ? " on" : ""), title: n, "aria-label": n, onclick: () => { INKP.size[t] = v; saveInkPrefs(); inkToolbarSync(); } }, h("i", { style: { width: 3 + v * 5 + "px", height: 3 + v * 5 + "px" } }))) : [];
     const undo = h("button", { class: "tb", title: "Undo", "aria-label": "Undo", disabled: !(nb && nb.undo.length), onclick: () => nb && inkUndoRedo(nb, false), html: '<svg viewBox="0 0 24 24" class="icon"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>' });
     const redo = h("button", { class: "tb", title: "Redo", "aria-label": "Redo", disabled: !(nb && nb.redo.length), onclick: () => nb && inkUndoRedo(nb, true), html: '<svg viewBox="0 0 24 24" class="icon"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg>' });
-    el.replaceChildren(...(opts.extraLeft || []), h("div", { class: "tbPens" }, ...pens, eraser, lasso), h("span", { class: "sep" }), ...mid.filter(Boolean), sizes.length ? h("span", { class: "sep" }) : null, ...sizes,
-      h("span", { class: "grow" }), undo, redo, ...(opts.extraRight || []));
+    el.replaceChildren(...[...(opts.extraLeft || []), h("div", { class: "tbPens" }, ...pens, eraser, lasso), h("span", { class: "sep" }), ...mid, sizes.length ? h("span", { class: "sep" }) : null, ...sizes,
+      h("span", { class: "grow" }), undo, redo, ...(opts.extraRight || [])].filter(Boolean));
   };
   function openPop(anchor) {
     closePop();

@@ -94,3 +94,16 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   and are laid over reloads until the server shows them. Snapshot handler redraws only pages whose notes changed
   (`annSig`, key-order-independent). Patches in build.py.
 - Erasing: erased strokes are pending-deleted at once and never redrawn (inkSvg skips `_gone`), so they no longer flash back.
+
+## 2026-11-29 · Notes (GoodNotes-style lecture notebooks), step 1
+- Questionnaire answers + plan: notes/plan-notebooks.md. Canvas probe: 123 module files (88 PDF, ~22 Office).
+- New ink engine (app/ink.js) for notebooks AND the Books Pencil: live stroke on its own canvas, drawn in the same event
+  as the Pencil moves (+ a catch-up tail so stabilization 55% never looks laggy), finished strokes painted once onto the
+  page canvas, no reloads while writing. Pens: ballpoint, gel, fountain (calligraphy 45° nib), rainbow, neon, highlighter;
+  eraser (whole strokes), lasso (move / recolour / delete), undo/redo, 3 sizes, colour rows Classic/Pastel/Bright.
+- Ink saved via an IndexedDB outbox → /api/ink (append-only file per notebook); works offline, syncs when back.
+- Ink canvases exist only for on-screen pages that have ink (iPad memory). Book reader: "first canvas" selectors changed to
+  `:scope > canvas` so re-rendering a page can't delete the ink canvas.
+- Fixed backup(): pruning now only counts db-20* files (would otherwise have deleted other files in backups/).
+- Tested in headless Chromium on a copy of the data: all pens, eraser, undo, lasso move, blank pages, reopen, book Pencil,
+  her existing CDHO Handbook handwriting renders.

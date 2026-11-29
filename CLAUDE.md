@@ -32,9 +32,10 @@ app/plan.js               planner code (views, router, state, add/edit forms, re
 app/plan.css              app shell + planner styles + Pencil toolbar
 app/local.js              stand-in for the artifact runtime (claude.use db/assets/user) → talks to this server's REST API
 app/extras.js             backup/restore, phone QR (Windows app), findChapter, steadier PDF text selection
-app/ink.js                Apple Pencil tools
 app/ipad_patch.py         patches into chairside.html: Pencil button, iPad scroll tuning, restore → "needs file" flow
 app/page_patch.py         book pages: whole-part download fallback when streaming fails; shows why a page failed
+app/ink.js                ink engine (canvas, instant live layer, pens, eraser, lasso, undo, offline outbox) + Books Pencil glue
+app/notes.js / notes.css  Notes tab (lecture shelves per class) + notebook screen (inlined into the planner script)
 server/                   Go server for this droplet (HTTPS via autocert, password login, REST API, files) + setup.sh
 windows/                  older Windows home-server version (no login; for the .exe package)
 vendor/                   pdf.js 3.11.174, pdf-lib 1.17.1, jszip 3.10.1 (served locally so books open offline)
@@ -100,6 +101,18 @@ GE120 Psychology · DH110 Professionalism · EN101 College English & Computers. 
   Seen/dismissed state lives in `plan.cv` {seen, news, dis}.
 - Mapping dropdown from the plan was skipped: Canvas names carry exact codes.
 - Previous server binary kept as `/opt/chairside/chairside.prev`.
+
+## Notes / notebooks (built Nov 29 2026, step 1 of 3; plan + her questionnaire answers: notes/plan-notebooks.md)
+- Server `server/lectures.go`: after each Canvas sync, lists module File items (+ Files tab where allowed), downloads PDFs
+  into blobs as `cv<fileId>u<unixUpdated>`, lists PowerPoint/Word as status "convert" (step 2). Doc `data/users/local/lectures`.
+- Ink store: `/var/lib/chairside/ink/<notebookId>.jsonl` (append-only ops a/d/x, compacted on read), API `/api/ink?nb=`,
+  `/api/ink/list`; daily copy to `backups/ink-YYYY-MM-DD/` (30 kept). NOT in db.json. Books' new Pencil ink: notebook `bk<bookId>`, page `p<n>`.
+  Older book Pencil marks (marks docs type "ink") are still drawn and erasable through the engine (legacyStrokes).
+- Notebook docs `data/users/local/nb/<id>` (lecture id `cv<fileId>`): title, code, blob, pages (null = PDF pages), blank{}, sizes, lastKey.
+  `nbseen` doc = "New" badge state. Engine keeps unsent ink in IndexedDB "chairside-ink" (outbox), lecture files in Cache "cs-files".
+- Server has a 2 GB swap file (/swapfile) since Nov 29 (headless browser tests + future PowerPoint conversion).
+- Testing: Playwright + Chromium in the scratchpad against a test server (`-data <copy> -http 127.0.0.1:8099`) with a fake session.
+- Step 2 next: PowerPoint→PDF (LibreOffice), shape snapping, stickers + washi tape, paper styles, glitter pen, offline app start.
 
 ## Planned work
 - Maybe later: Google Calendar feed (.ics) from the server; see "Later" in `notes/plan-canvas-sync.md`.
