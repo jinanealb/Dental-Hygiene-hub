@@ -139,3 +139,29 @@ $("#pages").addEventListener("mousedown", e => {
   end.classList.add("active");
 });
 document.addEventListener("mouseup", () => { for (const tl of document.querySelectorAll("#pages .textLayer.selecting, #pages .textLayer")) { const end = EOC.get(tl); if (end && end.classList.contains("active")) { end.style.top = ""; end.classList.remove("active"); } } });
+
+/* ---------------- Notes that are still saving ----------------
+   Each save makes the app reload the book's notes. A reload can come back before the newest stroke reached the
+   server, which used to make fresh writing vanish for a moment. Saves/deletes stay "pending" until a reload
+   shows them, and are laid over every reload until then. */
+const ANN_PEND = { set: new Map(), del: new Set() };
+function annMergePending(list, book) {
+  const ids = new Set(list.map(a => a.id));
+  for (const [id, x] of ANN_PEND.set) if (x.book === book && ids.has(id)) ANN_PEND.set.delete(id);
+  for (const id of ANN_PEND.del) if (!ids.has(id)) ANN_PEND.del.delete(id);
+  const out = list.filter(a => !ANN_PEND.del.has(a.id));
+  for (const [id, x] of ANN_PEND.set) if (x.book === book && !ids.has(id)) out.push(x.a);
+  return out;
+}
+// per-page fingerprint of the notes, so only pages that changed are redrawn
+function annCanon(v) {
+  if (Array.isArray(v)) return "[" + v.map(annCanon).join(",") + "]";
+  if (v && typeof v === "object") return "{" + Object.keys(v).filter(k => k[0] !== "_").sort().map(k => JSON.stringify(k) + ":" + annCanon(v[k])).join(",") + "}";
+  return JSON.stringify(v === undefined ? null : v);
+}
+function annSig(list) {
+  const m = new Map();
+  for (const a of list) { const c = annCanon(a); for (const p of annPages(a)) m.set(p, (m.get(p) || "") + c + "\n"); }
+  for (const [p, v] of m) m.set(p, v.split("\n").sort().join("\n"));
+  return m;
+}

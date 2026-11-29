@@ -85,3 +85,11 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - Stroke stabilization 55% (`INK_STAB` in ink.js) for pen and marker: drawn point keeps 55% of its lag per 1/60 s
   (time-based, so the same feel at 60/120/240 Hz), stroke catches up to the lift point at the end. Saved points are the
   smoothed ones. Predicted points removed (they fought the smoothing).
+
+## 2026-11-29 · writing no longer vanishes / less lag
+- Cause: every save reloaded the book's whole notes collection; an older reload answer could land after a newer
+  stroke and replace S.anns without it (stroke vanished until the next reload). Each reload also redrew every page with notes.
+- Fix: local.js ignores out-of-order reload answers (per-listener sequence) and after a write reloads only listeners
+  for that path (the 2.5 s version poll still refreshes everything). extras.js `ANN_PEND`: saves/deletes stay pending
+  and are laid over reloads until the server shows them. Snapshot handler redraws only pages whose notes changed
+  (`annSig`, key-order-independent). Patches in build.py.

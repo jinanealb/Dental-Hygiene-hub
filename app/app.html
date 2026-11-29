@@ -717,13 +717,17 @@ html.server #btnPhone{display:none!important}
   const colSnap = rows => { const docs = rows.map(r => docSnap(r.path, r.data)); return { docs, size: docs.length, empty: !docs.length, docChanges: () => docs.map((d, i) => ({ type: "added", doc: d, oldIndex: -1, newIndex: i })), metadata: meta }; };
   const subs = new Set();
   async function refresh(s) {
+    const my = s.seq = (s.seq || 0) + 1;
     try {
       const j = await api("GET", (s.kind === "doc" ? "/api/doc?p=" : "/api/col?p=") + enc(s.path));
+      if (my !== s.seq) return;   // a newer reload was started meanwhile: an older answer must not win
       const key = JSON.stringify(j); if (key === s.last) return; s.last = key;
       s.next(s.kind === "doc" ? docSnap(s.path, j.data) : colSnap(j.docs));
     } catch (e) { if (s.err) s.err(e); }
   }
   const changed = () => subs.forEach(refresh);
+  // after this device writes, reload only what that write touches (the version poll still catches everything else)
+  const changedAt = path => subs.forEach(s => { if (path === s.path || path.startsWith(s.path + "/") || s.path.startsWith(path + "/")) refresh(s); });
   let ver = null;
   const poll = async () => { try { const v = (await api("GET", "/api/ver")).v; if (ver !== null && v !== ver) changed(); ver = v; } catch (e) {} };
   setInterval(poll, 2500); poll();
@@ -734,9 +738,9 @@ html.server #btnPhone{display:none!important}
     return {
       id: path.split("/").pop(), path,
       get: async () => docSnap(path, (await api("GET", "/api/doc?p=" + enc(path))).data),
-      set: async d => { await api("PUT", "/api/doc?p=" + enc(path), d); changed(); },
-      update: async d => { await api("PATCH", "/api/doc?p=" + enc(path), d); changed(); },
-      delete: async () => { await api("DELETE", "/api/doc?p=" + enc(path)); changed(); },
+      set: async d => { await api("PUT", "/api/doc?p=" + enc(path), d); changedAt(path); },
+      update: async d => { await api("PATCH", "/api/doc?p=" + enc(path), d); changedAt(path); },
+      delete: async () => { await api("DELETE", "/api/doc?p=" + enc(path)); changedAt(path); },
       onSnapshot: (next, err) => listen("doc", path, next, err),
       collection: sub => colRef(path + "/" + sub),
     };
@@ -1974,10 +1978,10 @@ async function openBook(id) {
   else { buildPages(); goto(b.lastPage || 1, true); }
   renderSide();
   S.unsubs.push(annCol(b.id).onSnapshot(snap => {
-    const before = new Set(S.anns.flatMap(annPages));
-    S.anns = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    const touched = new Set([...before, ...S.anns.flatMap(annPages)]);
-    touched.forEach(drawAnns);
+    const before = annSig(S.anns);
+    S.anns = annMergePending(snap.docs.map(d => ({ id: d.id, ...d.data() })), b.id);
+    const after = annSig(S.anns);
+    new Set([...before.keys(), ...after.keys()]).forEach(p => { if (before.get(p) !== after.get(p)) drawAnns(p); });
     renderSide(); renderPanel(); syncBm();
   }, e => console.warn(e)));
   S.unsubs.push(cardCol(b.id).onSnapshot(snap => {
@@ -2284,11 +2288,12 @@ function flashAnn(id, tries = 0) {
 }
 async function saveAnn(a) {
   const { id, ...data } = a;
-  try { await annCol(S.book.id).doc(id).set(data); return true; }
-  catch (e) { toast(e && e.code === "quota_exceeded" ? "Your notes storage is full." : "Couldn't save. Check your connection."); return false; }
+  const book = S.book.id; ANN_PEND.set.set(id, { a, book });
+  try { await annCol(book).doc(id).set(data); return true; }
+  catch (e) { ANN_PEND.set.delete(id); toast(e && e.code === "quota_exceeded" ? "Your notes storage is full." : "Couldn't save. Check your connection."); return false; }
 }
 async function patchAnn(id, data) { try { await annCol(S.book.id).doc(id).update(data); } catch (e) { toast("Couldn't save. Check your connection."); } }
-async function deleteAnn(a) { try { await annCol(S.book.id).doc(a.id).delete(); } catch (e) { toast("Couldn't delete. Check your connection."); } }
+async function deleteAnn(a) { ANN_PEND.set.delete(a.id); ANN_PEND.del.add(a.id); try { await annCol(S.book.id).doc(a.id).delete(); } catch (e) { toast("Couldn't delete. Check your connection."); } }
 
 /* text selection -> floating bar */
 let pending = null, selT = 0;
@@ -2964,6 +2969,32 @@ $("#pages").addEventListener("mousedown", e => {
   end.classList.add("active");
 });
 document.addEventListener("mouseup", () => { for (const tl of document.querySelectorAll("#pages .textLayer.selecting, #pages .textLayer")) { const end = EOC.get(tl); if (end && end.classList.contains("active")) { end.style.top = ""; end.classList.remove("active"); } } });
+
+/* ---------------- Notes that are still saving ----------------
+   Each save makes the app reload the book's notes. A reload can come back before the newest stroke reached the
+   server, which used to make fresh writing vanish for a moment. Saves/deletes stay "pending" until a reload
+   shows them, and are laid over every reload until then. */
+const ANN_PEND = { set: new Map(), del: new Set() };
+function annMergePending(list, book) {
+  const ids = new Set(list.map(a => a.id));
+  for (const [id, x] of ANN_PEND.set) if (x.book === book && ids.has(id)) ANN_PEND.set.delete(id);
+  for (const id of ANN_PEND.del) if (!ids.has(id)) ANN_PEND.del.delete(id);
+  const out = list.filter(a => !ANN_PEND.del.has(a.id));
+  for (const [id, x] of ANN_PEND.set) if (x.book === book && !ids.has(id)) out.push(x.a);
+  return out;
+}
+// per-page fingerprint of the notes, so only pages that changed are redrawn
+function annCanon(v) {
+  if (Array.isArray(v)) return "[" + v.map(annCanon).join(",") + "]";
+  if (v && typeof v === "object") return "{" + Object.keys(v).filter(k => k[0] !== "_").sort().map(k => JSON.stringify(k) + ":" + annCanon(v[k])).join(",") + "}";
+  return JSON.stringify(v === undefined ? null : v);
+}
+function annSig(list) {
+  const m = new Map();
+  for (const a of list) { const c = annCanon(a); for (const p of annPages(a)) m.set(p, (m.get(p) || "") + c + "\n"); }
+  for (const [p, v] of m) m.set(p, v.split("\n").sort().join("\n"));
+  return m;
+}
 
 /* ---------------- Apple Pencil: pen, highlighter, eraser on PDF pages ----------------
    Strokes are saved like highlights (type "ink"), with points normalized to the page (0..10000),

@@ -17,13 +17,17 @@
   const colSnap = rows => { const docs = rows.map(r => docSnap(r.path, r.data)); return { docs, size: docs.length, empty: !docs.length, docChanges: () => docs.map((d, i) => ({ type: "added", doc: d, oldIndex: -1, newIndex: i })), metadata: meta }; };
   const subs = new Set();
   async function refresh(s) {
+    const my = s.seq = (s.seq || 0) + 1;
     try {
       const j = await api("GET", (s.kind === "doc" ? "/api/doc?p=" : "/api/col?p=") + enc(s.path));
+      if (my !== s.seq) return;   // a newer reload was started meanwhile: an older answer must not win
       const key = JSON.stringify(j); if (key === s.last) return; s.last = key;
       s.next(s.kind === "doc" ? docSnap(s.path, j.data) : colSnap(j.docs));
     } catch (e) { if (s.err) s.err(e); }
   }
   const changed = () => subs.forEach(refresh);
+  // after this device writes, reload only what that write touches (the version poll still catches everything else)
+  const changedAt = path => subs.forEach(s => { if (path === s.path || path.startsWith(s.path + "/") || s.path.startsWith(path + "/")) refresh(s); });
   let ver = null;
   const poll = async () => { try { const v = (await api("GET", "/api/ver")).v; if (ver !== null && v !== ver) changed(); ver = v; } catch (e) {} };
   setInterval(poll, 2500); poll();
@@ -34,9 +38,9 @@
     return {
       id: path.split("/").pop(), path,
       get: async () => docSnap(path, (await api("GET", "/api/doc?p=" + enc(path))).data),
-      set: async d => { await api("PUT", "/api/doc?p=" + enc(path), d); changed(); },
-      update: async d => { await api("PATCH", "/api/doc?p=" + enc(path), d); changed(); },
-      delete: async () => { await api("DELETE", "/api/doc?p=" + enc(path)); changed(); },
+      set: async d => { await api("PUT", "/api/doc?p=" + enc(path), d); changedAt(path); },
+      update: async d => { await api("PATCH", "/api/doc?p=" + enc(path), d); changedAt(path); },
+      delete: async () => { await api("DELETE", "/api/doc?p=" + enc(path)); changedAt(path); },
       onSnapshot: (next, err) => listen("doc", path, next, err),
       collection: sub => colRef(path + "/" + sub),
     };

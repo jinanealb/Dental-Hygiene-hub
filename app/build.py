@@ -139,6 +139,20 @@ s = rep(s, '''  bar.hidden = false;
   Object.assign(bar.style, atTop ? { top: rb.bottom + "px", bottom: "auto", left: "", right: "" } : { top: "auto", bottom: "0px", left: "", right: "" });''')
 s = rep(s, '    await pdfjsLib.renderTextLayer({ textContentSource: tc, container: tl, viewport: vp, textDivs: [] }).promise;',
   '    await pdfjsLib.renderTextLayer({ textContentSource: tc, container: tl, viewport: vp, textDivs: [] }).promise;\n    addEndOfContent(tl);')
+# notes sync: keep strokes/highlights that are still saving (a stale reload no longer hides them) and
+# redraw only pages whose notes actually changed (was: every page with notes, after every stroke)
+s = rep(s, '''    const before = new Set(S.anns.flatMap(annPages));
+    S.anns = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const touched = new Set([...before, ...S.anns.flatMap(annPages)]);
+    touched.forEach(drawAnns);''', '''    const before = annSig(S.anns);
+    S.anns = annMergePending(snap.docs.map(d => ({ id: d.id, ...d.data() })), b.id);
+    const after = annSig(S.anns);
+    new Set([...before.keys(), ...after.keys()]).forEach(p => { if (before.get(p) !== after.get(p)) drawAnns(p); });''')
+s = rep(s, '''  try { await annCol(S.book.id).doc(id).set(data); return true; }
+  catch (e) { toast(''', '''  const book = S.book.id; ANN_PEND.set.set(id, { a, book });
+  try { await annCol(book).doc(id).set(data); return true; }
+  catch (e) { ANN_PEND.set.delete(id); toast(''')
+s = rep(s, '''async function deleteAnn(a) { try { await''', '''async function deleteAnn(a) { ANN_PEND.set.delete(a.id); ANN_PEND.del.add(a.id); try { await''')
 import ipad_patch
 s = ipad_patch.apply(s, rep)
 import page_patch
