@@ -60,7 +60,7 @@ function inkSvg(p) {
   const H = 1000 * pageAspect(p);
   const svg = document.createElementNS(SVGNS, "svg");
   svg.setAttribute("class", "inkL"); svg.setAttribute("viewBox", `0 0 1000 ${H.toFixed(1)}`); svg.setAttribute("preserveAspectRatio", "none");
-  for (const a of S.anns) if (a.type === "ink" && a.page === p && a.d) {
+  for (const a of S.anns) if (a.type === "ink" && a.page === p && a.d && !a._gone) {
     const path = document.createElementNS(SVGNS, "path"); path.setAttribute("d", inkD(a, H)); path.dataset.a = a.id; inkStyle(path, a); svg.append(path);
   }
   return svg;

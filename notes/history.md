@@ -93,3 +93,4 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   for that path (the 2.5 s version poll still refreshes everything). extras.js `ANN_PEND`: saves/deletes stay pending
   and are laid over reloads until the server shows them. Snapshot handler redraws only pages whose notes changed
   (`annSig`, key-order-independent). Patches in build.py.
+- Erasing: erased strokes are pending-deleted at once and never redrawn (inkSvg skips `_gone`), so they no longer flash back.
