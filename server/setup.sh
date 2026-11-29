@@ -44,6 +44,7 @@ Group=chairside
 ExecStart=/opt/chairside/chairside -app /opt/chairside -data /var/lib/chairside -domain $DOMAIN
 Restart=always
 RestartSec=3
+EnvironmentFile=-/etc/chairside/canvas.env
 AmbientCapabilities=CAP_NET_BIND_SERVICE
 CapabilityBoundingSet=CAP_NET_BIND_SERVICE
 NoNewPrivileges=true
