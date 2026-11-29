@@ -85,6 +85,10 @@ DH150 Theory I · DH160 Clinic I (pass/fail, on campus) · DH133 Dental Anatomy 
 HS131 Anatomy & Physiology · HS120 Microbiology · HS121 Infection Control · SR134 Statistics & Research ·
 GE120 Psychology · DH110 Professionalism · EN101 College English & Computers. Passing grade is 70% in every theory course.
 
+## Planned work
+- **Canvas sync** (read-only: dates, grades, submitted status, announcements). Full plan: `notes/plan-canvas-sync.md`.
+  She has confirmed the "New Access Token" button exists in her Canvas. Start when she asks.
+
 ## Open questions / still missing (ask her or update when known)
 - Test start times for Stats, Micro, Infection Control (set to class times for now).
 - Due dates: Stats Research Paper Critique, Micro pathogenic bacteria assignment, Histology & A&P assignments/tests, English items.
