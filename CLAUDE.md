@@ -120,7 +120,12 @@ GE120 Psychology · DH110 Professionalism · EN101 College English & Computers. 
   from Cache "cs-files". Notes lists cached in localStorage `cs-notes-cache`.
 - Auto-update: page gets `__LOCAL__.build` (app.html mtime); on return to the app it asks `/api/appver` and reloads
   (or offers Refresh while a book/notebook/sheet is open). Before this, the iPad home-screen app kept old versions.
-- Step 3 next: export a notebook as PDF with the writing, slide-text search, page thumbnails.
+- Step 3 (Nov 29): Save as PDF (pdf-lib; slides copied in one go + ink as PNG overlay per page; iPad share sheet),
+  slide search (server: pdftotext → blob `<pdf blob>x`, `/api/lectures/search?q=&code=&id=`; Notes home + class folder
+  search box; "Find in this lecture" in the notebook), page grid ("All pages", tiles drawn one at a time).
+- Notes home = class folders; each folder (#notes-CODE) has "My notebooks" (own blank notebooks/PDFs + New notebook tile)
+  above "Lectures from Canvas" by week, with first-page previews (pdftoppm → blob `<pdf blob>t`).
+- Server is 1 GB RAM + 2 GB swap: headless-browser tests can get reaped; run small tests one at a time.
 
 ## Planned work
 - Maybe later: Google Calendar feed (.ics) from the server; see "Later" in `notes/plan-canvas-sync.md`.

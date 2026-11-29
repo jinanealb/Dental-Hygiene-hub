@@ -202,6 +202,9 @@ func lecturesSync() error {
 				if t := b + "t"; fileExists(filepath.Join(blobDir, t)) || lecThumb(b, t) == nil {
 					e["thumb"] = t
 				}
+				if t := b + "x"; fileExists(filepath.Join(blobDir, t)) || lecText(b, t) == nil {
+					e["text"] = t
+				}
 			}
 			files[fid] = e
 		}
@@ -277,6 +280,125 @@ func lecThumb(bid, tid string) error {
 	}
 	os.WriteFile(filepath.Join(blobDir, tid+".type"), []byte("image/jpeg"), 0o600)
 	return os.Rename(filepath.Join(blobDir, tid+".part"), filepath.Join(blobDir, tid))
+}
+
+// lecText saves the slide text of a lecture, one entry per page (for search).
+func lecText(bid, tid string) error {
+	if _, err := exec.LookPath("pdftotext"); err != nil {
+		return err
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
+	defer cancel()
+	out, err := exec.CommandContext(ctx, "pdftotext", "-enc", "UTF-8", filepath.Join(blobDir, bid), "-").Output()
+	if err != nil {
+		return err
+	}
+	pages := strings.Split(string(out), "\f")
+	if n := len(pages); n > 1 && strings.TrimSpace(pages[n-1]) == "" {
+		pages = pages[:n-1]
+	}
+	for i, p := range pages {
+		pages[i] = strings.TrimSpace(spaceRe.ReplaceAllString(p, " "))
+	}
+	b, _ := json.Marshal(map[string]any{"pages": pages})
+	if err := os.WriteFile(filepath.Join(blobDir, tid+".part"), b, 0o600); err != nil {
+		return err
+	}
+	os.WriteFile(filepath.Join(blobDir, tid+".type"), []byte("application/json"), 0o600)
+	return os.Rename(filepath.Join(blobDir, tid+".part"), filepath.Join(blobDir, tid))
+}
+
+var (
+	textCache   = map[string][]string{} // text blob id -> lower-case pages
+	textCacheMu sync.Mutex
+)
+
+func lecPages(tid string) ([]string, []string) {
+	b, err := os.ReadFile(filepath.Join(blobDir, tid))
+	if err != nil {
+		return nil, nil
+	}
+	var j struct {
+		Pages []string `json:"pages"`
+	}
+	json.Unmarshal(b, &j)
+	textCacheMu.Lock()
+	low, ok := textCache[tid]
+	if !ok {
+		low = make([]string, len(j.Pages))
+		for i, p := range j.Pages {
+			low[i] = strings.ToLower(p)
+		}
+		textCache[tid] = low
+	}
+	textCacheMu.Unlock()
+	return j.Pages, low
+}
+
+// handleLectureSearch: GET /api/lectures/search?q=…&code=DH150&id=<fileId> -> matching slides with a snippet.
+func handleLectureSearch(w http.ResponseWriter, r *http.Request) {
+	q := strings.ToLower(strings.TrimSpace(spaceRe.ReplaceAllString(r.URL.Query().Get("q"), " ")))
+	code, only := r.URL.Query().Get("code"), r.URL.Query().Get("id")
+	if len([]rune(q)) < 2 {
+		writeJSON(w, map[string]any{"results": []any{}})
+		return
+	}
+	mu.Lock()
+	var files map[string]any
+	if d := db[lecturesDoc]; d != nil {
+		files, _ = d["files"].(map[string]any)
+	}
+	type hit struct {
+		f    map[string]any
+		page int
+		pos  int
+	}
+	var list []map[string]any
+	for _, v := range files {
+		if f, ok := v.(map[string]any); ok && f["gone"] != true && str(f, "text") != "" && (code == "" || str(f, "code") == code) && (only == "" || str(f, "id") == only) {
+			list = append(list, f)
+		}
+	}
+	mu.Unlock()
+	results := []map[string]any{}
+	total := 0
+	for _, f := range list {
+		pages, low := lecPages(str(f, "text"))
+		for i, p := range low {
+			at := strings.Index(p, q)
+			if at < 0 {
+				continue
+			}
+			total++
+			if len(results) >= 80 {
+				continue
+			}
+			orig := []rune(pages[i])
+			ra := len([]rune(p[:at])) // rune index (lower-casing keeps rune counts for the text we have)
+			a, b := ra-60, ra+len([]rune(q))+80
+			if a < 0 {
+				a = 0
+			}
+			if b > len(orig) {
+				b = len(orig)
+			}
+			if a > len(orig) {
+				a = len(orig)
+			}
+			results = append(results, map[string]any{"id": str(f, "id"), "code": str(f, "code"), "name": str(f, "name"), "module": str(f, "module"),
+				"page": i + 1, "snip": string(orig[a:b]), "pre": a > 0, "post": b < len(orig), "thumb": str(f, "thumb")})
+		}
+	}
+	sort.SliceStable(results, func(a, b int) bool {
+		if results[a]["code"] != results[b]["code"] {
+			return results[a]["code"].(string) < results[b]["code"].(string)
+		}
+		if results[a]["name"] != results[b]["name"] {
+			return results[a]["name"].(string) < results[b]["name"].(string)
+		}
+		return results[a]["page"].(int) < results[b]["page"].(int)
+	})
+	writeJSON(w, map[string]any{"results": results, "total": total})
 }
 
 // lecConvert downloads a PowerPoint/Word file and turns it into a PDF with LibreOffice (headless, one at a time).

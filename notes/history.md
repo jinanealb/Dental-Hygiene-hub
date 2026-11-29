@@ -127,3 +127,8 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   (arches generated from real crown widths, `archSVG`).
 - Notes home = one folder per class (count, new, 3 preview images); `#notes-CODE` = that class's lectures by week as cards
   with first-page previews. Server makes previews with pdftoppm (poppler-utils): blob `<pdf blob>t`, JPEG 420 px, `thumb` field.
+
+## 2026-11-29 · Notes step 3 + "My notebooks"
+- Save as PDF with writing (tested: 52-page export, ink in the right place), slide-text search across lectures
+  (tested: "pulse" → 16 slides, opens at the slide), page grid, Find in this lecture.
+- Each class folder starts with "My notebooks" (her own notebooks) and a New notebook tile.

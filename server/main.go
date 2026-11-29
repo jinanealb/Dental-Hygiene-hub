@@ -102,6 +102,7 @@ func main() {
 	mux.Handle("/api/appver", auth(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { writeJSON(w, map[string]any{"build": appBuild()}) })))
 	mux.HandleFunc("/sw.js", serveSW)
 	mux.Handle("/api/ink/list", auth(http.HandlerFunc(handleInkList)))
+	mux.Handle("/api/lectures/search", auth(http.HandlerFunc(handleLectureSearch)))
 	mux.Handle("/api/assets/", auth(http.HandlerFunc(handleAssetDelete)))
 	mux.Handle("/_blob/", auth(http.HandlerFunc(serveBlob)))
 	mux.Handle("/vendor/", auth(http.StripPrefix("/vendor/", http.FileServer(http.Dir(filepath.Join(appDir, "vendor"))))))

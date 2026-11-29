@@ -104,3 +104,32 @@ body.noting{padding-bottom:0!important;overflow:hidden}
 .nbp.blank.plain{background:#fff}
 .pgMenu .row button{border:1px solid var(--line);background:#fff;border-radius:4px;width:62px;height:80px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:6px 4px;font:inherit;font-size:11px;cursor:pointer}
 .pgMenu .row button i{display:block;width:40px;height:48px;border:1px solid #e3e1ea;border-radius:2px}
+/* search */
+#pv .nsearch{display:flex;align-items:center;gap:10px}
+#pv .nsearch input{flex:1;font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+#pv .sres{display:flex;flex-direction:column;gap:6px}
+#pv .sres .sr{display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:4px;padding:8px;font:inherit;color:var(--ink);cursor:pointer}
+#pv .sres .sr img,#pv .sres .sr i{width:76px;height:57px;object-fit:cover;object-position:top;border-radius:2px;flex:none;background:#f3f1f7}
+#pv .sres .sr b{display:block;font-size:13px}
+#pv .sres .sr small{display:block;font-size:11.5px;color:var(--muted)}
+#pv .sres .snip{display:block;font-size:12.5px;color:var(--ink);margin-top:2px;line-height:1.35}
+#pv .sres mark,.nbFind mark{background:#fff0a8;border-radius:2px;padding:0 1px}
+/* notebook extras */
+.tbBtn.ib2{width:34px;padding:5px 0;display:grid;place-items:center}
+.tbBtn.ib2 .icon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:899px){.nbTitle b{max-width:30vw}.nbTop .inkSave{display:none}}
+.nbFind{width:min(380px,calc(100vw - 16px));gap:6px}
+.nbFind input{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:4px}
+.nbFind .fRes{display:flex;flex-direction:column;gap:4px;max-height:50vh;overflow:auto}
+.nbFind .fRes button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:4px;padding:6px 8px;font:inherit;font-size:12.5px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.nbGrid{position:absolute;inset:0;z-index:50;background:#f2f0f7;display:flex;flex-direction:column}
+.nbGrid .gTop{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:var(--surface);border-bottom:1px solid var(--line)}
+.nbGrid .gTiles{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;padding:16px;align-content:start}
+.nbGrid .gTile{border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;font:inherit}
+.nbGrid .gPg{position:relative;width:100%;background:#fff;border-radius:3px;box-shadow:0 1px 4px rgba(30,20,60,.12);overflow:hidden;display:block}
+.nbGrid .gPg canvas{position:absolute;inset:0;width:100%;height:100%}
+.nbGrid .gTile.on .gPg{box-shadow:0 0 0 3px #8b5cf6}
+.nbGrid .gTile small{font-size:11.5px;color:var(--muted)}
+#pv .lec.newnb{border-style:dashed;background:color-mix(in srgb,var(--c) 5%,#fff)}
+#pv .lec .th .ph.plus{font-size:42px;font-weight:300;letter-spacing:0;color:var(--c);background:transparent}
+#pv h2.secT{margin:8px 0 -4px;font-size:15px}

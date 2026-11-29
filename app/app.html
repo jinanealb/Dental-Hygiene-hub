@@ -691,6 +691,35 @@ body.noting{padding-bottom:0!important;overflow:hidden}
 .nbp.blank.plain{background:#fff}
 .pgMenu .row button{border:1px solid var(--line);background:#fff;border-radius:4px;width:62px;height:80px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:6px 4px;font:inherit;font-size:11px;cursor:pointer}
 .pgMenu .row button i{display:block;width:40px;height:48px;border:1px solid #e3e1ea;border-radius:2px}
+/* search */
+#pv .nsearch{display:flex;align-items:center;gap:10px}
+#pv .nsearch input{flex:1;font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+#pv .sres{display:flex;flex-direction:column;gap:6px}
+#pv .sres .sr{display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:4px;padding:8px;font:inherit;color:var(--ink);cursor:pointer}
+#pv .sres .sr img,#pv .sres .sr i{width:76px;height:57px;object-fit:cover;object-position:top;border-radius:2px;flex:none;background:#f3f1f7}
+#pv .sres .sr b{display:block;font-size:13px}
+#pv .sres .sr small{display:block;font-size:11.5px;color:var(--muted)}
+#pv .sres .snip{display:block;font-size:12.5px;color:var(--ink);margin-top:2px;line-height:1.35}
+#pv .sres mark,.nbFind mark{background:#fff0a8;border-radius:2px;padding:0 1px}
+/* notebook extras */
+.tbBtn.ib2{width:34px;padding:5px 0;display:grid;place-items:center}
+.tbBtn.ib2 .icon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:899px){.nbTitle b{max-width:30vw}.nbTop .inkSave{display:none}}
+.nbFind{width:min(380px,calc(100vw - 16px));gap:6px}
+.nbFind input{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:4px}
+.nbFind .fRes{display:flex;flex-direction:column;gap:4px;max-height:50vh;overflow:auto}
+.nbFind .fRes button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:4px;padding:6px 8px;font:inherit;font-size:12.5px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.nbGrid{position:absolute;inset:0;z-index:50;background:#f2f0f7;display:flex;flex-direction:column}
+.nbGrid .gTop{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:var(--surface);border-bottom:1px solid var(--line)}
+.nbGrid .gTiles{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;padding:16px;align-content:start}
+.nbGrid .gTile{border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;font:inherit}
+.nbGrid .gPg{position:relative;width:100%;background:#fff;border-radius:3px;box-shadow:0 1px 4px rgba(30,20,60,.12);overflow:hidden;display:block}
+.nbGrid .gPg canvas{position:absolute;inset:0;width:100%;height:100%}
+.nbGrid .gTile.on .gPg{box-shadow:0 0 0 3px #8b5cf6}
+.nbGrid .gTile small{font-size:11.5px;color:var(--muted)}
+#pv .lec.newnb{border-style:dashed;background:color-mix(in srgb,var(--c) 5%,#fff)}
+#pv .lec .th .ph.plus{font-size:42px;font-weight:300;letter-spacing:0;color:var(--c);background:transparent}
+#pv h2.secT{margin:8px 0 -4px;font-size:15px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -5000,7 +5029,7 @@ pv.addEventListener('click',e=>{
 });
 pv.addEventListener('click',e=>{
   const t=e.target.closest('[data-nbopen],[data-nbwait],[data-nbnew],[data-nbpdf],[data-nbseenall],[data-nf2]');if(!t)return;const d=t.dataset;
-  if(d.nbopen)location.hash='#nb-'+d.nbopen;
+  if(d.nbopen){if(d.pg){NBJUMP={id:d.nbopen,k:'p'+d.pg};if(NBV&&NBV.id===d.nbopen){nbJumpTo('p'+d.pg);NBJUMP=null}}location.hash='#nb-'+d.nbopen}
   else if(d.nbwait)toast(d.nbwait==='pdf'?'Still downloading from Canvas. Try again in a minute.':'PowerPoint and Word files will open once that support is added (next step).',3200);
   else if(d.nbnew)newNotebook(d.nbnew);
   else if(d.nbpdf){nbFile.dataset.code=d.nbpdf;nbFile.click()}
@@ -5065,7 +5094,10 @@ function viewNotes(code){
     return `<div><a class="linkbtn" href="#notes">‹ All classes</a></div>
       <div class="nbHead" style="--c:${C[c].color}"><div>${chip(c)}<h1>${esc(C[c].name)}</h1><div class="sub">${fs.length} lecture${fs.length===1?'':'s'}${cn?` · <b>${cn} new</b>`:''}</div></div>
         <span class="acts"><button class="btn" data-nbnew="${c}">+ Notebook</button><button class="btn" data-nbpdf="${c}">+ PDF</button></span></div>
-      ${mine.length?`<section class="block"><h2>My notebooks</h2><div class="lecs">${mine.map(([id,nb])=>ownCard(id,nb)).join('')}</div></section>`:''}
+      ${notesSearchBox(c)}
+      <section class="block"><h2>My notebooks</h2><div class="lecs">${mine.sort((a,b)=>(b[1].openedAt||b[1].createdAt||0)-(a[1].openedAt||a[1].createdAt||0)).map(([id,nb])=>ownCard(id,nb)).join('')}
+        <button class="lec newnb" data-nbnew="${c}" style="--c:${C[c].color}"><span class="th"><i class="ph plus">+</i></span><span class="lt">New notebook</span><span class="lm"><span class="sub">Blank pages for your own notes</span></span></button></div></section>
+      ${fs.length?'<h2 class="secT">Lectures from Canvas</h2>':''}
       ${mods.map(g=>`<section class="block"><h2 class="mod">${esc(g.m)}</h2><div class="lecs">${g.fs.map(lecCard).join('')}</div></section>`).join('')}
       ${!fs.length&&!mine.length?'<div class="pcard sub">Nothing on Canvas for this class yet. New lectures show up here by themselves within 30 minutes.</div>':''}`;
   }
@@ -5080,6 +5112,7 @@ function viewNotes(code){
       <span class="fmeta">${n?`${n} lecture${n===1?'':'s'}`:'Nothing yet'}${nn?` <span class="pill new">${nn} new</span>`:''}</span>
     </a>`}).join('');
   return `<h1>Notes</h1><div class="sub">${esc(sync)}${nNew?` · <b>${nNew} new</b> <button class="linkbtn" data-nbseenall>Mark all as seen</button>`:''}</div>
+    ${notesSearchBox('')}
     ${recent.length?`<section class="block"><h2>Recently opened</h2><div class="lecs">${recent.map(([id,nb])=>id.startsWith('cv')&&LEC&&LEC.files[id.slice(2)]?lecCard(LEC.files[id.slice(2)]):ownCard(id,nb)).join('')}</div></section>`:''}
     <section class="block"><h2>Classes</h2><div class="folders">${folders}</div></section>`;
 }
@@ -5092,7 +5125,7 @@ function classNotesBlock(code){
 async function markSeen(patch){try{await S.db.doc(`data/users/${S.uid}/nbseen`).set({...NBSEEN,...patch})}catch(e){toast('Couldn’t save. Check your connection.')}}
 async function newNotebook(code,file){
   const id=uidc('nb').toLowerCase().replace(/[^a-z0-9]/g,'');
-  let doc={title:'',code,kind:'blank',pages:['b1'],blank:{b1:{paper:'lined'}},aspect:1.294,createdAt:Date.now()};
+  let doc={title:'',code,kind:'blank',pages:['b1'],blank:{b1:{paper:INKP.paper||'lined'}},aspect:1.294,createdAt:Date.now()};
   if(file){
     toast('Adding your PDF…');
     try{const r=await S.assets.upload(file,{type:'application/pdf'});doc={title:lecName(file.name),code,kind:'pdf',blob:r.id,pages:null,blank:{},createdAt:Date.now()}}
@@ -5136,11 +5169,15 @@ async function openNotebook(id){
   const zoomOut=h('button',{class:'tbBtn zb',title:'Zoom out','aria-label':'Zoom out',onclick:()=>nbZoom(NBV.zoom/1.2)},'−');
   const zoomIn=h('button',{class:'tbBtn zb',title:'Zoom in','aria-label':'Zoom in',onclick:()=>nbZoom(NBV.zoom*1.2)},'+');
   const save=h('span',{class:'inkSave','data-s':InkStore.status},InkStore.status==='offline'?'Offline · saved on this iPad':'Saved');
+  const ib=(label,svg,fn)=>h('button',{class:'tbBtn ib2',title:label,'aria-label':label,onclick:e=>{e.stopPropagation();fn(e.currentTarget)},html:svg});
+  const findB=id.startsWith('cv')?ib('Find in this lecture','<svg viewBox="0 0 24 24" class="icon"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',nbFind):null;
+  const gridB=ib('All pages','<svg viewBox="0 0 24 24" class="icon"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>',nbGrid);
+  const pdfB=ib('Save as PDF (with your writing)','<svg viewBox="0 0 24 24" class="icon"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5"/><path d="M5 15v4.5h14V15"/></svg>',nbExport);
   const scroll=h('div',{id:'nbScroll'}),pages=h('div',{id:'nbPages'});scroll.append(pages);
   NBV.scroll=scroll;NBV.pagesEl=pages;NBV.pgInfo=pgInfo;
   NBV.input=inkInput({el:pages,enabled:()=>!!NBV,resolve:e=>{const pg=e.target.closest&&e.target.closest('.nbp');if(!pg||!NBV)return null;return nbSurface(pg.dataset.k)},onChange:()=>inkToolbarSync()});
   NBV.tb=inkToolbar({nb:()=>nb,input:NBV.input});
-  nbView.replaceChildren(h('div',{class:'nbTop'},back,title,h('span',{class:'grow'}),pgInfo,addPg,zoomOut,zoomIn,save),h('div',{class:'nbTools'},NBV.tb),scroll);
+  nbView.replaceChildren(h('div',{class:'nbTop'},...[back,title,h('span',{class:'grow'}),pgInfo,findB,gridB,pdfB,addPg,zoomOut,zoomIn,save].filter(Boolean)),h('div',{class:'nbTools'},NBV.tb),scroll);
   pages.append(h('p',{class:'sub',style:{padding:'40px'}},'Opening…'));
   scroll.addEventListener('scroll',nbOnScroll,{passive:true});
   // pinch to zoom (Safari gestures) and ctrl+wheel / trackpad pinch on the laptop
@@ -5165,8 +5202,10 @@ async function openNotebook(id){
     }
   }catch(e){console.warn(e);if(NBV===me)pages.replaceChildren(h('div',{class:'attach'},h('h2',{},'Couldn’t open this lecture'),h('p',{class:'muted'},navigator.onLine===false?'You’re offline and this file isn’t saved on this device yet. Open it once with internet and it will work offline after that.':'Check your connection and try again.'),h('button',{class:'btn primary',onclick:()=>{const i=NBV.id;closeNotebook(true);openNotebook(i)}},'Try again')));return}
   nbLayout();
+  const jump=NBJUMP&&NBJUMP.id===id?NBJUMP.k:null;NBJUMP=null;
   const last=NBV.doc.lastKey&&NBV.keys.indexOf(NBV.doc.lastKey);
-  if(last>0)requestAnimationFrame(()=>{const el=NBV&&NBV.els.get(NBV.doc.lastKey);if(el)scroll.scrollTop=el.offsetTop-12});
+  if(jump)requestAnimationFrame(()=>nbJumpTo(jump));
+  else if(last>0)requestAnimationFrame(()=>{const el=NBV&&NBV.els.get(NBV.doc.lastKey);if(el)scroll.scrollTop=el.offsetTop-12});
   nbSave({openedAt:Date.now()});
   if(id.startsWith('cv')&&!NBSEEN.ids[id.slice(2)]&&(LEC&&LEC.files[id.slice(2)]||{}).firstSeen>(NBSEEN.all||''))markSeen({ids:{...NBSEEN.ids,[id.slice(2)]:1}});
 }
@@ -5258,6 +5297,91 @@ function closeNotebook(silent){
 addEventListener('resize',()=>{if(NBV&&NBV.keys.length){clearTimeout(NBV.rsT);NBV.rsT=setTimeout(()=>{if(NBV){NBV.gen=(NBV.gen||0)+1;for(const el of NBV.els.values()){const c=el.querySelector('canvas.pdfC');if(c){c.width=c.height=0;c.remove()}}nbLayout()}},200)}});
 const nbFile=h('input',{type:'file',accept:'application/pdf,.pdf',hidden:true});document.body.append(nbFile);
 nbFile.addEventListener('change',()=>{const f=nbFile.files[0];nbFile.value='';if(f&&nbFile.dataset.code)newNotebook(nbFile.dataset.code,f)});
+
+/* ---------- step 3: search, page grid, save as PDF ---------- */
+let NSEARCH={q:'',code:'',res:null,busy:false,t:0},NBJUMP=null;
+function notesSearchBox(code){
+  const s=NSEARCH.code===(code||'')?NSEARCH:{q:'',res:null};
+  const res=s.res&&s.q?(s.res.length?`<div class="sres">${s.res.map(r=>{const id='cv'+r.id,i=r.snip.toLowerCase().indexOf(s.q.toLowerCase());
+      const snip=i<0?esc(r.snip):esc(r.snip.slice(0,i))+'<mark>'+esc(r.snip.slice(i,i+s.q.length))+'</mark>'+esc(r.snip.slice(i+s.q.length));
+      return `<button class="sr" data-nbopen="${id}" data-pg="${r.page}" style="--c:${C[r.code]?C[r.code].color:'#888'}">${r.thumb?`<img loading="lazy" src="${esc(blobUrl(r.thumb))}" alt="">`:'<i></i>'}<span><b>${esc(lecName(r.name))}</b><small>${C[r.code]?esc(C[r.code].short):''} · slide ${r.page}</small><span class="snip">${r.pre?'… ':''}${snip}${r.post?' …':''}</span></span></button>`}).join('')}</div>${s.total>s.res.length?`<div class="sub">Showing ${s.res.length} of ${s.total} slides. Add another word to narrow it down.</div>`:''}`
+      :`<div class="sub">No slides mention “${esc(s.q)}”.${code?' Try All classes.':''}</div>`):'';
+  return `<div class="nsearch"><input id="nbq" type="search" placeholder="Search ${code?'this class’s':'all'} lecture slides" value="${esc(s.q)}" autocomplete="off" data-code="${code||''}">${s.busy?'<span class="sub">Searching…</span>':''}</div>${res}`;
+}
+pv.addEventListener('input',e=>{
+  if(e.target.id!=='nbq')return;const q=e.target.value.trim(),code=e.target.dataset.code||'';
+  NSEARCH={...NSEARCH,q,code};clearTimeout(NSEARCH.t);
+  if(q.length<2){NSEARCH.res=null;NSEARCH.busy=false;render();return}
+  NSEARCH.t=setTimeout(async()=>{NSEARCH.busy=true;try{const r=await fetch(`/api/lectures/search?q=${encodeURIComponent(q)}&code=${encodeURIComponent(code)}`,{cache:'no-store'});const j=await r.json();if(NSEARCH.q===q){NSEARCH.res=j.results||[];NSEARCH.total=j.total||0}}catch(err){if(NSEARCH.q===q){NSEARCH.res=[];toast('Search needs internet.')}}NSEARCH.busy=false;if(route().startsWith('notes'))render()},280);
+});
+function nbJumpTo(k){if(!NBV)return;const el=NBV.els.get(k);if(el){NBV.scroll.scrollTop=el.offsetTop-12;nbOnScroll()}}
+
+// page grid: every page as a small picture (slide + your writing); tap one to go there
+async function nbGrid(){
+  if(!NBV)return;const me=NBV;
+  const close=()=>{obs.disconnect();for(const c of grid.querySelectorAll('canvas'))c.width=c.height=0;grid.remove()};
+  const grid=h('div',{class:'nbGrid'},h('div',{class:'gTop'},h('b',{},'Pages'),h('span',{class:'grow'}),h('button',{class:'tbBtn',onclick:close},'Done')));
+  const tiles=h('div',{class:'gTiles'});grid.append(tiles);
+  me.keys.forEach((k,i)=>{const blank=k[0]==='b',paper=blank?(((me.doc.blank||{})[k]||{}).paper||'lined'):'';
+    const t=h('button',{class:'gTile'+(k===me.cur?' on':''),'data-k':k,onclick:()=>{close();nbJumpTo(k)}},h('span',{class:'gPg'+(blank?' nbp blank '+paper:''),style:{aspectRatio:String(1/nbPageAspect(k))}},h('canvas',{})),h('small',{},blank?'+ page':String(i+1)));
+    tiles.append(t)});
+  nbView.append(grid);
+  const queue=[];let running=false;
+  const pump=async()=>{if(running)return;running=true;while(queue.length&&grid.isConnected){await drawTile(queue.shift())}running=false};
+  const obs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){obs.unobserve(e.target);queue.push(e.target)}pump()},{root:tiles,rootMargin:'200px'});
+  tiles.querySelectorAll('.gTile').forEach(t=>obs.observe(t));
+  const cur=tiles.querySelector('.gTile.on');if(cur)cur.scrollIntoView({block:'center'});
+  async function drawTile(t){
+    const k=t.dataset.k,c=t.querySelector('canvas'),box=t.querySelector('.gPg'),W=Math.round(box.clientWidth*Math.min(devicePixelRatio||1,2)),H=Math.round(W*nbPageAspect(k));
+    c.width=W;c.height=H;const ctx=c.getContext('2d');
+    try{if(k[0]==='p'&&me.pdf){const pg=await me.pdf.getPage(+k.slice(1));const v1=pg.getViewport({scale:1});await pg.render({canvasContext:ctx,viewport:pg.getViewport({scale:W/v1.width})}).promise}}catch(e){}
+    if(!c.isConnected)return;const K=W/10000;for(const s of (InkStore.nb(me.id).pages.get(k)||[]))drawStroke(ctx,s,K);
+  }
+}
+
+// find a word in this lecture
+function nbFind(anchor){
+  if(!NBV||!NBV.id.startsWith('cv'))return;document.querySelector('.nbFind')?.remove();const me=NBV;
+  const list=h('div',{class:'fRes'}),inp=h('input',{type:'search',placeholder:'Find in this lecture',autocomplete:'off'});
+  const box=h('div',{class:'inkPop nbFind',onclick:e=>e.stopPropagation()},inp,list);let t=0;
+  inp.addEventListener('input',()=>{clearTimeout(t);const q=inp.value.trim();if(q.length<2){list.replaceChildren();return}
+    t=setTimeout(async()=>{try{const j=await (await fetch(`/api/lectures/search?q=${encodeURIComponent(q)}&id=${encodeURIComponent(me.id.slice(2))}`,{cache:'no-store'})).json();
+      list.replaceChildren(...(j.results.length?j.results.map(r=>h('button',{onclick:()=>{box.remove();nbJumpTo('p'+r.page)}},h('b',{},'Slide '+r.page),h('span',{},(r.pre?'… ':'')+r.snip+(r.post?' …':'')))):[h('span',{class:'sub'},'Not found in this lecture.')]))}catch(e){list.replaceChildren(h('span',{class:'sub'},'Search needs internet.'))}},250)});
+  document.body.append(box);const r=anchor.getBoundingClientRect();box.style.top=r.bottom+8+'px';box.style.left=Math.max(8,Math.min(innerWidth-box.offsetWidth-8,r.right-box.offsetWidth))+'px';inp.focus();
+  setTimeout(()=>document.addEventListener('click',()=>box.remove(),{once:true}),0);
+}
+
+// save the notebook as one PDF: the slides with your writing, stickers and tape on top
+async function nbExport(){
+  if(!NBV)return;const me=NBV,name=(me.doc.title||'Notebook').replace(/[\\/:*?"<>|]+/g,' ').trim()||'Notebook';
+  toast('Making your PDF…',2500);
+  try{
+    if(!window.PDFLib)await loadScript(PDFLIB);
+    const {PDFDocument,rgb}=PDFLib,out=await PDFDocument.create();
+    const src=me.doc.blob?await PDFDocument.load(await fileBytes(blobUrl(me.doc.blob)),{ignoreEncryption:true}):null;
+    await InkStore.open(me.id);const nb=InkStore.nb(me.id);let ref=null;
+    // copy all slides in one go, so fonts and pictures they share are stored once
+    const want=src?me.keys.filter(k=>k[0]==='p').map(k=>+k.slice(1)-1):[],copied=want.length?await out.copyPages(src,want):[],byIdx=new Map(want.map((n,i)=>[n,copied[i]]));
+    for(const k of me.keys){
+      let page;
+      if(k[0]==='p'&&src){page=out.addPage(byIdx.get(+k.slice(1)-1))}
+      else{const W=ref?ref[0]:612,H=Math.round(W*nbPageAspect(k));page=out.addPage([W,H]);const paper=((me.doc.blank||{})[k]||{}).paper||'lined',line=rgb(0.875,0.906,0.953),step=H*0.036;
+        if(paper==='lined'){for(let y=H-H*0.06;y>0;y-=step)page.drawLine({start:{x:0,y},end:{x:W,y},thickness:0.6,color:line});page.drawLine({start:{x:W*0.08,y:0},end:{x:W*0.08,y:H},thickness:0.6,color:rgb(0.965,0.757,0.812)})}
+        else if(paper==='grid'){for(let y=H;y>0;y-=step)page.drawLine({start:{x:0,y},end:{x:W,y},thickness:0.5,color:line});for(let x=0;x<W;x+=W*0.036)page.drawLine({start:{x,y:0},end:{x,y:H},thickness:0.5,color:line})}
+        else if(paper==='dots'){for(let y=H;y>0;y-=step)for(let x=0;x<W;x+=W*0.036)page.drawCircle({x,y,size:0.7,color:rgb(0.81,0.84,0.89)})}}
+      const box=page.getCropBox?page.getCropBox():{x:0,y:0,...page.getSize()};if(!ref)ref=[box.width,box.height];
+      const strokes=nb.pages.get(k)||[];if(!strokes.length)continue;
+      const cw=Math.min(2000,Math.round(box.width*2.5)),c=document.createElement('canvas');c.width=cw;c.height=Math.round(cw*box.height/box.width);
+      const ctx=c.getContext('2d'),K=cw/10000;for(const s of strokes)drawStroke(ctx,s,K);
+      let png;try{png=await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('blob')),'image/png'))}catch(e){ctx.clearRect(0,0,c.width,c.height);for(const s of strokes)if(s.t!=='stk')drawStroke(ctx,s,K);png=await new Promise(res=>c.toBlob(res,'image/png'))}
+      const img=await out.embedPng(await png.arrayBuffer());c.width=c.height=0;
+      page.drawImage(img,{x:box.x,y:box.y,width:box.width,height:box.height});
+    }
+    const bytes=await out.save(),file=new File([bytes],name+'.pdf',{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name})}catch(e){if(e.name!=='AbortError')throw e}}
+    else{const a=h('a',{href:URL.createObjectURL(file),download:name+'.pdf'});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+  }catch(e){console.warn(e);toast('Couldn’t make the PDF. Try again with internet.',4000)}
+}
 
 loadLocal();rebuild();render();lastRoute=route();
 {const go=()=>{if(S.uid||S.offline){window.planStoreReady();return true}return false};if(!go()){const iv=setInterval(()=>{if(go())clearInterval(iv)},150)}}
