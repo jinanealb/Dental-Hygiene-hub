@@ -41,17 +41,24 @@ function chapWalk(items, fn) { for (const o of items || []) { fn(o); chapWalk(o.
 function chapApply(fix) { chapWalk(S.idx && S.idx.outline, o => { if (fix[o.t]) { o.t0 = o.t0 || o.t; o.t = fix[o.t0]; } else if (o.t0 && fix[o.t0]) o.t = fix[o.t0]; }); }
 async function fixChapterNames(b) {
   if (!S.idx || !S.idx.outline) return;
+  if (b.chapP && chapApplyPages(S.idx.outline, b.chapP)) S.chapters = buildChapters(S.idx.outline || []);
+  const needPages = !b.chapP && b.text && chapNeedsPages(S.idx.outline);
   if (b.chapAdd) { chapMerge(S.idx.outline, b.chapAdd); S.chapters = buildChapters(S.idx.outline || []); }
   const needAdd = !b.chapAdd && b.text && chapGaps(S.idx.outline).length > 0;
   let any = false; chapWalk(S.idx.outline, o => { if (chapGarbled(o.t)) any = true; });
-  if (!any && !needAdd) return;
+  if (!any && !needAdd && !needPages) return;
   const bad = []; chapWalk(S.idx.outline, o => { if (chapShouting(o.t)) bad.push(o); });
   const namesDone = !any || (b.chapFix && bad.every(o => b.chapFix[o.t0 || o.t]));
   if (namesDone && b.chapFix) chapApply(b.chapFix);
-  if (namesDone && !needAdd) { S.chapters = buildChapters(S.idx.outline || []); return; }
+  if (namesDone && !needAdd && !needPages) { S.chapters = buildChapters(S.idx.outline || []); return; }
   try {
     const pages = (await (await fetch(blobUrl(b.text))).json()).pages || [];
     if (S.book !== b) return;
+    if (needPages) {
+      const arr = chapFillPages(S.idx.outline, pages); chapApplyPages(S.idx.outline, arr); b.chapP = arr;
+      shelfCol().doc(b.id).update({ chapP: arr }).catch(() => {});
+      if (namesDone && !needAdd) { S.chapters = buildChapters(S.idx.outline || []); renderSide(); return; }
+    }
     if (needAdd) {
       const add = chapFindGaps(S.idx.outline, pages);
       b.chapAdd = add; chapMerge(S.idx.outline, add);
@@ -115,3 +122,47 @@ function chapMerge(outline, add) {
   }
   outline.chapMerged = true;
 }
+
+/* Fill in page numbers when a book's chapter list has none (e.g. Brand & Isselhard "Orofacial Anatomy": every entry
+   has p = null, so chapters can't be opened). Pages are found in the book's own text, walking the list in order:
+   - "12 Incisors": the first page with the running header "CHAPTER 12", then back to just after the previous
+     chapter / unit title page / answer page (".e2"), because the opening page has no header;
+   - "UNIT II …": the unit's title page; anything else: the first page (from where we are) that contains the title.
+   Saved on the shelf doc as chapP: [page per entry, in list order]. */
+const chapFlat = outline => { const out = []; chapWalk(outline, o => out.push(o)); return out; };
+const chapKey = t => String(t || "").toLowerCase().replace(/[^a-z0-9]/g, "").replace(/f[fil]/g, "");
+function chapNeedsPages(outline) { const f = chapFlat(outline); return f.length >= 5 && f.filter(o => !o.p).length > f.length * 0.6; }
+function chapFillPages(outline, pages) {
+  const C = pages.map(p => String(p || "").toLowerCase().replace(/\s+/g, "")), K = C.map(chapKey), n = C.length;
+  const isChapHead = i => /chapter\d/.test(C[i].slice(0, 150)), isUnitPage = i => K[i].length < 160 && /unit[ivx\d]/.test(K[i]), isEPage = i => /\d\.e\d/.test(C[i].slice(0, 150));
+  const flat = chapFlat(outline), res = flat.map(o => o.p || 0), main = [];
+  // pass 1: numbered chapters ("12 Incisors") and units, in order
+  let c = 0;
+  flat.forEach((o, idx) => {
+    const t = String(o.t || "").trim(), ch = !o.p && t.match(/^(\d{1,3})[\s.:]+\S/), un = !o.p && t.match(/^unit\s+([ivx]+|\d+)\b/i);
+    if (o.p) { main.push(idx); c = Math.max(c, o.p - 1); return; }
+    let p = 0;
+    if (ch) { const re = new RegExp(`chapter${ch[1]}(?!\\d)`);
+      for (let i = c; i < n; i++) if (re.test(C[i].slice(0, 150))) { let s = i; while (s - 1 >= c && !isChapHead(s - 1) && !isUnitPage(s - 1) && !isEPage(s - 1)) s--; p = s + 1; break; } }
+    else if (un) { // the unit's title page: short, starts with "UNIT II Dental Anatomy" (numbers may be written as Roman numerals)
+      const roman = ["", "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"], num = /^\d+$/.test(un[1]) ? roman[+un[1]] || un[1] : un[1].toLowerCase();
+      const key = "unit" + num + chapKey(t.replace(/^unit\s+\S+/i, ""));
+      const rest = chapKey(t.replace(/^unit\s+\S+/i, ""));
+      for (let i = c; i < n; i++) if (K[i].length < 160 && (K[i].replace(/^\d+/, "").startsWith(key) || (rest.length > 3 && K[i].includes(rest) && new RegExp(`unit${num}(?![ivx])`).test(K[i])))) { p = i + 1; break; } }
+    if (p) { res[idx] = p; main.push(idx); c = p - 1; }
+  });
+  // pass 2: everything else, looked up only between its chapter's start and the next chapter/unit
+  let last = 0; // entries follow the book's order, so each lookup starts where the previous one was found
+  flat.forEach((o, idx) => {
+    if (res[idx]) { last = res[idx]; return; }
+    const prev = main.filter(i => i < idx).pop(), next = main.find(i => i > idx);
+    const lo0 = prev != null ? res[prev] - 1 : 0, hi = next != null ? Math.max(lo0 + 1, res[next]) : n, lo = Math.min(Math.max(lo0, last - 1), hi - 1);
+    const t = String(o.t || "").trim(), ans = t.match(/^chapter\s*(\d{1,3})\b/i);
+    let p = 0;
+    if (ans) { const re = new RegExp(`chapter${ans[1]}(?!\\d)`); for (let i = lo; i < Math.min(n, hi + 12); i++) if (isEPage(i) && re.test(C[i].slice(0, 150))) { p = i; break; } } // the answers sit on the ".e" pages right after the chapter
+    if (!p) { const k = chapKey(t); if (k.length >= 4) for (let i = lo; i < hi; i++) if (K[i].includes(k)) { p = i + 1; break; } }
+    res[idx] = p || lo + 1; last = res[idx];
+  });
+  return res;
+}
+function chapApplyPages(outline, arr) { const f = chapFlat(outline); if (!Array.isArray(arr) || arr.length !== f.length) return false; f.forEach((o, i) => { if (!o.p && arr[i]) o.p = arr[i]; }); return true; }

@@ -103,6 +103,7 @@ func main() {
 	mux.HandleFunc("/sw.js", serveSW)
 	mux.Handle("/api/ink/list", auth(http.HandlerFunc(handleInkList)))
 	mux.Handle("/api/lectures/search", auth(http.HandlerFunc(handleLectureSearch)))
+	mux.Handle("/api/readstat", auth(http.HandlerFunc(handleReadStat)))
 	mux.Handle("/api/assets/", auth(http.HandlerFunc(handleAssetDelete)))
 	mux.Handle("/_blob/", auth(http.HandlerFunc(serveBlob)))
 	mux.Handle("/vendor/", auth(http.StripPrefix("/vendor/", http.FileServer(http.Dir(filepath.Join(appDir, "vendor"))))))

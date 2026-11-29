@@ -138,3 +138,9 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   the same class first, with search). Each side scrolls/zooms on its own, you can write on both; pens, zoom, find, pages and
   Save as PDF act on the side last touched. Sideways = left/right; upright = stacked; drag the divider to resize.
 - Tested: two lectures open, writing on the right side saved to that lecture, undo, rotate to portrait, close one side.
+
+## 2026-11-29 · Orofacial Anatomy chapters + reading progress
+- BI's PDF outline had no page numbers at all. Filled from the book text (all 36 chapters, e.g. Incisors 155–172,
+  local anesthesia 448–462); saved as `chapP` on the shelf doc. Workbook copies of chapter titles no longer win.
+- Readings: progress bar per line from her highlights / Pencil marks (server `/api/readstat`), "Continue p. N" opens
+  where she stopped. Tested: CDHO ch 9 (pp. 99–107, marks to 105) → 78%, Continue p. 105.

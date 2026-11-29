@@ -269,13 +269,36 @@ function bookData(b){
   if(!busy.has(b.id)){busy.add(b.id);(async()=>{
     try{const r=await fetch(blobUrl(b.index));IDX[b.id]=r.ok?await r.json():null;
       const ol=IDX[b.id]&&IDX[b.id].outline;
+      if(ol&&b.chapP)chapApplyPages(ol,b.chapP);
+      const needP=ol&&!b.chapP&&b.text&&chapNeedsPages(ol),needA=ol&&!b.chapAdd&&b.text;
       if(ol&&b.chapAdd)chapMerge(ol,b.chapAdd);
-      else if(ol&&b.text&&chapGaps(ol).length){const t=await fetch(blobUrl(b.text));if(t.ok){const add=chapFindGaps(ol,(await t.json()).pages||[]);chapMerge(ol,add);shelfCol().doc(b.id).update({chapAdd:add}).catch(()=>{})}}
+      if(needP||(needA&&chapGaps(ol).length)){const t=await fetch(blobUrl(b.text));if(t.ok){const pages=(await t.json()).pages||[];
+        if(needP){const arr=chapFillPages(ol,pages);chapApplyPages(ol,arr);shelfCol().doc(b.id).update({chapP:arr}).catch(()=>{})}
+        if(needA&&chapGaps(ol).length){const add=chapFindGaps(ol,pages);chapMerge(ol,add);shelfCol().doc(b.id).update({chapAdd:add}).catch(()=>{})}}}
       if(IDX[b.id]&&b.kind==='epub'&&b.text){const t=await fetch(blobUrl(b.text));if(t.ok){const j=await t.json();TXL[b.id]=(j.pages||[]).map(x=>(x||'').length)}}}
     catch(e){IDX[b.id]=null}
     busy.delete(b.id);clearTimeout(rrT);rrT=setTimeout(()=>{const r=route();if(r==='readings'||r==='today')render()},200);
   })()}
   return undefined;
+}
+const RSTAT={};
+function readStat(b){
+  if(!b||!S.server)return null;const x=RSTAT[b.id];
+  if((!x||Date.now()-x.at>20000)&&!(x&&x.busy)){RSTAT[b.id]={...(x||{}),at:Date.now(),busy:true};
+    fetch('/api/readstat?book='+encodeURIComponent(b.id),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+      const pages=j?Object.keys(j.pages||{}).map(Number).filter(n=>n>0).sort((a,c)=>a-c):(x&&x.pages)||[];
+      const changed=!x||!x.pages||x.pages.join()!==pages.join();RSTAT[b.id]={at:Date.now(),pages};
+      if(changed){clearTimeout(rrT);rrT=setTimeout(()=>{const r=route();if(r==='readings'||r==='today')render()},150)}},()=>{RSTAT[b.id]={...(x||{}),at:Date.now(),busy:false}})}
+  return x&&x.pages?x:null;
+}
+function chapterRange(b,n){const ix=bookData(b);if(!ix||!ix.outline)return null;const h=findChapter(ix.outline,n,b.pages||ix.n);return h?[h.p,Math.max(h.p,h.end-1)]:null}
+// how far into a page range she is: the furthest page she highlighted or marked there (or where she last stopped)
+function lineProgress(b,range){
+  if(!b||!range)return null;const st=readStat(b);if(!st)return null;const [a,z]=range;
+  let far=0;for(const p of st.pages)if(p>=a&&p<=z)far=p;
+  if(b.lastPage>=a&&b.lastPage<=z&&b.lastPage>far)far=b.lastPage;
+  if(!far)return {pct:0,at:0};
+  return {pct:Math.max(1,Math.min(100,Math.round((far-a+1)/(z-a+1)*100))),at:far};
 }
 function chapterPages(b,n){
   const ix=bookData(b);if(!ix||!ix.outline)return null;
@@ -496,16 +519,16 @@ const ABBR={CDHO:'CDHO Handbook',IPAC:'IPAC',DW:'D&W',FPI:'FPI',WILK:'Wilkins',B
 function rowLines(r,id){
   const L=[];
   if(r.custom){const x=r.custom,b=x.bid&&S.books.find(y=>y.id===x.bid),bn=b?b.title:'';
-    if(x.chs&&x.chs.length)x.chs.forEach(n=>L.push({k:`${id}:c${n}`,lab:`${bn?bn+' ':''}ch ${n}`,pages:b?chapterPages(b,n):null,est:!!b&&b.kind==='epub',open:b?{cbo:b.id,ch:n}:null}));
-    else if(x.p1)L.push({k:`${id}:p`,lab:`${bn?bn+' ':''}pp. ${x.p1}${x.p2?'–'+x.p2:''}`,pages:x.p2?Math.max(1,x.p2-x.p1+1):null,open:b?{cbo:b.id,pg:x.p1}:null});
+    if(x.chs&&x.chs.length)x.chs.forEach(n=>L.push({k:`${id}:c${n}`,lab:`${bn?bn+' ':''}ch ${n}`,pages:b?chapterPages(b,n):null,est:!!b&&b.kind==='epub',open:b?{cbo:b.id,ch:n}:null,b,range:b?chapterRange(b,n):null}));
+    else if(x.p1)L.push({k:`${id}:p`,lab:`${bn?bn+' ':''}pp. ${x.p1}${x.p2?'–'+x.p2:''}`,pages:x.p2?Math.max(1,x.p2-x.p1+1):null,open:b?{cbo:b.id,pg:x.p1}:null,b,range:b?[x.p1,x.p2||x.p1]:null});
     return L;}
   r.s.forEach(([label,key,chs,opt,pg],i)=>{
     if(!key){const m=label.match(/pp?\.?\s*(\d+)\s*[–—-]\s*(\d+)/);L.push({k:`${id}:t${i}`,lab:label,wide:true,pages:m?Math.max(1,+m[2]-+m[1]+1):null});return}
     const b=bookFor(key),ab=ABBR[key]||RD_BOOKS[key].n,ep=!!b&&b.kind==='epub';
-    if(pg){L.push({k:`${id}:${key}p${pg[0]}`,lab:label,pages:pg[1]-pg[0]+1,open:{rdo:key,pg:pg[0]}});return}
+    if(pg){L.push({k:`${id}:${key}p${pg[0]}`,lab:label,pages:pg[1]-pg[0]+1,open:{rdo:key,pg:pg[0]},b,range:b?[pg[0],pg[1]]:null});return}
     if(!chs.length&&!opt.length){L.push({k:`${id}:${key}`,lab:label.replace(/\s*·.*$/,'')||ab,open:{rdo:key,ch:''}});return}
-    chs.forEach(n=>L.push({k:`${id}:${key}${n}`,lab:`${ab} ch ${n}`,pages:b?chapterPages(b,n):null,est:ep,open:{rdo:key,ch:n}}));
-    opt.forEach(n=>L.push({k:`${id}:${key}${n}`,lab:`${ab} ch ${n}`,opt:true,pages:b?chapterPages(b,n):null,est:ep,open:{rdo:key,ch:n}}));
+    chs.forEach(n=>L.push({k:`${id}:${key}${n}`,lab:`${ab} ch ${n}`,pages:b?chapterPages(b,n):null,est:ep,open:{rdo:key,ch:n},b,range:b?chapterRange(b,n):null}));
+    opt.forEach(n=>L.push({k:`${id}:${key}${n}`,lab:`${ab} ch ${n}`,opt:true,pages:b?chapterPages(b,n):null,est:ep,open:{rdo:key,ch:n},b,range:b?chapterRange(b,n):null}));
   });
   return L;
 }
@@ -513,7 +536,7 @@ const lineOn=(id,l)=>!!(P.read[l.k]||P.read[id]);
 function rowState(x){
   const L=rowLines(x.r,x.id),req=L.filter(l=>!l.opt);
   const done=req.length?req.every(l=>lineOn(x.id,l)):!!P.read[x.id];
-  const left=req.filter(l=>!lineOn(x.id,l)&&l.pages!=null).reduce((a,l)=>a+l.pages,0),all=req.filter(l=>l.pages!=null).reduce((a,l)=>a+l.pages,0);
+  const left=req.filter(l=>!lineOn(x.id,l)&&l.pages!=null).reduce((a,l)=>{const pr=lineProgress(l.b,l.range);return a+Math.round(l.pages*(1-(pr?pr.pct:0)/100))},0),all=req.filter(l=>l.pages!=null).reduce((a,l)=>a+l.pages,0);
   return {L,req,done,n:req.filter(l=>lineOn(x.id,l)).length,left,all,est:req.some(l=>l.est&&l.pages!=null)};
 }
 const tickOn=k=>{P.read[k]=Date.now();delete P.tomb.read[k]};
@@ -557,7 +580,10 @@ function viewReadings(){
             <button class="cb" role="checkbox" aria-checked="${on}" aria-label="${esc(l.lab)} done" data-rl="${esc(l.k)}" data-rid="${id}">${CHECK}</button>
             <button class="lt" data-rl="${esc(l.k)}" data-rid="${id}">${esc(l.lab)}${l.opt?' · optional':''}</button>
             ${l.pages!=null?`<span class="lp">${l.est?'≈':''}${l.pages} p</span>`:''}
-            ${l.open?`<button class="lo" ${l.open.rdo!==undefined?`data-rdo="${esc(l.open.rdo)}" ${l.open.pg?`data-pg="${l.open.pg}"`:`data-ch="${esc(l.open.ch)}"`}`:`data-cbo="${esc(l.open.cbo)}" ${l.open.pg?`data-pg="${l.open.pg}"`:`data-ch="${esc(l.open.ch)}"`}`} aria-label="Open ${esc(l.lab)}">Open</button>`:''}</div>`}).join('')}</div>`:''}
+            ${(()=>{if(!l.open)return '';const pr=on?null:lineProgress(l.b,l.range),cont=pr&&pr.at&&pr.pct<100,pg=cont?pr.at:l.open.pg;
+              const attrs=l.open.rdo!==undefined?`data-rdo="${esc(l.open.rdo)}" ${pg?`data-pg="${pg}"`:`data-ch="${esc(l.open.ch)}"`}`:`data-cbo="${esc(l.open.cbo)}" ${pg?`data-pg="${pg}"`:`data-ch="${esc(l.open.ch)}"`}`;
+              return `<button class="lo${cont?' cont':''}" ${attrs} aria-label="${cont?'Continue':'Open'} ${esc(l.lab)}">${cont?`Continue p. ${pr.at}`:'Open'}</button>`})()}
+            ${(()=>{const pr=on?{pct:100}:lineProgress(l.b,l.range);return pr&&(pr.pct||on)?`<span class="lbar${on?' done':''}" title="${pr.pct}% read"><i style="width:${pr.pct}%"></i></span><span class="lpct">${pr.pct}%</span>`:''})()}</div>`}).join('')}</div>`:''}
           ${st.req.length>1||st.all?`<div class="rmeta">${st.req.length>1?`${st.n}/${st.req.length} done`:''}${st.req.length>1&&st.all?' · ':''}${st.all?`${st.left?`${st.est?'≈ ':''}${st.left} of ${st.all} pages left`:`all ${st.all} pages read`}`:''}</div>`:''}
           ${r.custom&&r.custom.note?`<div class="rmeta">${esc(r.custom.note)}</div>`:''}
           ${r.custom?`<div><button class="linkbtn" data-cedit="${id}">Edit</button></div>`:''}

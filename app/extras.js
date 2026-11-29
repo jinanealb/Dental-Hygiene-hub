@@ -101,9 +101,10 @@ function findChapter(outline, n, total) {
     const span = end - x.o.p;
     // a "part" that holds numbered chapters (e.g. Samaranayake: "2 Basic immunology" contains "8 …", "9 …") is not chapter n
     const holdsChapters = (x.o.c || []).some(c => /^(?:chapter|ch\.?|module)?\s*\d+(?:[\s.:\u2013\u2014-]|$)/i.test((c.t || "").trim()));
-    cands.push({ o: x.o, p: x.o.p, end, l: x.l, score: (x.o.c && x.o.c.length ? 2 : 0) + (span >= 2 && span <= 200 ? 1 : 0) - (holdsChapters ? 4 : 0), re1, re2 });
+    cands.push({ o: x.o, p: x.o.p, end, span, l: x.l, score: (x.o.c && x.o.c.length ? 2 : 0) + (x.o.c && x.o.c.length >= 4 ? 1 : 0) + (span >= 2 && span <= 200 ? 1 : 0) - (holdsChapters ? 4 : 0), re1, re2 });
   });
-  cands.sort((a, b) => b.score - a.score || a.l - b.l || b.p - a.p);
+  // same score and depth: the longer section wins (a workbook repeating the chapter titles has short entries)
+  cands.sort((a, b) => b.score - a.score || a.l - b.l || (b.span > 200 || a.span > 200 ? 0 : b.span - a.span) || b.p - a.p);
   return cands[0] || null;
 }
 

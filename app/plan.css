@@ -319,3 +319,11 @@ html.server #btnPhone{display:none!important}
    Pinch zoom and scrolling still work; the reader's own zoom buttons are unchanged. */
 *{touch-action:manipulation}
 #pages.mode-note .page{touch-action:manipulation}
+/* reading progress (from highlights / where she stopped) */
+#pv .ln{position:relative}
+#pv .ln .lbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:color-mix(in srgb,var(--accent) 12%,transparent)}
+#pv .ln .lbar i{display:block;height:100%;background:var(--accent);border-radius:0 2px 2px 0}
+#pv .ln .lbar.done i{background:var(--good)}
+#pv .ln .lpct{font-size:10.5px;color:var(--accent);font-weight:700;white-space:nowrap;min-width:28px;text-align:right}
+#pv .ln.on .lpct{color:var(--good)}
+#pv .ln .lo.cont{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:700}

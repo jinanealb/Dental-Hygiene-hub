@@ -695,3 +695,49 @@ func inkBackup() {
 		names = names[1:]
 	}
 }
+
+// handleReadStat: GET /api/readstat?book=<id> -> {pages: {"12": 3, ...}}: how many highlights / notes / Pencil marks
+// each page of a book has (text highlights and older Pencil marks from the marks docs, newer Pencil ink from the ink
+// store). The Readings tab uses it to show how far into a reading she is.
+func handleReadStat(w http.ResponseWriter, r *http.Request) {
+	book := r.URL.Query().Get("book")
+	if !inkIDRe.MatchString(book) {
+		http.Error(w, "bad book id", 400)
+		return
+	}
+	pages := map[string]int{}
+	pre := "data/users/local/marks/" + book + "/"
+	mu.Lock()
+	for k, d := range db {
+		if !strings.HasPrefix(k, pre) || d == nil {
+			continue
+		}
+		t, _ := d["type"].(string)
+		if t == "bm" { // bookmarks don't mean "read up to here"
+			continue
+		}
+		if rects, ok := d["rects"].([]any); ok && len(rects) > 0 {
+			for _, rc := range rects {
+				if a, ok := rc.([]any); ok && len(a) > 0 {
+					if p, ok := a[0].(float64); ok {
+						pages[strconv.Itoa(int(p))]++
+					}
+				}
+			}
+			continue
+		}
+		if p, ok := d["page"].(float64); ok {
+			pages[strconv.Itoa(int(p))]++
+		}
+	}
+	mu.Unlock()
+	inkMu.Lock()
+	ink, _, _ := inkRead("bk" + book)
+	inkMu.Unlock()
+	for k, strokes := range ink {
+		if len(strokes) > 0 && strings.HasPrefix(k, "p") {
+			pages[strings.TrimPrefix(k, "p")] += len(strokes)
+		}
+	}
+	writeJSON(w, map[string]any{"pages": pages})
+}

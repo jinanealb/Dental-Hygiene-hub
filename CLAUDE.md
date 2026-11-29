@@ -71,6 +71,11 @@ notes/history.md          what was built and why, decisions, known issues
   BI (Brand & Isselhard, "Orofacial Anatomy", its PDF chapter list has no page numbers), FEHR (Fehrenbach & Popowics),
   HER (Herlihy), SAM (Samaranayake), DL (Davies & Logan), CDHO (Registrants' Handbook), IPAC (CDHO IPAC Guidelines).
   IPAC page ranges are PDF pages = printed page + 1.
+- Books whose chapter list has no page numbers (BI "Orofacial Anatomy"): chapfix.js `chapFillPages` finds them from the
+  text ("CHAPTER N" running headers, unit title pages, ".e2" answer pages, then section titles inside each chapter) and
+  saves `chapP` (one page per outline entry, in order) on the shelf doc. findChapter prefers real chapters over workbook copies.
+- Reading progress: `/api/readstat?book=` = marked pages (highlights, notes, old + new Pencil ink); a reading line shows
+  a bar (furthest marked page or lastPage in the chapter range) and "Continue p. N"; pages-left totals subtract it.
 - Test changes before deploying: at least run the build; if Node is installed (`apt-get install -y nodejs`), check scripts parse:
   `node -e "const h=require('fs').readFileSync('app/app.html','utf8');for(const m of h.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(m[1]);console.log('ok')"`
 
