@@ -112,7 +112,15 @@ GE120 Psychology · DH110 Professionalism · EN101 College English & Computers. 
   `nbseen` doc = "New" badge state. Engine keeps unsent ink in IndexedDB "chairside-ink" (outbox), lecture files in Cache "cs-files".
 - Server has a 2 GB swap file (/swapfile) since Nov 29 (headless browser tests + future PowerPoint conversion).
 - Testing: Playwright + Chromium in the scratchpad against a test server (`-data <copy> -http 127.0.0.1:8099`) with a fake session.
-- Step 2 next: PowerPoint→PDF (LibreOffice), shape snapping, stickers + washi tape, paper styles, glitter pen, offline app start.
+- Step 2 (Nov 29): PowerPoint/Word → PDF with LibreOffice headless (`lecConvert`, HOME/TMPDIR under /var/lib/chairside/convert,
+  one at a time, 4 min cap; a failed version is not retried: `convFailed`). Pens: + glitter (seeded sparkles), washi tape
+  (straight strip, 6 patterns, t:"washi", c = pattern), stickers (t:"stk", c = key, d = 4 corners; SVGs in STICKERS), hold
+  the Pencil still ~0.65 s → line / oval / rectangle (recognizeShape). Paper styles for new pages: lined, grid, dots, plain.
+- Offline start: `/sw.js` (server/offline.go): app page network-first with an offline copy, /vendor cached, lecture files
+  from Cache "cs-files". Notes lists cached in localStorage `cs-notes-cache`.
+- Auto-update: page gets `__LOCAL__.build` (app.html mtime); on return to the app it asks `/api/appver` and reloads
+  (or offers Refresh while a book/notebook/sheet is open). Before this, the iPad home-screen app kept old versions.
+- Step 3 next: export a notebook as PDF with the writing, slide-text search, page thumbnails.
 
 ## Planned work
 - Maybe later: Google Calendar feed (.ics) from the server; see "Later" in `notes/plan-canvas-sync.md`.

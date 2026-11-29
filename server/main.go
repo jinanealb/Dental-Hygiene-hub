@@ -99,6 +99,8 @@ func main() {
 	mux.Handle("/api/canvas/sync", auth(http.HandlerFunc(handleCanvasSync)))
 	mux.Handle("/api/assets", auth(http.HandlerFunc(handleAssets)))
 	mux.Handle("/api/ink", auth(http.HandlerFunc(handleInk)))
+	mux.Handle("/api/appver", auth(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { writeJSON(w, map[string]any{"build": appBuild()}) })))
+	mux.HandleFunc("/sw.js", serveSW)
 	mux.Handle("/api/ink/list", auth(http.HandlerFunc(handleInkList)))
 	mux.Handle("/api/assets/", auth(http.HandlerFunc(handleAssetDelete)))
 	mux.Handle("/_blob/", auth(http.HandlerFunc(serveBlob)))
@@ -309,11 +311,12 @@ func serveApp(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "app.html is missing", 500)
 		return
 	}
+	build := appBuild()
 	scheme := "https"
 	if plainHTTP != "" {
 		scheme = "http"
 	}
-	info, _ := json.Marshal(map[string]any{"mode": "server", "urls": []string{scheme + "://" + r.Host}})
+	info, _ := json.Marshal(map[string]any{"mode": "server", "urls": []string{scheme + "://" + r.Host}, "build": build})
 	inject := `<script>window.__LOCAL__=` + string(info) + `</script><link rel="apple-touch-icon" href="/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">` +
 		`<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dental Hygiene"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#FFFFFF">`
 	page := string(b)

@@ -14,6 +14,7 @@ const PENS = {
   ball: { n: "Ballpoint", w: 0.0019 },
   gel: { n: "Gel pen", w: 0.0031 },
   fountain: { n: "Fountain", w: 0.0045 },
+  glitter: { n: "Glitter", w: 0.0042 },
   rainbow: { n: "Rainbow", w: 0.0036 },
   neon: { n: "Neon", w: 0.0032 },
   hl: { n: "Highlighter", w: 0.017 },
@@ -25,12 +26,12 @@ const PALETTE = [
 ];
 const HL_COLS = [["#FFE45C", "Yellow"], ["#FF9EC7", "Pink"], ["#9EEB8F", "Green"], ["#8FD0FF", "Blue"], ["#FFC285", "Orange"], ["#D2B6FF", "Purple"]];
 const INKP = {
-  tool: "ball", col: { ball: "#1F2A44", gel: "#2563EB", fountain: "#1F2A44", neon: "#FF2D87", hl: "#FFE45C" },
-  size: { ball: 1, gel: 1, fountain: 1, rainbow: 1, neon: 1, hl: 1 }, recent: ["#1F2A44", "#2563EB", "#C62828", "#F28DB2"], stab: 0.55,
+  tool: "ball", col: { ball: "#1F2A44", gel: "#2563EB", fountain: "#1F2A44", glitter: "#F28DB2", neon: "#FF2D87", hl: "#FFE45C" },
+  size: { ball: 1, gel: 1, fountain: 1, glitter: 1, rainbow: 1, neon: 1, hl: 1, washi: 1, sticker: 1 }, washi: "pink", sticker: "tooth", paper: "lined", recent: ["#1F2A44", "#2563EB", "#C62828", "#F28DB2"], stab: 0.55,
 };
-try { const v = JSON.parse(localStorage.getItem("cs-ink2") || "{}"); for (const k of ["tool", "stab"]) if (v[k] != null) INKP[k] = v[k]; for (const k of ["col", "size"]) Object.assign(INKP[k], v[k] || {}); if (Array.isArray(v.recent)) INKP.recent = v.recent.slice(0, 5); } catch (e) {}
-if (!PENS[INKP.tool] && INKP.tool !== "eraser" && INKP.tool !== "lasso") INKP.tool = "ball";
-const saveInkPrefs = () => { try { localStorage.setItem("cs-ink2", JSON.stringify({ tool: INKP.tool, col: INKP.col, size: INKP.size, recent: INKP.recent, stab: INKP.stab })); } catch (e) {} };
+try { const v = JSON.parse(localStorage.getItem("cs-ink2") || "{}"); for (const k of ["tool", "stab", "washi", "sticker", "paper"]) if (v[k] != null) INKP[k] = v[k]; for (const k of ["col", "size"]) Object.assign(INKP[k], v[k] || {}); if (Array.isArray(v.recent)) INKP.recent = v.recent.slice(0, 5); } catch (e) {}
+if (!PENS[INKP.tool] && !["eraser", "lasso", "washi", "sticker"].includes(INKP.tool)) INKP.tool = "ball";
+const saveInkPrefs = () => { try { localStorage.setItem("cs-ink2", JSON.stringify({ tool: INKP.tool, col: INKP.col, size: INKP.size, recent: INKP.recent, stab: INKP.stab, washi: INKP.washi, sticker: INKP.sticker, paper: INKP.paper })); } catch (e) {} };
 const SIZES = [[0.65, "Fine"], [1, "Medium"], [1.6, "Bold"]];
 
 /* ---------- drawing ---------- */
@@ -39,7 +40,7 @@ const pf = pr => Math.min(1, Math.max(0, pr) / 0.6);
 function penWidth(t, W, pr, ang) {
   switch (t) {
     case "ball": return W * (0.7 + 0.6 * pf(pr));
-    case "gel": return W * (0.85 + 0.3 * pf(pr));
+    case "gel": case "glitter": return W * (0.85 + 0.3 * pf(pr));
     case "fountain": return W * (0.16 + 0.84 * Math.abs(Math.sin(ang + Math.PI / 4))) * (0.85 + 0.3 * pf(pr));
     default: return W * (0.9 + 0.2 * pf(pr));
   }
@@ -62,6 +63,24 @@ function strokeState(s) {
 }
 const isPathPen = t => t === "hl" || t === "neon";
 // pieces: 0 = P0→M0, j = M(j-1)→M(j) curving through Pj, n-1 = M(n-2)→P(n-1)
+const seedOf = id => { let h = 2166136261; for (let i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) % 100000; };
+const rnd = (seed, j, k) => { const x = Math.sin(seed * 0.0137 + j * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+const lighten = (hex, f) => { const n = parseInt(hex.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v + (255 - v) * f)); return `rgb(${c[0]},${c[1]},${c[2]})`; };
+function sparkles(ctx, s, K, a, b) {
+  const d = s.d, n = d.length / 3, W = s.w * 10000 * K, seed = s._seed || (s._seed = seedOf(s.id || "x")), lite = lighten(s.c || "#F28DB2", 0.6);
+  ctx.save();
+  for (let j = Math.max(0, a); j <= Math.min(b, n - 1); j++) {
+    const cnt = rnd(seed, j, 0) < 0.55 ? 1 : rnd(seed, j, 1) < 0.5 ? 2 : 0;
+    for (let k = 0; k < cnt; k++) {
+      const ang = rnd(seed, j, 2 + k) * 6.283, rr = rnd(seed, j, 4 + k) * W * 0.42, x = d[j * 3] * K + Math.cos(ang) * rr, y = d[j * 3 + 1] * K + Math.sin(ang) * rr;
+      const big = rnd(seed, j, 6 + k) < 0.22, sz = W * (big ? 0.5 : 0.13 + rnd(seed, j, 8 + k) * 0.14);
+      ctx.fillStyle = rnd(seed, j, 10 + k) < 0.55 ? "rgba(255,255,255,.92)" : lite;
+      if (big) { ctx.beginPath(); ctx.moveTo(x, y - sz); ctx.quadraticCurveTo(x, y, x + sz, y); ctx.quadraticCurveTo(x, y, x, y + sz); ctx.quadraticCurveTo(x, y, x - sz, y); ctx.quadraticCurveTo(x, y, x, y - sz); ctx.fill(); }
+      else { ctx.beginPath(); ctx.arc(x, y, sz, 0, 7); ctx.fill(); }
+    }
+  }
+  ctx.restore();
+}
 function drawPieces(ctx, s, K, a, b) {
   const d = s.d, n = d.length / 3; if (!n) return;
   const st = strokeState(s), W = s.w * 10000 * K;
@@ -99,7 +118,65 @@ function drawPathPen(ctx, s, K, extra) {
   }
   ctx.restore();
 }
-function drawStroke(ctx, s, K) { if (isPathPen(s.t)) drawPathPen(ctx, s, K); else drawPieces(ctx, s, K, 0, s.d.length / 3 - 1); }
+const WASHI = {
+  pink: { n: "Pink stripes", bg: "#F9C6D7", fg: "#FFFFFF", p: "stripes" },
+  mint: { n: "Mint dots", bg: "#BFEBD9", fg: "#FFFFFF", p: "dots" },
+  lilac: { n: "Lilac gingham", bg: "#D9CCF5", fg: "#B8A3EB", p: "gingham" },
+  lemon: { n: "Lemon hearts", bg: "#FFF0A8", fg: "#FF9EC7", p: "hearts" },
+  sky: { n: "Sky grid", bg: "#C7E3FA", fg: "#FFFFFF", p: "grid" },
+  peach: { n: "Peach stars", bg: "#FFD5BE", fg: "#FFFFFF", p: "stars" },
+};
+function drawWashi(ctx, s, K) {
+  const d = s.d, n = d.length / 3; if (n < 2) return;
+  const x0 = d[0] * K, y0 = d[1] * K, x1 = d[(n - 1) * 3] * K, y1 = d[(n - 1) * 3 + 1] * K, L = Math.hypot(x1 - x0, y1 - y0); if (L < 2) return;
+  const W = s.w * 10000 * K, T = WASHI[s.c] || WASHI.pink, z = W / 6;
+  ctx.save(); ctx.translate(x0, y0); ctx.rotate(Math.atan2(y1 - y0, x1 - x0));
+  ctx.beginPath(); ctx.moveTo(0, -W / 2); ctx.lineTo(L, -W / 2);
+  for (let i = 1, k = Math.ceil(W / z); i <= k; i++) ctx.lineTo(L + (i % 2 ? z * 0.6 : 0), -W / 2 + W * i / k);
+  ctx.lineTo(0, W / 2);
+  for (let i = 1, k = Math.ceil(W / z); i <= k; i++) ctx.lineTo(i % 2 ? -z * 0.6 : 0, W / 2 - W * i / k);
+  ctx.closePath(); ctx.globalAlpha = 0.86; ctx.fillStyle = T.bg; ctx.fill(); ctx.clip();
+  ctx.fillStyle = T.fg; ctx.strokeStyle = T.fg; const u = W / 3.2;
+  if (T.p === "stripes") { ctx.lineWidth = u * 0.45; for (let x = -W; x < L + W; x += u) { ctx.beginPath(); ctx.moveTo(x, -W); ctx.lineTo(x + W, W); ctx.stroke(); } }
+  else if (T.p === "grid" || T.p === "gingham") { ctx.globalAlpha = T.p === "gingham" ? 0.5 : 0.75; for (let x = -z; x < L + z; x += u) ctx.fillRect(x, -W / 2, u * 0.45, W); for (let y = -W / 2; y < W / 2; y += u) ctx.fillRect(-z, y, L + 2 * z, u * 0.45); }
+  else for (let x = u / 2, r = 0; x < L + z; x += u, r++) for (let y = -W / 2 + u / 2 + (r % 2) * u / 2; y < W / 2; y += u) {
+    const q = u * 0.2;
+    if (T.p === "dots") { ctx.beginPath(); ctx.arc(x, y, q, 0, 7); ctx.fill(); }
+    else if (T.p === "hearts") { ctx.beginPath(); ctx.moveTo(x, y + q); ctx.bezierCurveTo(x - q * 2, y - q * 0.6, x - q * 0.6, y - q * 1.8, x, y - q * 0.5); ctx.bezierCurveTo(x + q * 0.6, y - q * 1.8, x + q * 2, y - q * 0.6, x, y + q); ctx.fill(); }
+    else { ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? q * 0.5 : q * 1.25; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.fill(); }
+  }
+  ctx.restore();
+}
+/* stickers: small SVG pictures, drawn from images; d holds the 4 corners so erasing, lasso and moving just work */
+const STICKERS = {
+  tooth: [1, '<path d="M30 14c-12 0-19 9-18 22 1 12 6 18 8 32 2 13 4 22 10 22 7 0 7-17 12-23 3-4 9-4 12 0 5 6 5 23 12 23 6 0 8-9 10-22 2-14 7-20 8-32 1-13-6-22-18-22-8 0-12 5-18 5s-10-5-18-5z" fill="#fff" stroke="#3b3950" stroke-width="3.5" stroke-linejoin="round"/><circle cx="37" cy="42" r="3.2" fill="#3b3950"/><circle cx="63" cy="42" r="3.2" fill="#3b3950"/><path d="M43 50q7 6 14 0" fill="none" stroke="#3b3950" stroke-width="3" stroke-linecap="round"/><ellipse cx="30" cy="51" rx="5" ry="3" fill="#ffb3c8"/><ellipse cx="70" cy="51" rx="5" ry="3" fill="#ffb3c8"/><path d="M74 16l3-7 3 7 7 3-7 3-3 7-3-7-7-3z" fill="#ffd84d"/>'],
+  brush: [1, '<rect x="12" y="58" width="62" height="13" rx="6.5" transform="rotate(-35 43 64)" fill="#86c5f0" stroke="#3b3950" stroke-width="3"/><g transform="rotate(-35 70 34)"><rect x="56" y="38" width="30" height="10" rx="3" fill="#fff" stroke="#3b3950" stroke-width="3"/><path d="M59 38v-12M65 38v-14M71 38v-12M77 38v-14M83 38v-12" stroke="#7fd8b4" stroke-width="4" stroke-linecap="round"/></g><circle cx="22" cy="24" r="6" fill="#bfe6ff"/><circle cx="34" cy="14" r="4" fill="#bfe6ff"/>'],
+  star: [1, '<path d="M50 8l12 25 27 4-20 19 5 27-24-13-24 13 5-27-20-19 27-4z" fill="#ffe066" stroke="#3b3950" stroke-width="3.5" stroke-linejoin="round"/><circle cx="42" cy="48" r="3" fill="#3b3950"/><circle cx="58" cy="48" r="3" fill="#3b3950"/><path d="M45 56q5 4 10 0" fill="none" stroke="#3b3950" stroke-width="2.6" stroke-linecap="round"/>'],
+  heart: [1, '<path d="M50 86C22 66 10 50 12 33c2-14 16-22 28-16 5 3 8 7 10 11 2-4 5-8 10-11 12-6 26 2 28 16 2 17-10 33-38 53z" fill="#ff8fb8" stroke="#3b3950" stroke-width="3.5" stroke-linejoin="round"/><path d="M27 30q4-6 10-6" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>'],
+  check: [1, '<circle cx="50" cy="50" r="38" fill="#9ee6b8" stroke="#3b3950" stroke-width="3.5"/><path d="M32 51l12 12 24-26" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'],
+  bulb: [1, '<path d="M50 12c-17 0-28 13-27 27 1 10 7 15 11 21 2 3 3 8 3 12h26c0-4 1-9 3-12 4-6 10-11 11-21 1-14-10-27-27-27z" fill="#fff3a6" stroke="#3b3950" stroke-width="3.5" stroke-linejoin="round"/><rect x="37" y="74" width="26" height="12" rx="4" fill="#d9ccf5" stroke="#3b3950" stroke-width="3"/><path d="M44 54l6-8 6 8" fill="none" stroke="#f0a500" stroke-width="3" stroke-linecap="round"/><path d="M12 22l7 4M88 22l-7 4M50 2v6" stroke="#f0a500" stroke-width="3.5" stroke-linecap="round"/>'],
+  flower: [1, '<g fill="#ffb3c8" stroke="#3b3950" stroke-width="3"><circle cx="50" cy="26" r="15"/><circle cx="73" cy="43" r="15"/><circle cx="64" cy="70" r="15"/><circle cx="36" cy="70" r="15"/><circle cx="27" cy="43" r="15"/></g><circle cx="50" cy="50" r="13" fill="#ffe066" stroke="#3b3950" stroke-width="3"/>'],
+  sparkle: [1, '<path d="M40 12q4 26 28 30-24 4-28 30-4-26-28-30 24-4 28-30z" fill="#c9b6f2" stroke="#3b3950" stroke-width="3" stroke-linejoin="round"/><path d="M74 52q2 13 14 15-12 2-14 15-2-13-14-15 12-2 14-15z" fill="#ffd84d" stroke="#3b3950" stroke-width="2.6" stroke-linejoin="round"/><circle cx="78" cy="22" r="5" fill="#ffb3c8"/>'],
+  arrow: [1, '<path d="M14 70C26 34 52 22 78 26" fill="none" stroke="#8b5cf6" stroke-width="7" stroke-linecap="round"/><path d="M66 12l16 14-18 10" fill="none" stroke="#8b5cf6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'],
+  exam: [0.42, '<rect x="4" y="4" width="152" height="52" rx="10" fill="#ffd6d6" stroke="#c62828" stroke-width="4"/><text x="80" y="40" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="28" text-anchor="middle" fill="#c62828">EXAM!</text>', 160],
+  important: [0.42, '<rect x="4" y="4" width="152" height="52" rx="10" fill="#fff3a6" stroke="#b7791f" stroke-width="4"/><text x="80" y="39" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="22" text-anchor="middle" fill="#8a5a00">IMPORTANT</text>', 160],
+  review: [0.42, '<rect x="4" y="4" width="152" height="52" rx="10" fill="#e9e1ff" stroke="#7c3aed" stroke-width="4"/><text x="80" y="39" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="24" text-anchor="middle" fill="#6d3fd6">REVIEW</text>', 160],
+  ask: [0.42, '<rect x="4" y="4" width="152" height="52" rx="10" fill="#dff1ff" stroke="#2563eb" stroke-width="4"/><text x="80" y="39" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="22" text-anchor="middle" fill="#1d4fa8">ASK PROF?</text>', 160],
+};
+const STK_IMG = {};
+const stkSrc = k => { const [r, body, vw] = STICKERS[k]; const W = vw || 100, H = Math.round(W * r) || 100; return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W * 2}" height="${H * 2}">${body}</svg>`); };
+for (const k in STICKERS) { const im = new Image(); im.onload = () => { for (const nb of InkStore.nbs.values()) for (const sf of nb.surfaces) if ((nb.pages.get(sf.key) || []).some(s => s.t === "stk")) sf.redraw(); }; im.src = stkSrc(k); STK_IMG[k] = im; }
+function drawSticker(ctx, s, K) {
+  const d = s.d, im = STK_IMG[s.c]; if (!im || !im.complete || !im.naturalWidth) return;
+  let a = Infinity, b = Infinity, c = -Infinity, e = -Infinity; for (let i = 0; i < d.length; i += 3) { a = Math.min(a, d[i]); b = Math.min(b, d[i + 1]); c = Math.max(c, d[i]); e = Math.max(e, d[i + 1]); }
+  ctx.drawImage(im, a * K, b * K, (c - a) * K, (e - b) * K);
+}
+function drawStroke(ctx, s, K) {
+  if (s.t === "washi") drawWashi(ctx, s, K);
+  else if (s.t === "stk") drawSticker(ctx, s, K);
+  else if (isPathPen(s.t)) drawPathPen(ctx, s, K);
+  else { const n = s.d.length / 3; drawPieces(ctx, s, K, 0, n - 1); if (s.t === "glitter") sparkles(ctx, s, K, 0, n - 1); }
+}
 
 /* ---------- local store + outbox ---------- */
 const inkIDB = (() => {
@@ -230,12 +307,36 @@ function liveCanvases(sf) {
 function pointIn(poly, x, y) { let c = false; for (let i = 0, j = poly.length - 2; i < poly.length; j = i, i += 2) { const xi = poly[i], yi = poly[i + 1], xj = poly[j], yj = poly[j + 1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
 function segDist2(px, py, ax, ay, bx, by) { const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy; let t = L ? ((px - ax) * dx + (py - ay) * dy) / L : 0; t = Math.max(0, Math.min(1, t)); const x = ax + t * dx - px, y = ay + t * dy - py; return x * x + y * y; }
 function strokeHit(s, x, y, R) {
+  if (s.t === "stk") { const [a, b, c, e] = bboxOf([{ ...s, w: 0 }]); return x >= a - R / 2 && x <= c + R / 2 && y >= b - R / 2 && y <= e + R / 2; }
   const d = s.d, n = d.length / 3, r = R + s.w * 5000, r2 = r * r;
   if (n === 1) return (d[0] - x) ** 2 + (d[1] - y) ** 2 < r2;
   for (let i = 1; i < n; i++) if (segDist2(x, y, d[i * 3 - 3], d[i * 3 - 2], d[i * 3], d[i * 3 + 1]) < r2) return true;
   return false;
 }
 function bboxOf(list) { let a = Infinity, b = Infinity, c = -Infinity, e = -Infinity; for (const s of list) { const pad = s.w * 5000; for (let i = 0; i < s.d.length; i += 3) { a = Math.min(a, s.d[i] - pad); b = Math.min(b, s.d[i + 1] - pad); c = Math.max(c, s.d[i] + pad); e = Math.max(e, s.d[i + 1] + pad); } } return [a, b, c, e]; }
+
+/* hold the Pencil still at the end of a stroke → straight line, circle/oval or rectangle */
+function recognizeShape(d) {
+  const n = d.length / 3; if (n < 4) return null;
+  let L = 0, pr = 0; for (let i = 0; i < n; i++) { pr += d[i * 3 + 2]; if (i) L += Math.hypot(d[i * 3] - d[i * 3 - 3], d[i * 3 + 1] - d[i * 3 - 2]); }
+  pr = Math.round(pr / n); if (L < 120) return null;
+  const x0 = d[0], y0 = d[1], x1 = d[(n - 1) * 3], y1 = d[(n - 1) * 3 + 1], ch = Math.hypot(x1 - x0, y1 - y0);
+  const line = (ax, ay, bx, by) => { const k = Math.max(2, Math.round(Math.hypot(bx - ax, by - ay) / 40)), o = []; for (let i = 0; i <= k; i++) o.push(Math.round(ax + (bx - ax) * i / k), Math.round(ay + (by - ay) * i / k), pr); return o; };
+  if (ch > 0.88 * L) {
+    let dev = 0; for (let i = 0; i < n; i++) dev = Math.max(dev, Math.abs((x1 - x0) * (y0 - d[i * 3 + 1]) - (x0 - d[i * 3]) * (y1 - y0)) / (ch || 1));
+    if (dev < Math.max(18, 0.06 * ch)) return { kind: "line", d: line(x0, y0, x1, y1) };
+  }
+  if (ch < 0.25 * L && n >= 10) {
+    let a = Infinity, b = Infinity, c = -Infinity, e = -Infinity; for (let i = 0; i < n; i++) { a = Math.min(a, d[i * 3]); b = Math.min(b, d[i * 3 + 1]); c = Math.max(c, d[i * 3]); e = Math.max(e, d[i * 3 + 1]); }
+    const cx = (a + c) / 2, cy = (b + e) / 2, rx = Math.max(20, (c - a) / 2), ry = Math.max(20, (e - b) / 2);
+    let ell = 0, rect = 0; for (let i = 0; i < n; i++) { const x = d[i * 3], y = d[i * 3 + 1]; ell += Math.abs(Math.hypot((x - cx) / rx, (y - cy) / ry) - 1); rect += Math.min(Math.abs(x - a), Math.abs(x - c), Math.abs(y - b), Math.abs(y - e)) / ((rx + ry) / 2); }
+    ell /= n; rect /= n;
+    if (ell < 0.14 && ell <= rect * 1.15) { const o = []; for (let i = 0; i <= 64; i++) { const t = i / 64 * 6.2832 - 1.5708; o.push(Math.round(cx + rx * Math.cos(t)), Math.round(cy + ry * Math.sin(t)), pr); } return { kind: "ellipse", d: o }; }
+    if (rect < 0.1) { const o = []; for (const [x, y] of [[a, b], [c, b], [c, e], [a, e], [a, b]]) for (let k = 0; k < 3; k++) o.push(Math.round(x), Math.round(y), pr); return { kind: "rect", d: o }; }
+  }
+  return null;
+}
+function stkCorners(s, x, y, W, H) { s.d = [x - W / 2, y - H / 2, 50, x + W / 2, y - H / 2, 50, x + W / 2, y + H / 2, 50, x - W / 2, y + H / 2, 50].map(Math.round); }
 
 /* Ink input on a container. cfg: { el, enabled(), resolve(e) -> InkSurface|null, onChange() } */
 function inkInput(cfg) {
@@ -258,7 +359,7 @@ function inkInput(cfg) {
     recolorSel(c) {
       if (!sel.sf) return false; const nb = sel.sf.nb, arr = nb.pages.get(sel.sf.key) || [];
       const before = [], after = [];
-      for (const s of arr) if (sel.ids.includes(s.id) && !s.legacy && s.t !== "rainbow") { before.push({ ...s, _st: null }); s.c = c; after.push(s); }
+      for (const s of arr) if (sel.ids.includes(s.id) && !s.legacy && !["rainbow", "washi", "stk"].includes(s.t)) { before.push({ ...s, _st: null }); s.c = c; after.push(s); }
       if (!after.length) return true;
       InkStore.write(nb, after.map(s => ({ o: "a", p: sel.sf.key, id: s.id, s })));
       pushUndo(nb, { k: "put", p: sel.sf.key, before, after: after.map(s => ({ ...s })) }); sel.sf.redraw(); return true;
@@ -281,11 +382,23 @@ function inkInput(cfg) {
     }
     if (sel.sf) clearSel();
     liveCanvases(sf);
+    if (tool === "washi") { const s = { id: uid36("k"), t: "washi", c: INKP.washi, w: Math.round(0.03 * INKP.size.washi * 1e5) / 1e5, d: [Math.round(x), Math.round(y), 50, Math.round(x), Math.round(y), 50] }; cur = { mode: "shape", sf, r, s }; return; }
+    if (tool === "sticker") {
+      const k = STICKERS[INKP.sticker] ? INKP.sticker : "tooth", [ar, , vw] = STICKERS[k], W = 850 * INKP.size.sticker * (vw ? 1.7 : 1), H = W * ar;
+      const s = { id: uid36("k"), t: "stk", c: k, w: 0, d: [] }; stkCorners(s, x, y, W, H);
+      cur = { mode: "shape", sf, r, s, W, H }; liveFull(); return;
+    }
     const pen = PENS[tool];
     const s = { id: uid36("k"), t: tool, c: tool === "rainbow" ? "" : INKP.col[tool], w: Math.round(pen.w * INKP.size[tool] * 1e5) / 1e5, d: [Math.round(x), Math.round(y), press(e)] };
     if (tool === "rainbow") s.h = Math.round(Math.random() * 360);
-    cur = { mode: "pen", sf, r, s, sm: { x, y, t: e.timeStamp }, raw: [x, y, press(e)], drawn: -1 };
+    cur = { mode: "pen", sf, r, s, sm: { x, y, t: e.timeStamp }, raw: [x, y, press(e)], drawn: -1, hold: [x, y] };
     paintLive();
+  }
+  function liveFull() { const lc = LIVE.cv.getContext("2d"); lc.clearRect(0, 0, LIVE.cv.width, LIVE.cv.height); LIVE.tail.getContext("2d").clearRect(0, 0, LIVE.tail.width, LIVE.tail.height); drawStroke(lc, cur.s, cur.sf.K); }
+  function trySnap() {
+    const c = cur; if (!c || c.mode !== "pen" || c.snapped) return;
+    const r = recognizeShape(c.s.d); if (!r) return;
+    c.s.d = r.d; c.s._st = null; c.snapped = r.kind; liveFull();
   }
   function moveDraw() {
     const lc = LIVE.cv.getContext("2d"), K = cur.sf.K; lc.clearRect(0, 0, LIVE.cv.width, LIVE.cv.height);
@@ -326,7 +439,16 @@ function inkInput(cfg) {
       for (let i = 0; i < cur.poly.length; i += 2) lc[i ? "lineTo" : "moveTo"](cur.poly[i] * K, cur.poly[i + 1] * K); lc.stroke(); lc.restore(); return;
     }
     if (cur.mode === "move") { const [x, y] = unitsOf(cur.r, evs[evs.length - 1]); cur.dx = x - cur.x0; cur.dy = y - cur.y0; moveDraw(); return; }
+    if (cur.mode === "shape") {
+      const [x, y] = unitsOf(cur.r, evs[evs.length - 1]), s = cur.s;
+      if (s.t === "washi") { s.d[3] = Math.round(x); s.d[4] = Math.round(y); } else stkCorners(s, x, y, cur.W, cur.H);
+      liveFull(); return;
+    }
     const { s, sm } = cur;
+    if (cur.snapped) {
+      if (cur.snapped === "line") { const [x, y] = unitsOf(cur.r, evs[evs.length - 1]), n = s.d.length / 3, pr = s.d[2], x0 = s.d[0], y0 = s.d[1], k = Math.max(2, Math.round(Math.hypot(x - x0, y - y0) / 40)); s.d = []; for (let i = 0; i <= k; i++) s.d.push(Math.round(x0 + (x - x0) * i / k), Math.round(y0 + (y - y0) * i / k), pr); s._st = null; void n; liveFull(); }
+      return;
+    }
     for (const ev of evs) {
       const [rx, ry] = unitsOf(cur.r, ev), p = press(ev); cur.raw = [rx, ry, p];
       const keep = Math.pow(INKP.stab, Math.min(4, Math.max(0, ev.timeStamp - sm.t) / 16.7)); sm.t = ev.timeStamp;
@@ -335,6 +457,8 @@ function inkInput(cfg) {
       if (dx * dx + dy * dy < (s.t === "hl" ? 400 : 30)) { s.d[n - 1] = Math.max(s.d[n - 1], p); continue; }
       s.d.push(Math.round(sm.x), Math.round(sm.y), p);
     }
+    const [hx, hy] = cur.raw;
+    if (Math.hypot(hx - cur.hold[0], hy - cur.hold[1]) > 35 || !cur.holdT) { cur.hold = [hx, hy]; clearTimeout(cur.holdT); cur.holdT = setTimeout(trySnap, 650); }
     paintLive();
   }
   function end() {
@@ -353,7 +477,14 @@ function inkInput(cfg) {
       if (Math.abs(dx) + Math.abs(dy) < 4) { c.sf.redraw(); return; }
       inkMove(c.sf, sel.ids, dx, dy); showSel(); return;
     }
+    clearTimeout(c.holdT);
+    if (c.mode === "shape") {
+      const s = c.s; LIVE.cv.getContext("2d").clearRect(0, 0, LIVE.cv.width, LIVE.cv.height);
+      if (s.t === "washi" && Math.hypot(s.d[3] - s.d[0], s.d[4] - s.d[1]) < 80) return; // a tap: no tape
+      inkAdd(c.sf, s); return;
+    }
     const { s, sf } = c;
+    if (c.snapped) { inkAdd(sf, s); for (const k of ["cv", "tail"]) LIVE[k].getContext("2d").clearRect(0, 0, LIVE[k].width, LIVE[k].height); return; }
     // catch up: finish where the Pencil lifted
     const n = s.d.length, [x1, y1, p1] = c.raw, x0 = s.d[n - 3], y0 = s.d[n - 2], dist = Math.hypot(x1 - x0, y1 - y0);
     if (dist > 6) { const k = Math.min(4, Math.ceil(dist / 30)); for (let i = 1; i <= k; i++) s.d.push(Math.round(x0 + (x1 - x0) * i / k), Math.round(y0 + (y1 - y0) * i / k), p1); }
@@ -408,8 +539,9 @@ function inkUndoRedo(nb, redo) {
 }
 
 /* ---------- toolbar (shared) ---------- */
-const PEN_ICON = (tool, col) => {
-  const tip = tool === "rainbow" ? "url(#inkRainbow)" : col;
+const PEN_ICON = (tool0, col) => {
+  const tool = tool0 === "glitter" ? "gel" : tool0, tip = tool === "rainbow" ? "url(#inkRainbow)" : col;
+  if (tool0 === "glitter") return PEN_ICON("gel", col).replace("</svg>", '<path d="M18 3.5l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z" fill="#ffd84d" stroke="#3b3950" stroke-width=".6"/><circle cx="5.5" cy="7" r="1.2" fill="#ffb3c8"/></svg>');
   const body = { ball: "M9 3h6v12l-3 6-3-6z", gel: "M8.5 3h7v12l-3.5 6-3.5-6z", fountain: "M12 2c3 3 4 7 4 11l-4 8-4-8c0-4 1-8 4-11z", rainbow: "M9 3h6v12l-3 6-3-6z", neon: "M9 3h6v12l-3 6-3-6z", hl: "M7.5 3h9v10l-2 3v5h-5v-5l-2-3z" }[tool];
   const tipPath = { ball: "M10 15h4l-2 6z", gel: "M9.5 15h5L12 21z", fountain: "M9.6 14.5h4.8L12 21z", rainbow: "M10 15h4l-2 6z", neon: "M10 15h4l-2 6z", hl: "M9.5 16h5v5h-5z" }[tool];
   return `<svg viewBox="0 0 24 24" class="penI ${tool}"><path d="${body}" fill="#fff" stroke="#3b3950" stroke-width="1.2" stroke-linejoin="round"/><path d="${tipPath}" fill="${tip}" stroke="#3b3950" stroke-width="1" stroke-linejoin="round"/><rect x="${tool === "hl" ? 7.5 : 9}" y="6" width="${tool === "hl" ? 9 : 6}" height="3" fill="${tip}" opacity=".9"/></svg>`;
@@ -433,20 +565,24 @@ function inkToolbar(opts) {
     const pens = Object.keys(PENS).map(k => toolBtn(k, PENS[k].n, PEN_ICON(k, k === "rainbow" ? "" : INKP.col[k])));
     const eraser = toolBtn("eraser", "Eraser", '<svg viewBox="0 0 24 24" class="penI"><path d="M4.5 15.5 13 7l5.5 5.5-7 7H8z" fill="#fde2ec" stroke="#3b3950" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 19.5h11" stroke="#3b3950" stroke-width="1.2" stroke-linecap="round"/><path d="m9 11 5.5 5.5" stroke="#3b3950" stroke-width="1.2"/></svg>');
     const lasso = toolBtn("lasso", "Lasso: circle writing to move or recolour it", '<svg viewBox="0 0 24 24" class="penI"><ellipse cx="12" cy="9.5" rx="7.5" ry="5" fill="none" stroke="#3b3950" stroke-width="1.3" stroke-dasharray="2.6 2"/><path d="M8 13.5c-1 2 0 4 2 4.5s1 3-1 3" fill="none" stroke="#3b3950" stroke-width="1.3" stroke-linecap="round"/></svg>');
-    const isPen = !!PENS[t];
+    const isPen = !!PENS[t] || t === "washi" || t === "sticker";
+    const washi = toolBtn("washi", "Washi tape", '<svg viewBox="0 0 24 24" class="penI"><circle cx="10" cy="11" r="7.5" fill="#f9c6d7" stroke="#3b3950" stroke-width="1.2"/><circle cx="10" cy="11" r="3" fill="#fff" stroke="#3b3950" stroke-width="1.1"/><path d="M10 18.5h11v-4l-1.5 1-1.5-1-1.5 1-1.5-1-1.5 1" fill="#f9c6d7" stroke="#3b3950" stroke-width="1.1" stroke-linejoin="round"/><path d="M5 8l2 2M6 13l2-1" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>');
+    const sticker = toolBtn("sticker", "Stickers", '<svg viewBox="0 0 24 24" class="penI"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5V14l-6 6H5.5A1.5 1.5 0 0 1 4 18.5z" fill="#fff3a6" stroke="#3b3950" stroke-width="1.2" stroke-linejoin="round"/><path d="M14 20v-4.5a1.5 1.5 0 0 1 1.5-1.5H20" fill="#ffe066" stroke="#3b3950" stroke-width="1.2" stroke-linejoin="round"/><circle cx="9.5" cy="10" r="1" fill="#3b3950"/><circle cx="14.5" cy="10" r="1" fill="#3b3950"/><path d="M9.5 13q2.5 2 5 0" fill="none" stroke="#3b3950" stroke-width="1.1" stroke-linecap="round"/></svg>');
     let mid = [];
     if (sel) mid = [h("span", { class: "tbHint" }, "Drag to move · tap a colour to recolour"), h("button", { class: "tbBtn", onclick: () => opts.input.deleteSel() }, "Delete"), ...INKP.recent.slice(0, 4).map(c => h("button", { class: "sw", style: { background: c }, title: "Recolour", "aria-label": "Recolour", onclick: () => setCol(c) }))];
-    else if (isPen && t !== "rainbow") {
+    else if (PENS[t] && t !== "rainbow") {
       const cols = t === "hl" ? HL_COLS.map(x => x[0]) : INKP.recent.slice(0, 4);
       mid = [...cols.map(c => h("button", { class: "sw" + (INKP.col[t] === c ? " on" : ""), style: { background: c }, title: "Colour", "aria-label": "Colour " + c, onclick: () => setCol(c) })),
         t === "hl" ? null : h("button", { class: "sw more", title: "More colours", "aria-label": "More colours", onclick: ev => { ev.stopPropagation(); openPop(ev.currentTarget); } }, "+")];
     } else if (t === "rainbow") mid = [h("span", { class: "tbHint" }, "Colours change as you write 🌈")];
+    else if (t === "washi") mid = Object.entries(WASHI).map(([k, w]) => { const c = h("canvas", { width: 88, height: 30 }); drawWashi(c.getContext("2d"), { t: "washi", c: k, w: 0.23, d: [700, 1550, 50, 9300, 1550, 50] }, 0.0094); return h("button", { class: "wsw" + (INKP.washi === k ? " on" : ""), title: w.n, "aria-label": w.n, onclick: () => { INKP.washi = k; saveInkPrefs(); inkToolbarSync(); } }, c); });
+    else if (t === "sticker") mid = Object.keys(STICKERS).map(k => h("button", { class: "stk" + (INKP.sticker === k ? " on" : ""), title: k, "aria-label": "Sticker " + k, onclick: () => { INKP.sticker = k; saveInkPrefs(); inkToolbarSync(); } }, h("img", { src: STK_IMG[k].src, alt: "" })));
     else if (t === "eraser") mid = [h("span", { class: "tbHint" }, "Touch a stroke to erase it")];
     else if (t === "lasso") mid = [h("span", { class: "tbHint" }, "Circle writing to select it")];
     const sizes = isPen ? SIZES.map(([v, n]) => h("button", { class: "sz" + (INKP.size[t] === v ? " on" : ""), title: n, "aria-label": n, onclick: () => { INKP.size[t] = v; saveInkPrefs(); inkToolbarSync(); } }, h("i", { style: { width: 3 + v * 5 + "px", height: 3 + v * 5 + "px" } }))) : [];
     const undo = h("button", { class: "tb", title: "Undo", "aria-label": "Undo", disabled: !(nb && nb.undo.length), onclick: () => nb && inkUndoRedo(nb, false), html: '<svg viewBox="0 0 24 24" class="icon"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>' });
     const redo = h("button", { class: "tb", title: "Redo", "aria-label": "Redo", disabled: !(nb && nb.redo.length), onclick: () => nb && inkUndoRedo(nb, true), html: '<svg viewBox="0 0 24 24" class="icon"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg>' });
-    el.replaceChildren(...[...(opts.extraLeft || []), h("div", { class: "tbPens" }, ...pens, eraser, lasso), h("span", { class: "sep" }), ...mid, sizes.length ? h("span", { class: "sep" }) : null, ...sizes,
+    el.replaceChildren(...[...(opts.extraLeft || []), h("div", { class: "tbPens" }, ...pens, washi, sticker, eraser, lasso), h("span", { class: "sep" }), ...mid, sizes.length ? h("span", { class: "sep" }) : null, ...sizes,
       h("span", { class: "grow" }), undo, redo, ...(opts.extraRight || [])].filter(Boolean));
   };
   function openPop(anchor) {

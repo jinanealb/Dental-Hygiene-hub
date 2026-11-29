@@ -167,3 +167,28 @@ function annSig(list) {
   for (const [p, v] of m) m.set(p, v.split("\n").sort().join("\n"));
   return m;
 }
+
+/* ---------------- Start without internet + pick up new versions by itself ----------------
+   The service worker (/sw.js, from the server) keeps a copy of the app for offline starts.
+   When the app comes back to the screen, it asks the server which version is live; if it changed, it reloads
+   (or, while a book or notebook is open, offers a Refresh button instead of interrupting). */
+if ("serviceWorker" in navigator && location.protocol === "https:" && window.__LOCAL__ && window.__LOCAL__.mode === "server") {
+  navigator.serviceWorker.register("/sw.js").catch(e => console.warn("offline support unavailable", e));
+}
+(() => {
+  const mine = window.__LOCAL__ && window.__LOCAL__.build; if (!mine) return;
+  let hiddenAt = 0, offered = false;
+  const busy = () => document.body.classList.contains("reading") || document.body.classList.contains("noting") || !$("#sheetBack").hidden || document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  async function check() {
+    try {
+      const r = await fetch("/api/appver", { cache: "no-store" }); if (!r.ok) return;
+      const live = (await r.json()).build; if (!live || live === mine) return;
+      if (!busy()) { location.reload(); return; }
+      if (offered) return; offered = true;
+      const b = h("button", { class: "btn primary", style: { marginLeft: "10px" }, onclick: () => location.reload() }, "Refresh");
+      const d = h("div", {}, "A new version of the app is ready.", b); $("#toast").append(d); setTimeout(() => d.remove(), 20000);
+    } catch (e) {}
+  }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) hiddenAt = Date.now(); else if (Date.now() - hiddenAt > 30000) check(); });
+  setInterval(() => { if (!document.hidden) check(); }, 30 * 60 * 1000);
+})();

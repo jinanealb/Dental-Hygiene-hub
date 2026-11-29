@@ -11,12 +11,14 @@ package main
 import (
 	"bufio"
 	"bytes"
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
 	"log"
 	"net/http"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"regexp"
 	"sort"
@@ -154,23 +156,36 @@ func lecturesSync() error {
 			} else {
 				e["firstSeen"] = now
 			}
-			if kind == "pdf" {
-				t, _ := time.Parse(time.RFC3339, upd)
-				bid := "cv" + fid + "u" + strconv.FormatInt(t.Unix(), 10)
-				if _, err := os.Stat(filepath.Join(blobDir, bid)); err == nil {
-					e["blob"], e["status"], e["blobUpdatedAt"] = bid, "ok", upd
-				} else if f.URL != "" && f.Size < 200<<20 {
-					if err := lecDownload(f.URL, bid); err != nil {
-						log.Println("Lecture download failed:", fid, err)
-						if e["blob"] == nil {
-							e["status"] = "failed"
-						}
-					} else {
-						e["blob"], e["status"], e["blobUpdatedAt"] = bid, "ok", upd
+			t, _ := time.Parse(time.RFC3339, upd)
+			bid := "cv" + fid + "u" + strconv.FormatInt(t.Unix(), 10)
+			if _, err := os.Stat(filepath.Join(blobDir, bid)); err == nil {
+				e["blob"], e["status"], e["blobUpdatedAt"] = bid, "ok", upd
+				if kind != "pdf" {
+					e["conv"] = true
+				}
+			} else if f.URL == "" || f.Size >= 200<<20 {
+				// nothing we can fetch
+			} else if kind == "pdf" {
+				if err := lecDownload(f.URL, bid); err != nil {
+					log.Println("Lecture download failed:", fid, err)
+					if e["blob"] == nil {
+						e["status"] = "failed"
 					}
+				} else {
+					e["blob"], e["status"], e["blobUpdatedAt"] = bid, "ok", upd
+				}
+			} else if old != nil && str(old, "convFailed") == upd {
+				// conversion of this version already failed once: don't retry every sync
+			} else if _, err := exec.LookPath("soffice"); err != nil {
+				e["status"] = "convert"
+			} else if err := lecConvert(f.URL, bid, kind); err != nil {
+				log.Println("Lecture conversion failed:", fid, err)
+				e["convFailed"] = upd
+				if e["blob"] == nil {
+					e["status"] = "convfailed"
 				}
 			} else {
-				e["status"] = "convert" // PowerPoint / Word: converted to PDF in step 2
+				e["blob"], e["status"], e["blobUpdatedAt"], e["conv"] = bid, "ok", upd, true
 			}
 			files[fid] = e
 		}
@@ -218,6 +233,74 @@ func lecturesSync() error {
 	db[lecturesDoc] = map[string]any{"syncedAt": now, "files": files}
 	ver++
 	persist()
+	return nil
+}
+
+// lecConvert downloads a PowerPoint/Word file and turns it into a PDF with LibreOffice (headless, one at a time).
+func lecConvert(u, bid, kind string) error {
+	work := filepath.Join(dataDir, "convert")
+	job := filepath.Join(work, bid)
+	os.RemoveAll(job)
+	if err := os.MkdirAll(job, 0o700); err != nil {
+		return err
+	}
+	defer os.RemoveAll(job)
+	os.MkdirAll(filepath.Join(work, "home"), 0o700)
+	src := filepath.Join(job, "in."+kind)
+	if err := lecFetch(u, src); err != nil {
+		return err
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 4*time.Minute)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, "soffice", "--headless", "--norestore", "--nologo", "--nolockcheck", "--convert-to", "pdf", "--outdir", job, src)
+	cmd.Env = append(os.Environ(), "HOME="+filepath.Join(work, "home"), "TMPDIR="+job)
+	if out, err := cmd.CombinedOutput(); err != nil {
+		return fmt.Errorf("LibreOffice: %v %s", err, strings.TrimSpace(string(out)))
+	}
+	pdf := filepath.Join(job, "in.pdf")
+	head := make([]byte, 5)
+	if hf, err := os.Open(pdf); err == nil {
+		hf.Read(head)
+		hf.Close()
+	}
+	if string(head) != "%PDF-" {
+		return fmt.Errorf("no PDF came out")
+	}
+	b, err := os.ReadFile(pdf)
+	if err != nil {
+		return err
+	}
+	tmp := filepath.Join(blobDir, bid+".part")
+	if err := os.WriteFile(tmp, b, 0o600); err != nil {
+		return err
+	}
+	os.WriteFile(filepath.Join(blobDir, bid+".type"), []byte("application/pdf"), 0o600)
+	return os.Rename(tmp, filepath.Join(blobDir, bid))
+}
+
+// lecFetch saves a Canvas file to dst.
+func lecFetch(u, dst string) error {
+	req, _ := http.NewRequest(http.MethodGet, u, nil)
+	if strings.HasPrefix(u, canvasBase+"/") {
+		req.Header.Set("Authorization", "Bearer "+canvasToken)
+	}
+	resp, err := dlClient.Do(req)
+	if err != nil {
+		return fmt.Errorf("network error")
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != 200 {
+		return fmt.Errorf("HTTP %d", resp.StatusCode)
+	}
+	f, err := os.Create(dst)
+	if err != nil {
+		return err
+	}
+	n, err := io.Copy(f, io.LimitReader(resp.Body, 200<<20))
+	f.Close()
+	if err != nil || n == 0 {
+		return fmt.Errorf("download cut off")
+	}
 	return nil
 }
 

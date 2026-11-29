@@ -113,3 +113,10 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   part over "2 Bacterial structure and taxonomy". Entries that contain numbered chapters are now penalised.
   Checked all 124 reading chapter links: only SAM ch 2–5 changed (all were wrong before).
 - FPI "not available" on iPad = the home-screen app was still running an old copy; fully closing it fixed it.
+
+## 2026-11-29 · Notes step 2
+- LibreOffice installed (impress + writer + Carlito/Caladea/Liberation fonts). Test: Vital Signs .pptx (8 MB, 56 slides)
+  → PDF in 6 s, ~250 MB RAM. 25 Office lecture files get converted on the first sync after deploy.
+- Glitter pen, washi tape, 13 stickers (tooth, toothbrush, star, heart, check, bulb, flower, sparkles, arrow, EXAM!,
+  IMPORTANT, REVIEW, ASK PROF?), shape snapping, paper styles, offline start (service worker), auto-update check.
+- Fixed: notebook opening twice at app start (race between start-up render and lecture list arriving).

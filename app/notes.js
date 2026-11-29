@@ -4,11 +4,14 @@
    Ink lives in the ink store (see app/ink.js), notebook id = doc id. */
 let LEC=null,NBS={},NBSEEN={all:'',ids:{}},INKLIST={},inkListAt=0,notesFilter='all';
 const nbDoc=id=>S.db.doc(`data/users/${S.uid}/nb/${id}`);
+const NCACHE='cs-notes-cache';
+try{const c=JSON.parse(localStorage.getItem(NCACHE)||'null');if(c){LEC=c.LEC||null;NBS=c.NBS||{};NBSEEN={all:'',ids:{},...(c.NBSEEN||{})}}}catch(e){}
+let ncT=0;const saveNC=()=>{clearTimeout(ncT);ncT=setTimeout(()=>{try{localStorage.setItem(NCACHE,JSON.stringify({LEC,NBS,NBSEEN}))}catch(e){}},500)};
 function notesInit(){
   if(!S.db||!S.uid)return;
-  S.db.doc(`data/users/${S.uid}/lectures`).onSnapshot(s=>{LEC=s.exists?s.data():null;if(route().startsWith('notes'))render()},()=>{});
-  S.db.collection(`data/users/${S.uid}/nb`).onSnapshot(s=>{NBS={};for(const d of s.docs)NBS[d.id]=d.data();if(route().startsWith('notes'))render();if(NBV&&NBS[NBV.id])NBV.doc={...NBS[NBV.id],...NBV.local}},()=>{});
-  S.db.doc(`data/users/${S.uid}/nbseen`).onSnapshot(s=>{NBSEEN={all:'',ids:{},...(s.exists?s.data():{})};if(route().startsWith('notes'))render()},()=>{});
+  S.db.doc(`data/users/${S.uid}/lectures`).onSnapshot(s=>{LEC=s.exists?s.data():null;saveNC();if(route().startsWith('notes'))render()},()=>{});
+  S.db.collection(`data/users/${S.uid}/nb`).onSnapshot(s=>{NBS={};for(const d of s.docs)NBS[d.id]=d.data();saveNC();if(route().startsWith('notes'))render();if(NBV&&NBS[NBV.id])NBV.doc={...NBS[NBV.id],...NBV.local}},()=>{});
+  S.db.doc(`data/users/${S.uid}/nbseen`).onSnapshot(s=>{NBSEEN={all:'',ids:{},...(s.exists?s.data():{})};saveNC();if(route().startsWith('notes'))render()},()=>{});
 }
 function refreshInkList(){if(Date.now()-inkListAt<60000)return;inkListAt=Date.now();fetch('/api/ink/list',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j){INKLIST=j.notebooks||{};if(route().startsWith('notes'))render()}},()=>{})}
 const lecList=()=>Object.values((LEC&&LEC.files)||{}).filter(f=>!f.gone);
@@ -17,12 +20,12 @@ const lecNew=f=>!NBS['cv'+f.id]&&!NBSEEN.ids[f.id]&&(f.firstSeen||'')>(NBSEEN.al
 const lecName=n=>String(n||'').replace(/\.(pdf|pptx?|docx?)$/i,'').replace(/[_]+/g,' ').trim();
 const KINDTXT={pdf:'PDF',pptx:'PowerPoint',ppt:'PowerPoint',docx:'Word',doc:'Word'};
 function lecCard(f){
-  const id='cv'+f.id,nb=NBS[id],ink=INKLIST[id],ready=f.kind==='pdf'&&f.blob;
+  const id='cv'+f.id,nb=NBS[id],ink=INKLIST[id],ready=!!f.blob;
   const upd=nb&&f.blob&&nb.blob&&nb.blob!==f.blob;
   return `<button class="lec${ready?'':' off'}" ${ready?`data-nbopen="${id}"`:`data-nbwait="${esc(f.kind)}"`} style="--c:${C[f.code].color}">
     <span class="lk k-${esc(f.kind)}">${KINDTXT[f.kind]||'File'}</span>
     <span class="lt">${esc(lecName(f.name))}</span>
-    <span class="lm">${lecNew(f)?'<span class="pill new">New</span>':''}${upd?'<span class="pill">New version</span>':''}${ink?'<span class="pill ink">✎ Notes</span>':''}${!ready?`<span class="sub">${f.kind==='pdf'?(f.status==='failed'?'Couldn’t download yet':'Downloading…'):'Opens once PowerPoint support is added'}</span>`:''}</span>
+    <span class="lm">${lecNew(f)?'<span class="pill new">New</span>':''}${upd?'<span class="pill">New version</span>':''}${ink?'<span class="pill ink">✎ Notes</span>':''}${!ready?`<span class="sub">${f.status==='failed'?'Couldn’t download yet':f.status==='convfailed'?'Couldn’t convert this file':f.kind==='pdf'?'Downloading…':'Converting to PDF…'}</span>`:''}</span>
   </button>`;
 }
 function ownCard(id,nb){
@@ -90,18 +93,18 @@ async function openNotebook(id){
   let doc=NBS[id];
   if(!doc&&id.startsWith('cv')){
     const f=LEC&&LEC.files&&LEC.files[id.slice(2)];
-    if(!f){if(!LEC){setTimeout(()=>{if(route()==='nb-'+id){NBV=null;openNotebook(id)}},700)}else toast('That lecture isn’t here anymore.');return}
+    if(!f){if(!LEC){setTimeout(()=>{if(route()==='nb-'+id&&!NBV)openNotebook(id)},700)}else toast('That lecture isn’t here anymore.');return}
     doc={title:lecName(f.name),code:f.code,kind:'cv',cv:f.id,blob:f.blob,pages:null,blank:{},createdAt:Date.now()};
     nbDoc(id).set(doc).catch(()=>{});NBS[id]=doc;
   }
   if(!doc){toast('Notebook not found.');location.hash='#notes';return}
-  NBV={id,doc:{...doc},local:{},sizes:[],keys:[],els:new Map(),zoom:1,pdf:null,surf:new Map()};
+  const me=NBV={id,doc:{...doc},local:{},sizes:[],keys:[],els:new Map(),zoom:1,pdf:null,surf:new Map()};
   document.body.classList.add('noting');nbView.hidden=false;
   const nb=InkStore.nb(id);InkStore.open(id);
   const back=h('button',{class:'tbBtn back',onclick:()=>{location.hash=NBV&&NBV.from||'#notes'}},'‹ Notes');
   const title=h('div',{class:'nbTitle'},h('b',{},doc.title||'Notebook'),h('small',{},C[doc.code]?C[doc.code].name:''));
   const pgInfo=h('span',{class:'nbPg num'},'');
-  const addPg=h('button',{class:'tbBtn',title:'Add a blank page after this one',onclick:nbAddPage},'+ Page');
+  const addPg=h('button',{class:'tbBtn',title:'Add a blank page after this one',onclick:e=>{e.stopPropagation();nbPaperMenu(e.currentTarget)}},'+ Page');
   const zoomOut=h('button',{class:'tbBtn zb',title:'Zoom out','aria-label':'Zoom out',onclick:()=>nbZoom(NBV.zoom/1.2)},'−');
   const zoomIn=h('button',{class:'tbBtn zb',title:'Zoom in','aria-label':'Zoom in',onclick:()=>nbZoom(NBV.zoom*1.2)},'+');
   const save=h('span',{class:'inkSave','data-s':InkStore.status},InkStore.status==='offline'?'Offline · saved on this iPad':'Saved');
@@ -122,17 +125,17 @@ async function openNotebook(id){
     if(doc.blob){
       if(!(await setupPdf()))throw new Error('pdf');
       const data=await fileBytes(blobUrl(doc.blob));
-      if(!NBV||NBV.id!==id)return;
-      NBV.pdf=await pdfjsLib.getDocument({data,isEvalSupported:false}).promise;
-      if(!NBV||NBV.id!==id)return;
-      const n=NBV.pdf.numPages;
-      if(Array.isArray(doc.sizes)&&doc.sizes.length===n*2){for(let i=0;i<n;i++)NBV.sizes.push([doc.sizes[i*2],doc.sizes[i*2+1]])}
-      else{for(let i=1;i<=n;i++){const p=await NBV.pdf.getPage(i);const v=p.getViewport({scale:1});NBV.sizes.push([Math.round(v.width),Math.round(v.height)])}
-        if(NBV&&NBV.id===id)nbSave({sizes:NBV.sizes.flat()})}
-      if(!NBV||NBV.id!==id)return;
-      NBV.blankAspect=NBV.sizes[0]?NBV.sizes[0][1]/NBV.sizes[0][0]:1.294;
+      if(NBV!==me)return;
+      const pdf=await pdfjsLib.getDocument({data,isEvalSupported:false}).promise;
+      if(NBV!==me){pdf.destroy().catch(()=>{});return}
+      me.pdf=pdf;const n=pdf.numPages;
+      if(Array.isArray(doc.sizes)&&doc.sizes.length===n*2){for(let i=0;i<n;i++)me.sizes.push([doc.sizes[i*2],doc.sizes[i*2+1]])}
+      else{for(let i=1;i<=n;i++){const p=await pdf.getPage(i);if(NBV!==me)return;const v=p.getViewport({scale:1});me.sizes.push([Math.round(v.width),Math.round(v.height)])}
+        nbSave({sizes:me.sizes.flat()})}
+      if(NBV!==me)return;
+      me.blankAspect=me.sizes[0]?me.sizes[0][1]/me.sizes[0][0]:1.294;
     }
-  }catch(e){console.warn(e);if(NBV&&NBV.id===id)pages.replaceChildren(h('div',{class:'attach'},h('h2',{},'Couldn’t open this lecture'),h('p',{class:'muted'},navigator.onLine===false?'You’re offline and this file isn’t saved on this device yet. Open it once with internet and it will work offline after that.':'Check your connection and try again.'),h('button',{class:'btn primary',onclick:()=>{const i=NBV.id;closeNotebook(true);openNotebook(i)}},'Try again')));return}
+  }catch(e){console.warn(e);if(NBV===me)pages.replaceChildren(h('div',{class:'attach'},h('h2',{},'Couldn’t open this lecture'),h('p',{class:'muted'},navigator.onLine===false?'You’re offline and this file isn’t saved on this device yet. Open it once with internet and it will work offline after that.':'Check your connection and try again.'),h('button',{class:'btn primary',onclick:()=>{const i=NBV.id;closeNotebook(true);openNotebook(i)}},'Try again')));return}
   nbLayout();
   const last=NBV.doc.lastKey&&NBV.keys.indexOf(NBV.doc.lastKey);
   if(last>0)requestAnimationFrame(()=>{const el=NBV&&NBV.els.get(NBV.doc.lastKey);if(el)scroll.scrollTop=el.offsetTop-12});
@@ -195,10 +198,18 @@ function nbZoom(z){
   for(const sf of NBV.surf.values())sf.resize();
   for(const [k,el] of NBV.els){const b=el.getBoundingClientRect(),sr=s.getBoundingClientRect();if(b.bottom>sr.top-sr.height&&b.top<sr.bottom+sr.height)nbShow(k)}
 }
-function nbAddPage(){
+const PAPERS=[['lined','Lined'],['grid','Grid'],['dots','Dots'],['plain','Plain']];
+function nbPaperMenu(anchor){
+  document.querySelector('.pgMenu')?.remove();
+  const m=h('div',{class:'inkPop pgMenu',onclick:e=>e.stopPropagation()},h('small',{style:{width:'auto'}},'Add a page after this one'),
+    h('div',{class:'row'},...PAPERS.map(([k,n])=>h('button',{onclick:()=>{m.remove();INKP.paper=k;saveInkPrefs();nbAddPage(k)}},h('i',{class:'nbp blank '+k,style:{position:'relative',boxShadow:'none'}}),n))));
+  document.body.append(m);const r=anchor.getBoundingClientRect();m.style.top=r.bottom+8+'px';m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.right-m.offsetWidth))+'px';
+  setTimeout(()=>document.addEventListener('click',()=>m.remove(),{once:true}),0);
+}
+function nbAddPage(paper){
   if(!NBV)return;const keys=nbKeys(),at=Math.max(0,keys.indexOf(NBV.cur||keys[0]));
   const k='b'+Date.now().toString(36);keys.splice(at+1,0,k);
-  nbSave({pages:keys,blank:{...(NBV.doc.blank||{}),[k]:{paper:'lined',a:+nbPageAspect(NBV.cur||keys[0]).toFixed(4)}}});
+  nbSave({pages:keys,blank:{...(NBV.doc.blank||{}),[k]:{paper:paper||INKP.paper||'lined',a:+nbPageAspect(NBV.cur||keys[0]).toFixed(4)}}});
   nbLayout();const el=NBV.els.get(k);if(el)NBV.scroll.scrollTo({top:el.offsetTop-12,behavior:'smooth'});toast('Blank page added',1500);
 }
 function nbDelPage(k){
