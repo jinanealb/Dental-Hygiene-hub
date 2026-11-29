@@ -1,0 +1,449 @@
+// Lectures + notebook ink.
+//
+// Lectures: after each Canvas sync, list the files in each course's modules (and the Files tab where the course
+// allows it), download PDFs into the blob store, and list Office files (PowerPoint/Word) for later conversion.
+// Canvas is only read (GET). Result: document data/users/local/lectures (written only when something changed).
+//
+// Ink: notebook and book Pencil strokes live outside db.json, one append-only file per notebook
+// (/var/lib/chairside/ink/<id>.jsonl), so a stroke costs one small append instead of rewriting the whole database.
+package main
+
+import (
+	"bufio"
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"io"
+	"log"
+	"net/http"
+	"os"
+	"path/filepath"
+	"regexp"
+	"sort"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+)
+
+const lecturesDoc = "data/users/local/lectures"
+
+var (
+	lecRun     sync.Mutex
+	dlClient   = &http.Client{Timeout: 10 * time.Minute}
+	inkMu      sync.Mutex
+	inkIDRe    = regexp.MustCompile(`^[a-z0-9_-]{2,64}$`)
+	pageKeyRe  = regexp.MustCompile(`^[a-z0-9_-]{1,40}$`)
+	lecKindExt = map[string]string{".pdf": "pdf", ".pptx": "pptx", ".ppt": "ppt", ".docx": "docx", ".doc": "doc"}
+)
+
+type cvFile struct {
+	ID          int64  `json:"id"`
+	DisplayName string `json:"display_name"`
+	Filename    string `json:"filename"`
+	ContentType string `json:"content-type"`
+	Size        int64  `json:"size"`
+	UpdatedAt   string `json:"updated_at"`
+	ModifiedAt  string `json:"modified_at"`
+	URL         string `json:"url"`
+	Locked      bool   `json:"locked_for_user"`
+	FolderID    int64  `json:"folder_id"`
+}
+type cvModule struct {
+	ID       int64  `json:"id"`
+	Name     string `json:"name"`
+	Position int    `json:"position"`
+	Items    []struct {
+		Type      string `json:"type"`
+		Title     string `json:"title"`
+		ContentID int64  `json:"content_id"`
+		Position  int    `json:"position"`
+	} `json:"items"`
+}
+
+func lecKind(f cvFile) string {
+	ext := strings.ToLower(filepath.Ext(f.DisplayName))
+	if k, ok := lecKindExt[ext]; ok {
+		return k
+	}
+	ext = strings.ToLower(filepath.Ext(f.Filename))
+	if k, ok := lecKindExt[ext]; ok {
+		return k
+	}
+	ct := strings.ToLower(f.ContentType)
+	switch {
+	case strings.Contains(ct, "pdf"):
+		return "pdf"
+	case strings.Contains(ct, "presentationml"):
+		return "pptx"
+	case strings.Contains(ct, "powerpoint"):
+		return "ppt"
+	case strings.Contains(ct, "wordprocessingml"):
+		return "docx"
+	case strings.Contains(ct, "msword"):
+		return "doc"
+	}
+	return ""
+}
+
+// lecturesStart runs a lecture sync shortly after start and after every Canvas sync (see canvasSync).
+func lecturesKick() {
+	if canvasToken == "" {
+		return
+	}
+	go func() {
+		if !lecRun.TryLock() {
+			return
+		}
+		defer lecRun.Unlock()
+		if err := lecturesSync(); err != nil {
+			log.Println("Lecture sync failed:", err)
+		}
+	}()
+}
+
+func lecturesSync() error {
+	mu.Lock()
+	cv := db[canvasDoc]
+	prevDoc := db[lecturesDoc]
+	mu.Unlock()
+	if cv == nil {
+		return nil
+	}
+	prev := map[string]any{}
+	if prevDoc != nil {
+		if m, ok := prevDoc["files"].(map[string]any); ok {
+			prev = m
+		}
+	}
+	now := time.Now().UTC().Format(time.RFC3339)
+	files := map[string]any{}
+	for k, v := range prev { // keep what we had (her notebooks point at it), mark gone later
+		files[k] = v
+	}
+	seen := map[string]bool{}
+	for _, x := range asList(cv["courses"]) {
+		c, _ := x.(map[string]any)
+		code := str(c, "mapped")
+		cid := str(c, "id")
+		if code == "" || cid == "" {
+			continue
+		}
+		add := func(f cvFile, module string, mpos, pos int) {
+			kind := lecKind(f)
+			if kind == "" || f.Locked {
+				return
+			}
+			fid := strconv.FormatInt(f.ID, 10)
+			if seen[fid] {
+				return
+			}
+			seen[fid] = true
+			upd := f.UpdatedAt
+			if f.ModifiedAt != "" {
+				upd = f.ModifiedAt
+			}
+			e := map[string]any{"id": fid, "cid": cid, "code": code, "name": f.DisplayName, "module": module, "mpos": mpos, "pos": pos,
+				"kind": kind, "size": f.Size, "updatedAt": upd, "gone": false}
+			old, _ := prev[fid].(map[string]any)
+			if old != nil {
+				e["firstSeen"] = old["firstSeen"]
+				e["blob"] = old["blob"]
+				e["status"] = old["status"]
+				e["blobUpdatedAt"] = old["blobUpdatedAt"]
+			} else {
+				e["firstSeen"] = now
+			}
+			if kind == "pdf" {
+				t, _ := time.Parse(time.RFC3339, upd)
+				bid := "cv" + fid + "u" + strconv.FormatInt(t.Unix(), 10)
+				if _, err := os.Stat(filepath.Join(blobDir, bid)); err == nil {
+					e["blob"], e["status"], e["blobUpdatedAt"] = bid, "ok", upd
+				} else if f.URL != "" && f.Size < 200<<20 {
+					if err := lecDownload(f.URL, bid); err != nil {
+						log.Println("Lecture download failed:", fid, err)
+						if e["blob"] == nil {
+							e["status"] = "failed"
+						}
+					} else {
+						e["blob"], e["status"], e["blobUpdatedAt"] = bid, "ok", upd
+					}
+				}
+			} else {
+				e["status"] = "convert" // PowerPoint / Word: converted to PDF in step 2
+			}
+			files[fid] = e
+		}
+		var mods []cvModule
+		if err := canvasGet("/api/v1/courses/"+cid+"/modules?include[]=items&per_page=100", &mods); err == nil {
+			for _, m := range mods {
+				for _, it := range m.Items {
+					if it.Type != "File" || it.ContentID == 0 {
+						continue
+					}
+					var f cvFile
+					if err := canvasGet("/api/v1/courses/"+cid+"/files/"+strconv.FormatInt(it.ContentID, 10), &f); err != nil {
+						continue
+					}
+					if it.Title != "" && lecKind(cvFile{DisplayName: it.Title}) != "" {
+						f.DisplayName = it.Title
+					}
+					add(f, m.Name, m.Position, it.Position)
+				}
+			}
+		} else if strings.Contains(err.Error(), "token") {
+			return err
+		}
+		var fl []cvFile
+		if err := canvasGet("/api/v1/courses/"+cid+"/files?per_page=100&sort=created_at", &fl); err == nil {
+			for i, f := range fl {
+				add(f, "Course files", 9999, i)
+			}
+		}
+	}
+	for k, v := range files {
+		if !seen[k] {
+			if m, ok := v.(map[string]any); ok {
+				m["gone"] = true
+			}
+		}
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	old, _ := json.Marshal(prev)
+	cur, _ := json.Marshal(files)
+	if bytes.Equal(old, cur) && db[lecturesDoc] != nil {
+		return nil
+	}
+	db[lecturesDoc] = map[string]any{"syncedAt": now, "files": files}
+	ver++
+	persist()
+	return nil
+}
+
+func lecDownload(u, bid string) error {
+	req, _ := http.NewRequest(http.MethodGet, u, nil)
+	if strings.HasPrefix(u, canvasBase+"/") {
+		req.Header.Set("Authorization", "Bearer "+canvasToken)
+	}
+	resp, err := dlClient.Do(req) // Go drops the Authorization header if Canvas redirects to its file host
+	if err != nil {
+		return fmt.Errorf("network error")
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != 200 {
+		return fmt.Errorf("HTTP %d", resp.StatusCode)
+	}
+	tmp := filepath.Join(blobDir, bid+".part")
+	f, err := os.Create(tmp)
+	if err != nil {
+		return err
+	}
+	n, err := io.Copy(f, io.LimitReader(resp.Body, 200<<20))
+	f.Close()
+	if err != nil || n == 0 {
+		os.Remove(tmp)
+		return fmt.Errorf("download cut off")
+	}
+	head := make([]byte, 5)
+	if hf, err := os.Open(tmp); err == nil {
+		hf.Read(head)
+		hf.Close()
+	}
+	if string(head) != "%PDF-" {
+		os.Remove(tmp)
+		return fmt.Errorf("not a PDF")
+	}
+	os.WriteFile(filepath.Join(blobDir, bid+".type"), []byte("application/pdf"), 0o600)
+	return os.Rename(tmp, filepath.Join(blobDir, bid))
+}
+
+/* ---------- ink ---------- */
+
+func inkDir() string { return filepath.Join(dataDir, "ink") }
+
+// inkRead returns page -> stroke id -> stroke, plus the number of lines in the file.
+func inkRead(id string) (map[string]map[string]json.RawMessage, []string, int) {
+	pages := map[string]map[string]json.RawMessage{}
+	order := map[string][]string{}
+	f, err := os.Open(filepath.Join(inkDir(), id+".jsonl"))
+	if err != nil {
+		return pages, nil, 0
+	}
+	defer f.Close()
+	sc := bufio.NewScanner(f)
+	sc.Buffer(make([]byte, 1<<20), 16<<20)
+	lines := 0
+	for sc.Scan() {
+		lines++
+		var op struct {
+			O  string          `json:"o"`
+			P  string          `json:"p"`
+			ID string          `json:"id"`
+			S  json.RawMessage `json:"s"`
+		}
+		if json.Unmarshal(sc.Bytes(), &op) != nil {
+			continue // a half-written last line after a crash: skip it
+		}
+		pg := pages[op.P]
+		if pg == nil {
+			pg = map[string]json.RawMessage{}
+			pages[op.P] = pg
+		}
+		switch op.O {
+		case "a":
+			if _, ok := pg[op.ID]; !ok {
+				order[op.P] = append(order[op.P], op.ID)
+			}
+			pg[op.ID] = op.S
+		case "d":
+			delete(pg, op.ID)
+		case "x": // clear page
+			pages[op.P] = map[string]json.RawMessage{}
+			order[op.P] = nil
+		}
+	}
+	keys := []string{}
+	for p, ids := range order {
+		for _, id := range ids {
+			if _, ok := pages[p][id]; ok {
+				keys = append(keys, p+"\x00"+id)
+			}
+		}
+	}
+	return pages, keys, lines
+}
+
+func handleInk(w http.ResponseWriter, r *http.Request) {
+	id := r.URL.Query().Get("nb")
+	if !inkIDRe.MatchString(id) {
+		http.Error(w, "bad notebook id", 400)
+		return
+	}
+	os.MkdirAll(inkDir(), 0o700)
+	path := filepath.Join(inkDir(), id+".jsonl")
+	switch r.Method {
+	case http.MethodGet:
+		inkMu.Lock()
+		pages, keys, lines := inkRead(id)
+		if lines > 400 && lines > 2*len(keys) { // compact: rewrite with only live strokes, in drawing order
+			var buf bytes.Buffer
+			for _, k := range keys {
+				pi := strings.SplitN(k, "\x00", 2)
+				b, _ := json.Marshal(map[string]any{"o": "a", "p": pi[0], "id": pi[1], "s": pages[pi[0]][pi[1]]})
+				buf.Write(b)
+				buf.WriteByte('\n')
+			}
+			tmp := path + ".tmp"
+			if os.WriteFile(tmp, buf.Bytes(), 0o600) == nil {
+				os.Rename(tmp, path)
+			}
+		}
+		inkMu.Unlock()
+		out := map[string][]json.RawMessage{}
+		for _, k := range keys {
+			pi := strings.SplitN(k, "\x00", 2)
+			out[pi[0]] = append(out[pi[0]], pages[pi[0]][pi[1]])
+		}
+		writeJSON(w, map[string]any{"pages": out})
+	case http.MethodPost:
+		var body struct {
+			Ops []struct {
+				O  string          `json:"o"`
+				P  string          `json:"p"`
+				ID string          `json:"id"`
+				S  json.RawMessage `json:"s"`
+			} `json:"ops"`
+		}
+		if err := json.NewDecoder(io.LimitReader(r.Body, 16<<20)).Decode(&body); err != nil {
+			http.Error(w, "bad json", 400)
+			return
+		}
+		var buf bytes.Buffer
+		for _, op := range body.Ops {
+			if !pageKeyRe.MatchString(op.P) || (op.O != "x" && (op.ID == "" || len(op.ID) > 64)) {
+				continue
+			}
+			var line []byte
+			switch op.O {
+			case "a":
+				if len(op.S) == 0 || op.S[0] != '{' {
+					continue
+				}
+				line, _ = json.Marshal(map[string]any{"o": "a", "p": op.P, "id": op.ID, "s": op.S})
+			case "d":
+				line, _ = json.Marshal(map[string]any{"o": "d", "p": op.P, "id": op.ID})
+			case "x":
+				line, _ = json.Marshal(map[string]any{"o": "x", "p": op.P})
+			default:
+				continue
+			}
+			buf.Write(line)
+			buf.WriteByte('\n')
+		}
+		inkMu.Lock()
+		f, err := os.OpenFile(path, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o600)
+		if err == nil {
+			_, err = f.Write(buf.Bytes())
+			if err == nil {
+				err = f.Sync()
+			}
+			f.Close()
+		}
+		inkMu.Unlock()
+		if err != nil {
+			http.Error(w, "could not save", 500)
+			return
+		}
+		writeJSON(w, map[string]any{"ok": true, "n": len(body.Ops)})
+	default:
+		http.Error(w, "method", 405)
+	}
+}
+
+// handleInkList: GET /api/ink/list -> which notebooks have ink (and when they last changed).
+func handleInkList(w http.ResponseWriter, r *http.Request) {
+	ents, _ := os.ReadDir(inkDir())
+	out := map[string]any{}
+	for _, e := range ents {
+		if n := e.Name(); strings.HasSuffix(n, ".jsonl") {
+			if fi, err := e.Info(); err == nil && fi.Size() > 0 {
+				out[strings.TrimSuffix(n, ".jsonl")] = fi.ModTime().UnixMilli()
+			}
+		}
+	}
+	writeJSON(w, map[string]any{"notebooks": out})
+}
+
+// inkBackup copies the ink files into backups/ink-YYYY-MM-DD/ once a day and keeps 30 days.
+func inkBackup() {
+	ents, err := os.ReadDir(inkDir())
+	if err != nil || len(ents) == 0 {
+		return
+	}
+	root := filepath.Join(dataDir, "backups")
+	dir := filepath.Join(root, "ink-"+time.Now().Format("2006-01-02"))
+	os.MkdirAll(dir, 0o700)
+	inkMu.Lock()
+	for _, e := range ents {
+		if !strings.HasSuffix(e.Name(), ".jsonl") {
+			continue
+		}
+		if b, err := os.ReadFile(filepath.Join(inkDir(), e.Name())); err == nil {
+			os.WriteFile(filepath.Join(dir, e.Name()), b, 0o600)
+		}
+	}
+	inkMu.Unlock()
+	all, _ := os.ReadDir(root)
+	var names []string
+	for _, e := range all {
+		if e.IsDir() && strings.HasPrefix(e.Name(), "ink-") {
+			names = append(names, e.Name())
+		}
+	}
+	sort.Strings(names)
+	for len(names) > 30 {
+		os.RemoveAll(filepath.Join(root, names[0]))
+		names = names[1:]
+	}
+}

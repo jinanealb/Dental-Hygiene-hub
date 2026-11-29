@@ -1,0 +1,79 @@
+/* ---------- Notes tab ---------- */
+#pv .lecs{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
+#pv .lec{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:4px;padding:9px 10px 10px;min-height:92px;font:inherit;color:var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s}
+#pv .lec:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(30,20,60,.08)}
+#pv .lec.off{opacity:.62;cursor:default}
+#pv .lec .lk{font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 5px;border-radius:2px;background:color-mix(in srgb,var(--c) 14%,transparent);color:color-mix(in srgb,var(--c) 80%,#000)}
+#pv .lec .lk.k-pptx,#pv .lec .lk.k-ppt{background:#fde7dd;color:#b2421a}
+#pv .lec .lk.k-docx,#pv .lec .lk.k-doc{background:#e3ecfb;color:#1d4fa8}
+#pv .lec .lt{font-weight:600;font-size:13px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#pv .lec .lm{margin-top:auto;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+#pv .lec .pill.new{background:#ffe1ef;color:#c2185b;font-weight:700}
+#pv .lec .pill.ink{background:#efe8ff;color:#6d3fd6}
+#pv .lec .sub{font-size:11px}
+#pv .nbShelf .mod{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 6px}
+#pv .nbShelf h2{display:flex;align-items:center;gap:8px}
+
+/* ---------- notebook screen ---------- */
+body.noting header.app,body.noting #planView,body.noting #libView,body.noting #appNav{display:none!important}
+body.noting{padding-bottom:0!important;overflow:hidden}
+#nbView{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;background:#f2f0f7}
+#nbView[hidden]{display:none}
+.nbTop{display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) 6px max(10px,env(safe-area-inset-left,0px));background:var(--surface);border-bottom:1px solid var(--line)}
+.nbTitle{min-width:0;display:flex;flex-direction:column;line-height:1.15}
+.nbTitle b{font-family:var(--font-display);font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.nbTitle small{font-size:11px;color:var(--muted);white-space:nowrap}
+.nbPg{font-size:12px;color:var(--muted);padding:0 4px}
+.nbTools{background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(40,20,80,.05)}
+.grow{flex:1}
+.tbBtn{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:5px 10px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap}
+.tbBtn:hover{background:var(--bg)}
+.tbBtn.back{border-color:transparent;color:var(--accent);padding-left:4px}
+.tbBtn.zb{width:32px;padding:5px 0;font-size:16px;line-height:1}
+.tbBtn.done{background:var(--accent);border-color:var(--accent);color:#fff}
+.inkSave{font-size:11.5px;color:var(--good);white-space:nowrap}
+.inkSave[data-s="saving"]{color:var(--muted)}
+.inkSave[data-s="offline"]{color:var(--warn)}
+#nbScroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#nbPages{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 12px 40vh;width:max-content;min-width:100%;box-sizing:border-box}
+.nbp{position:relative;background:#fff;border-radius:3px;box-shadow:0 1px 2px rgba(30,20,60,.08),0 4px 14px rgba(30,20,60,.07);flex:none;overflow:hidden}
+.nbp canvas.pdfC{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nbp.blank.lined{background:#fffefa repeating-linear-gradient(to bottom,transparent 0,transparent calc(3.6% - 1px),#dfe7f3 calc(3.6% - 1px),#dfe7f3 3.6%);background-position:0 6%}
+.nbp.blank.lined::before{content:"";position:absolute;top:0;bottom:0;left:8%;width:1px;background:#f6c1cf}
+.nbp.blank.grid{background:#fff;background-image:linear-gradient(#e6ebf3 1px,transparent 1px),linear-gradient(90deg,#e6ebf3 1px,transparent 1px);background-size:3.6% 3.6%}
+.nbp.blank.dots{background:#fff radial-gradient(#cfd6e4 1px,transparent 1.2px);background-size:3.6% 3.6%}
+.inkHost{position:absolute;inset:0;z-index:2}
+.inkC{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+.inkSel{position:absolute;z-index:3;border:1.5px dashed #7c3aed;background:rgba(124,58,237,.06);border-radius:3px;pointer-events:none}
+.pgNo{position:absolute;right:8px;bottom:6px;z-index:3;font-size:10.5px;color:#9a97ab;pointer-events:none}
+.pgDel{position:absolute;right:6px;top:6px;z-index:4;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:16px;line-height:1;cursor:pointer}
+
+/* ---------- pen toolbar (notebooks: top bar; books: floating bar) ---------- */
+.inkTB{display:flex;align-items:center;gap:4px;padding:5px max(10px,env(safe-area-inset-right,0px)) 5px max(10px,env(safe-area-inset-left,0px));overflow-x:auto;scrollbar-width:none;min-height:52px;box-sizing:border-box}
+.inkTB::-webkit-scrollbar{display:none}
+.inkTB .tbPens{display:flex;align-items:flex-end;gap:1px;height:42px}
+.inkTB .tb{border:0;background:none;padding:2px 4px;border-radius:6px;cursor:pointer;flex:none;color:var(--ink);display:grid;place-items:center;transition:transform .15s,background .15s}
+.inkTB .tbPens .tb{height:40px;width:34px}
+.inkTB .tb svg.penI{width:30px;height:34px;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.inkTB .tb.on svg.penI{transform:translateY(-5px) scale(1.08)}
+.inkTB .tb.on{background:linear-gradient(to top,#f3ecff,transparent)}
+.inkTB .tb .icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.inkTB .tb:disabled{opacity:.3}
+.inkTB .sw{width:26px;height:26px;border-radius:50%;border:0;flex:none;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);transition:transform .12s}
+.inkTB .sw:hover{transform:scale(1.08)}
+.inkTB .sw.on{box-shadow:0 0 0 2px var(--surface),0 0 0 4px #3b3950}
+.inkTB .sw.more{background:conic-gradient(#ff5fa2,#ffb347,#ffe45c,#5fd38d,#6ea8ff,#b39deb,#ff5fa2);color:#fff;font-weight:800;font-size:15px;line-height:1;text-shadow:0 0 2px rgba(0,0,0,.4)}
+.inkTB .sz{width:30px;height:30px;border:0;background:none;border-radius:50%;display:grid;place-items:center;flex:none;cursor:pointer}
+.inkTB .sz i{display:block;border-radius:50%;background:#3b3950}
+.inkTB .sz.on{background:#efe8ff}
+.inkTB .sep{width:1px;height:28px;background:var(--line);flex:none;margin:0 4px}
+.inkTB .tbHint{font-size:12px;color:var(--muted);white-space:nowrap;padding:0 4px}
+.inkTB .inkSave{margin:0 4px}
+.inkPop{position:fixed;z-index:60;background:var(--surface);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 28px rgba(30,20,60,.18);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.inkPop .row{display:flex;align-items:center;gap:8px}
+.inkPop small{width:48px;font-size:11px;font-weight:600;color:var(--muted)}
+.inkPop .sw{width:28px;height:28px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.inkPop .sw.on{box-shadow:0 0 0 2px var(--surface),0 0 0 4px #3b3950}
+/* books: the new toolbar sits in the old floating bar */
+#inkbar{padding:0!important;gap:0!important;max-width:calc(100vw - 20px)}
+#inkbar .inkTB{min-height:50px}

@@ -259,6 +259,7 @@ func canvasSync() (map[string]any, error) {
 	ver++
 	persist()
 	mu.Unlock()
+	lecturesKick()
 	return doc, nil
 }
 

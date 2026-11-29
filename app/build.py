@@ -26,6 +26,9 @@ data = tpl[a:b].replace('/*SESSIONS*/', sessions)
 r1 = tpl.index('const RB={'); r2 = tpl.index('let readWeek=null;')
 data += '\n' + tpl[r1:r2]
 plan = open(os.path.join(D, 'plan.js'), encoding='utf-8').read().replace('/*DATA*/', data)
+_n = '\nloadLocal();rebuild();render();lastRoute=route();'
+assert plan.count(_n) == 1
+plan = plan.replace(_n, '\n' + open(os.path.join(D, 'notes.js'), encoding='utf-8').read() + _n)
 
 s = src
 # ---------- fonts + look ----------
@@ -62,6 +65,7 @@ css = css.replace('.btn{display:inline-flex;align-items:center;gap:6px;border:1.
 css = css.replace('font-weight:700;font-size:14px;white-space:nowrap}', 'font-weight:600;font-size:13.5px;white-space:nowrap}', 1)
 css = css.replace('#readView{position:fixed;inset:0;', '#readView{position:fixed;inset:0;z-index:30;')
 css += '\n' + open(os.path.join(D, 'plan.css'), encoding='utf-8').read()
+css += '\n' + open(os.path.join(D, 'notes.css'), encoding='utf-8').read()
 s = s[:st] + css + s[en:]
 
 # ---------- shell: header with tab bar, planner view, library as a tab ----------
@@ -71,6 +75,7 @@ NAV = [('today', 'Coming up', '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5
        ('week', 'Week', '<rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
        ('readings', 'Readings', '<path d="M4 5.5c2.5-1 5-1 8 1v13c-3-2-5.5-2-8-1z"/><path d="M20 5.5c-2.5-1-5-1-8 1v13c3-2 5.5-2 8-1z"/>'),
        ('classes', 'Classes', '<path d="M4 6.5 12 3l8 3.5-8 3.5z"/><path d="M7 8.3v5.2c0 1.6 2.2 3 5 3s5-1.4 5-3V8.3"/>'),
+       ('notes', 'Notes', '<path d="M6 3.5h10.5L19 6v14.5H6z"/><path d="M9 9h7M9 12.5h7M9 16h4"/><path d="m14.5 20.5 4.8-6.6 1.6 1.2-4.8 6.6-2 .8z"/>'),
        ('library', 'Books', '<path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="m15 5 3.6-.9 3 15-3.6.9z"/>')]
 nav = ''.join(f'<a href="#{k}" data-tab="{k}"><svg viewBox="0 0 24 24">{ic}</svg>{lab}{"<span class=badge id=dlBadge hidden></span>" if k=="deadlines" else ""}</a>' for k, lab, ic in NAV)
 TOOTH = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4c-3 0-5 2.4-5 6 0 4 1.6 6.3 2.4 10.5C7.2 25 7.8 28 9.6 28c2 0 2-5.6 3.4-7.6.9-1.3 2.7-1.3 3.6 0C18 22.4 18 28 20.2 28c1.8 0 2.4-3 3.2-7.5C24.3 16.3 26 14 26 10c0-3.6-2-6-5-6-2.4 0-3.6 1.4-5 1.4S11.4 4 9 4z" fill="#fff"/></svg>'
@@ -153,6 +158,11 @@ s = rep(s, '''  try { await annCol(S.book.id).doc(id).set(data); return true; }
   try { await annCol(book).doc(id).set(data); return true; }
   catch (e) { ANN_PEND.set.delete(id); toast(''')
 s = rep(s, '''async function deleteAnn(a) { try { await''', '''async function deleteAnn(a) { ANN_PEND.set.delete(a.id); ANN_PEND.del.add(a.id); try { await''')
+# ink engine: page canvases follow the PDF page (made when drawn, freed when unrendered); "the page canvas" means
+# the PDF canvas only (the ink canvas sits inside the note layer)
+s = rep(s, '    el.querySelector("canvas")?.remove(); el.prepend(c); el.classList.add("ready");', '    el.querySelector(":scope > canvas")?.remove(); el.prepend(c); el.classList.add("ready"); inkPageReady(p);')
+s = rep(s, '  el.querySelector("canvas")?.remove(); el.querySelector(".textLayer")?.remove(); el.classList.remove("ready");', '  el.querySelector(":scope > canvas")?.remove(); el.querySelector(".textLayer")?.remove(); el.classList.remove("ready"); inkPageGone(p);')
+s = rep(s, 'const el = S.els[r[0] - 1]; const c = el && el.querySelector("canvas");', 'const el = S.els[r[0] - 1]; const c = el && el.querySelector(":scope > canvas");')
 import ipad_patch
 s = ipad_patch.apply(s, rep)
 import page_patch

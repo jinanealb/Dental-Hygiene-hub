@@ -98,6 +98,8 @@ func main() {
 	mux.Handle("/api/col", auth(http.HandlerFunc(handleCol)))
 	mux.Handle("/api/canvas/sync", auth(http.HandlerFunc(handleCanvasSync)))
 	mux.Handle("/api/assets", auth(http.HandlerFunc(handleAssets)))
+	mux.Handle("/api/ink", auth(http.HandlerFunc(handleInk)))
+	mux.Handle("/api/ink/list", auth(http.HandlerFunc(handleInkList)))
 	mux.Handle("/api/assets/", auth(http.HandlerFunc(handleAssetDelete)))
 	mux.Handle("/_blob/", auth(http.HandlerFunc(serveBlob)))
 	mux.Handle("/vendor/", auth(http.StripPrefix("/vendor/", http.FileServer(http.Dir(filepath.Join(appDir, "vendor"))))))
@@ -361,13 +363,16 @@ func backup() {
 	ents, _ := os.ReadDir(dir)
 	var names []string
 	for _, e := range ents {
-		names = append(names, e.Name())
+		if n := e.Name(); strings.HasPrefix(n, "db-20") && !e.IsDir() { // only the daily copies; never other files or ink folders
+			names = append(names, n)
+		}
 	}
 	sort.Strings(names)
 	for len(names) > 30 {
 		os.Remove(filepath.Join(dir, names[0]))
 		names = names[1:]
 	}
+	inkBackup()
 }
 func cleanPath(p string) (string, bool) {
 	p = strings.Trim(p, "/")

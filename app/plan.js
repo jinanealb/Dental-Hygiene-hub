@@ -72,6 +72,7 @@ window.planStoreReady=function(){
   if(!S.db||!S.uid){setSync(S.offline?'Not signed in · saved in this browser':'Saved in this browser');return}
   semRef=S.db.doc(`data/users/${S.uid}/plan`);
   S.db.doc(`data/users/${S.uid}/canvas`).onSnapshot(s=>{CV=s.exists?s.data():null;rebuild();render()},()=>{});
+  notesInit();
   let first=true;
   semRef.onSnapshot(async s=>{
     if(!s.exists){
@@ -633,6 +634,7 @@ function viewClass(code){
     <section class="block"><div class="row-head"><h2>Tests and deadlines</h2><span style="display:flex;gap:12px"><button class="linkbtn" data-add="exam" data-code="${code}">+ Test</button><button class="linkbtn" data-add="deadline" data-code="${code}">+ Deadline</button></span></div><div class="list">${its.map(i=>isDeadline(i)?itemRow(i,{showClass:false}):(i.d&&editing!==i.id?evRow(i):itemRow(i,{check:false,showClass:false}))).join('')}</div></section>
     <section class="block"><h2>${c.passFail?'Skills':'Grades'}</h2>${gradeTable}</section>
     ${cvClassBlock(code)}
+    ${classNotesBlock(code)}
     <section class="block"><h2>Topics and readings</h2><div class="sub">${esc(c.lessonNote||'')}</div><div class="list">
       ${c.lessons.map(l=>`<div class="lesson"><div class="t">${esc(l.t)}</div>${l.r?`<div class="r">${esc(l.r)}</div>`:''}${l.on&&l.on.length?`<div class="tags">${l.on.map(k=>{const gi=c.grading.find(x=>x.k===k);return gi?`<span class="pill ${gi.type==='test'?'warn':'bad'}">${esc(gi.label.replace(' exam',''))}</span>`:''}).join(' ')}</div>`:''}</div>`).join('')}
     </div></section>`;
@@ -701,11 +703,13 @@ async function openOwnBook(bid,ch,pg){
 }
 
 /* ---------- router ---------- */
-const TABS=['today','exams','deadlines','week','readings','classes','library'];
+const TABS=['today','exams','deadlines','week','readings','classes','notes','library'];
 function route(){let r=(location.hash||'#today').slice(1);if(r==='todo')r='deadlines';return r||'today'}
 function render(){
   const r=route();
-  let tab=r.startsWith('class-')||r==='rules'||r==='news'?'classes':r;
+  let tab=r.startsWith('class-')||r==='rules'||r==='news'?'classes':r.startsWith('notes')||r.startsWith('nb-')?'notes':r;
+  if(r.startsWith('nb-')){if(!NBV||NBV.id!==r.slice(3)){const from=lastRoute&&!lastRoute.startsWith('nb-')?'#'+lastRoute:'#notes';openNotebook(r.slice(3)).then(()=>{if(NBV)NBV.from=from})}}
+  else if(NBV)closeNotebook(true);
   if(!TABS.includes(tab))tab='today';
   $$('#appNav a').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const t=iso(today0()),h7=iso(addDays(today0(),7));
@@ -714,7 +718,7 @@ function render(){
   const lib=tab==='library';
   $('#libView').hidden=!lib;$('#planView').hidden=lib;
   if(lib)return;
-  const html=r.startsWith('class-')?viewClass(r.slice(6)):r==='rules'?viewRules():r==='news'?viewNews():({today:viewToday,exams:viewExams,deadlines:viewDeadlines,week:viewWeek,readings:viewReadings,classes:viewClasses}[tab])();
+  const html=tab==='notes'?viewNotes(r.startsWith('notes-')?r.slice(6):null):r.startsWith('class-')?viewClass(r.slice(6)):r==='rules'?viewRules():r==='news'?viewNews():({today:viewToday,exams:viewExams,deadlines:viewDeadlines,week:viewWeek,readings:viewReadings,classes:viewClasses}[tab])();
   const v=$('#pv');
   const active=document.activeElement,aid=active&&active.id,sel=active&&active.selectionStart;
   v.innerHTML=html;
@@ -756,6 +760,15 @@ pv.addEventListener('click',e=>{
   else if(d.cvdis){P.cv.dis[d.cvdis]=1;save();render()}
   else if(d.nf){newsFilter=d.nf;render()}
   else if(d.copy){const v=d.copy;navigator.clipboard?.writeText(v).then(()=>toast('Email copied',1800),()=>toast(v))}
+});
+pv.addEventListener('click',e=>{
+  const t=e.target.closest('[data-nbopen],[data-nbwait],[data-nbnew],[data-nbpdf],[data-nbseenall],[data-nf2]');if(!t)return;const d=t.dataset;
+  if(d.nbopen)location.hash='#nb-'+d.nbopen;
+  else if(d.nbwait)toast(d.nbwait==='pdf'?'Still downloading from Canvas. Try again in a minute.':'PowerPoint and Word files will open once that support is added (next step).',3200);
+  else if(d.nbnew)newNotebook(d.nbnew);
+  else if(d.nbpdf){nbFile.dataset.code=d.nbpdf;nbFile.click()}
+  else if(t.hasAttribute('data-nbseenall'))markSeen({all:new Date().toISOString()});
+  else if(d.nf2){notesFilter=d.nf2;if(route()!=='notes')location.hash='#notes';else render();window.scrollTo({top:0})}
 });
 pv.addEventListener('submit',e=>{
   const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();

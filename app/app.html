@@ -281,7 +281,7 @@ html.local #btnPhone{display:inline-flex}
 #appNav a[aria-current="page"]{color:var(--accent)}
 #appNav .badge{background:var(--exam);color:#fff;font-size:9.5px;font-weight:700;border-radius:2px;padding:0 4px;line-height:15px;min-width:15px;text-align:center}
 @media (max-width:899px){
-  #appNav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--surface) 96%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+  #appNav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--surface) 96%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
   #appNav a{flex-direction:column;justify-content:center;gap:3px;height:var(--nav-h);font-size:9.5px;letter-spacing:.01em}
   #appNav a svg{width:21px;height:21px}
   #appNav a[aria-current="page"]::before{content:"";position:absolute;top:0;left:22%;right:22%;height:2px;background:var(--accent)}
@@ -584,6 +584,86 @@ html.server #btnPhone{display:none!important}
    Pinch zoom and scrolling still work; the reader's own zoom buttons are unchanged. */
 *{touch-action:manipulation}
 #pages.mode-note .page{touch-action:manipulation}
+
+/* ---------- Notes tab ---------- */
+#pv .lecs{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
+#pv .lec{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:4px;padding:9px 10px 10px;min-height:92px;font:inherit;color:var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s}
+#pv .lec:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(30,20,60,.08)}
+#pv .lec.off{opacity:.62;cursor:default}
+#pv .lec .lk{font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 5px;border-radius:2px;background:color-mix(in srgb,var(--c) 14%,transparent);color:color-mix(in srgb,var(--c) 80%,#000)}
+#pv .lec .lk.k-pptx,#pv .lec .lk.k-ppt{background:#fde7dd;color:#b2421a}
+#pv .lec .lk.k-docx,#pv .lec .lk.k-doc{background:#e3ecfb;color:#1d4fa8}
+#pv .lec .lt{font-weight:600;font-size:13px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#pv .lec .lm{margin-top:auto;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+#pv .lec .pill.new{background:#ffe1ef;color:#c2185b;font-weight:700}
+#pv .lec .pill.ink{background:#efe8ff;color:#6d3fd6}
+#pv .lec .sub{font-size:11px}
+#pv .nbShelf .mod{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 6px}
+#pv .nbShelf h2{display:flex;align-items:center;gap:8px}
+
+/* ---------- notebook screen ---------- */
+body.noting header.app,body.noting #planView,body.noting #libView,body.noting #appNav{display:none!important}
+body.noting{padding-bottom:0!important;overflow:hidden}
+#nbView{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;background:#f2f0f7}
+#nbView[hidden]{display:none}
+.nbTop{display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) 6px max(10px,env(safe-area-inset-left,0px));background:var(--surface);border-bottom:1px solid var(--line)}
+.nbTitle{min-width:0;display:flex;flex-direction:column;line-height:1.15}
+.nbTitle b{font-family:var(--font-display);font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.nbTitle small{font-size:11px;color:var(--muted);white-space:nowrap}
+.nbPg{font-size:12px;color:var(--muted);padding:0 4px}
+.nbTools{background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(40,20,80,.05)}
+.grow{flex:1}
+.tbBtn{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:5px 10px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap}
+.tbBtn:hover{background:var(--bg)}
+.tbBtn.back{border-color:transparent;color:var(--accent);padding-left:4px}
+.tbBtn.zb{width:32px;padding:5px 0;font-size:16px;line-height:1}
+.tbBtn.done{background:var(--accent);border-color:var(--accent);color:#fff}
+.inkSave{font-size:11.5px;color:var(--good);white-space:nowrap}
+.inkSave[data-s="saving"]{color:var(--muted)}
+.inkSave[data-s="offline"]{color:var(--warn)}
+#nbScroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#nbPages{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 12px 40vh;width:max-content;min-width:100%;box-sizing:border-box}
+.nbp{position:relative;background:#fff;border-radius:3px;box-shadow:0 1px 2px rgba(30,20,60,.08),0 4px 14px rgba(30,20,60,.07);flex:none;overflow:hidden}
+.nbp canvas.pdfC{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nbp.blank.lined{background:#fffefa repeating-linear-gradient(to bottom,transparent 0,transparent calc(3.6% - 1px),#dfe7f3 calc(3.6% - 1px),#dfe7f3 3.6%);background-position:0 6%}
+.nbp.blank.lined::before{content:"";position:absolute;top:0;bottom:0;left:8%;width:1px;background:#f6c1cf}
+.nbp.blank.grid{background:#fff;background-image:linear-gradient(#e6ebf3 1px,transparent 1px),linear-gradient(90deg,#e6ebf3 1px,transparent 1px);background-size:3.6% 3.6%}
+.nbp.blank.dots{background:#fff radial-gradient(#cfd6e4 1px,transparent 1.2px);background-size:3.6% 3.6%}
+.inkHost{position:absolute;inset:0;z-index:2}
+.inkC{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+.inkSel{position:absolute;z-index:3;border:1.5px dashed #7c3aed;background:rgba(124,58,237,.06);border-radius:3px;pointer-events:none}
+.pgNo{position:absolute;right:8px;bottom:6px;z-index:3;font-size:10.5px;color:#9a97ab;pointer-events:none}
+.pgDel{position:absolute;right:6px;top:6px;z-index:4;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:16px;line-height:1;cursor:pointer}
+
+/* ---------- pen toolbar (notebooks: top bar; books: floating bar) ---------- */
+.inkTB{display:flex;align-items:center;gap:4px;padding:5px max(10px,env(safe-area-inset-right,0px)) 5px max(10px,env(safe-area-inset-left,0px));overflow-x:auto;scrollbar-width:none;min-height:52px;box-sizing:border-box}
+.inkTB::-webkit-scrollbar{display:none}
+.inkTB .tbPens{display:flex;align-items:flex-end;gap:1px;height:42px}
+.inkTB .tb{border:0;background:none;padding:2px 4px;border-radius:6px;cursor:pointer;flex:none;color:var(--ink);display:grid;place-items:center;transition:transform .15s,background .15s}
+.inkTB .tbPens .tb{height:40px;width:34px}
+.inkTB .tb svg.penI{width:30px;height:34px;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.inkTB .tb.on svg.penI{transform:translateY(-5px) scale(1.08)}
+.inkTB .tb.on{background:linear-gradient(to top,#f3ecff,transparent)}
+.inkTB .tb .icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.inkTB .tb:disabled{opacity:.3}
+.inkTB .sw{width:26px;height:26px;border-radius:50%;border:0;flex:none;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);transition:transform .12s}
+.inkTB .sw:hover{transform:scale(1.08)}
+.inkTB .sw.on{box-shadow:0 0 0 2px var(--surface),0 0 0 4px #3b3950}
+.inkTB .sw.more{background:conic-gradient(#ff5fa2,#ffb347,#ffe45c,#5fd38d,#6ea8ff,#b39deb,#ff5fa2);color:#fff;font-weight:800;font-size:15px;line-height:1;text-shadow:0 0 2px rgba(0,0,0,.4)}
+.inkTB .sz{width:30px;height:30px;border:0;background:none;border-radius:50%;display:grid;place-items:center;flex:none;cursor:pointer}
+.inkTB .sz i{display:block;border-radius:50%;background:#3b3950}
+.inkTB .sz.on{background:#efe8ff}
+.inkTB .sep{width:1px;height:28px;background:var(--line);flex:none;margin:0 4px}
+.inkTB .tbHint{font-size:12px;color:var(--muted);white-space:nowrap;padding:0 4px}
+.inkTB .inkSave{margin:0 4px}
+.inkPop{position:fixed;z-index:60;background:var(--surface);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 28px rgba(30,20,60,.18);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.inkPop .row{display:flex;align-items:center;gap:8px}
+.inkPop small{width:48px;font-size:11px;font-weight:600;color:var(--muted)}
+.inkPop .sw{width:28px;height:28px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.inkPop .sw.on{box-shadow:0 0 0 2px var(--surface),0 0 0 4px #3b3950}
+/* books: the new toolbar sits in the old floating bar */
+#inkbar{padding:0!important;gap:0!important;max-width:calc(100vw - 20px)}
+#inkbar .inkTB{min-height:50px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -607,7 +687,7 @@ html.server #btnPhone{display:none!important}
 
 <header class="app"><div class="in">
   <div class="abrand"><span class="mk"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4c-3 0-5 2.4-5 6 0 4 1.6 6.3 2.4 10.5C7.2 25 7.8 28 9.6 28c2 0 2-5.6 3.4-7.6.9-1.3 2.7-1.3 3.6 0C18 22.4 18 28 20.2 28c1.8 0 2.4-3 3.2-7.5C24.3 16.3 26 14 26 10c0-3.6-2-6-5-6-2.4 0-3.6 1.4-5 1.4S11.4 4 9 4z" fill="#fff"/></svg></span><span><b>Chairside Study</b><small>Dental Hygiene · Semester 1 · Oxford College</small></span></div>
-  <nav id="appNav" aria-label="Sections"><a href="#today" data-tab="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Coming up</a><a href="#exams" data-tab="exams"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12.5h6M9.5 16h6"/></svg>Exams</a><a href="#deadlines" data-tab="deadlines"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Deadlines<span class=badge id=dlBadge hidden></span></a><a href="#week" data-tab="week"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Week</a><a href="#readings" data-tab="readings"><svg viewBox="0 0 24 24"><path d="M4 5.5c2.5-1 5-1 8 1v13c-3-2-5.5-2-8-1z"/><path d="M20 5.5c-2.5-1-5-1-8 1v13c3-2 5.5-2 8-1z"/></svg>Readings</a><a href="#classes" data-tab="classes"><svg viewBox="0 0 24 24"><path d="M4 6.5 12 3l8 3.5-8 3.5z"/><path d="M7 8.3v5.2c0 1.6 2.2 3 5 3s5-1.4 5-3V8.3"/></svg>Classes</a><a href="#library" data-tab="library"><svg viewBox="0 0 24 24"><path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="m15 5 3.6-.9 3 15-3.6.9z"/></svg>Books</a></nav>
+  <nav id="appNav" aria-label="Sections"><a href="#today" data-tab="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Coming up</a><a href="#exams" data-tab="exams"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12.5h6M9.5 16h6"/></svg>Exams</a><a href="#deadlines" data-tab="deadlines"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Deadlines<span class=badge id=dlBadge hidden></span></a><a href="#week" data-tab="week"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Week</a><a href="#readings" data-tab="readings"><svg viewBox="0 0 24 24"><path d="M4 5.5c2.5-1 5-1 8 1v13c-3-2-5.5-2-8-1z"/><path d="M20 5.5c-2.5-1-5-1-8 1v13c3-2 5.5-2 8-1z"/></svg>Readings</a><a href="#classes" data-tab="classes"><svg viewBox="0 0 24 24"><path d="M4 6.5 12 3l8 3.5-8 3.5z"/><path d="M7 8.3v5.2c0 1.6 2.2 3 5 3s5-1.4 5-3V8.3"/></svg>Classes</a><a href="#notes" data-tab="notes"><svg viewBox="0 0 24 24"><path d="M6 3.5h10.5L19 6v14.5H6z"/><path d="M9 9h7M9 12.5h7M9 16h4"/><path d="m14.5 20.5 4.8-6.6 1.6 1.2-4.8 6.6-2 .8z"/></svg>Notes</a><a href="#library" data-tab="library"><svg viewBox="0 0 24 24"><path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="m15 5 3.6-.9 3 15-3.6.9z"/></svg>Books</a></nav>
   <button class="btn ghost" id="btnPhone" title="Open on your phone">Phone</button>
   <span id="sync" aria-live="polite"></span>
 </div></header>
@@ -2204,7 +2284,7 @@ async function renderPage(p, gen) {
     c.style.width = "100%"; c.style.height = "100%";
     await page.render({ canvasContext: c.getContext("2d", { alpha: false }), viewport: vp, transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null }).promise;
     if (gen !== S.gen || !S.rendered.has(p)) return;
-    el.querySelector("canvas")?.remove(); el.prepend(c); el.classList.add("ready");
+    el.querySelector(":scope > canvas")?.remove(); el.prepend(c); el.classList.add("ready"); inkPageReady(p);
     const tc = await page.getTextContent();
     if (gen !== S.gen || !S.rendered.has(p) || !tc.items.length) return;
     const tl = h("div", { class: "textLayer" });
@@ -2218,7 +2298,7 @@ async function renderPage(p, gen) {
 }
 function unrender(p, keep) {
   const el = S.els[p - 1]; if (!el) return;
-  el.querySelector("canvas")?.remove(); el.querySelector(".textLayer")?.remove(); el.classList.remove("ready");
+  el.querySelector(":scope > canvas")?.remove(); el.querySelector(".textLayer")?.remove(); el.classList.remove("ready"); inkPageGone(p);
   if (!keep) S.rendered.delete(p);
 }
 
@@ -2236,7 +2316,7 @@ function setMode(m) {
   $("#pages").classList.toggle("mode-box", m === "box");
   $("#pages").classList.toggle("mode-note", m === "note");
   $("#pages").classList.toggle("mode-ink", m === "ink");
-  if (typeof inkbar !== "undefined") { inkbar.hidden = m !== "ink"; if (m === "ink") renderInkbar(); }
+  if (typeof inkbar !== "undefined") { inkbar.hidden = m !== "ink"; if (m === "ink") renderInkbar(); else bookInput.clearSel(); }
   hideSelbar();
 }
 $$(".modes .ib").forEach(b => b.onclick = () => { setMode(b.dataset.mode); if (b.dataset.mode !== "text") toast(b.dataset.mode === "box" ? "Drag across the page to highlight an area." : b.dataset.mode === "ink" ? (IS_IOS ? "Write with your Apple Pencil. Your finger still scrolls." : "Draw with your mouse or pen. Scroll with the wheel.") : "Tap the page where you want a note."); });
@@ -2532,7 +2612,7 @@ function notesView() {
     h("button", { class: "chip" + (!S.noteFilter ? " on" : ""), onclick: () => { S.noteFilter = null; renderPanel(); } }, "All"),
     COLORS.map(c => h("button", { class: "chip" + (S.noteFilter === c.k ? " on" : ""), onclick: () => { S.noteFilter = c.k; renderPanel(); } }, h("i", { class: "dot", style: { background: c.c } }), c.name)));
   const out = [chips];
-  const inkPages = [...new Set(S.anns.filter(a => a.type === "ink").map(a => a.page))].sort((a, b) => a - b);
+  const inkPages = inkPagesOf();
   if (inkPages.length && !S.noteFilter) out.push(h("div", { class: "grp" }, h("h4", {}, "Pencil notes"), h("div", { class: "chips" }, inkPages.map(p => h("button", { class: "chip", onclick: () => goto(p) }, icon("pen"), pgl(p))))));
   if (!items.length) { out.push(h("p", { class: "muted small", style: { marginTop: "14px" } }, S.anns.length ? "Nothing in this color yet." : "Select text on a page to highlight it. Everything you highlight or note shows up here, grouped by chapter.")); return out; }
   const groups = new Map();
@@ -2613,7 +2693,7 @@ function scheduleAutoSuggest() {
   }, 8000);
 }
 async function cropAnn(a) {
-  const r = a.rects[0]; const el = S.els[r[0] - 1]; const c = el && el.querySelector("canvas");
+  const r = a.rects[0]; const el = S.els[r[0] - 1]; const c = el && el.querySelector(":scope > canvas");
   if (!c) return null;
   const sx = r[1] * c.width, sy = r[2] * c.height, sw = r[3] * c.width, sh = r[4] * c.height;
   const k = Math.min(1, 1400 / Math.max(sw, sh));
@@ -2996,162 +3076,524 @@ function annSig(list) {
   return m;
 }
 
-/* ---------------- Apple Pencil: pen, highlighter, eraser on PDF pages ----------------
-   Strokes are saved like highlights (type "ink"), with points normalized to the page (0..10000),
-   so they stay put at any zoom and sync to every device. The Pencil (or a mouse) draws; a finger scrolls. */
+/* ================= Ink engine (notebooks + Books Pencil) =================
+   Instant writing: the stroke under the Pencil is drawn straight onto a small "live" canvas in the same event that
+   reports the Pencil's movement; finished strokes go onto the page canvas once. Nothing reloads or redraws
+   other strokes while you write. Strokes are saved through an outbox kept on the device (IndexedDB), so writing
+   offline is safe; the server keeps one append-only file per notebook (/api/ink).
+
+   Stroke: {id, t: tool, c: colour, w: width as a fraction of page width, d: [x, y, pressure×100, …]}
+   x and y are in page-width units ×10000 (so y can pass 10000 on tall pages). */
 const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-const SVGNS = "http://www.w3.org/2000/svg";
-const INK_PENS = [["#1F2A44", "Black"], ["#2563EB", "Blue"], ["#C62828", "Red"], ["#15803D", "Green"], ["#7C3AED", "Purple"]];
-const INK = { tool: "pen", pen: "#1F2A44", hl: "y", size: 1, undo: [] };
-/* Stroke stabilization (like Procreate's StreamLine): 0 = off, 1 = very smooth. The drawn point follows the
-   Pencil and keeps this share of its lag every 1/60 s, so wobbles are smoothed out; the stroke catches up at the end. */
-const INK_STAB = 0.55;
-try { Object.assign(INK, JSON.parse(localStorage.getItem("cs-ink") || "{}"), { undo: [] }); } catch (e) {}
-const saveInkPrefs = () => { try { localStorage.setItem("cs-ink", JSON.stringify({ tool: INK.tool, pen: INK.pen, hl: INK.hl, size: INK.size })); } catch (e) {} };
+const DPR_CAP = () => Math.min(window.devicePixelRatio || 1, 2);
 
+/* ---------- pens, colours, prefs ---------- */
+const PENS = {
+  ball: { n: "Ballpoint", w: 0.0019 },
+  gel: { n: "Gel pen", w: 0.0031 },
+  fountain: { n: "Fountain", w: 0.0045 },
+  rainbow: { n: "Rainbow", w: 0.0036 },
+  neon: { n: "Neon", w: 0.0032 },
+  hl: { n: "Highlighter", w: 0.017 },
+};
+const PALETTE = [
+  ["Classic", [["#1F2A44", "Black"], ["#2563EB", "Blue"], ["#C62828", "Red"], ["#15803D", "Green"], ["#7C3AED", "Purple"]]],
+  ["Pastel", [["#F28DB2", "Pink"], ["#B39DEB", "Lilac"], ["#7FD8B4", "Mint"], ["#86C5F0", "Baby blue"], ["#FFB088", "Peach"]]],
+  ["Bright", [["#FF2D87", "Hot pink"], ["#FF7A00", "Orange"], ["#00B8D9", "Aqua"], ["#5CC22B", "Lime"], ["#8B5CF6", "Violet"]]],
+];
+const HL_COLS = [["#FFE45C", "Yellow"], ["#FF9EC7", "Pink"], ["#9EEB8F", "Green"], ["#8FD0FF", "Blue"], ["#FFC285", "Orange"], ["#D2B6FF", "Purple"]];
+const INKP = {
+  tool: "ball", col: { ball: "#1F2A44", gel: "#2563EB", fountain: "#1F2A44", neon: "#FF2D87", hl: "#FFE45C" },
+  size: { ball: 1, gel: 1, fountain: 1, rainbow: 1, neon: 1, hl: 1 }, recent: ["#1F2A44", "#2563EB", "#C62828", "#F28DB2"], stab: 0.55,
+};
+try { const v = JSON.parse(localStorage.getItem("cs-ink2") || "{}"); for (const k of ["tool", "stab"]) if (v[k] != null) INKP[k] = v[k]; for (const k of ["col", "size"]) Object.assign(INKP[k], v[k] || {}); if (Array.isArray(v.recent)) INKP.recent = v.recent.slice(0, 5); } catch (e) {}
+if (!PENS[INKP.tool] && INKP.tool !== "eraser" && INKP.tool !== "lasso") INKP.tool = "ball";
+const saveInkPrefs = () => { try { localStorage.setItem("cs-ink2", JSON.stringify({ tool: INKP.tool, col: INKP.col, size: INKP.size, recent: INKP.recent, stab: INKP.stab })); } catch (e) {} };
+const SIZES = [[0.65, "Fine"], [1, "Medium"], [1.6, "Bold"]];
+
+/* ---------- drawing ---------- */
+const hueAt = (h0, cum) => (h0 + cum * 0.1) % 360;          // rainbow: ~1000° across a page width
+const pf = pr => Math.min(1, Math.max(0, pr) / 0.6);
+function penWidth(t, W, pr, ang) {
+  switch (t) {
+    case "ball": return W * (0.7 + 0.6 * pf(pr));
+    case "gel": return W * (0.85 + 0.3 * pf(pr));
+    case "fountain": return W * (0.16 + 0.84 * Math.abs(Math.sin(ang + Math.PI / 4))) * (0.85 + 0.3 * pf(pr));
+    default: return W * (0.9 + 0.2 * pf(pr));
+  }
+}
+// per-point state (smoothed pressure, direction, length so far), extended as points arrive
+function strokeState(s) {
+  const d = s.d, n = d.length / 3; let st = s._st;
+  if (!st || st.n > n) st = s._st = { n: 0, pr: [], ang: [], cum: [] };
+  for (let i = st.n; i < n; i++) {
+    const p = d[i * 3 + 2] / 100;
+    st.pr[i] = i ? st.pr[i - 1] + (p - st.pr[i - 1]) * 0.35 : p;
+    st.cum[i] = i ? st.cum[i - 1] + Math.hypot(d[i * 3] - d[i * 3 - 3], d[i * 3 + 1] - d[i * 3 - 2]) : 0;
+  }
+  // direction at i uses neighbours i-1 and i+1, so the previous point's angle changes when a new point arrives
+  for (let i = Math.max(0, st.n - 1); i < n; i++) {
+    const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1);
+    st.ang[i] = Math.atan2(d[b * 3 + 1] - d[a * 3 + 1], d[b * 3] - d[a * 3]);
+  }
+  st.n = n; return st;
+}
+const isPathPen = t => t === "hl" || t === "neon";
+// pieces: 0 = P0→M0, j = M(j-1)→M(j) curving through Pj, n-1 = M(n-2)→P(n-1)
+function drawPieces(ctx, s, K, a, b) {
+  const d = s.d, n = d.length / 3; if (!n) return;
+  const st = strokeState(s), W = s.w * 10000 * K;
+  const X = i => d[i * 3] * K, Y = i => d[i * 3 + 1] * K;
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  if (n === 1) {
+    ctx.fillStyle = s.t === "rainbow" ? `hsl(${hueAt(s.h || 330, 0)},90%,60%)` : s.c;
+    ctx.beginPath(); ctx.arc(X(0), Y(0), penWidth(s.t, W, st.pr[0], 0) / 2, 0, 7); ctx.fill(); return;
+  }
+  for (let j = Math.max(0, a); j <= Math.min(b, n - 1); j++) {
+    ctx.lineWidth = penWidth(s.t, W, st.pr[j], st.ang[j]);
+    ctx.strokeStyle = s.t === "rainbow" ? `hsl(${hueAt(s.h || 330, st.cum[j])},90%,60%)` : s.c;
+    ctx.beginPath();
+    if (j === 0) { ctx.moveTo(X(0), Y(0)); ctx.lineTo((X(0) + X(1)) / 2, (Y(0) + Y(1)) / 2); }
+    else if (j === n - 1) { ctx.moveTo((X(n - 2) + X(n - 1)) / 2, (Y(n - 2) + Y(n - 1)) / 2); ctx.lineTo(X(n - 1), Y(n - 1)); }
+    else { ctx.moveTo((X(j - 1) + X(j)) / 2, (Y(j - 1) + Y(j)) / 2); ctx.quadraticCurveTo(X(j), Y(j), (X(j) + X(j + 1)) / 2, (Y(j) + Y(j + 1)) / 2); }
+    ctx.stroke();
+  }
+}
+function tracePath(ctx, d, K) {
+  const n = d.length / 3, X = i => d[i * 3] * K, Y = i => d[i * 3 + 1] * K;
+  ctx.beginPath(); ctx.moveTo(X(0), Y(0));
+  if (n === 1) { ctx.lineTo(X(0) + 0.01, Y(0)); return; }
+  for (let i = 1; i < n - 1; i++) ctx.quadraticCurveTo(X(i), Y(i), (X(i) + X(i + 1)) / 2, (Y(i) + Y(i + 1)) / 2);
+  ctx.lineTo(X(n - 1), Y(n - 1));
+}
+function drawPathPen(ctx, s, K, extra) {
+  const d = extra ? s.d.concat(extra) : s.d; if (!d.length) return;
+  const W = s.w * 10000 * K;
+  ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round";
+  if (s.t === "hl") { ctx.globalAlpha = 0.42; ctx.strokeStyle = s.c; ctx.lineWidth = W; tracePath(ctx, d, K); ctx.stroke(); }
+  else { // neon: coloured glow + bright core
+    ctx.shadowColor = s.c; ctx.shadowBlur = W * 2.2; ctx.strokeStyle = s.c; ctx.lineWidth = W; tracePath(ctx, d, K); ctx.stroke();
+    ctx.shadowBlur = 0; ctx.strokeStyle = "rgba(255,255,255,.88)"; ctx.lineWidth = W * 0.34; ctx.stroke();
+  }
+  ctx.restore();
+}
+function drawStroke(ctx, s, K) { if (isPathPen(s.t)) drawPathPen(ctx, s, K); else drawPieces(ctx, s, K, 0, s.d.length / 3 - 1); }
+
+/* ---------- local store + outbox ---------- */
+const inkIDB = (() => {
+  let p = null;
+  const open = () => p || (p = new Promise((res, rej) => { const r = indexedDB.open("chairside-ink", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => { p = null; rej(r.error); }; }));
+  const tx = async (mode, fn) => { const db = await open(); return new Promise((res, rej) => { const t = db.transaction("kv", mode); const r = fn(t.objectStore("kv")); t.oncomplete = () => res(r && r.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); }); };
+  return { get: k => tx("readonly", s => s.get(k)).catch(() => undefined), put: (k, v) => tx("readwrite", s => s.put(v, k)).catch(e => console.warn(e)) };
+})();
+const clean = s => { const o = {}; for (const k in s) if (k[0] !== "_") o[k] = s[k]; return o; };
+const InkStore = {
+  nbs: new Map(), out: null, sent: [], flushing: false, flushT: 0, status: "ok",
+  async outbox() { if (!this.out) { this.out = (await inkIDB.get("outbox")) || []; } return this.out; },
+  nb(id) {
+    let nb = this.nbs.get(id);
+    if (!nb) { nb = { id, pages: new Map(), surfaces: new Set(), ready: null, undo: [], redo: [] }; this.nbs.set(id, nb); }
+    return nb;
+  },
+  page(nb, key) { let a = nb.pages.get(key); if (!a) { a = []; nb.pages.set(key, a); } return a; },
+  applyOp(nb, op) {
+    const arr = this.page(nb, op.p);
+    if (op.o === "a") { const i = arr.findIndex(x => x.id === op.id); if (i >= 0) arr[i] = op.s; else arr.push(op.s); }
+    else if (op.o === "d") { const i = arr.findIndex(x => x.id === op.id); if (i >= 0) arr.splice(i, 1); }
+    else if (op.o === "x") arr.length = 0;
+  },
+  // open a notebook: device copy first (instant, works offline), then the server's, with this device's unsent writing on top
+  open(id) {
+    const nb = this.nb(id);
+    if (!nb.ready) nb.ready = (async () => {
+      const cached = await inkIDB.get("nb:" + id);
+      if (cached && !nb.loaded) { nb.pages = new Map(Object.entries(cached)); for (const op of (await this.outbox()).filter(o => o.nb === id)) this.applyOp(nb, op); this.redrawAll(nb); }
+      await this.refresh(id);
+    })();
+    return nb.ready;
+  },
+  async refresh(id) {
+    const nb = this.nb(id), t0 = Date.now();
+    try {
+      const r = await fetch("/api/ink?nb=" + encodeURIComponent(id), { cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const j = await r.json();
+      const before = this.sig(nb);
+      nb.pages = new Map(Object.entries(j.pages || {}));
+      for (const op of (await this.outbox()).filter(o => o.nb === id)) this.applyOp(nb, op);
+      for (const x of this.sent) if (x.nb === id && x.at >= t0 - 2000) this.applyOp(nb, x);
+      nb.loaded = true;
+      const after = this.sig(nb);
+      for (const sf of nb.surfaces) if (before.get(sf.key) !== after.get(sf.key)) sf.redraw();
+      this.saveCache(nb);
+    } catch (e) { /* offline: keep the device copy */ }
+  },
+  sig(nb) { const m = new Map(); for (const [k, a] of nb.pages) m.set(k, a.map(s => s.id + ":" + s.d.length + ":" + s.c).join(",")); return m; },
+  redrawAll(nb) { for (const sf of nb.surfaces) sf.redraw(); },
+  saveCache(nb) { clearTimeout(nb.cacheT); nb.cacheT = setTimeout(() => { const o = {}; for (const [k, a] of nb.pages) if (a.length) o[k] = a.map(clean); inkIDB.put("nb:" + nb.id, o); }, 800); },
+  async write(nb, ops) {
+    const out = await this.outbox();
+    for (const op of ops) { op.nb = nb.id; if (op.s) op.s = clean(op.s); out.push(op); }
+    inkIDB.put("outbox", out); this.saveCache(nb); this.kick(0);
+  },
+  kick(ms) { clearTimeout(this.flushT); this.flushT = setTimeout(() => this.flush(), ms); },
+  async flush() {
+    if (this.flushing) { this.kick(300); return; }
+    const out = await this.outbox(); if (!out.length) { this.setStatus("ok"); return; }
+    this.flushing = true;
+    const batch = out.slice(0, 400), by = new Map();
+    for (const op of batch) { if (!by.has(op.nb)) by.set(op.nb, []); by.get(op.nb).push(op); }
+    let okN = 0;
+    try {
+      for (const [nb, ops] of by) {
+        const r = await fetch("/api/ink?nb=" + encodeURIComponent(nb), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ops: ops.map(({ nb, at, ...o }) => o) }) });
+        if (r.status === 401) { location.assign("/login"); throw new Error("signed out"); }
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const now = Date.now();
+        for (const op of ops) { op.at = now; this.sent.push(op); }
+        okN += ops.length;
+        const done = new Set(ops); this.out = (await this.outbox()).filter(o => !done.has(o));
+        inkIDB.put("outbox", this.out);
+      }
+      this.sent = this.sent.filter(x => x.at > Date.now() - 60000);
+      this.setStatus(this.out.length ? "saving" : "ok");
+      if (this.out.length) this.kick(0);
+    } catch (e) { this.setStatus("offline"); this.kick(navigator.onLine === false ? 15000 : 5000); }
+    this.flushing = false; void okN;
+  },
+  setStatus(s) { if (this.status === s) return; this.status = s; document.querySelectorAll(".inkSave").forEach(el => { el.dataset.s = s; el.textContent = s === "offline" ? "Offline · saved on this iPad" : s === "saving" ? "Saving…" : "Saved"; }); },
+};
+addEventListener("online", () => InkStore.kick(0));
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { InkStore.kick(0); for (const nb of InkStore.nbs.values()) if (nb.surfaces.size) InkStore.refresh(nb.id); } });
+InkStore.outbox().then(o => { if (o.length) InkStore.kick(1000); });
+
+/* ---------- a page you can write on ---------- */
+class InkSurface {
+  // host: element covering the page (position:absolute/relative); aspect = height / width
+  constructor(nb, key, host, aspect, opts = {}) {
+    this.nb = nb; this.key = key; this.host = host; this.aspect = aspect; this.extra = opts.extra || null;
+    this.cv = document.createElement("canvas"); this.cv.className = "inkC"; host.append(this.cv);
+    nb.surfaces.add(this); this.resize();
+  }
+  strokes() { const own = this.nb.pages.get(this.key) || []; return this.extra ? this.extra().concat(own) : own; }
+  // the canvas only takes memory while the page has writing (or is being written on)
+  resize() {
+    const w = this.host.clientWidth || 1, hgt = w * this.aspect;
+    let dpr = DPR_CAP(); const maxPx = IS_IOS ? 3.6e6 : 9e6; if (w * hgt * dpr * dpr > maxPx) dpr = Math.sqrt(maxPx / (w * hgt));
+    this.tw = Math.max(1, Math.round(w * dpr)); this.th = Math.max(1, Math.round(hgt * dpr)); this.K = this.tw / 10000;
+    this.redraw();
+  }
+  full() { if (this.cv.width !== this.tw || this.cv.height !== this.th) { this.cv.width = this.tw; this.cv.height = this.th; return true; } return false; }
+  redraw() {
+    const list = this.strokes();
+    if (!list.length && !this.busy) { if (this.cv.width !== 1) this.cv.width = this.cv.height = 1; return; }
+    this.full(); const c = this.cv.getContext("2d"); c.clearRect(0, 0, this.cv.width, this.cv.height);
+    for (const s of list) if (!s._hidden) drawStroke(c, s, this.K);
+  }
+  drawOne(s) { if (this.full()) this.redraw(); else drawStroke(this.cv.getContext("2d"), s, this.K); }
+  release() { this.nb.surfaces.delete(this); this.cv.width = this.cv.height = 0; this.cv.remove(); }
+}
+
+/* ---------- pen input ---------- */
+const LIVE = { cv: null, tail: null };
+function liveCanvases(sf) {
+  if (sf.full()) sf.redraw();
+  for (const k of ["cv", "tail"]) {
+    if (!LIVE[k]) { LIVE[k] = document.createElement("canvas"); LIVE[k].className = "inkC live"; }
+    if (LIVE[k].parentNode !== sf.host) sf.host.append(LIVE[k]);
+    if (LIVE[k].width !== sf.cv.width || LIVE[k].height !== sf.cv.height) { LIVE[k].width = sf.cv.width; LIVE[k].height = sf.cv.height; }
+    else LIVE[k].getContext("2d").clearRect(0, 0, LIVE[k].width, LIVE[k].height);
+  }
+}
+function pointIn(poly, x, y) { let c = false; for (let i = 0, j = poly.length - 2; i < poly.length; j = i, i += 2) { const xi = poly[i], yi = poly[i + 1], xj = poly[j], yj = poly[j + 1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
+function segDist2(px, py, ax, ay, bx, by) { const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy; let t = L ? ((px - ax) * dx + (py - ay) * dy) / L : 0; t = Math.max(0, Math.min(1, t)); const x = ax + t * dx - px, y = ay + t * dy - py; return x * x + y * y; }
+function strokeHit(s, x, y, R) {
+  const d = s.d, n = d.length / 3, r = R + s.w * 5000, r2 = r * r;
+  if (n === 1) return (d[0] - x) ** 2 + (d[1] - y) ** 2 < r2;
+  for (let i = 1; i < n; i++) if (segDist2(x, y, d[i * 3 - 3], d[i * 3 - 2], d[i * 3], d[i * 3 + 1]) < r2) return true;
+  return false;
+}
+function bboxOf(list) { let a = Infinity, b = Infinity, c = -Infinity, e = -Infinity; for (const s of list) { const pad = s.w * 5000; for (let i = 0; i < s.d.length; i += 3) { a = Math.min(a, s.d[i] - pad); b = Math.min(b, s.d[i + 1] - pad); c = Math.max(c, s.d[i] + pad); e = Math.max(e, s.d[i + 1] + pad); } } return [a, b, c, e]; }
+
+/* Ink input on a container. cfg: { el, enabled(), resolve(e) -> InkSurface|null, onChange() } */
+function inkInput(cfg) {
+  let cur = null;
+  const unitsOf = (r, ev) => [((ev.clientX - r.left) / r.width) * 10000, ((ev.clientY - r.top) / r.width) * 10000];
+  const press = ev => Math.round((ev.pointerType === "pen" ? (ev.pressure || 0.5) : 0.5) * 100);
+  const sel = { sf: null, ids: [], box: null, el: null };
+  const clearSel = () => { if (sel.el) sel.el.remove(); sel.sf = null; sel.ids = []; sel.el = null; cfg.onChange && cfg.onChange(); };
+  const showSel = () => {
+    if (sel.el) sel.el.remove(); sel.el = null;
+    const list = (sel.sf.nb.pages.get(sel.sf.key) || []).filter(s => sel.ids.includes(s.id));
+    if (!list.length) { clearSel(); return; }
+    const [a, b, c, e] = sel.box = bboxOf(list), H = 10000 * sel.sf.aspect;
+    sel.el = h("div", { class: "inkSel", style: { left: a / 100 + "%", top: b / H * 100 + "%", width: (c - a) / 100 + "%", height: (e - b) / H * 100 + "%" } });
+    sel.sf.host.append(sel.el); cfg.onChange && cfg.onChange();
+  };
+  const api = {
+    sel, clearSel,
+    deleteSel() { if (!sel.sf) return; const nb = sel.sf.nb, arr = nb.pages.get(sel.sf.key) || [], gone = arr.filter(s => sel.ids.includes(s.id)); inkDelete(sel.sf, gone); clearSel(); },
+    recolorSel(c) {
+      if (!sel.sf) return false; const nb = sel.sf.nb, arr = nb.pages.get(sel.sf.key) || [];
+      const before = [], after = [];
+      for (const s of arr) if (sel.ids.includes(s.id) && !s.legacy && s.t !== "rainbow") { before.push({ ...s, _st: null }); s.c = c; after.push(s); }
+      if (!after.length) return true;
+      InkStore.write(nb, after.map(s => ({ o: "a", p: sel.sf.key, id: s.id, s })));
+      pushUndo(nb, { k: "put", p: sel.sf.key, before, after: after.map(s => ({ ...s })) }); sel.sf.redraw(); return true;
+    },
+  };
+  function begin(e) {
+    if (!cfg.enabled() || e.pointerType === "touch" || e.button > 0) return;
+    const sf = cfg.resolve(e); if (!sf) return;
+    e.preventDefault(); e.stopPropagation();
+    try { cfg.el.setPointerCapture(e.pointerId); } catch (err) {}
+    const r = sf.host.getBoundingClientRect(), [x, y] = unitsOf(r, e), tool = INKP.tool;
+    if (tool === "eraser") { cur = { mode: "erase", sf, r, gone: [] }; eraseAt(x, y); return; }
+    if (tool === "lasso") {
+      if (sel.sf === sf && sel.box && x >= sel.box[0] && x <= sel.box[2] && y >= sel.box[1] && y <= sel.box[3]) {
+        const list = sf.strokes().filter(s => sel.ids.includes(s.id) && !s.legacy);
+        liveCanvases(sf); for (const s of list) s._hidden = true; sf.redraw();
+        cur = { mode: "move", sf, r, x0: x, y0: y, dx: 0, dy: 0, list }; moveDraw(); return;
+      }
+      clearSel(); liveCanvases(sf); cur = { mode: "lasso", sf, r, poly: [x, y] }; return;
+    }
+    if (sel.sf) clearSel();
+    liveCanvases(sf);
+    const pen = PENS[tool];
+    const s = { id: uid36("k"), t: tool, c: tool === "rainbow" ? "" : INKP.col[tool], w: Math.round(pen.w * INKP.size[tool] * 1e5) / 1e5, d: [Math.round(x), Math.round(y), press(e)] };
+    if (tool === "rainbow") s.h = Math.round(Math.random() * 360);
+    cur = { mode: "pen", sf, r, s, sm: { x, y, t: e.timeStamp }, raw: [x, y, press(e)], drawn: -1 };
+    paintLive();
+  }
+  function moveDraw() {
+    const lc = LIVE.cv.getContext("2d"), K = cur.sf.K; lc.clearRect(0, 0, LIVE.cv.width, LIVE.cv.height);
+    lc.save(); lc.translate(cur.dx * K, cur.dy * K); for (const s of cur.list) drawStroke(lc, s, K); lc.restore();
+    sel.el.style.transform = `translate(${cur.dx / 10000 * cur.r.width}px, ${cur.dy / 10000 * cur.r.width}px)`;
+  }
+  function eraseAt(x, y) {
+    const sf = cur.sf, R = 110, hit = sf.strokes().filter(s => !s._hidden && strokeHit(s, x, y, R));
+    if (!hit.length) return;
+    for (const s of hit) { s._hidden = true; cur.gone.push(s); }
+    if (!cur.raf) cur.raf = requestAnimationFrame(() => { if (cur) cur.raf = 0; sf.redraw(); });
+  }
+  // clear only the area a previous drawing touched (whole-canvas clears are costly on big pages)
+  function clearBox(ctx, b) { if (b) ctx.clearRect(b[0], b[1], b[2] - b[0], b[3] - b[1]); }
+  function boxOf(d, K, pad) { let a = Infinity, b = Infinity, c = -Infinity, e = -Infinity; for (let i = 0; i < d.length; i += 3) { a = Math.min(a, d[i]); b = Math.min(b, d[i + 1]); c = Math.max(c, d[i]); e = Math.max(e, d[i + 1]); } return [a * K - pad, b * K - pad, c * K + pad, e * K + pad]; }
+  function paintLive() {
+    const { s, sf } = cur, K = sf.K, n = s.d.length / 3;
+    const lc = LIVE.cv.getContext("2d"), tc = LIVE.tail.getContext("2d");
+    const tail = [Math.round(cur.raw[0]), Math.round(cur.raw[1]), cur.raw[2]];
+    const pad = s.w * 10000 * K * (s.t === "neon" ? 4 : 1.5) + 4;
+    if (isPathPen(s.t)) { const d = s.d.concat(tail), bx = boxOf(d, K, pad); if (cur.box) bx[0] = Math.min(bx[0], cur.box[0]), bx[1] = Math.min(bx[1], cur.box[1]), bx[2] = Math.max(bx[2], cur.box[2]), bx[3] = Math.max(bx[3], cur.box[3]); clearBox(lc, bx); cur.box = bx; drawPathPen(lc, s, K, tail); return; }
+    if (n - 2 > cur.drawn) { drawPieces(lc, s, K, cur.drawn + 1, n - 2); cur.drawn = n - 2; }
+    clearBox(tc, cur.tbox);
+    const i0 = Math.max(0, n - 2), st = strokeState(s);
+    const t = { ...s, d: s.d.slice(i0 * 3).concat(tail), _st: null };
+    t.d[2] = Math.round(st.pr[i0] * 100); if (s.t === "rainbow") t.h = hueAt(s.h || 330, st.cum[i0]);
+    const tn = t.d.length / 3; cur.tbox = boxOf(t.d, K, pad); drawPieces(tc, t, K, n >= 2 ? 1 : 0, tn - 1);
+  }
+  function move(e) {
+    if (!cur) return;
+    e.preventDefault();
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    if (cur.mode === "erase") { for (const ev of evs) { const [x, y] = unitsOf(cur.r, ev); eraseAt(x, y); } return; }
+    if (cur.mode === "lasso") {
+      for (const ev of evs) { const [x, y] = unitsOf(cur.r, ev); cur.poly.push(x, y); }
+      const lc = LIVE.cv.getContext("2d"), K = cur.sf.K; lc.clearRect(0, 0, LIVE.cv.width, LIVE.cv.height);
+      lc.save(); lc.setLineDash([6, 5]); lc.lineWidth = 1.5 * DPR_CAP(); lc.strokeStyle = "#7c3aed"; lc.beginPath();
+      for (let i = 0; i < cur.poly.length; i += 2) lc[i ? "lineTo" : "moveTo"](cur.poly[i] * K, cur.poly[i + 1] * K); lc.stroke(); lc.restore(); return;
+    }
+    if (cur.mode === "move") { const [x, y] = unitsOf(cur.r, evs[evs.length - 1]); cur.dx = x - cur.x0; cur.dy = y - cur.y0; moveDraw(); return; }
+    const { s, sm } = cur;
+    for (const ev of evs) {
+      const [rx, ry] = unitsOf(cur.r, ev), p = press(ev); cur.raw = [rx, ry, p];
+      const keep = Math.pow(INKP.stab, Math.min(4, Math.max(0, ev.timeStamp - sm.t) / 16.7)); sm.t = ev.timeStamp;
+      sm.x += (rx - sm.x) * (1 - keep); sm.y += (ry - sm.y) * (1 - keep);
+      const n = s.d.length, dx = sm.x - s.d[n - 3], dy = sm.y - s.d[n - 2];
+      if (dx * dx + dy * dy < (s.t === "hl" ? 400 : 30)) { s.d[n - 1] = Math.max(s.d[n - 1], p); continue; }
+      s.d.push(Math.round(sm.x), Math.round(sm.y), p);
+    }
+    paintLive();
+  }
+  function end() {
+    const c = cur; cur = null; if (!c) return;
+    if (c.mode === "erase") { if (c.raf) cancelAnimationFrame(c.raf); for (const s of c.gone) delete s._hidden; if (c.gone.length) inkDelete(c.sf, c.gone); else c.sf.redraw(); return; }
+    if (c.mode === "lasso") {
+      LIVE.cv.getContext("2d").clearRect(0, 0, LIVE.cv.width, LIVE.cv.height);
+      if (c.poly.length < 6) return;
+      const ids = c.sf.strokes().filter(s => { let n = 0, inn = 0; for (let i = 0; i < s.d.length; i += 3) { n++; if (pointIn(c.poly, s.d[i], s.d[i + 1])) inn++; } return n && inn / n >= 0.6; }).map(s => s.id);
+      if (!ids.length) return; sel.sf = c.sf; sel.ids = ids; showSel(); return;
+    }
+    if (c.mode === "move") {
+      const dx = Math.round(c.dx), dy = Math.round(c.dy); sel.el.style.transform = "";
+      for (const s of c.list) delete s._hidden;
+      LIVE.cv.getContext("2d").clearRect(0, 0, LIVE.cv.width, LIVE.cv.height);
+      if (Math.abs(dx) + Math.abs(dy) < 4) { c.sf.redraw(); return; }
+      inkMove(c.sf, sel.ids, dx, dy); showSel(); return;
+    }
+    const { s, sf } = c;
+    // catch up: finish where the Pencil lifted
+    const n = s.d.length, [x1, y1, p1] = c.raw, x0 = s.d[n - 3], y0 = s.d[n - 2], dist = Math.hypot(x1 - x0, y1 - y0);
+    if (dist > 6) { const k = Math.min(4, Math.ceil(dist / 30)); for (let i = 1; i <= k; i++) s.d.push(Math.round(x0 + (x1 - x0) * i / k), Math.round(y0 + (y1 - y0) * i / k), p1); }
+    if (s.d.length > 3000 * 3) s.d.length = 3000 * 3;
+    s._st = null;
+    inkAdd(sf, s);                         // draws onto the page canvas…
+    const bx = boxOf(s.d, sf.K, s.w * 10000 * sf.K * 4 + 8); clearBox(LIVE.cv.getContext("2d"), bx); clearBox(LIVE.tail.getContext("2d"), bx); // …then clears the live layer in the same frame
+    if (INKP.tool !== "rainbow" && s.c) { INKP.recent = [s.c, ...INKP.recent.filter(x => x !== s.c)].slice(0, 5); saveInkPrefs(); }
+  }
+  cfg.el.addEventListener("pointerdown", begin, true);
+  cfg.el.addEventListener("pointermove", move, true);
+  cfg.el.addEventListener("pointerup", e => { if (cur) { e.preventDefault(); e.stopPropagation(); end(); } }, true);
+  cfg.el.addEventListener("pointercancel", () => { if (cur) end(); }, true);
+  // iPad: the Pencil must not scroll the page; fingers still do
+  const guard = e => { if (cfg.enabled() && [...e.touches].some(t => t.touchType === "stylus")) e.preventDefault(); };
+  cfg.el.addEventListener("touchstart", guard, { passive: false });
+  cfg.el.addEventListener("touchmove", guard, { passive: false });
+  return api;
+}
+
+/* ---------- edits (with undo) ---------- */
+function pushUndo(nb, a) { nb.undo.push(a); if (nb.undo.length > 100) nb.undo.shift(); nb.redo = []; inkToolbarSync(); }
+function inkAdd(sf, s) {
+  const nb = sf.nb; InkStore.page(nb, sf.key).push(s); sf.drawOne(s);
+  InkStore.write(nb, [{ o: "a", p: sf.key, id: s.id, s }]); pushUndo(nb, { k: "add", p: sf.key, list: [s] });
+}
+function inkDelete(sf, list) {
+  const nb = sf.nb, own = list.filter(s => !s.legacy), legacy = list.filter(s => s.legacy);
+  const arr = InkStore.page(nb, sf.key), ids = new Set(own.map(s => s.id));
+  for (let i = arr.length - 1; i >= 0; i--) if (ids.has(arr[i].id)) arr.splice(i, 1);
+  if (own.length) InkStore.write(nb, own.map(s => ({ o: "d", p: sf.key, id: s.id })));
+  for (const s of legacy) s.legacy.remove();
+  pushUndo(nb, { k: "del", p: sf.key, list }); sf.redraw();
+}
+function inkMove(sf, ids, dx, dy) {
+  const nb = sf.nb, arr = nb.pages.get(sf.key) || [], before = [], after = [];
+  for (const s of arr) if (ids.includes(s.id) && !s.legacy) { before.push({ ...s, d: s.d.slice(), _st: null }); for (let i = 0; i < s.d.length; i += 3) { s.d[i] += dx; s.d[i + 1] += dy; } s._st = null; after.push(s); }
+  if (!after.length) return;
+  InkStore.write(nb, after.map(s => ({ o: "a", p: sf.key, id: s.id, s }))); pushUndo(nb, { k: "put", p: sf.key, before, after: after.map(s => ({ ...s, d: s.d.slice() })) }); sf.redraw();
+}
+function inkUndoRedo(nb, redo) {
+  const a = (redo ? nb.redo : nb.undo).pop(); if (!a) return;
+  (redo ? nb.undo : nb.redo).push(a);
+  const arr = InkStore.page(nb, a.p), ops = [];
+  const add = list => { for (const s of list) { if (s.legacy) { s.legacy.restore(); continue; } if (!arr.some(x => x.id === s.id)) arr.push(s); ops.push({ o: "a", p: a.p, id: s.id, s }); } };
+  const del = list => { for (const s of list) { if (s.legacy) { s.legacy.remove(); continue; } const i = arr.findIndex(x => x.id === s.id); if (i >= 0) arr.splice(i, 1); ops.push({ o: "d", p: a.p, id: s.id }); } };
+  const put = list => { for (const s0 of list) { const s = { ...s0, d: s0.d.slice(), _st: null }; const i = arr.findIndex(x => x.id === s.id); if (i >= 0) arr[i] = s; else arr.push(s); ops.push({ o: "a", p: a.p, id: s.id, s }); } };
+  if (a.k === "add") (redo ? add : del)(a.list); else if (a.k === "del") (redo ? del : add)(a.list); else put(redo ? a.after : a.before);
+  if (ops.length) InkStore.write(nb, ops);
+  for (const sf of nb.surfaces) if (sf.key === a.p) sf.redraw();
+  inkToolbarSync();
+}
+
+/* ---------- toolbar (shared) ---------- */
+const PEN_ICON = (tool, col) => {
+  const tip = tool === "rainbow" ? "url(#inkRainbow)" : col;
+  const body = { ball: "M9 3h6v12l-3 6-3-6z", gel: "M8.5 3h7v12l-3.5 6-3.5-6z", fountain: "M12 2c3 3 4 7 4 11l-4 8-4-8c0-4 1-8 4-11z", rainbow: "M9 3h6v12l-3 6-3-6z", neon: "M9 3h6v12l-3 6-3-6z", hl: "M7.5 3h9v10l-2 3v5h-5v-5l-2-3z" }[tool];
+  const tipPath = { ball: "M10 15h4l-2 6z", gel: "M9.5 15h5L12 21z", fountain: "M9.6 14.5h4.8L12 21z", rainbow: "M10 15h4l-2 6z", neon: "M10 15h4l-2 6z", hl: "M9.5 16h5v5h-5z" }[tool];
+  return `<svg viewBox="0 0 24 24" class="penI ${tool}"><path d="${body}" fill="#fff" stroke="#3b3950" stroke-width="1.2" stroke-linejoin="round"/><path d="${tipPath}" fill="${tip}" stroke="#3b3950" stroke-width="1" stroke-linejoin="round"/><rect x="${tool === "hl" ? 7.5 : 9}" y="6" width="${tool === "hl" ? 9 : 6}" height="3" fill="${tip}" opacity=".9"/></svg>`;
+};
+const TB = new Set();
+function inkToolbarSync() { for (const t of TB) if (t.isConnected) t._render(); else TB.delete(t); }
+/* opts: { nb(), input, onDone?, extraLeft?: [nodes], extraRight?: [nodes] } */
+function inkToolbar(opts) {
+  const el = h("div", { class: "inkTB", role: "toolbar", "aria-label": "Pens" });
+  let pop = null;
+  const closePop = () => { if (pop) { pop.remove(); pop = null; } };
+  const setTool = k => { INKP.tool = k; saveInkPrefs(); if (k !== "lasso") opts.input && opts.input.clearSel(); closePop(); inkToolbarSync(); };
+  const setCol = c => {
+    if (opts.input && opts.input.sel.sf && opts.input.recolorSel(c)) { closePop(); return; }
+    const t = PENS[INKP.tool] && INKP.tool !== "rainbow" ? INKP.tool : "ball"; if (t !== INKP.tool) INKP.tool = t;
+    INKP.col[t] = c; if (t !== "hl") INKP.recent = [c, ...INKP.recent.filter(x => x !== c)].slice(0, 5); saveInkPrefs(); closePop(); inkToolbarSync();
+  };
+  el._render = () => {
+    const t = INKP.tool, nb = opts.nb && opts.nb(), sel = opts.input && opts.input.sel.sf;
+    const toolBtn = (k, label, svg) => h("button", { class: "tb" + (t === k ? " on" : ""), title: label, "aria-label": label, "aria-pressed": t === k ? "true" : "false", onclick: () => setTool(k), html: svg });
+    const pens = Object.keys(PENS).map(k => toolBtn(k, PENS[k].n, PEN_ICON(k, k === "rainbow" ? "" : INKP.col[k])));
+    const eraser = toolBtn("eraser", "Eraser", '<svg viewBox="0 0 24 24" class="penI"><path d="M4.5 15.5 13 7l5.5 5.5-7 7H8z" fill="#fde2ec" stroke="#3b3950" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 19.5h11" stroke="#3b3950" stroke-width="1.2" stroke-linecap="round"/><path d="m9 11 5.5 5.5" stroke="#3b3950" stroke-width="1.2"/></svg>');
+    const lasso = toolBtn("lasso", "Lasso: circle writing to move or recolour it", '<svg viewBox="0 0 24 24" class="penI"><ellipse cx="12" cy="9.5" rx="7.5" ry="5" fill="none" stroke="#3b3950" stroke-width="1.3" stroke-dasharray="2.6 2"/><path d="M8 13.5c-1 2 0 4 2 4.5s1 3-1 3" fill="none" stroke="#3b3950" stroke-width="1.3" stroke-linecap="round"/></svg>');
+    const isPen = !!PENS[t];
+    let mid = [];
+    if (sel) mid = [h("span", { class: "tbHint" }, "Drag to move · tap a colour to recolour"), h("button", { class: "tbBtn", onclick: () => opts.input.deleteSel() }, "Delete"), ...INKP.recent.slice(0, 4).map(c => h("button", { class: "sw", style: { background: c }, title: "Recolour", "aria-label": "Recolour", onclick: () => setCol(c) }))];
+    else if (isPen && t !== "rainbow") {
+      const cols = t === "hl" ? HL_COLS.map(x => x[0]) : INKP.recent.slice(0, 4);
+      mid = [...cols.map(c => h("button", { class: "sw" + (INKP.col[t] === c ? " on" : ""), style: { background: c }, title: "Colour", "aria-label": "Colour " + c, onclick: () => setCol(c) })),
+        t === "hl" ? null : h("button", { class: "sw more", title: "More colours", "aria-label": "More colours", onclick: ev => { ev.stopPropagation(); openPop(ev.currentTarget); } }, "+")];
+    } else if (t === "rainbow") mid = [h("span", { class: "tbHint" }, "Colours change as you write 🌈")];
+    else if (t === "eraser") mid = [h("span", { class: "tbHint" }, "Touch a stroke to erase it")];
+    else if (t === "lasso") mid = [h("span", { class: "tbHint" }, "Circle writing to select it")];
+    const sizes = isPen ? SIZES.map(([v, n]) => h("button", { class: "sz" + (INKP.size[t] === v ? " on" : ""), title: n, "aria-label": n, onclick: () => { INKP.size[t] = v; saveInkPrefs(); inkToolbarSync(); } }, h("i", { style: { width: 3 + v * 5 + "px", height: 3 + v * 5 + "px" } }))) : [];
+    const undo = h("button", { class: "tb", title: "Undo", "aria-label": "Undo", disabled: !(nb && nb.undo.length), onclick: () => nb && inkUndoRedo(nb, false), html: '<svg viewBox="0 0 24 24" class="icon"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>' });
+    const redo = h("button", { class: "tb", title: "Redo", "aria-label": "Redo", disabled: !(nb && nb.redo.length), onclick: () => nb && inkUndoRedo(nb, true), html: '<svg viewBox="0 0 24 24" class="icon"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg>' });
+    el.replaceChildren(...(opts.extraLeft || []), h("div", { class: "tbPens" }, ...pens, eraser, lasso), h("span", { class: "sep" }), ...mid.filter(Boolean), sizes.length ? h("span", { class: "sep" }) : null, ...sizes,
+      h("span", { class: "grow" }), undo, redo, ...(opts.extraRight || []));
+  };
+  function openPop(anchor) {
+    closePop();
+    const t = INKP.tool;
+    pop = h("div", { class: "inkPop", onclick: e => e.stopPropagation() }, ...PALETTE.map(([name, cols]) => h("div", { class: "row" }, h("small", {}, name), ...cols.map(([c, n]) => h("button", { class: "sw" + (INKP.col[t] === c ? " on" : ""), style: { background: c }, title: n, "aria-label": n, onclick: () => setCol(c) })))));
+    document.body.append(pop);
+    const r = anchor.getBoundingClientRect(); pop.style.top = r.bottom + 8 + "px"; pop.style.left = Math.max(8, Math.min(innerWidth - pop.offsetWidth - 8, r.left - pop.offsetWidth / 2)) + "px";
+    setTimeout(() => document.addEventListener("click", closePop, { once: true }), 0);
+  }
+  TB.add(el); el._render();
+  return el;
+}
+// rainbow gradient used by the pen icon
+document.body.insertAdjacentHTML("beforeend", '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="inkRainbow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5fa2"/><stop offset=".35" stop-color="#ffb347"/><stop offset=".65" stop-color="#5fd38d"/><stop offset="1" stop-color="#6ea8ff"/></linearGradient></defs></svg>');
+
+/* ================= Books: Pencil mode uses the same engine =================
+   Book ink lives in notebook "bk<bookId>", page key "p<page>". Older Pencil marks (saved as notes with type "ink")
+   are still shown and can be erased; new writing goes to the new store. */
+const bookNb = () => S.book ? InkStore.nb("bk" + S.book.id) : null;
 const pageAspect = p => { const s = S.idx && S.idx.sizes && S.idx.sizes[p - 1]; return s ? s[1] / s[0] : 1.3; };
-function inkPathD(d, H) {
-  const n = d.length / 3; if (!n) return "";
-  const X = i => (d[i * 3] / 10).toFixed(1), Y = i => (d[i * 3 + 1] / 10000 * H).toFixed(1);
-  if (n === 1) return `M${X(0)} ${Y(0)}l0.01 0`;
-  let s = `M${X(0)} ${Y(0)}`;
-  for (let i = 1; i < n - 1; i++) {
-    const mx = ((d[i * 3] + d[(i + 1) * 3]) / 20).toFixed(1), my = ((d[i * 3 + 1] + d[(i + 1) * 3 + 1]) / 20000 * H).toFixed(1);
-    s += `Q${X(i)} ${Y(i)} ${mx} ${my}`;
-  }
-  return s + `L${X(n - 1)} ${Y(n - 1)}`;
+const BOOK_SF = new Map(); // page -> InkSurface
+function legacyStrokes(p) {
+  const asp = pageAspect(p);
+  return S.anns.filter(a => a.type === "ink" && a.page === p && a.d && !a._gone).map(a => {
+    if (a._ink && a._ink._src === a.d) return a._ink;
+    const d = a.d.slice(); for (let i = 1; i < d.length; i += 3) d[i] = Math.round(d[i] * asp);
+    const hl = a.tool === "hl";
+    const s = { id: a.id, t: hl ? "hl" : "ball", c: hl ? colorOf(a.color).c : a.color, w: hl ? a.w : a.w * 0.8, d, _src: a.d,
+      legacy: { remove: () => { a._gone = true; S.anns = S.anns.filter(x => x !== a); deleteAnn(a); }, restore: () => { delete a._gone; if (!S.anns.includes(a)) S.anns.push(a); saveAnn(a); } } };
+    a._ink = s; return s;
+  });
 }
-/* Ballpoint (pen strokes with st:"ball"): a filled outline whose width follows the Pencil's pressure a little,
-   like a real ballpoint: thin, even, dark, with small rounded ends. Points are lightly smoothed for drawing only. */
-function ballPathD(d, H, w) {
-  const n = d.length / 3; if (!n) return "";
-  const P = []; for (let i = 0; i < n; i++) P.push([d[i * 3] / 10, d[i * 3 + 1] / 10000 * H, d[i * 3 + 2] / 100]);
-  const Q = P.map((p, i) => { if (i === 0 || i === n - 1) return p; const a = P[i - 1], c = P[i + 1]; return [(a[0] + 2 * p[0] + c[0]) / 4, (a[1] + 2 * p[1] + c[1]) / 4, (a[2] + 2 * p[2] + c[2]) / 4]; });
-  let pr = Q[0][2];
-  const R = Q.map(q => { pr += (q[2] - pr) * 0.35; return w / 2 * (0.7 + 0.6 * Math.min(1, Math.max(0, pr) / 0.6)); });
-  const f = v => v.toFixed(2);
-  if (n === 1 || Q.every(q => Math.hypot(q[0] - Q[0][0], q[1] - Q[0][1]) < 0.3)) { const r = R[0], [x, y] = Q[0]; return `M${f(x - r)} ${f(y)}a${f(r)} ${f(r)} 0 1 0 ${f(2 * r)} 0a${f(r)} ${f(r)} 0 1 0 ${f(-2 * r)} 0Z`; }
-  const L = [], Rt = [];
-  for (let i = 0; i < n; i++) {
-    const a = Q[Math.max(0, i - 1)], c = Q[Math.min(n - 1, i + 1)];
-    let tx = c[0] - a[0], ty = c[1] - a[1]; const len = Math.hypot(tx, ty) || 1; tx /= len; ty /= len;
-    L.push([Q[i][0] - ty * R[i], Q[i][1] + tx * R[i]]); Rt.push([Q[i][0] + ty * R[i], Q[i][1] - tx * R[i]]);
-  }
-  const side = pts => { let s = ""; for (let i = 1; i < pts.length - 1; i++) s += `Q${f(pts[i][0])} ${f(pts[i][1])} ${f((pts[i][0] + pts[i + 1][0]) / 2)} ${f((pts[i][1] + pts[i + 1][1]) / 2)}`; return s + `L${f(pts[pts.length - 1][0])} ${f(pts[pts.length - 1][1])}`; };
-  const re = Rt.slice().reverse(), r1 = R[n - 1], r0 = R[0];
-  return `M${f(L[0][0])} ${f(L[0][1])}` + side(L) + `A${f(r1)} ${f(r1)} 0 0 1 ${f(re[0][0])} ${f(re[0][1])}` + side(re) + `A${f(r0)} ${f(r0)} 0 0 1 ${f(L[0][0])} ${f(L[0][1])}Z`;
+// called when a book page has been drawn (and again after zooming); unrender() releases it
+function inkPageReady(p) {
+  if (isEpub() || !S.book) return;
+  const el = S.els[p - 1], layer = el && el.querySelector(".anns"); if (!layer) return;
+  const nb = bookNb(); InkStore.open(nb.id);
+  for (const [k, x] of BOOK_SF) if (x.nb !== nb || !x.host.isConnected) { x.release(); BOOK_SF.delete(k); }
+  let sf = BOOK_SF.get(p);
+  if (sf && (sf.host !== layer || !sf.cv.isConnected)) { sf.release(); BOOK_SF.delete(p); sf = null; }
+  if (sf) sf.resize(); else BOOK_SF.set(p, new InkSurface(nb, "p" + p, layer, pageAspect(p), { extra: () => legacyStrokes(p) }));
 }
-const inkD = (a, H) => a.st === "ball" ? ballPathD(a.d, H, a.w * 1000) : inkPathD(a.d, H);
-function inkStyle(path, a) {
-  if (a.st === "ball") { path.setAttribute("fill", a.color); path.setAttribute("stroke", "none"); return; }
-  const hl = a.tool === "hl";
-  let pr = 0.5; if (!hl && a.d.length >= 3) { let t = 0; for (let i = 2; i < a.d.length; i += 3) t += a.d[i]; pr = t / (a.d.length / 3) / 100; }
-  const w = a.w * 1000 * (hl ? 1 : 0.55 + pr * 0.9);
-  path.setAttribute("fill", "none");
-  path.setAttribute("stroke", hl ? colorOf(a.color).c : a.color);
-  path.setAttribute("stroke-width", w.toFixed(2));
-  path.setAttribute("stroke-linecap", "round");
-  path.setAttribute("stroke-linejoin", "round");
-  if (hl) { path.setAttribute("stroke-opacity", "0.38"); path.style.mixBlendMode = "multiply"; }
+function inkPageGone(p) { const sf = BOOK_SF.get(p); if (sf) { sf.release(); BOOK_SF.delete(p); } }
+// drawAnns() empties the page's note layer (removing the ink canvas): put it back
+function drawInk(p) { if (S.rendered && S.rendered.has(p)) inkPageReady(p); }
+function inkPagesOf() {
+  const nb = bookNb(), set = new Set(S.anns.filter(a => a.type === "ink").map(a => a.page));
+  if (nb) for (const [k, a] of nb.pages) if (a.length && /^p\d+$/.test(k)) set.add(+k.slice(1));
+  return [...set].sort((a, b) => a - b);
 }
-function inkSvg(p) {
-  const H = 1000 * pageAspect(p);
-  const svg = document.createElementNS(SVGNS, "svg");
-  svg.setAttribute("class", "inkL"); svg.setAttribute("viewBox", `0 0 1000 ${H.toFixed(1)}`); svg.setAttribute("preserveAspectRatio", "none");
-  for (const a of S.anns) if (a.type === "ink" && a.page === p && a.d && !a._gone) {
-    const path = document.createElementNS(SVGNS, "path"); path.setAttribute("d", inkD(a, H)); path.dataset.a = a.id; inkStyle(path, a); svg.append(path);
-  }
-  return svg;
-}
-function drawInk(p, layer) {
-  layer.querySelectorAll("svg.inkL").forEach(x => x.remove());
-  const live = inkCur && inkCur.a && inkCur.a.page === p;
-  if (!live && !S.anns.some(a => a.type === "ink" && a.page === p)) return;
-  const svg = inkSvg(p); if (live) svg.append(inkCur.path); layer.append(svg);
-}
-
-/* tool bar (shown while the Pencil tool is on) */
-const inkbar = h("div", { id: "inkbar", hidden: true, role: "toolbar", "aria-label": "Pencil tools" });
+const bookInput = inkInput({
+  el: $("#pages"),
+  enabled: () => S.mode === "ink" && !isEpub(),
+  resolve: e => {
+    const pg = e.target.closest && e.target.closest(".page"); if (!pg) return null; hideSelbar();
+    const p = +pg.dataset.p; let sf = BOOK_SF.get(p);
+    if (!sf || !sf.cv.isConnected) { inkPageReady(p); sf = BOOK_SF.get(p); }
+    return sf && sf.cv.isConnected ? sf : null;
+  },
+});
+const inkbar = h("div", { id: "inkbar", hidden: true });
 $("#readView").append(inkbar);
+let bookTB = null;
 function renderInkbar() {
-  const tool = (k, label, svg) => h("button", { class: "it" + (INK.tool === k ? " on" : ""), title: label, "aria-label": label, onclick: () => { INK.tool = k; saveInkPrefs(); renderInkbar(); } }, h("span", { html: svg }), h("small", {}, label));
-  const sw = INK.tool === "pen" ? INK_PENS.map(([c, n]) => h("button", { class: "sw" + (INK.pen === c ? " on" : ""), title: n, "aria-label": n + " ink", style: { background: c }, onclick: () => { INK.pen = c; saveInkPrefs(); renderInkbar(); } }))
-    : INK.tool === "hl" ? COLORS.map(c => h("button", { class: "sw" + (INK.hl === c.k ? " on" : ""), title: c.name, "aria-label": c.name, style: { background: c.c }, onclick: () => { INK.hl = c.k; saveInkPrefs(); renderInkbar(); } }))
-    : [h("span", { class: "hint" }, "Touch a stroke to erase it")];
-  const sizes = INK.tool === "eraser" ? [] : [[0.7, "Thin"], [1, "Medium"], [1.6, "Thick"]].map(([v, n]) => h("button", { class: "sz" + (INK.size === v ? " on" : ""), title: n, "aria-label": n, onclick: () => { INK.size = v; saveInkPrefs(); renderInkbar(); } }, h("i", { style: { width: 4 + v * 5 + "px", height: 4 + v * 5 + "px" } })));
-  inkbar.replaceChildren(
-    tool("pen", "Pen", '<svg viewBox="0 0 24 24" class="icon"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg>'),
-    tool("hl", "Marker", '<svg viewBox="0 0 24 24" class="icon"><path d="M9 15l-4 5h5l2-2"/><path d="M8 13l7-9 5 4-8 8z"/></svg>'),
-    tool("eraser", "Eraser", '<svg viewBox="0 0 24 24" class="icon"><path d="M8 20h12"/><path d="M5 15l9-10 6 6-9 9H8z"/></svg>'),
-    h("span", { class: "sep" }), ...sw, ...(sizes.length ? [h("span", { class: "sep" }), ...sizes] : []), h("span", { class: "sep" }),
-    h("button", { class: "it", title: "Undo", "aria-label": "Undo last stroke", disabled: !INK.undo.length, onclick: inkUndo }, h("span", { html: '<svg viewBox="0 0 24 24" class="icon"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>' }), h("small", {}, "Undo")),
-    h("button", { class: "it", title: "Done drawing", "aria-label": "Done drawing", onclick: () => setMode("text") }, h("span", { html: '<svg viewBox="0 0 24 24" class="icon"><path d="M5 12l5 5L20 7"/></svg>' }), h("small", {}, "Done")));
+  if (!bookTB) { bookTB = inkToolbar({ nb: bookNb, input: bookInput, extraRight: [h("span", { class: "inkSave", "data-s": "ok" }, "Saved"), h("button", { class: "tbBtn done", onclick: () => setMode("text") }, "Done")] }); inkbar.append(bookTB); }
+  if (S.book) InkStore.open(bookNb().id);
+  bookTB._render();
 }
-async function inkUndo() {
-  const id = INK.undo.pop(); renderInkbar();
-  const a = S.anns.find(x => x.id === id); if (a) { S.anns = S.anns.filter(x => x.id !== id); drawAnns(a.page); await deleteAnn(a); }
-}
-
-/* drawing */
-let inkCur = null;
-const inkPt = (b, e) => [Math.round(Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)) * 10000), Math.round(Math.max(0, Math.min(1, (e.clientY - b.top) / b.height)) * 10000), Math.round((e.pointerType === "pen" ? (e.pressure || 0.5) : 0.5) * 100)];
-function inkLayerSvg(pg, p) { const layer = pg.querySelector(".anns"); let svg = layer.querySelector("svg.inkL"); if (!svg) { svg = inkSvg(p); layer.append(svg); } return svg; }
-function eraseAt(pg, p, e) {
-  const b = pg.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 10000, y = (e.clientY - b.top) / b.height * 10000;
-  const ry = b.width / b.height, R = 140;
-  for (const a of S.anns) {
-    if (a.type !== "ink" || a.page !== p || !a.d || a._gone) continue;
-    for (let i = 0; i < a.d.length; i += 3) { const dx = a.d[i] - x, dy = (a.d[i + 1] - y) / ry; if (dx * dx + dy * dy < R * R) { a._gone = true; break; } }
-    if (a._gone) { const el = pg.querySelector(`svg.inkL path[data-a="${a.id}"]`); if (el) el.remove(); deleteAnn(a); }
-  }
-}
-$("#pages").addEventListener("pointerdown", e => {
-  if (S.mode !== "ink" || isEpub() || e.pointerType === "touch") return;
-  const pg = e.target.closest(".page"); if (!pg || e.button > 0) return;
-  e.preventDefault(); e.stopPropagation(); hideSelbar();
-  const p = +pg.dataset.p, b = pg.getBoundingClientRect();
-  try { pg.setPointerCapture(e.pointerId); } catch (err) {}
-  if (INK.tool === "eraser") { inkCur = { erase: true, pg, p }; eraseAt(pg, p, e); return; }
-  const hl = INK.tool === "hl";
-  const a = { id: uid36("a"), type: "ink", page: p, tool: hl ? "hl" : "pen", color: hl ? INK.hl : INK.pen, w: Math.round((hl ? 0.02 : 0.0019) * INK.size * 10000) / 10000, d: inkPt(b, e), createdAt: Date.now() };
-  if (!hl) a.st = "ball";
-  const svg = inkLayerSvg(pg, p), path = document.createElementNS(SVGNS, "path");
-  inkStyle(path, a); path.setAttribute("d", inkD(a, 1000 * pageAspect(p))); svg.append(path);
-  inkCur = { a, pg, b, path, H: 1000 * pageAspect(p), sm: { x: a.d[0], y: a.d[1], t: e.timeStamp }, raw: a.d.slice(0, 3) };
-}, true);
-$("#pages").addEventListener("pointermove", e => {
-  if (!inkCur) return;
-  e.preventDefault();
-  if (inkCur.erase) { eraseAt(inkCur.pg, inkCur.p, e); return; }
-  const { a, b, path, H, sm } = inkCur;
-  for (const ev of (e.getCoalescedEvents ? e.getCoalescedEvents() : [e])) {
-    const r = inkPt(b, ev); inkCur.raw = r;
-    const keep = Math.pow(INK_STAB, Math.min(4, Math.max(0, ev.timeStamp - sm.t) / 16.7)); sm.t = ev.timeStamp;
-    sm.x += (r[0] - sm.x) * (1 - keep); sm.y += (r[1] - sm.y) * (1 - keep);
-    const q = [Math.round(sm.x), Math.round(sm.y), r[2]], n = a.d.length;
-    const dx = q[0] - a.d[n - 3], dy = q[1] - a.d[n - 2];
-    if (dx * dx + dy * dy < (a.st === "ball" ? 36 : 400)) continue;   // skip points closer than ~0.06% (pen) / 0.2% (marker) of the page
-    a.d.push(...q);
-  }
-  path.setAttribute("d", inkD(a, H));
-}, true);
-async function inkEnd() {
-  const cur = inkCur; inkCur = null;
-  if (!cur || cur.erase) { if (cur) S.anns = S.anns.filter(a => !a._gone); return; }
-  const { a } = cur;
-  // catch up: finish the stroke where the Pencil lifted
-  if (cur.raw && a.d.length >= 3) { const n = a.d.length, x0 = a.d[n - 3], y0 = a.d[n - 2], [x1, y1, p1] = cur.raw, dist = Math.hypot(x1 - x0, y1 - y0);
-    if (dist > 6) { const k = Math.min(4, Math.ceil(dist / 30)); for (let i = 1; i <= k; i++) a.d.push(Math.round(x0 + (x1 - x0) * i / k), Math.round(y0 + (y1 - y0) * i / k), p1); } }
-  if (a.d.length > 3000 * 3) a.d.length = 3000 * 3;
-  S.anns.push(a); INK.undo.push(a.id); if (INK.undo.length > 50) INK.undo.shift(); renderInkbar();
-  if (!(await saveAnn(a))) { S.anns = S.anns.filter(x => x.id !== a.id); drawAnns(a.page); }
-}
-$("#pages").addEventListener("pointerup", e => { if (inkCur) { e.preventDefault(); e.stopPropagation(); inkEnd(); } }, true);
-$("#pages").addEventListener("pointercancel", () => { if (inkCur) inkEnd(); }, true);
-// iPad: stop the Pencil from scrolling the page while drawing; fingers still scroll
-const stylusGuard = e => { if (S.mode === "ink" && [...e.touches].some(t => t.touchType === "stylus")) e.preventDefault(); };
-$("#scroller").addEventListener("touchstart", stylusGuard, { passive: false });
-$("#scroller").addEventListener("touchmove", stylusGuard, { passive: false });
 
 /* Clean up garbled chapter names (e.g. "Module 1 ERGOnOMiCS AnD PERiODOnt AL inSt RUMEnt At iOn").
    Some PDFs store their chapter list with broken small-caps text. We rebuild the words using the book's own
@@ -3621,6 +4063,7 @@ window.planStoreReady=function(){
   if(!S.db||!S.uid){setSync(S.offline?'Not signed in · saved in this browser':'Saved in this browser');return}
   semRef=S.db.doc(`data/users/${S.uid}/plan`);
   S.db.doc(`data/users/${S.uid}/canvas`).onSnapshot(s=>{CV=s.exists?s.data():null;rebuild();render()},()=>{});
+  notesInit();
   let first=true;
   semRef.onSnapshot(async s=>{
     if(!s.exists){
@@ -4182,6 +4625,7 @@ function viewClass(code){
     <section class="block"><div class="row-head"><h2>Tests and deadlines</h2><span style="display:flex;gap:12px"><button class="linkbtn" data-add="exam" data-code="${code}">+ Test</button><button class="linkbtn" data-add="deadline" data-code="${code}">+ Deadline</button></span></div><div class="list">${its.map(i=>isDeadline(i)?itemRow(i,{showClass:false}):(i.d&&editing!==i.id?evRow(i):itemRow(i,{check:false,showClass:false}))).join('')}</div></section>
     <section class="block"><h2>${c.passFail?'Skills':'Grades'}</h2>${gradeTable}</section>
     ${cvClassBlock(code)}
+    ${classNotesBlock(code)}
     <section class="block"><h2>Topics and readings</h2><div class="sub">${esc(c.lessonNote||'')}</div><div class="list">
       ${c.lessons.map(l=>`<div class="lesson"><div class="t">${esc(l.t)}</div>${l.r?`<div class="r">${esc(l.r)}</div>`:''}${l.on&&l.on.length?`<div class="tags">${l.on.map(k=>{const gi=c.grading.find(x=>x.k===k);return gi?`<span class="pill ${gi.type==='test'?'warn':'bad'}">${esc(gi.label.replace(' exam',''))}</span>`:''}).join(' ')}</div>`:''}</div>`).join('')}
     </div></section>`;
@@ -4250,11 +4694,13 @@ async function openOwnBook(bid,ch,pg){
 }
 
 /* ---------- router ---------- */
-const TABS=['today','exams','deadlines','week','readings','classes','library'];
+const TABS=['today','exams','deadlines','week','readings','classes','notes','library'];
 function route(){let r=(location.hash||'#today').slice(1);if(r==='todo')r='deadlines';return r||'today'}
 function render(){
   const r=route();
-  let tab=r.startsWith('class-')||r==='rules'||r==='news'?'classes':r;
+  let tab=r.startsWith('class-')||r==='rules'||r==='news'?'classes':r.startsWith('notes')||r.startsWith('nb-')?'notes':r;
+  if(r.startsWith('nb-')){if(!NBV||NBV.id!==r.slice(3)){const from=lastRoute&&!lastRoute.startsWith('nb-')?'#'+lastRoute:'#notes';openNotebook(r.slice(3)).then(()=>{if(NBV)NBV.from=from})}}
+  else if(NBV)closeNotebook(true);
   if(!TABS.includes(tab))tab='today';
   $$('#appNav a').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const t=iso(today0()),h7=iso(addDays(today0(),7));
@@ -4263,7 +4709,7 @@ function render(){
   const lib=tab==='library';
   $('#libView').hidden=!lib;$('#planView').hidden=lib;
   if(lib)return;
-  const html=r.startsWith('class-')?viewClass(r.slice(6)):r==='rules'?viewRules():r==='news'?viewNews():({today:viewToday,exams:viewExams,deadlines:viewDeadlines,week:viewWeek,readings:viewReadings,classes:viewClasses}[tab])();
+  const html=tab==='notes'?viewNotes(r.startsWith('notes-')?r.slice(6):null):r.startsWith('class-')?viewClass(r.slice(6)):r==='rules'?viewRules():r==='news'?viewNews():({today:viewToday,exams:viewExams,deadlines:viewDeadlines,week:viewWeek,readings:viewReadings,classes:viewClasses}[tab])();
   const v=$('#pv');
   const active=document.activeElement,aid=active&&active.id,sel=active&&active.selectionStart;
   v.innerHTML=html;
@@ -4306,6 +4752,15 @@ pv.addEventListener('click',e=>{
   else if(d.nf){newsFilter=d.nf;render()}
   else if(d.copy){const v=d.copy;navigator.clipboard?.writeText(v).then(()=>toast('Email copied',1800),()=>toast(v))}
 });
+pv.addEventListener('click',e=>{
+  const t=e.target.closest('[data-nbopen],[data-nbwait],[data-nbnew],[data-nbpdf],[data-nbseenall],[data-nf2]');if(!t)return;const d=t.dataset;
+  if(d.nbopen)location.hash='#nb-'+d.nbopen;
+  else if(d.nbwait)toast(d.nbwait==='pdf'?'Still downloading from Canvas. Try again in a minute.':'PowerPoint and Word files will open once that support is added (next step).',3200);
+  else if(d.nbnew)newNotebook(d.nbnew);
+  else if(d.nbpdf){nbFile.dataset.code=d.nbpdf;nbFile.click()}
+  else if(t.hasAttribute('data-nbseenall'))markSeen({all:new Date().toISOString()});
+  else if(d.nf2){notesFilter=d.nf2;if(route()!=='notes')location.hash='#notes';else render();window.scrollTo({top:0})}
+});
 pv.addEventListener('submit',e=>{
   const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();
   const id=f.dataset.form,dv=$('#f-d-'+id).value;if(!dv)return;
@@ -4316,6 +4771,228 @@ pv.addEventListener('change',e=>{
   const g=e.target.closest('[data-grade]');
   if(g){const v=g.value.trim();if(v==='')delete P.grades[g.dataset.grade];else P.grades[g.dataset.grade]=Math.max(0,Math.min(100,Number(v)));save();render()}
 });
+
+/* ================= Notes: lecture notebooks (GoodNotes-style) =================
+   Lectures come from Canvas (server doc "lectures"); each one opens as a notebook you write on with the Pencil.
+   Notebook settings live in docs data/users/<uid>/nb/<id> (title, class, file, page list, blank pages).
+   Ink lives in the ink store (see app/ink.js), notebook id = doc id. */
+let LEC=null,NBS={},NBSEEN={all:'',ids:{}},INKLIST={},inkListAt=0,notesFilter='all';
+const nbDoc=id=>S.db.doc(`data/users/${S.uid}/nb/${id}`);
+function notesInit(){
+  if(!S.db||!S.uid)return;
+  S.db.doc(`data/users/${S.uid}/lectures`).onSnapshot(s=>{LEC=s.exists?s.data():null;if(route().startsWith('notes'))render()},()=>{});
+  S.db.collection(`data/users/${S.uid}/nb`).onSnapshot(s=>{NBS={};for(const d of s.docs)NBS[d.id]=d.data();if(route().startsWith('notes'))render();if(NBV&&NBS[NBV.id])NBV.doc={...NBS[NBV.id],...NBV.local}},()=>{});
+  S.db.doc(`data/users/${S.uid}/nbseen`).onSnapshot(s=>{NBSEEN={all:'',ids:{},...(s.exists?s.data():{})};if(route().startsWith('notes'))render()},()=>{});
+}
+function refreshInkList(){if(Date.now()-inkListAt<60000)return;inkListAt=Date.now();fetch('/api/ink/list',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j){INKLIST=j.notebooks||{};if(route().startsWith('notes'))render()}},()=>{})}
+const lecList=()=>Object.values((LEC&&LEC.files)||{}).filter(f=>!f.gone);
+const lecSort=(a,b)=>(a.mpos||0)-(b.mpos||0)||String(a.module).localeCompare(String(b.module))||(a.pos||0)-(b.pos||0)||String(a.name).localeCompare(String(b.name));
+const lecNew=f=>!NBS['cv'+f.id]&&!NBSEEN.ids[f.id]&&(f.firstSeen||'')>(NBSEEN.all||'');
+const lecName=n=>String(n||'').replace(/\.(pdf|pptx?|docx?)$/i,'').replace(/[_]+/g,' ').trim();
+const KINDTXT={pdf:'PDF',pptx:'PowerPoint',ppt:'PowerPoint',docx:'Word',doc:'Word'};
+function lecCard(f){
+  const id='cv'+f.id,nb=NBS[id],ink=INKLIST[id],ready=f.kind==='pdf'&&f.blob;
+  const upd=nb&&f.blob&&nb.blob&&nb.blob!==f.blob;
+  return `<button class="lec${ready?'':' off'}" ${ready?`data-nbopen="${id}"`:`data-nbwait="${esc(f.kind)}"`} style="--c:${C[f.code].color}">
+    <span class="lk k-${esc(f.kind)}">${KINDTXT[f.kind]||'File'}</span>
+    <span class="lt">${esc(lecName(f.name))}</span>
+    <span class="lm">${lecNew(f)?'<span class="pill new">New</span>':''}${upd?'<span class="pill">New version</span>':''}${ink?'<span class="pill ink">✎ Notes</span>':''}${!ready?`<span class="sub">${f.kind==='pdf'?(f.status==='failed'?'Couldn’t download yet':'Downloading…'):'Opens once PowerPoint support is added'}</span>`:''}</span>
+  </button>`;
+}
+function ownCard(id,nb){
+  return `<button class="lec own" data-nbopen="${id}" style="--c:${C[nb.code]?C[nb.code].color:'#888'}"><span class="lk k-${nb.kind==='blank'?'blank':'pdf'}">${nb.kind==='blank'?'Notebook':'PDF'}</span><span class="lt">${esc(nb.title||'Notebook')}</span><span class="lm">${INKLIST[id]?'<span class="pill ink">✎ Notes</span>':''}</span></button>`;
+}
+function viewNotes(code){
+  refreshInkList();
+  if(code&&C[code])notesFilter=code;
+  const L=lecList(),own=Object.entries(NBS).filter(([id,nb])=>!id.startsWith('cv')&&nb.kind);
+  const codes=COURSES.map(c=>c.code).filter(c=>notesFilter==='all'||c===notesFilter);
+  const count=c=>c==='all'?L.length+own.length:L.filter(f=>f.code===c).length+own.filter(([,n])=>n.code===c).length;
+  const recent=Object.entries(NBS).filter(([,n])=>n.openedAt).sort((a,b)=>b[1].openedAt-a[1].openedAt).slice(0,4);
+  const nNew=L.filter(lecNew).length;
+  const sync=LEC&&LEC.syncedAt?`Lectures from Canvas · checked ${cvAgo(LEC.syncedAt)}`:'Lectures appear here once the server has read Canvas.';
+  const sections=codes.map(c=>{
+    const fs=L.filter(f=>f.code===c).sort(lecSort),mine=own.filter(([,n])=>n.code===c);
+    if(notesFilter==='all'&&!fs.length&&!mine.length)return '';
+    const mods=[];for(const f of fs){const m=f.module||'Files';let g=mods.find(x=>x.m===m);if(!g){g={m,fs:[]};mods.push(g)}g.fs.push(f)}
+    return `<section class="block nbShelf" style="--c:${C[c].color}"><div class="row-head"><h2>${chip(c)} ${esc(C[c].name)}</h2>
+      <span style="display:flex;gap:12px"><button class="linkbtn" data-nbnew="${c}">+ Notebook</button><button class="linkbtn" data-nbpdf="${c}">+ PDF</button></span></div>
+      ${mine.length?`<div class="lecs">${mine.map(([id,nb])=>ownCard(id,nb)).join('')}</div>`:''}
+      ${mods.map(g=>`<div class="mod">${esc(g.m)}</div><div class="lecs">${g.fs.map(lecCard).join('')}</div>`).join('')}
+      ${!fs.length&&!mine.length?'<div class="sub">Nothing on Canvas for this class yet. New lectures show up here by themselves.</div>':''}
+    </section>`}).join('');
+  return `<h1>Notes</h1><div class="sub">${esc(sync)}${nNew?` · <b>${nNew} new</b> <button class="linkbtn" data-nbseenall>Mark all as seen</button>`:''}</div>
+    ${filterBar('nf2',notesFilter,COURSES,count)}
+    ${recent.length&&notesFilter==='all'?`<section class="block"><h2>Recently opened</h2><div class="lecs">${recent.map(([id,nb])=>id.startsWith('cv')&&LEC&&LEC.files[id.slice(2)]?lecCard(LEC.files[id.slice(2)]):ownCard(id,nb)).join('')}</div></section>`:''}
+    ${sections||'<div class="sub">No lectures yet.</div>'}`;
+}
+function classNotesBlock(code){
+  const fs=lecList().filter(f=>f.code===code).sort(lecSort),own=Object.entries(NBS).filter(([id,nb])=>!id.startsWith('cv')&&nb.code===code);
+  if(!fs.length&&!own.length)return `<section class="block"><div class="row-head"><h2>Lecture notes</h2><a class="linkbtn" href="#notes-${code}">Open Notes ›</a></div><div class="sub">No lectures on Canvas yet.</div></section>`;
+  const recent=[...fs].sort((a,b)=>((NBS['cv'+b.id]||{}).openedAt||0)-((NBS['cv'+a.id]||{}).openedAt||0)||lecSort(b,a)).slice(0,6);
+  return `<section class="block"><div class="row-head"><h2>Lecture notes</h2><a class="linkbtn" href="#notes-${code}">All ${fs.length+own.length} ›</a></div><div class="lecs">${recent.map(lecCard).join('')}</div></section>`;
+}
+async function markSeen(patch){try{await S.db.doc(`data/users/${S.uid}/nbseen`).set({...NBSEEN,...patch})}catch(e){toast('Couldn’t save. Check your connection.')}}
+async function newNotebook(code,file){
+  const id=uidc('nb').toLowerCase().replace(/[^a-z0-9]/g,'');
+  let doc={title:'',code,kind:'blank',pages:['b1'],blank:{b1:{paper:'lined'}},aspect:1.294,createdAt:Date.now()};
+  if(file){
+    toast('Adding your PDF…');
+    try{const r=await S.assets.upload(file,{type:'application/pdf'});doc={title:lecName(file.name),code,kind:'pdf',blob:r.id,pages:null,blank:{},createdAt:Date.now()}}
+    catch(e){toast('Couldn’t upload that PDF.');return}
+  }else{
+    const t=prompt('Name this notebook',`${C[code].short} notes`);if(t===null)return;doc.title=t.trim()||`${C[code].short} notes`;
+  }
+  try{await nbDoc(id).set(doc)}catch(e){toast('Couldn’t save. Check your connection.');return}
+  NBS[id]=doc;location.hash='#nb-'+id;
+}
+
+/* ---------- the notebook screen ---------- */
+let NBV=null; // {id, doc, local, pdf, keys, sizes, els, input, tb, obs, zoom}
+const nbView=h('section',{id:'nbView',hidden:true});document.body.append(nbView);
+const nbPageAspect=k=>{if(!NBV)return 1.3;if(k[0]==='p'){const sz=NBV.sizes[+k.slice(1)-1];return sz?sz[1]/sz[0]:1.3}const b=(NBV.doc.blank||{})[k];return (b&&b.a)||NBV.doc.aspect||NBV.blankAspect||1.294};
+async function fileBytes(url){
+  let cache=null;try{cache=await caches.open('cs-files')}catch(e){}
+  let r=cache&&await cache.match(url).catch(()=>null);
+  if(!r){r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);if(cache)try{await cache.put(url,r.clone())}catch(e){}}
+  return new Uint8Array(await r.arrayBuffer());
+}
+function nbSave(patch){if(!NBV)return;NBV.local={...NBV.local,...patch};NBV.doc={...NBV.doc,...patch};const id=NBV.id;clearTimeout(NBV.saveT);const all=NBV.local;NBV.saveT=setTimeout(()=>nbDoc(id).update(all).catch(()=>nbDoc(id).set(NBV&&NBV.id===id?NBV.doc:all).catch(()=>{})),600)}
+async function openNotebook(id){
+  if(NBV&&NBV.id===id)return;
+  if(NBV)closeNotebook(true);
+  let doc=NBS[id];
+  if(!doc&&id.startsWith('cv')){
+    const f=LEC&&LEC.files&&LEC.files[id.slice(2)];
+    if(!f){if(!LEC){setTimeout(()=>{if(route()==='nb-'+id){NBV=null;openNotebook(id)}},700)}else toast('That lecture isn’t here anymore.');return}
+    doc={title:lecName(f.name),code:f.code,kind:'cv',cv:f.id,blob:f.blob,pages:null,blank:{},createdAt:Date.now()};
+    nbDoc(id).set(doc).catch(()=>{});NBS[id]=doc;
+  }
+  if(!doc){toast('Notebook not found.');location.hash='#notes';return}
+  NBV={id,doc:{...doc},local:{},sizes:[],keys:[],els:new Map(),zoom:1,pdf:null,surf:new Map()};
+  document.body.classList.add('noting');nbView.hidden=false;
+  const nb=InkStore.nb(id);InkStore.open(id);
+  const back=h('button',{class:'tbBtn back',onclick:()=>{location.hash=NBV&&NBV.from||'#notes'}},'‹ Notes');
+  const title=h('div',{class:'nbTitle'},h('b',{},doc.title||'Notebook'),h('small',{},C[doc.code]?C[doc.code].name:''));
+  const pgInfo=h('span',{class:'nbPg num'},'');
+  const addPg=h('button',{class:'tbBtn',title:'Add a blank page after this one',onclick:nbAddPage},'+ Page');
+  const zoomOut=h('button',{class:'tbBtn zb',title:'Zoom out','aria-label':'Zoom out',onclick:()=>nbZoom(NBV.zoom/1.2)},'−');
+  const zoomIn=h('button',{class:'tbBtn zb',title:'Zoom in','aria-label':'Zoom in',onclick:()=>nbZoom(NBV.zoom*1.2)},'+');
+  const save=h('span',{class:'inkSave','data-s':InkStore.status},InkStore.status==='offline'?'Offline · saved on this iPad':'Saved');
+  const scroll=h('div',{id:'nbScroll'}),pages=h('div',{id:'nbPages'});scroll.append(pages);
+  NBV.scroll=scroll;NBV.pagesEl=pages;NBV.pgInfo=pgInfo;
+  NBV.input=inkInput({el:pages,enabled:()=>!!NBV,resolve:e=>{const pg=e.target.closest&&e.target.closest('.nbp');if(!pg||!NBV)return null;return nbSurface(pg.dataset.k)},onChange:()=>inkToolbarSync()});
+  NBV.tb=inkToolbar({nb:()=>nb,input:NBV.input});
+  nbView.replaceChildren(h('div',{class:'nbTop'},back,title,h('span',{class:'grow'}),pgInfo,addPg,zoomOut,zoomIn,save),h('div',{class:'nbTools'},NBV.tb),scroll);
+  pages.append(h('p',{class:'sub',style:{padding:'40px'}},'Opening…'));
+  scroll.addEventListener('scroll',nbOnScroll,{passive:true});
+  // pinch to zoom (Safari gestures) and ctrl+wheel / trackpad pinch on the laptop
+  let g0=1;
+  scroll.addEventListener('gesturestart',e=>{e.preventDefault();g0=NBV.zoom;pages.style.transformOrigin=`${scroll.scrollLeft+scroll.clientWidth/2}px ${scroll.scrollTop+scroll.clientHeight/2}px`});
+  scroll.addEventListener('gesturechange',e=>{e.preventDefault();const z=Math.max(0.5,Math.min(3,g0*e.scale));pages.style.transform=`scale(${z/NBV.zoom})`});
+  scroll.addEventListener('gestureend',e=>{e.preventDefault();pages.style.transform='';nbZoom(g0*e.scale)});
+  scroll.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();nbZoom(NBV.zoom*Math.exp(-e.deltaY/200))},{passive:false});
+  try{
+    if(doc.blob){
+      if(!(await setupPdf()))throw new Error('pdf');
+      const data=await fileBytes(blobUrl(doc.blob));
+      if(!NBV||NBV.id!==id)return;
+      NBV.pdf=await pdfjsLib.getDocument({data,isEvalSupported:false}).promise;
+      if(!NBV||NBV.id!==id)return;
+      const n=NBV.pdf.numPages;
+      if(Array.isArray(doc.sizes)&&doc.sizes.length===n*2){for(let i=0;i<n;i++)NBV.sizes.push([doc.sizes[i*2],doc.sizes[i*2+1]])}
+      else{for(let i=1;i<=n;i++){const p=await NBV.pdf.getPage(i);const v=p.getViewport({scale:1});NBV.sizes.push([Math.round(v.width),Math.round(v.height)])}
+        if(NBV&&NBV.id===id)nbSave({sizes:NBV.sizes.flat()})}
+      if(!NBV||NBV.id!==id)return;
+      NBV.blankAspect=NBV.sizes[0]?NBV.sizes[0][1]/NBV.sizes[0][0]:1.294;
+    }
+  }catch(e){console.warn(e);if(NBV&&NBV.id===id)pages.replaceChildren(h('div',{class:'attach'},h('h2',{},'Couldn’t open this lecture'),h('p',{class:'muted'},navigator.onLine===false?'You’re offline and this file isn’t saved on this device yet. Open it once with internet and it will work offline after that.':'Check your connection and try again.'),h('button',{class:'btn primary',onclick:()=>{const i=NBV.id;closeNotebook(true);openNotebook(i)}},'Try again')));return}
+  nbLayout();
+  const last=NBV.doc.lastKey&&NBV.keys.indexOf(NBV.doc.lastKey);
+  if(last>0)requestAnimationFrame(()=>{const el=NBV&&NBV.els.get(NBV.doc.lastKey);if(el)scroll.scrollTop=el.offsetTop-12});
+  nbSave({openedAt:Date.now()});
+  if(id.startsWith('cv')&&!NBSEEN.ids[id.slice(2)]&&(LEC&&LEC.files[id.slice(2)]||{}).firstSeen>(NBSEEN.all||''))markSeen({ids:{...NBSEEN.ids,[id.slice(2)]:1}});
+}
+function nbKeys(){const d=NBV.doc;if(Array.isArray(d.pages)&&d.pages.length)return d.pages.slice();const n=NBV.pdf?NBV.pdf.numPages:0;return Array.from({length:n},(_,i)=>'p'+(i+1))}
+function nbWidth(){const cw=NBV.scroll.clientWidth||innerWidth;return Math.max(240,Math.min(cw-24,1100))*NBV.zoom}
+function nbLayout(){
+  const keep=NBV.scroll.scrollTop/(NBV.pagesEl.scrollHeight||1);
+  for(const sf of NBV.surf.values())sf.release();NBV.surf.clear();
+  if(NBV.obs)NBV.obs.disconnect();
+  NBV.keys=nbKeys();NBV.els=new Map();
+  const W=nbWidth(),frag=[];let bi=0;
+  NBV.keys.forEach((k,i)=>{
+    const blank=k[0]==='b',paper=blank?(((NBV.doc.blank||{})[k]||{}).paper||'lined'):'';
+    const el=h('div',{class:'nbp'+(blank?' blank '+paper:''),'data-k':k,style:{width:W+'px',height:Math.round(W*nbPageAspect(k))+'px'}},
+      h('div',{class:'inkHost'}),h('span',{class:'pgNo'},blank?`+${++bi}`:String(i+1-bi)),
+      blank?h('button',{class:'pgDel',title:'Remove this blank page','aria-label':'Remove this blank page',onclick:ev=>{ev.stopPropagation();nbDelPage(k)}},'×'):null);
+    NBV.els.set(k,el);frag.push(el);
+  });
+  NBV.pagesEl.replaceChildren(...frag);
+  NBV.obs=new IntersectionObserver(es=>{for(const e of es){const k=e.target.dataset.k;if(e.isIntersecting)nbShow(k);else nbHide(k)}},{root:NBV.scroll,rootMargin:'120% 0px'});
+  for(const el of NBV.els.values())NBV.obs.observe(el);
+  NBV.scroll.scrollTop=keep*NBV.pagesEl.scrollHeight;
+  nbOnScroll();
+}
+function nbSurface(k){
+  let sf=NBV.surf.get(k);if(sf&&sf.cv.isConnected)return sf;
+  const el=NBV.els.get(k);if(!el)return null;
+  sf=new InkSurface(InkStore.nb(NBV.id),k,el.querySelector('.inkHost'),nbPageAspect(k));NBV.surf.set(k,sf);return sf;
+}
+async function nbShow(k){
+  const el=NBV.els.get(k);if(!el)return;
+  nbSurface(k);
+  if(k[0]!=='p'||!NBV.pdf||el.querySelector('canvas.pdfC'))return;
+  const id=NBV.id,gen=NBV.gen=(NBV.gen||0);
+  try{
+    const page=await NBV.pdf.getPage(+k.slice(1));if(!NBV||NBV.id!==id||!el.isConnected)return;
+    const W=el.clientWidth,v1=page.getViewport({scale:1});
+    let dpr=Math.min(devicePixelRatio||1,2);const H=W*v1.height/v1.width,max=IS_IOS?3.6e6:9e6;if(W*H*dpr*dpr>max)dpr=Math.sqrt(max/(W*H));
+    const vp=page.getViewport({scale:W*dpr/v1.width});
+    const c=document.createElement('canvas');c.className='pdfC';c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);
+    await page.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp}).promise;
+    if(!NBV||NBV.id!==id||!el.isConnected||gen!==NBV.gen)return;
+    el.querySelector('canvas.pdfC')?.remove();el.prepend(c);
+  }catch(e){console.warn('page',k,e)}
+}
+function nbHide(k){const el=NBV&&NBV.els.get(k);if(!el)return;const c=el.querySelector('canvas.pdfC');if(c){c.width=c.height=0;c.remove()}const sf=NBV.surf.get(k);if(sf){sf.release();NBV.surf.delete(k)}}
+let nbScrollRaf=0;
+function nbOnScroll(){if(nbScrollRaf)return;nbScrollRaf=requestAnimationFrame(()=>{nbScrollRaf=0;if(!NBV)return;const mid=NBV.scroll.scrollTop+NBV.scroll.clientHeight/2;let cur=NBV.keys[0],i0=0;
+  NBV.keys.forEach((k,i)=>{const el=NBV.els.get(k);if(el&&el.offsetTop<=mid){cur=k;i0=i}});NBV.cur=cur;NBV.pgInfo.textContent=NBV.keys.length?`${i0+1} / ${NBV.keys.length}`:'';
+  clearTimeout(NBV.lastT);NBV.lastT=setTimeout(()=>{if(NBV&&NBV.doc.lastKey!==cur)nbSave({lastKey:cur})},1500)})}
+function nbZoom(z){
+  if(!NBV)return;z=Math.max(0.5,Math.min(3,z));if(Math.abs(z-NBV.zoom)<0.01)return;
+  const s=NBV.scroll,r=z/NBV.zoom,cx=s.scrollLeft+s.clientWidth/2,cy=s.scrollTop+s.clientHeight/2;
+  NBV.zoom=z;NBV.gen=(NBV.gen||0)+1;
+  const W=nbWidth();for(const [k,el] of NBV.els){el.style.width=W+'px';el.style.height=Math.round(W*nbPageAspect(k))+'px';const c=el.querySelector('canvas.pdfC');if(c){c.width=c.height=0;c.remove()}}
+  s.scrollLeft=cx*r-s.clientWidth/2;s.scrollTop=cy*r-s.clientHeight/2;
+  for(const sf of NBV.surf.values())sf.resize();
+  for(const [k,el] of NBV.els){const b=el.getBoundingClientRect(),sr=s.getBoundingClientRect();if(b.bottom>sr.top-sr.height&&b.top<sr.bottom+sr.height)nbShow(k)}
+}
+function nbAddPage(){
+  if(!NBV)return;const keys=nbKeys(),at=Math.max(0,keys.indexOf(NBV.cur||keys[0]));
+  const k='b'+Date.now().toString(36);keys.splice(at+1,0,k);
+  nbSave({pages:keys,blank:{...(NBV.doc.blank||{}),[k]:{paper:'lined',a:+nbPageAspect(NBV.cur||keys[0]).toFixed(4)}}});
+  nbLayout();const el=NBV.els.get(k);if(el)NBV.scroll.scrollTo({top:el.offsetTop-12,behavior:'smooth'});toast('Blank page added',1500);
+}
+function nbDelPage(k){
+  const nb=InkStore.nb(NBV.id),has=(nb.pages.get(k)||[]).length;
+  if(has&&!confirm('Remove this page and what you wrote on it?'))return;
+  const keys=nbKeys().filter(x=>x!==k);if(!keys.length){toast('A notebook needs at least one page.');return}
+  nbSave({pages:keys});nbLayout();
+}
+function closeNotebook(silent){
+  if(!NBV)return;
+  if(NBV.obs)NBV.obs.disconnect();for(const sf of NBV.surf.values())sf.release();
+  for(const el of NBV.els.values()){const c=el.querySelector('canvas.pdfC');if(c)c.width=c.height=0}
+  if(NBV.pdf)NBV.pdf.destroy().catch(()=>{});
+  const sv=NBV.saveT,id=NBV.id,all=NBV.local;if(sv){clearTimeout(sv);nbDoc(id).update(all).catch(()=>{})}
+  InkStore.kick(0);NBV=null;nbView.hidden=true;nbView.replaceChildren();document.body.classList.remove('noting');
+  if(!silent&&window.planRender)planRender();
+}
+addEventListener('resize',()=>{if(NBV&&NBV.keys.length){clearTimeout(NBV.rsT);NBV.rsT=setTimeout(()=>{if(NBV){NBV.gen=(NBV.gen||0)+1;for(const el of NBV.els.values()){const c=el.querySelector('canvas.pdfC');if(c){c.width=c.height=0;c.remove()}}nbLayout()}},200)}});
+const nbFile=h('input',{type:'file',accept:'application/pdf,.pdf',hidden:true});document.body.append(nbFile);
+nbFile.addEventListener('change',()=>{const f=nbFile.files[0];nbFile.value='';if(f&&nbFile.dataset.code)newNotebook(nbFile.dataset.code,f)});
 
 loadLocal();rebuild();render();lastRoute=route();
 {const go=()=>{if(S.uid||S.offline){window.planStoreReady();return true}return false};if(!go()){const iv=setInterval(()=>{if(go())clearInterval(iv)},150)}}

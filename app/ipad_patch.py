@@ -4,7 +4,7 @@ def apply(s, rep):
     s = rep(s, '<button class="ib" data-mode="note" title="Tap the page to drop a note" aria-label="Note tool"><svg class="icon"><use href="#i-pin"/></svg></button>',
       '<button class="ib" data-mode="note" title="Tap the page to drop a note" aria-label="Note tool"><svg class="icon"><use href="#i-pin"/></svg></button>\n      <button class="ib" data-mode="ink" title="Pencil: write, draw and mark up the page" aria-label="Pencil tool"><svg class="icon"><use href="#i-pen"/></svg></button>')
     s = rep(s, '  $("#pages").classList.toggle("mode-note", m === "note");\n  hideSelbar();',
-      '  $("#pages").classList.toggle("mode-note", m === "note");\n  $("#pages").classList.toggle("mode-ink", m === "ink");\n  if (typeof inkbar !== "undefined") { inkbar.hidden = m !== "ink"; if (m === "ink") renderInkbar(); }\n  hideSelbar();')
+      '  $("#pages").classList.toggle("mode-note", m === "note");\n  $("#pages").classList.toggle("mode-ink", m === "ink");\n  if (typeof inkbar !== "undefined") { inkbar.hidden = m !== "ink"; if (m === "ink") renderInkbar(); else bookInput.clearSel(); }\n  hideSelbar();')
     s = rep(s, 'toast(b.dataset.mode === "box" ? "Drag across the page to highlight an area." : "Tap the page where you want a note."); });',
       'toast(b.dataset.mode === "box" ? "Drag across the page to highlight an area." : b.dataset.mode === "ink" ? (IS_IOS ? "Write with your Apple Pencil. Your finger still scrolls." : "Draw with your mouse or pen. Scroll with the wheel.") : "Tap the page where you want a note."); });')
     s = rep(s, '''  $('[data-mode="box"]').hidden = b.kind === "epub";''', '''  $('[data-mode="box"]').hidden = b.kind === "epub"; $('[data-mode="ink"]').hidden = b.kind === "epub";''')
@@ -16,7 +16,7 @@ def apply(s, rep):
   }
   drawInk(p, layer);
 }''')
-    s = rep(s, '  if (!items.length) { out.push(', '  const inkPages = [...new Set(S.anns.filter(a => a.type === "ink").map(a => a.page))].sort((a, b) => a - b);\n  if (inkPages.length && !S.noteFilter) out.push(h("div", { class: "grp" }, h("h4", {}, "Pencil notes"), h("div", { class: "chips" }, inkPages.map(p => h("button", { class: "chip", onclick: () => goto(p) }, icon("pen"), pgl(p))))));\n  if (!items.length) { out.push(')
+    s = rep(s, '  if (!items.length) { out.push(', '  const inkPages = inkPagesOf();\n  if (inkPages.length && !S.noteFilter) out.push(h("div", { class: "grp" }, h("h4", {}, "Pencil notes"), h("div", { class: "chips" }, inkPages.map(p => h("button", { class: "chip", onclick: () => goto(p) }, icon("pen"), pgl(p))))));\n  if (!items.length) { out.push(')
     s = rep(s, '    let dpr = Math.min(window.devicePixelRatio || 1, 2);\n    const maxPx = 10e6;', '    let dpr = Math.min(window.devicePixelRatio || 1, 2);\n    const maxPx = IS_IOS ? 4.5e6 : 10e6;')
     s = rep(s, '  for (const p of [...S.rendered]) if (p < first - 4 || p > last + 4) unrender(p);', '  const keep = IS_IOS ? 2 : 4;\n  for (const p of [...S.rendered]) if (p < first - keep || p > last + keep) unrender(p);')
     s = rep(s, 'function pump() {\n  while (S.busy < 2 && S.queue.length) {', 'let flingT = 0;\nfunction pump() {\n  const max = S.flinging ? 1 : 2;\n  while (S.busy < max && S.queue.length) {')
