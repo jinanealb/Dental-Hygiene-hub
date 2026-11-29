@@ -30,6 +30,8 @@ import (
 
 const lecturesDoc = "data/users/local/lectures"
 
+var errNotPDF = fmt.Errorf("not a PDF")
+
 var (
 	lecRun     sync.Mutex
 	dlClient   = &http.Client{Timeout: 10 * time.Minute}
@@ -166,7 +168,16 @@ func lecturesSync() error {
 			} else if f.URL == "" || f.Size >= 200<<20 {
 				// nothing we can fetch
 			} else if kind == "pdf" {
-				if err := lecDownload(f.URL, bid); err != nil {
+				err := lecDownload(f.URL, bid)
+				if err == errNotPDF && !(old != nil && str(old, "convFailed") == upd) {
+					// a PowerPoint/Word file saved with a .pdf name: convert it like the others
+					if err = lecConvert(f.URL, bid, "pptx"); err != nil {
+						e["convFailed"] = upd
+					} else {
+						e["conv"] = true
+					}
+				}
+				if err != nil {
 					log.Println("Lecture download failed:", fid, err)
 					if e["blob"] == nil {
 						e["status"] = "failed"
@@ -335,7 +346,7 @@ func lecDownload(u, bid string) error {
 	}
 	if string(head) != "%PDF-" {
 		os.Remove(tmp)
-		return fmt.Errorf("not a PDF")
+		return errNotPDF
 	}
 	os.WriteFile(filepath.Join(blobDir, bid+".type"), []byte("application/pdf"), 0o600)
 	return os.Rename(tmp, filepath.Join(blobDir, bid))
