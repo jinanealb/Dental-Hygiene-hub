@@ -167,3 +167,10 @@ body.noting{padding-bottom:0!important;overflow:hidden}
 .inkTB .stabW{display:flex;align-items:center;gap:6px;flex:none;font-size:12px;color:var(--muted);white-space:nowrap;padding:0 4px}
 .inkTB .stabW input{width:96px;accent-color:#7c3aed;margin:0}
 .inkTB .stabW b{font-weight:600;color:var(--ink);min-width:32px}
+/* speed meter */
+.inkSave,.nbPg{cursor:pointer;-webkit-user-select:none;user-select:none}
+.inkMeter{position:fixed;left:10px;bottom:10px;z-index:9999;width:min(560px,calc(100vw - 20px));background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 8px 30px rgba(30,20,60,.18);padding:8px 10px;font-size:12px;box-sizing:border-box}
+.inkMeter .imHead{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.inkMeter .grow{flex:1}
+.inkMeter input{width:100%;box-sizing:border-box;font:inherit;padding:5px 7px;border:1px solid var(--line);border-radius:3px;margin-bottom:6px}
+.inkMeter pre{margin:0;white-space:pre-wrap;font:11.5px/1.5 ui-monospace,Menlo,monospace;color:var(--ink)}

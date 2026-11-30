@@ -158,3 +158,10 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - Her request: toolbar pens are now only Ballpoint, Fountain, Neon, Highlighter (gel merged into ballpoint; glitter and
   rainbow removed). Old strokes made with gel/glitter/rainbow still draw, erase and move as before.
 - "Stabilize" slider (0–100%) next to the sizes for every pen: INKP.stab = value × 0.0085 (old default 0.55 = 65%).
+
+## 2026-11-30 · Smooth ink step 1: speed meter
+- Hidden panel: tap "Saved" or the page number (e.g. "2 / 52") 5 times quickly. Shows strokes, strokes cut short by the
+  iPad (pointercancel), Pencil landing off a page, events/s, predicted %, delay before the app sees an event, our work
+  per event, pen-down / lift cost, slow frames while writing, pressure range, canvas memory.
+- "Send to Claude" saves a run to `data/users/local/inkstats/<id>` (read them from /var/lib/chairside/db.json).
+- Test machine (headless WebKit, no GPU): pen down avg 58 ms, worst 225 ms (live layers sized per page) → step 3 target.

@@ -395,6 +395,84 @@ function recognizeShape(d) {
 }
 function stkCorners(s, x, y, W, H) { s.d = [x - W / 2, y - H / 2, 50, x + W / 2, y - H / 2, 50, x + W / 2, y + H / 2, 50, x - W / 2, y + H / 2, 50].map(Math.round); }
 
+/* ---------- speed meter (hidden: tap "Saved" or the page number 5 times) ----------
+   Measures on her real iPad: how late Pencil events reach us, how long we spend on each, slow screen frames while
+   writing, strokes the iPad cut short, pressure range, canvas memory. "Send to Claude" saves a run to inkstats. */
+const INKSTAT = (() => {
+  const S0 = () => ({ t0: Date.now(), strokes: 0, downs: 0, missed: 0, cancels: 0, events: 0, pts: 0, predEv: 0, lagBad: 0,
+    lag: [], work: [], up: [], down: [], gaps: [], penMs: 0, prMin: 9, prMax: -1, types: {}, where: {} });
+  let st = S0(), panel = null, tick = 0, frameRaf = 0, lastF = 0, strokeT = 0;
+  const push = (a, v) => { if (a.length < 20000) a.push(v); };
+  const pct = (a, q) => { if (!a.length) return 0; const b = a.slice().sort((x, y) => x - y); return b[Math.min(b.length - 1, Math.floor(q * b.length))]; };
+  const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+  const f1 = v => (Math.round(v * 10) / 10).toString();
+  const frame = t => { if (lastF) { const g = t - lastF; push(st.gaps, g); } lastF = t; frameRaf = requestAnimationFrame(frame); };
+  const api = {
+    lagOf(e) { const l = performance.now() - e.timeStamp; if (l >= 0 && l < 5000) return l; st.lagBad++; return null; },
+    down(e, sf, ms) {
+      st.downs++; st.types[e.pointerType] = (st.types[e.pointerType] || 0) + 1;
+      if (!sf) { st.missed++; return; }
+      st.strokes++; push(st.down, ms); const l = api.lagOf(e); if (l != null) push(st.lag, l);
+      const w = /^cv/.test(sf.nb.id) ? "lecture" : /^bk/.test(sf.nb.id) ? "book" : "notebook"; st.where[w] = (st.where[w] || 0) + 1;
+      strokeT = performance.now(); lastF = 0; cancelAnimationFrame(frameRaf); frameRaf = requestAnimationFrame(frame);
+    },
+    move(e, evs, ms, pred) {
+      st.events++; st.pts += evs.length; if (pred) st.predEv++; push(st.work, ms);
+      const l = api.lagOf(e); if (l != null) push(st.lag, l);
+      if (e.pointerType === "pen") for (const ev of evs) { const p = ev.pressure; if (p < st.prMin) st.prMin = p; if (p > st.prMax) st.prMax = p; }
+    },
+    up(ms) { push(st.up, ms); st.penMs += performance.now() - strokeT; cancelAnimationFrame(frameRaf); frameRaf = 0; },
+    cancel() { st.cancels++; },
+    summary() {
+      let mem = 0, nc = 0; for (const c of document.querySelectorAll("canvas")) { if (c.width > 1) { mem += c.width * c.height * 4; nc++; } }
+      const slow = st.gaps.filter(g => g > 25).length;
+      return {
+        at: new Date().toISOString(), build: (window.__LOCAL__ || {}).build || "", ua: navigator.userAgent, dpr: devicePixelRatio,
+        screen: screen.width + "x" + screen.height, view: innerWidth + "x" + innerHeight, minutes: f1((Date.now() - st.t0) / 60000),
+        strokes: st.strokes, penDowns: st.downs, offPage: st.missed, cutByIpad: st.cancels, where: st.where, types: st.types,
+        eventsPerSec: st.penMs ? Math.round(st.events / st.penMs * 1000) : 0, pointsPerEvent: st.events ? f1(st.pts / st.events) : 0,
+        predicted: st.events ? Math.round(st.predEv / st.events * 100) + "%" : "-",
+        delayMs: { avg: f1(avg(st.lag)), p95: f1(pct(st.lag, 0.95)), max: f1(pct(st.lag, 1)), bad: st.lagBad },
+        workMs: { avg: f1(avg(st.work)), p95: f1(pct(st.work, 0.95)), max: f1(pct(st.work, 1)) },
+        penDownMs: { avg: f1(avg(st.down)), max: f1(pct(st.down, 1)) }, penUpMs: { avg: f1(avg(st.up)), max: f1(pct(st.up, 1)) },
+        frames: { count: st.gaps.length, slowPct: st.gaps.length ? Math.round(slow / st.gaps.length * 100) : 0, longestMs: f1(pct(st.gaps, 1)), avgMs: f1(avg(st.gaps)) },
+        pressure: st.prMax < 0 ? "-" : f1(st.prMin) + "–" + f1(st.prMax), canvasMB: Math.round(mem / 1048576), canvases: nc,
+      };
+    },
+    open() {
+      if (panel) { panel.remove(); panel = null; clearInterval(tick); return; }
+      const out = h("pre", { class: "imOut" }), note = h("input", { type: "text", placeholder: "What were you doing? (e.g. lecture slide, fast notes)" });
+      const send = h("button", { class: "tbBtn", onclick: async () => {
+        send.disabled = true; send.textContent = "Sending…";
+        try { await S.db.collection(`data/users/${S.uid}/inkstats`).add({ ...api.summary(), note: note.value.trim() }); send.textContent = "Sent ✓"; }
+        catch (e) { send.textContent = "Couldn’t send"; } setTimeout(() => { send.disabled = false; send.textContent = "Send to Claude"; }, 2500);
+      } }, "Send to Claude");
+      panel = h("div", { class: "inkMeter" }, h("div", { class: "imHead" }, h("b", {}, "Writing speed meter"), h("span", { class: "grow" }),
+        h("button", { class: "tbBtn", onclick: () => { st = S0(); draw(); } }, "Reset"), send, h("button", { class: "tbBtn", "aria-label": "Close", onclick: () => api.open() }, "×")), note, out);
+      const draw = () => {
+        if (INK_DOWN) return; const m = api.summary();
+        out.textContent = [
+          `Strokes ${m.strokes} · cut short by iPad ${m.cutByIpad} · Pencil off the page ${m.offPage}`,
+          `Pencil events ${m.eventsPerSec}/s · ${m.pointsPerEvent} points each · predicted ${m.predicted}`,
+          `Delay before we see it: ${m.delayMs.avg} ms (most ≤ ${m.delayMs.p95}, worst ${m.delayMs.max})`,
+          `Our drawing work: ${m.workMs.avg} ms (most ≤ ${m.workMs.p95}, worst ${m.workMs.max})`,
+          `Pen down ${m.penDownMs.avg} ms (worst ${m.penDownMs.max}) · lift ${m.penUpMs.avg} ms (worst ${m.penUpMs.max})`,
+          `Screen while writing: ${m.frames.slowPct}% slow frames, longest freeze ${m.frames.longestMs} ms`,
+          `Pressure ${m.pressure} · canvases ${m.canvases} using ${m.canvasMB} MB · screen ×${m.dpr}`,
+        ].join("\n");
+      };
+      document.body.append(panel); draw(); tick = setInterval(draw, 1000);
+    },
+  };
+  let taps = 0, tapT = 0;
+  document.addEventListener("click", e => {
+    if (!e.target.closest || !e.target.closest(".inkSave, .nbPg")) return;
+    const now = Date.now(); taps = now - tapT < 700 ? taps + 1 : 1; tapT = now;
+    if (taps >= 5) { taps = 0; api.open(); }
+  });
+  return api;
+})();
+
 /* Ink input on a container. cfg: { el, enabled(), resolve(e) -> InkSurface|null, onChange() } */
 function inkInput(cfg) {
   let cur = null;
@@ -424,7 +502,10 @@ function inkInput(cfg) {
   };
   function begin(e) {
     if (!cfg.enabled() || e.pointerType === "touch" || e.button > 0) return;
-    const sf = cfg.resolve(e); if (!sf) return;
+    const T0 = performance.now(), sf = cfg.resolve(e); if (!sf) { INKSTAT.down(e, null); return; }
+    try { beginOn(e, sf); } finally { if (cur) INKSTAT.down(e, sf, performance.now() - T0); }
+  }
+  function beginOn(e, sf) {
     e.preventDefault(); e.stopPropagation();
     try { cfg.el.setPointerCapture(e.pointerId); } catch (err) {}
     const r = sf.host.getBoundingClientRect(), [x, y] = unitsOf(r, e), tool = INKP.tool;
@@ -486,8 +567,13 @@ function inkInput(cfg) {
   }
   function move(e) {
     if (!cur) return;
+    const T0 = performance.now();
+    moveOn(e);
+    if (cur && cur.mode === "pen") INKSTAT.move(e, cur.evs || [e], performance.now() - T0, !!cur.pred);
+  }
+  function moveOn(e) {
     e.preventDefault();
-    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    const evs = cur.evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
     if (cur.mode === "erase") { for (const ev of evs) { const [x, y] = unitsOf(cur.r, ev); eraseAt(x, y); } return; }
     if (cur.mode === "lasso") {
       for (const ev of evs) { const [x, y] = unitsOf(cur.r, ev); cur.poly.push(x, y); }
@@ -559,8 +645,8 @@ function inkInput(cfg) {
   }
   cfg.el.addEventListener("pointerdown", begin, true);
   cfg.el.addEventListener("pointermove", move, true);
-  cfg.el.addEventListener("pointerup", e => { if (cur) { e.preventDefault(); e.stopPropagation(); end(); } }, true);
-  cfg.el.addEventListener("pointercancel", () => { if (cur) end(); }, true);
+  cfg.el.addEventListener("pointerup", e => { if (cur) { e.preventDefault(); e.stopPropagation(); const T0 = performance.now(); end(); INKSTAT.up(performance.now() - T0); } }, true);
+  cfg.el.addEventListener("pointercancel", () => { if (cur) { INKSTAT.cancel(); end(); INKSTAT.up(0); } }, true);
   // iPad: the Pencil must not scroll the page; fingers still do
   const guard = e => { if (cfg.enabled() && [...e.touches].some(t => t.touchType === "stylus")) e.preventDefault(); };
   cfg.el.addEventListener("touchstart", guard, { passive: false });
