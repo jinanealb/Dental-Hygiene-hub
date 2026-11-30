@@ -153,3 +153,8 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   of the notebook waits 2.5 s and never while writing.
 - Ink draws slightly ahead of the Pencil using predicted points (where the browser offers them); laptop Chrome/Edge use a
   low-latency canvas. Holding the Pencil still can't start a text selection on notebook pages.
+
+## 2026-11-30 · Pens trimmed + stabilization slider
+- Her request: toolbar pens are now only Ballpoint, Fountain, Neon, Highlighter (gel merged into ballpoint; glitter and
+  rainbow removed). Old strokes made with gel/glitter/rainbow still draw, erase and move as before.
+- "Stabilize" slider (0–100%) next to the sizes for every pen: INKP.stab = value × 0.0085 (old default 0.55 = 65%).

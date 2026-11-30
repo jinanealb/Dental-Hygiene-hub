@@ -10,12 +10,10 @@ const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platfo
 const DPR_CAP = () => Math.min(window.devicePixelRatio || 1, 2);
 
 /* ---------- pens, colours, prefs ---------- */
+// pens in the toolbar; older strokes made with gel / glitter / rainbow still draw as before
 const PENS = {
   ball: { n: "Ballpoint", w: 0.0019 },
-  gel: { n: "Gel pen", w: 0.0031 },
   fountain: { n: "Fountain", w: 0.0045 },
-  glitter: { n: "Glitter", w: 0.0042 },
-  rainbow: { n: "Rainbow", w: 0.0036 },
   neon: { n: "Neon", w: 0.0032 },
   hl: { n: "Highlighter", w: 0.017 },
 };
@@ -645,11 +643,20 @@ function inkToolbar(opts) {
     else if (t === "sticker") mid = STK_ORDER.filter(k => STICKERS[k]).map(k => h("button", { class: "stk" + (INKP.sticker === k ? " on" : ""), title: STICKERS[k][4] || k, "aria-label": "Sticker " + (STICKERS[k][4] || k), onclick: () => { INKP.sticker = k; saveInkPrefs(); inkToolbarSync(); } }, h("img", { src: STK_IMG[k].src, alt: "" })));
     else if (t === "eraser") mid = [h("span", { class: "tbHint" }, "Touch a stroke to erase it")];
     else if (t === "lasso") mid = [h("span", { class: "tbHint" }, "Circle writing to select it")];
+    // stroke stabilization: 0 = raw Pencil, higher = smoother lines (a little more trailing)
+    let stab = null;
+    if (PENS[t]) {
+      const v = Math.round(INKP.stab / 0.0085), out = h("b", { class: "num" }, v + "%");
+      const rng = h("input", { type: "range", min: 0, max: 100, step: 5, value: v, "aria-label": "Stroke stabilization",
+        oninput: e => { const x = +e.target.value; INKP.stab = Math.round(x * 0.0085 * 1000) / 1000; out.textContent = x + "%"; },
+        onchange: saveInkPrefs });
+      stab = h("label", { class: "stabW", title: "Stroke stabilization: smooths shaky lines. Higher = smoother but trails a bit more." }, h("span", {}, "Stabilize"), rng, out);
+    }
     const sizes = isPen ? SIZES.map(([v, n]) => h("button", { class: "sz" + (INKP.size[t] === v ? " on" : ""), title: n, "aria-label": n, onclick: () => { INKP.size[t] = v; saveInkPrefs(); inkToolbarSync(); } }, h("i", { style: { width: 3 + v * 5 + "px", height: 3 + v * 5 + "px" } }))) : [];
     const undo = h("button", { class: "tb", title: "Undo", "aria-label": "Undo", disabled: !(nb && nb.undo.length), onclick: () => nb && inkUndoRedo(nb, false), html: '<svg viewBox="0 0 24 24" class="icon"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>' });
     const redo = h("button", { class: "tb", title: "Redo", "aria-label": "Redo", disabled: !(nb && nb.redo.length), onclick: () => nb && inkUndoRedo(nb, true), html: '<svg viewBox="0 0 24 24" class="icon"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg>' });
     el._undo = undo; el._redo = redo; el._nb = opts.nb;
-    el.replaceChildren(...[...(opts.extraLeft || []), h("div", { class: "tbPens" }, ...pens, washi, sticker, eraser, lasso), h("span", { class: "sep" }), ...mid, sizes.length ? h("span", { class: "sep" }) : null, ...sizes,
+    el.replaceChildren(...[...(opts.extraLeft || []), h("div", { class: "tbPens" }, ...pens, washi, sticker, eraser, lasso), h("span", { class: "sep" }), ...mid, sizes.length ? h("span", { class: "sep" }) : null, ...sizes, stab ? h("span", { class: "sep" }) : null, stab,
       h("span", { class: "grow" }), undo, redo, ...(opts.extraRight || [])].filter(Boolean));
   };
   function openPop(anchor) {
