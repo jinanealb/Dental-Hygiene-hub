@@ -6,7 +6,8 @@ This file is read automatically by Claude Code. Keep it up to date: when somethi
 ## Who this is for
 - Jinane, Dental Hygiene student at Oxford College (Scarborough campus, Toronto), Semester 1: Nov 23 2026 – Apr 9 2027, Group A.
 - Uses an iPhone, an iPad with Apple Pencil, and a Windows laptop (MSI, French keyboard layout).
-  iPad = **7th generation** (A10, 3 GB RAM, 60 Hz, 1st-gen Pencil class), iPadOS 18.7, Scribble off, matte protector.
+  iPad = **7th generation** (A10, 3 GB RAM, 60 Hz), iPadOS 18.7, Scribble off, matte protector.
+  Pen = **Metapen A12** (no pressure: Safari reports a flat 0.12; ink should get thickness from speed, not pressure).
   Old iPad: performance and canvas memory matter most for writing.
 - Writes casually and briefly. Answer in plain, short English. No jargon unless asked. Don't make her wait on
   long explanations; do the work, then say what changed and anything she must check.

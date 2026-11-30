@@ -188,3 +188,13 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - Her run after the fix (88 strokes, lecture): delay avg 13 ms (p95 38, max 138), 7% slow frames, longest 89 ms,
   canvases 67 MB (was 90). She: "it feels good". Touch.force is also a flat 0.120 → her pen sends no pressure at all
   (likely a third-party "Pencil"-type stylus, or pressure off) → step 4 must simulate pressure from speed.
+
+## 2026-11-30 · Smooth ink step 3: lighter layers + no blank flash on zoom
+- Her pen is a Metapen A12 (no pressure). Noted in CLAUDE.md.
+- One live layer instead of two full-page ones, sized to the visible part of the page (iPad 7 landscape: 2112×1580
+  instead of 2 × 2112×2733 → ~70% fewer pixels). The old "tail" is wiped by clearing its box and redrawing, clipped,
+  the finished pieces of the stroke that cross it. Tested: self-crossing loops, nothing left after lift, lasso move.
+- Slides on small 3 GB iPads (`SMALL_IOS`, long side ≤ 1112 pt): 2.6 MP per slide (1.9 MP side by side) instead of 3.6.
+  Book pages were already capped at 4.5 MP on iOS (ipad_patch.py).
+- Her report: zooming made the screen go blank for a moment. Zoom, rotation and side-by-side now keep the old slide
+  pictures (stretched) until the sharp ones are drawn (`canvas._gen` = zoom level it was drawn at).

@@ -232,7 +232,7 @@ function closeSecond(){
   if(!NB2)return;const V=NB2;closePane(V);NB2=null;
   if(NBV){const d=NBV.panes.querySelector('.nbDiv');if(d)d.remove();V.wrap.remove();nbView.classList.remove('split');NBV.splitB.classList.remove('on');NBACT=NBV;NBV.wrap.classList.remove('act');applySplit();relayoutAll();inkToolbarSync()}
 }
-function relayoutAll(){for(const V of [NBV,NB2])if(V&&V.keys.length){V.gen=(V.gen||0)+1;for(const el of V.els.values()){const c=el.querySelector('canvas.pdfC');if(c){c.width=c.height=0;c.remove()}}nbLayout(V)}}
+function relayoutAll(){for(const V of [NBV,NB2])if(V&&V.keys.length){V.gen=(V.gen||0)+1;nbLayout(V)}}
 /* ---------- pages ---------- */
 function nbKeys(V=ACT()){const d=V.doc;if(Array.isArray(d.pages)&&d.pages.length)return d.pages.slice();const n=V.pdf?V.pdf.numPages:0;return Array.from({length:n},(_,i)=>'p'+(i+1))}
 function nbWidth(V){const cw=V.scroll.clientWidth||innerWidth;return Math.max(200,Math.min(cw-24,1100))*V.zoom}
@@ -240,6 +240,8 @@ function nbLayout(V=ACT()){
   const keep=V.scroll.scrollTop/(V.pagesEl.scrollHeight||1);
   for(const sf of V.surf.values())sf.release();V.surf.clear();
   if(V.obs)V.obs.disconnect();
+  // keep the slide pictures already drawn: they stretch to the new size until the sharp ones replace them (no blank flash)
+  const oldC=new Map();for(const [k,el] of V.els){const c=el.querySelector('canvas.pdfC');if(c)oldC.set(k,c)}
   V.keys=nbKeys(V);V.els=new Map();
   const W=nbWidth(V),frag=[];let bi=0;
   V.keys.forEach((k,i)=>{
@@ -247,6 +249,7 @@ function nbLayout(V=ACT()){
     const el=h('div',{class:'nbp'+(blank?' blank '+paper:''),'data-k':k,style:{width:W+'px',height:Math.round(W*nbPageAspect(k,V))+'px'}},
       h('div',{class:'inkHost'}),h('span',{class:'pgNo'},blank?`+${++bi}`:String(i+1-bi)),
       blank?h('button',{class:'pgDel',title:'Remove this blank page','aria-label':'Remove this blank page',onclick:ev=>{ev.stopPropagation();nbDelPage(k,V)}},'×'):null);
+    const oc=oldC.get(k);if(oc)el.prepend(oc);
     V.els.set(k,el);frag.push(el);
   });
   V.pagesEl.replaceChildren(...frag);
@@ -263,14 +266,15 @@ function nbSurface(k,V=ACT()){
 async function nbShow(k,V){
   const el=V.els.get(k);if(!el)return;
   el._vis=true;nbSurface(k,V);
-  if(k[0]!=='p'||!V.pdf||el.querySelector('canvas.pdfC'))return;
-  const gen=V.gen||0;if(el._rg===gen)return;el._rg=gen;
+  if(k[0]!=='p'||!V.pdf)return;
+  const gen=V.gen||0,old=el.querySelector('canvas.pdfC');if(old&&old._gen===gen)return;
+  if(el._rg===gen)return;el._rg=gen;
   try{
     const page=await V.pdf.getPage(+k.slice(1));if(!alive(V)||!el.isConnected)return;
     const W=el.clientWidth,v1=page.getViewport({scale:1});
-    let dpr=Math.min(devicePixelRatio||1,2);const H=W*v1.height/v1.width,max=IS_IOS?(NB2?2.6e6:3.6e6):9e6;if(W*H*dpr*dpr>max)dpr=Math.sqrt(max/(W*H));
+    let dpr=Math.min(devicePixelRatio||1,2);const H=W*v1.height/v1.width,max=IS_IOS?(SMALL_IOS?(NB2?1.9e6:2.6e6):(NB2?2.6e6:3.6e6)):9e6;if(W*H*dpr*dpr>max)dpr=Math.sqrt(max/(W*H));
     const vp=page.getViewport({scale:W*dpr/v1.width});
-    const c=document.createElement('canvas');c.className='pdfC';c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);
+    const c=document.createElement('canvas');c.className='pdfC';c._gen=gen;c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);
     const task=page.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp});task.onContinue=inkPauseRender;await task.promise;
     if(!alive(V)||!el.isConnected||gen!==(V.gen||0)||!el._vis){c.width=c.height=0;return}  // scrolled away meanwhile: don't keep it
     el.querySelector('canvas.pdfC')?.remove();el.prepend(c);
@@ -284,7 +288,7 @@ function nbZoom(z,V=ACT()){
   if(!V)return;z=Math.max(0.5,Math.min(3,z));if(Math.abs(z-V.zoom)<0.01)return;
   const s=V.scroll,r=z/V.zoom,cx=s.scrollLeft+s.clientWidth/2,cy=s.scrollTop+s.clientHeight/2;
   V.zoom=z;V.gen=(V.gen||0)+1;
-  const W=nbWidth(V);for(const [k,el] of V.els){el.style.width=W+'px';el.style.height=Math.round(W*nbPageAspect(k,V))+'px';const c=el.querySelector('canvas.pdfC');if(c){c.width=c.height=0;c.remove()}}
+  const W=nbWidth(V);for(const [k,el] of V.els){el.style.width=W+'px';el.style.height=Math.round(W*nbPageAspect(k,V))+'px'}
   s.scrollLeft=cx*r-s.clientWidth/2;s.scrollTop=cy*r-s.clientHeight/2;
   for(const sf of V.surf.values())sf.resize();
   for(const [k,el] of V.els){const b=el.getBoundingClientRect(),sr=s.getBoundingClientRect();if(b.bottom>sr.top-sr.height&&b.top<sr.bottom+sr.height)nbShow(k,V)}

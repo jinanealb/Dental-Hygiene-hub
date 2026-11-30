@@ -7,6 +7,7 @@
    Stroke: {id, t: tool, c: colour, w: width as a fraction of page width, d: [x, y, pressure×100, …]}
    x and y are in page-width units ×10000 (so y can pass 10000 on tall pages). */
 const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const SMALL_IOS = IS_IOS && Math.max(screen.width, screen.height) <= 1112; // iPad 7/8/9, Air 3: 3 GB RAM
 const DPR_CAP = () => Math.min(window.devicePixelRatio || 1, 2);
 
 /* ---------- pens, colours, prefs ---------- */
@@ -356,17 +357,23 @@ class InkSurface {
 }
 
 /* ---------- pen input ---------- */
-const LIVE = { cv: null, tail: null };
+/* One live layer, only as big as the part of the page on screen (was two full-page layers): fewer pixels for the
+   iPad to update every frame and less memory. Its context is shifted so all drawing still uses page coordinates. */
+const LIVE = { cv: null, ox: 0, oy: 0 };
+const liveCtx = () => LIVE.cv.getContext("2d");
+function liveClear() { const c = liveCtx(); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, LIVE.cv.width, LIVE.cv.height); c.setTransform(1, 0, 0, 1, -LIVE.ox, -LIVE.oy); }
 function liveCanvases(sf) {
   sf.busy = true; INK_DOWN = true;
   if (sf.full()) sf.redraw();
-  for (const k of ["cv", "tail"]) {
-    // desynchronized: Chrome/Edge on the laptop show ink without waiting for the next screen refresh
-    if (!LIVE[k]) { LIVE[k] = document.createElement("canvas"); LIVE[k].className = "inkC live"; try { LIVE[k].getContext("2d", { desynchronized: true }); } catch (e) {} }
-    if (LIVE[k].parentNode !== sf.host) sf.host.append(LIVE[k]);
-    if (LIVE[k].width !== sf.cv.width || LIVE[k].height !== sf.cv.height) { LIVE[k].width = sf.cv.width; LIVE[k].height = sf.cv.height; }
-    else LIVE[k].getContext("2d").clearRect(0, 0, LIVE[k].width, LIVE[k].height);
-  }
+  // desynchronized: Chrome/Edge on the laptop show ink without waiting for the next screen refresh
+  if (!LIVE.cv) { LIVE.cv = document.createElement("canvas"); LIVE.cv.className = "inkC live"; try { LIVE.cv.getContext("2d", { desynchronized: true }); } catch (e) {} }
+  const cv = LIVE.cv, hr = sf.host.getBoundingClientRect(), k = sf.tw / (hr.width || 1);
+  const W = Math.min(sf.tw, Math.ceil(innerWidth * k)), H = Math.min(sf.th, Math.ceil(innerHeight * k));
+  const ox = Math.max(0, Math.min(sf.tw - W, Math.round(-hr.left * k))), oy = Math.max(0, Math.min(sf.th - H, Math.round(-hr.top * k)));
+  if (cv.parentNode !== sf.host) sf.host.append(cv);
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  Object.assign(cv.style, { inset: "auto", left: ox / sf.tw * 100 + "%", top: oy / sf.th * 100 + "%", width: W / sf.tw * 100 + "%", height: H / sf.th * 100 + "%" });
+  LIVE.ox = ox; LIVE.oy = oy; liveClear();
 }
 function pointIn(poly, x, y) { let c = false; for (let i = 0, j = poly.length - 2; i < poly.length; j = i, i += 2) { const xi = poly[i], yi = poly[i + 1], xj = poly[j], yj = poly[j + 1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
 function segDist2(px, py, ax, ay, bx, by) { const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy; let t = L ? ((px - ax) * dx + (py - ay) * dy) / L : 0; t = Math.max(0, Math.min(1, t)); const x = ax + t * dx - px, y = ay + t * dy - py; return x * x + y * y; }
@@ -541,14 +548,14 @@ function inkInput(cfg) {
     cur = { mode: "pen", sf, r, s, sm: { x, y, t: e.timeStamp }, raw: [x, y, press(e)], drawn: -1, hold: [x, y] };
     paintLive();
   }
-  function liveFull() { const lc = LIVE.cv.getContext("2d"); lc.clearRect(0, 0, LIVE.cv.width, LIVE.cv.height); LIVE.tail.getContext("2d").clearRect(0, 0, LIVE.tail.width, LIVE.tail.height); drawStroke(lc, cur.s, cur.sf.K); }
+  function liveFull() { liveClear(); drawStroke(liveCtx(), cur.s, cur.sf.K); }
   function trySnap() {
     const c = cur; if (!c || c.mode !== "pen" || c.snapped) return;
     const r = recognizeShape(c.s.d); if (!r) return;
     c.s.d = r.d; c.s._st = null; c.snapped = r.kind; liveFull();
   }
   function moveDraw() {
-    const lc = LIVE.cv.getContext("2d"), K = cur.sf.K; lc.clearRect(0, 0, LIVE.cv.width, LIVE.cv.height);
+    const lc = liveCtx(), K = cur.sf.K; liveClear();
     lc.save(); lc.translate(cur.dx * K, cur.dy * K); for (const s of cur.list) drawStroke(lc, s, K); lc.restore();
     sel.el.style.transform = `translate(${cur.dx / 10000 * cur.r.width}px, ${cur.dy / 10000 * cur.r.width}px)`;
   }
@@ -563,16 +570,30 @@ function inkInput(cfg) {
   function boxOf(d, K, pad) { let a = Infinity, b = Infinity, c = -Infinity, e = -Infinity; for (let i = 0; i < d.length; i += 3) { a = Math.min(a, d[i]); b = Math.min(b, d[i + 1]); c = Math.max(c, d[i]); e = Math.max(e, d[i + 1]); } return [a * K - pad, b * K - pad, c * K + pad, e * K + pad]; }
   function paintLive() {
     const { s, sf } = cur, K = sf.K, n = s.d.length / 3;
-    const lc = LIVE.cv.getContext("2d"), tc = LIVE.tail.getContext("2d");
+    const lc = liveCtx();
     const tail = [Math.round(cur.raw[0]), Math.round(cur.raw[1]), cur.raw[2]].concat(cur.pred || []);
     const pad = s.w * 10000 * K * (s.t === "neon" ? 4 : 1.5) + 4;
     if (isPathPen(s.t)) { const d = s.d.concat(tail), bx = boxOf(d, K, pad); if (cur.box) bx[0] = Math.min(bx[0], cur.box[0]), bx[1] = Math.min(bx[1], cur.box[1]), bx[2] = Math.max(bx[2], cur.box[2]), bx[3] = Math.max(bx[3], cur.box[3]); clearBox(lc, bx); cur.box = bx; drawPathPen(lc, s, K, tail); return; }
+    const tb = cur.tbox;
+    if (tb) {
+      clearBox(lc, tb);
+      const d = s.d, hw = s.w * 10000 * K, top = Math.min(cur.drawn, n - 1);
+      let any = false;
+      for (let j = 0; j <= top; j++) {
+        const a = Math.max(0, j - 1), b = Math.min(n - 1, j + 1);
+        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+        for (let i = a; i <= b; i++) { const x = d[i * 3] * K, y = d[i * 3 + 1] * K; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+        if (x1 + hw < tb[0] || x0 - hw > tb[2] || y1 + hw < tb[1] || y0 - hw > tb[3]) continue;
+        if (!any) { any = true; lc.save(); lc.beginPath(); lc.rect(tb[0], tb[1], tb[2] - tb[0], tb[3] - tb[1]); lc.clip(); }
+        drawPieces(lc, s, K, j, j);
+      }
+      if (any) lc.restore();
+    }
     if (n - 2 > cur.drawn) { drawPieces(lc, s, K, cur.drawn + 1, n - 2); cur.drawn = n - 2; }
-    clearBox(tc, cur.tbox);
     const i0 = Math.max(0, n - 2), st = strokeState(s);
     const t = { ...s, d: s.d.slice(i0 * 3).concat(tail), _st: null };
     t.d[2] = Math.round(st.pr[i0] * 100); if (s.t === "rainbow") t.h = hueAt(s.h || 330, st.cum[i0]);
-    const tn = t.d.length / 3; cur.tbox = boxOf(t.d, K, pad); drawPieces(tc, t, K, n >= 2 ? 1 : 0, tn - 1);
+    const tn = t.d.length / 3; cur.tbox = boxOf(t.d, K, pad); drawPieces(lc, t, K, n >= 2 ? 1 : 0, tn - 1);
   }
   function move(e) {
     if (!cur) return;
@@ -587,7 +608,7 @@ function inkInput(cfg) {
     if (cur.mode === "erase") { for (const ev of evs) { const [x, y] = unitsOf(cur.r, ev); eraseAt(x, y); } return; }
     if (cur.mode === "lasso") {
       for (const ev of evs) { const [x, y] = unitsOf(cur.r, ev); cur.poly.push(x, y); }
-      const lc = LIVE.cv.getContext("2d"), K = cur.sf.K; lc.clearRect(0, 0, LIVE.cv.width, LIVE.cv.height);
+      const lc = liveCtx(), K = cur.sf.K; liveClear();
       lc.save(); lc.setLineDash([6, 5]); lc.lineWidth = 1.5 * DPR_CAP(); lc.strokeStyle = "#7c3aed"; lc.beginPath();
       for (let i = 0; i < cur.poly.length; i += 2) lc[i ? "lineTo" : "moveTo"](cur.poly[i] * K, cur.poly[i + 1] * K); lc.stroke(); lc.restore(); return;
     }
@@ -624,7 +645,7 @@ function inkInput(cfg) {
     INK_DOWN = false; INK_UP_AT = performance.now(); c.sf.busy = false; c.pred = null; if (INK_WAIT.length) setTimeout(inkResume, 0);
     if (c.mode === "erase") { if (c.raf) cancelAnimationFrame(c.raf); for (const s of c.gone) delete s._hidden; if (c.gone.length) inkDelete(c.sf, c.gone); else c.sf.redraw(); return; }
     if (c.mode === "lasso") {
-      LIVE.cv.getContext("2d").clearRect(0, 0, LIVE.cv.width, LIVE.cv.height);
+      liveClear();
       if (c.poly.length < 6) return;
       const ids = c.sf.strokes().filter(s => { let n = 0, inn = 0; for (let i = 0; i < s.d.length; i += 3) { n++; if (pointIn(c.poly, s.d[i], s.d[i + 1])) inn++; } return n && inn / n >= 0.6; }).map(s => s.id);
       if (!ids.length) return; sel.sf = c.sf; sel.ids = ids; showSel(); return;
@@ -632,25 +653,25 @@ function inkInput(cfg) {
     if (c.mode === "move") {
       const dx = Math.round(c.dx), dy = Math.round(c.dy); sel.el.style.transform = "";
       for (const s of c.list) delete s._hidden;
-      LIVE.cv.getContext("2d").clearRect(0, 0, LIVE.cv.width, LIVE.cv.height);
+      liveClear();
       if (Math.abs(dx) + Math.abs(dy) < 4) { c.sf.redraw(); return; }
       inkMove(c.sf, sel.ids, dx, dy); showSel(); return;
     }
     clearTimeout(c.holdT);
     if (c.mode === "shape") {
-      const s = c.s; LIVE.cv.getContext("2d").clearRect(0, 0, LIVE.cv.width, LIVE.cv.height);
+      const s = c.s; liveClear();
       if (s.t === "washi" && Math.hypot(s.d[3] - s.d[0], s.d[4] - s.d[1]) < 80) return; // a tap: no tape
       inkAdd(c.sf, s); return;
     }
     const { s, sf } = c;
-    if (c.snapped) { inkAdd(sf, s); for (const k of ["cv", "tail"]) LIVE[k].getContext("2d").clearRect(0, 0, LIVE[k].width, LIVE[k].height); return; }
+    if (c.snapped) { inkAdd(sf, s); liveClear(); return; }
     // catch up: finish where the Pencil lifted
     const n = s.d.length, [x1, y1, p1] = c.raw, x0 = s.d[n - 3], y0 = s.d[n - 2], dist = Math.hypot(x1 - x0, y1 - y0);
     if (dist > 6) { const k = Math.min(4, Math.ceil(dist / 30)); for (let i = 1; i <= k; i++) s.d.push(Math.round(x0 + (x1 - x0) * i / k), Math.round(y0 + (y1 - y0) * i / k), p1); }
     if (s.d.length > 3000 * 3) s.d.length = 3000 * 3;
     s._st = null;
     inkAdd(sf, s);                         // draws onto the page canvas…
-    const bx = boxOf(s.d, sf.K, s.w * 10000 * sf.K * 4 + 8); clearBox(LIVE.cv.getContext("2d"), bx); clearBox(LIVE.tail.getContext("2d"), bx); clearBox(LIVE.tail.getContext("2d"), c.tbox); // …then clears the live layer in the same frame
+    const bx = boxOf(s.d, sf.K, s.w * 10000 * sf.K * 4 + 8); clearBox(liveCtx(), bx); clearBox(liveCtx(), c.tbox); // …then clears the live layer in the same frame
     if (INKP.tool !== "rainbow" && s.c && INKP.recent[0] !== s.c) { INKP.recent = [s.c, ...INKP.recent.filter(x => x !== s.c)].slice(0, 5); saveInkPrefs(); }
   }
   cfg.el.addEventListener("pointerdown", begin, true);
