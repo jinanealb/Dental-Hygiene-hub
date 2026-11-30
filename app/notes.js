@@ -250,7 +250,7 @@ function nbLayout(V=ACT()){
     V.els.set(k,el);frag.push(el);
   });
   V.pagesEl.replaceChildren(...frag);
-  V.obs=new IntersectionObserver(es=>{for(const e of es){const k=e.target.dataset.k;if(e.isIntersecting)nbShow(k,V);else nbHide(k,V)}},{root:V.scroll,rootMargin:'120% 0px'});
+  V.obs=new IntersectionObserver(es=>{for(const e of es){const k=e.target.dataset.k;if(e.isIntersecting)nbShow(k,V);else nbHide(k,V)}},{root:V.scroll,rootMargin:IS_IOS?'60% 0px':'120% 0px'});
   for(const el of V.els.values())V.obs.observe(el);
   V.scroll.scrollTop=keep*V.pagesEl.scrollHeight;
   nbOnScroll(V);
@@ -266,13 +266,12 @@ async function nbShow(k,V){
   if(k[0]!=='p'||!V.pdf||el.querySelector('canvas.pdfC'))return;
   const gen=V.gen||0;if(el._rg===gen)return;el._rg=gen;
   try{
-    await inkIdle();if(!alive(V)||!el.isConnected||gen!==(V.gen||0))return;
     const page=await V.pdf.getPage(+k.slice(1));if(!alive(V)||!el.isConnected)return;
     const W=el.clientWidth,v1=page.getViewport({scale:1});
     let dpr=Math.min(devicePixelRatio||1,2);const H=W*v1.height/v1.width,max=IS_IOS?(NB2?2.6e6:3.6e6):9e6;if(W*H*dpr*dpr>max)dpr=Math.sqrt(max/(W*H));
     const vp=page.getViewport({scale:W*dpr/v1.width});
     const c=document.createElement('canvas');c.className='pdfC';c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);
-    await page.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp}).promise;
+    const task=page.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp});task.onContinue=inkPauseRender;await task.promise;
     if(!alive(V)||!el.isConnected||gen!==(V.gen||0)||!el._vis){c.width=c.height=0;return}  // scrolled away meanwhile: don't keep it
     el.querySelector('canvas.pdfC')?.remove();el.prepend(c);
   }catch(e){console.warn('page',k,e)}finally{if(el._rg===gen)el._rg=null}

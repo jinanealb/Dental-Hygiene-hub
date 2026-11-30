@@ -1745,7 +1745,6 @@ async function renderPage(p, gen) {
   S.rendered.add(p); el.classList.remove("err");
   try {
     const page = await getPage(p);
-    if (typeof inkIdle === "function") await inkIdle(); // don't draw a page while the Pencil is writing
     if (gen !== S.gen || !S.rendered.has(p)) return;
     const vp = page.getViewport({ scale: S.scale });
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1754,7 +1753,9 @@ async function renderPage(p, gen) {
     const c = document.createElement("canvas");
     c.width = Math.floor(vp.width * dpr); c.height = Math.floor(vp.height * dpr);
     c.style.width = "100%"; c.style.height = "100%";
-    await page.render({ canvasContext: c.getContext("2d", { alpha: false }), viewport: vp, transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null }).promise;
+    const task = page.render({ canvasContext: c.getContext("2d", { alpha: false }), viewport: vp, transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null });
+    if (typeof inkPauseRender === "function") task.onContinue = inkPauseRender; // pauses while the Pencil is down
+    await task.promise;
     if (gen !== S.gen || !S.rendered.has(p)) return;
     el.querySelector("canvas")?.remove(); el.prepend(c); el.classList.add("ready");
     const tc = await page.getTextContent();

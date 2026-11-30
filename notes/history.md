@@ -176,3 +176,12 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   One render per page per zoom level (`el._rg`).
 - Palm: touches that land while the Pencil is down (or ≤150 ms after) can't scroll the page. A page still sliding
   when the Pencil lands stops (overflow:hidden for 2 frames). If the page moves anyway, ink stays attached to it.
+
+## 2026-11-30 · Step 2 made it worse → fixed
+- Her run after step 2: delay avg 41 ms (p95 126, max 412), 39% slow frames, longest 202 ms (was 13 ms / 7% / 81 ms).
+  Cause: slides waited for 350 ms of "Pencil up", which in real handwriting lands in the middle of the next word, and
+  then a whole page render ran at once. Also removed the overflow:hidden "stop sliding" trick (rebuilds the scroll layer).
+- Now: page renders (notebooks + books) pause between pdf.js steps while the Pencil is down (`renderTask.onContinue =
+  inkPauseRender`) and resume the moment it lifts; renders start immediately on scroll as before. Pre-render distance on
+  iPad 120% → 60% of a screen. Meter also records raw Touch.force (her pointer pressure was a flat 0.12 on every point
+  with a 1st-gen Apple Pencil, all 696 strokes in cv1496459).

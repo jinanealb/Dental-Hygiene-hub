@@ -241,11 +241,13 @@ const inkIDB = (() => {
 })();
 const clean = s => { const o = {}; for (const k in s) if (k[0] !== "_") o[k] = s[k]; return o; };
 let INK_DOWN = false; // true while the Pencil is on the page: background work waits
-let INK_UP_AT = 0, INK_SCROLLED = false, SCROLL_AT = 0, SCROLL_EL = null;
-// resolves once the Pencil has been up for a moment (slides wait for this before drawing)
-const inkIdle = () => new Promise(res => { const chk = () => (!INK_DOWN && performance.now() - INK_UP_AT > 350) ? res() : setTimeout(chk, 120); chk(); });
+let INK_UP_AT = 0, INK_SCROLLED = false;
+// page drawing (pdf.js) pauses between its small steps while the Pencil is down, and goes on the moment it lifts
+const INK_WAIT = [];
+const inkPauseRender = cont => { if (INK_DOWN) INK_WAIT.push(cont); else cont(); };
+const inkResume = () => { if (INK_DOWN || !INK_WAIT.length) return; const w = INK_WAIT.splice(0); for (const f of w) f(); };
 // any scroll: remember it (to stop a sliding page when the Pencil lands, and to keep ink attached to a page that moved)
-document.addEventListener("scroll", e => { INK_SCROLLED = true; SCROLL_AT = performance.now(); SCROLL_EL = e.target; }, { capture: true, passive: true });
+document.addEventListener("scroll", () => { INK_SCROLLED = true; }, { capture: true, passive: true });
 const InkStore = {
   nbs: new Map(), out: null, sent: [], flushing: false, flushT: 0, status: "ok",
   async outbox() { if (!this.out) { this.out = (await inkIDB.get("outbox")) || []; } return this.out; },
@@ -405,7 +407,7 @@ function stkCorners(s, x, y, W, H) { s.d = [x - W / 2, y - H / 2, 50, x + W / 2,
    writing, strokes the iPad cut short, pressure range, canvas memory. "Send to Claude" saves a run to inkstats. */
 const INKSTAT = (() => {
   const S0 = () => ({ t0: Date.now(), strokes: 0, downs: 0, missed: 0, cancels: 0, events: 0, pts: 0, predEv: 0, lagBad: 0,
-    lag: [], work: [], up: [], down: [], gaps: [], penMs: 0, prMin: 9, prMax: -1, types: {}, where: {} });
+    lag: [], work: [], up: [], down: [], gaps: [], penMs: 0, prMin: 9, prMax: -1, fMin: 99, fMax: -1, types: {}, where: {} });
   let st = S0(), panel = null, tick = 0, frameRaf = 0, lastF = 0, strokeT = 0;
   const push = (a, v) => { if (a.length < 20000) a.push(v); };
   const pct = (a, q) => { if (!a.length) return 0; const b = a.slice().sort((x, y) => x - y); return b[Math.min(b.length - 1, Math.floor(q * b.length))]; };
@@ -428,6 +430,7 @@ const INKSTAT = (() => {
     },
     up(ms) { push(st.up, ms); st.penMs += performance.now() - strokeT; cancelAnimationFrame(frameRaf); frameRaf = 0; },
     cancel() { st.cancels++; },
+    force(f) { if (f < st.fMin) st.fMin = f; if (f > st.fMax) st.fMax = f; },
     summary() {
       let mem = 0, nc = 0; for (const c of document.querySelectorAll("canvas")) { if (c.width > 1) { mem += c.width * c.height * 4; nc++; } }
       const slow = st.gaps.filter(g => g > 25).length;
@@ -441,7 +444,7 @@ const INKSTAT = (() => {
         workMs: { avg: f1(avg(st.work)), p95: f1(pct(st.work, 0.95)), max: f1(pct(st.work, 1)) },
         penDownMs: { avg: f1(avg(st.down)), max: f1(pct(st.down, 1)) }, penUpMs: { avg: f1(avg(st.up)), max: f1(pct(st.up, 1)) },
         frames: { count: st.gaps.length, slowPct: st.gaps.length ? Math.round(slow / st.gaps.length * 100) : 0, longestMs: f1(pct(st.gaps, 1)), avgMs: f1(avg(st.gaps)) },
-        pressure: st.prMax < 0 ? "-" : f1(st.prMin) + "–" + f1(st.prMax), canvasMB: Math.round(mem / 1048576), canvases: nc,
+        pressure: st.prMax < 0 ? "-" : st.prMin.toFixed(3) + "–" + st.prMax.toFixed(3), touchForce: st.fMax < 0 ? "-" : st.fMin.toFixed(3) + "–" + st.fMax.toFixed(3), canvasMB: Math.round(mem / 1048576), canvases: nc,
       };
     },
     open() {
@@ -463,10 +466,10 @@ const INKSTAT = (() => {
           `Our drawing work: ${m.workMs.avg} ms (most ≤ ${m.workMs.p95}, worst ${m.workMs.max})`,
           `Pen down ${m.penDownMs.avg} ms (worst ${m.penDownMs.max}) · lift ${m.penUpMs.avg} ms (worst ${m.penUpMs.max})`,
           `Screen while writing: ${m.frames.slowPct}% slow frames, longest freeze ${m.frames.longestMs} ms`,
-          `Pressure ${m.pressure} · canvases ${m.canvases} using ${m.canvasMB} MB · screen ×${m.dpr}`,
+          `Pressure ${m.pressure} (touch force ${m.touchForce}) · canvases ${m.canvases} using ${m.canvasMB} MB · screen ×${m.dpr}`,
         ].join("\n");
       };
-      document.body.append(panel); draw(); tick = setInterval(draw, 1000);
+      document.body.append(panel); draw(); tick = setInterval(draw, 2000);
     },
   };
   let taps = 0, tapT = 0;
@@ -512,9 +515,6 @@ function inkInput(cfg) {
   }
   function beginOn(e, sf) {
     e.preventDefault(); e.stopPropagation();
-    if (performance.now() - SCROLL_AT < 200 && SCROLL_EL && SCROLL_EL.style && SCROLL_EL.contains(sf.host)) {
-      const se = SCROLL_EL; se.style.overflow = "hidden"; requestAnimationFrame(() => requestAnimationFrame(() => { se.style.overflow = ""; }));
-    }
     INK_SCROLLED = false;
     try { cfg.el.setPointerCapture(e.pointerId); } catch (err) {}
     const r = sf.host.getBoundingClientRect(), [x, y] = unitsOf(r, e), tool = INKP.tool;
@@ -621,7 +621,7 @@ function inkInput(cfg) {
   }
   function end() {
     const c = cur; cur = null; if (!c) return;
-    INK_DOWN = false; INK_UP_AT = performance.now(); c.sf.busy = false; c.pred = null;
+    INK_DOWN = false; INK_UP_AT = performance.now(); c.sf.busy = false; c.pred = null; if (INK_WAIT.length) setTimeout(inkResume, 0);
     if (c.mode === "erase") { if (c.raf) cancelAnimationFrame(c.raf); for (const s of c.gone) delete s._hidden; if (c.gone.length) inkDelete(c.sf, c.gone); else c.sf.redraw(); return; }
     if (c.mode === "lasso") {
       LIVE.cv.getContext("2d").clearRect(0, 0, LIVE.cv.width, LIVE.cv.height);
@@ -662,6 +662,7 @@ function inkInput(cfg) {
   const guard = e => {
     if (!cfg.enabled()) return;
     const all = [...e.touches], pen = all.some(t => t.touchType === "stylus");
+    if (pen) for (const t of all) if (t.touchType === "stylus") INKSTAT.force(t.force);
     if (e.type === "touchstart") {
       // a hand resting on the screen while the Pencil writes is a palm, not a scroll
       if (pen || INK_DOWN || performance.now() - INK_UP_AT < 150) for (const t of all) if (t.touchType !== "stylus") palms.add(t.identifier);
