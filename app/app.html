@@ -757,6 +757,8 @@ body.noting{padding-bottom:0!important;overflow:hidden}
 .pickI i.paper{background:#fffefa repeating-linear-gradient(to bottom,transparent 0,transparent 7px,#dfe7f3 7px,#dfe7f3 8px)}
 .pickI b{display:block;font-size:13px}
 .pickI small{display:block;font-size:11.5px;color:var(--muted)}
+/* Pencil: holding still must never start a text selection or a callout (that would cut the stroke) */
+#nbView .nbPages{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -3441,6 +3443,7 @@ const inkIDB = (() => {
   return { get: k => tx("readonly", s => s.get(k)).catch(() => undefined), put: (k, v) => tx("readwrite", s => s.put(v, k)).catch(e => console.warn(e)) };
 })();
 const clean = s => { const o = {}; for (const k in s) if (k[0] !== "_") o[k] = s[k]; return o; };
+let INK_DOWN = false; // true while the Pencil is on the page: background work waits
 const InkStore = {
   nbs: new Map(), out: null, sent: [], flushing: false, flushT: 0, status: "ok",
   async outbox() { if (!this.out) { this.out = (await inkIDB.get("outbox")) || []; } return this.out; },
@@ -3484,15 +3487,15 @@ const InkStore = {
   },
   sig(nb) { const m = new Map(); for (const [k, a] of nb.pages) m.set(k, a.map(s => s.id + ":" + s.d.length + ":" + s.c).join(",")); return m; },
   redrawAll(nb) { for (const sf of nb.surfaces) sf.redraw(); },
-  saveCache(nb) { clearTimeout(nb.cacheT); nb.cacheT = setTimeout(() => { const o = {}; for (const [k, a] of nb.pages) if (a.length) o[k] = a.map(clean); inkIDB.put("nb:" + nb.id, o); }, 800); },
+  saveCache(nb) { clearTimeout(nb.cacheT); nb.cacheT = setTimeout(() => { if (INK_DOWN) { this.saveCache(nb); return; } const o = {}; for (const [k, a] of nb.pages) if (a.length) o[k] = a.map(clean); inkIDB.put("nb:" + nb.id, o); }, 2500); },
   async write(nb, ops) {
     const out = await this.outbox();
     for (const op of ops) { op.nb = nb.id; if (op.s) op.s = clean(op.s); out.push(op); }
-    inkIDB.put("outbox", out); this.saveCache(nb); this.kick(0);
+    inkIDB.put("outbox", out); this.saveCache(nb); this.kick(400);
   },
   kick(ms) { clearTimeout(this.flushT); this.flushT = setTimeout(() => this.flush(), ms); },
   async flush() {
-    if (this.flushing) { this.kick(300); return; }
+    if (this.flushing || INK_DOWN) { this.kick(300); return; }
     const out = await this.outbox(); if (!out.length) { this.setStatus("ok"); return; }
     this.flushing = true;
     const batch = out.slice(0, 400), by = new Map();
@@ -3551,9 +3554,11 @@ class InkSurface {
 /* ---------- pen input ---------- */
 const LIVE = { cv: null, tail: null };
 function liveCanvases(sf) {
+  sf.busy = true; INK_DOWN = true;
   if (sf.full()) sf.redraw();
   for (const k of ["cv", "tail"]) {
-    if (!LIVE[k]) { LIVE[k] = document.createElement("canvas"); LIVE[k].className = "inkC live"; }
+    // desynchronized: Chrome/Edge on the laptop show ink without waiting for the next screen refresh
+    if (!LIVE[k]) { LIVE[k] = document.createElement("canvas"); LIVE[k].className = "inkC live"; try { LIVE[k].getContext("2d", { desynchronized: true }); } catch (e) {} }
     if (LIVE[k].parentNode !== sf.host) sf.host.append(LIVE[k]);
     if (LIVE[k].width !== sf.cv.width || LIVE[k].height !== sf.cv.height) { LIVE[k].width = sf.cv.width; LIVE[k].height = sf.cv.height; }
     else LIVE[k].getContext("2d").clearRect(0, 0, LIVE[k].width, LIVE[k].height);
@@ -3626,7 +3631,7 @@ function inkInput(cfg) {
     e.preventDefault(); e.stopPropagation();
     try { cfg.el.setPointerCapture(e.pointerId); } catch (err) {}
     const r = sf.host.getBoundingClientRect(), [x, y] = unitsOf(r, e), tool = INKP.tool;
-    if (tool === "eraser") { cur = { mode: "erase", sf, r, gone: [] }; eraseAt(x, y); return; }
+    if (tool === "eraser") { INK_DOWN = true; cur = { mode: "erase", sf, r, gone: [] }; eraseAt(x, y); return; }
     if (tool === "lasso") {
       if (sel.sf === sf && sel.box && x >= sel.box[0] && x <= sel.box[2] && y >= sel.box[1] && y <= sel.box[3]) {
         const list = sf.strokes().filter(s => sel.ids.includes(s.id) && !s.legacy);
@@ -3672,7 +3677,7 @@ function inkInput(cfg) {
   function paintLive() {
     const { s, sf } = cur, K = sf.K, n = s.d.length / 3;
     const lc = LIVE.cv.getContext("2d"), tc = LIVE.tail.getContext("2d");
-    const tail = [Math.round(cur.raw[0]), Math.round(cur.raw[1]), cur.raw[2]];
+    const tail = [Math.round(cur.raw[0]), Math.round(cur.raw[1]), cur.raw[2]].concat(cur.pred || []);
     const pad = s.w * 10000 * K * (s.t === "neon" ? 4 : 1.5) + 4;
     if (isPathPen(s.t)) { const d = s.d.concat(tail), bx = boxOf(d, K, pad); if (cur.box) bx[0] = Math.min(bx[0], cur.box[0]), bx[1] = Math.min(bx[1], cur.box[1]), bx[2] = Math.max(bx[2], cur.box[2]), bx[3] = Math.max(bx[3], cur.box[3]); clearBox(lc, bx); cur.box = bx; drawPathPen(lc, s, K, tail); return; }
     if (n - 2 > cur.drawn) { drawPieces(lc, s, K, cur.drawn + 1, n - 2); cur.drawn = n - 2; }
@@ -3712,12 +3717,18 @@ function inkInput(cfg) {
       if (dx * dx + dy * dy < (s.t === "hl" ? 400 : 30)) { s.d[n - 1] = Math.max(s.d[n - 1], p); continue; }
       s.d.push(Math.round(sm.x), Math.round(sm.y), p);
     }
+    cur.pred = null;
+    if (e.getPredictedEvents && !isPathPen(s.t)) {
+      const pe = e.getPredictedEvents(), ev = pe[pe.length - 1];
+      if (ev) { const [px, py] = unitsOf(cur.r, ev); if (Math.hypot(px - cur.raw[0], py - cur.raw[1]) < 250) cur.pred = [Math.round(px), Math.round(py), cur.raw[2]]; }
+    }
     const [hx, hy] = cur.raw;
     if (Math.hypot(hx - cur.hold[0], hy - cur.hold[1]) > 35 || !cur.holdT) { cur.hold = [hx, hy]; clearTimeout(cur.holdT); cur.holdT = setTimeout(trySnap, 650); }
     paintLive();
   }
   function end() {
     const c = cur; cur = null; if (!c) return;
+    INK_DOWN = false; c.sf.busy = false; c.pred = null;
     if (c.mode === "erase") { if (c.raf) cancelAnimationFrame(c.raf); for (const s of c.gone) delete s._hidden; if (c.gone.length) inkDelete(c.sf, c.gone); else c.sf.redraw(); return; }
     if (c.mode === "lasso") {
       LIVE.cv.getContext("2d").clearRect(0, 0, LIVE.cv.width, LIVE.cv.height);
@@ -3746,8 +3757,8 @@ function inkInput(cfg) {
     if (s.d.length > 3000 * 3) s.d.length = 3000 * 3;
     s._st = null;
     inkAdd(sf, s);                         // draws onto the page canvas…
-    const bx = boxOf(s.d, sf.K, s.w * 10000 * sf.K * 4 + 8); clearBox(LIVE.cv.getContext("2d"), bx); clearBox(LIVE.tail.getContext("2d"), bx); // …then clears the live layer in the same frame
-    if (INKP.tool !== "rainbow" && s.c) { INKP.recent = [s.c, ...INKP.recent.filter(x => x !== s.c)].slice(0, 5); saveInkPrefs(); }
+    const bx = boxOf(s.d, sf.K, s.w * 10000 * sf.K * 4 + 8); clearBox(LIVE.cv.getContext("2d"), bx); clearBox(LIVE.tail.getContext("2d"), bx); clearBox(LIVE.tail.getContext("2d"), c.tbox); // …then clears the live layer in the same frame
+    if (INKP.tool !== "rainbow" && s.c && INKP.recent[0] !== s.c) { INKP.recent = [s.c, ...INKP.recent.filter(x => x !== s.c)].slice(0, 5); saveInkPrefs(); }
   }
   cfg.el.addEventListener("pointerdown", begin, true);
   cfg.el.addEventListener("pointermove", move, true);
@@ -3761,7 +3772,7 @@ function inkInput(cfg) {
 }
 
 /* ---------- edits (with undo) ---------- */
-function pushUndo(nb, a) { nb.undo.push(a); if (nb.undo.length > 100) nb.undo.shift(); nb.redo = []; inkToolbarSync(); }
+function pushUndo(nb, a) { nb.undo.push(a); if (nb.undo.length > 100) nb.undo.shift(); nb.redo = []; inkUndoSync(); }
 function inkAdd(sf, s) {
   const nb = sf.nb; InkStore.page(nb, sf.key).push(s); sf.drawOne(s);
   InkStore.write(nb, [{ o: "a", p: sf.key, id: s.id, s }]); pushUndo(nb, { k: "add", p: sf.key, list: [s] });
@@ -3790,7 +3801,7 @@ function inkUndoRedo(nb, redo) {
   if (a.k === "add") (redo ? add : del)(a.list); else if (a.k === "del") (redo ? del : add)(a.list); else put(redo ? a.after : a.before);
   if (ops.length) InkStore.write(nb, ops);
   for (const sf of nb.surfaces) if (sf.key === a.p) sf.redraw();
-  inkToolbarSync();
+  inkUndoSync();
 }
 
 /* ---------- toolbar (shared) ---------- */
@@ -3803,6 +3814,7 @@ const PEN_ICON = (tool0, col) => {
 };
 const TB = new Set();
 function inkToolbarSync() { for (const t of TB) if (t.isConnected) t._render(); else TB.delete(t); }
+function inkUndoSync() { for (const t of TB) if (!t.isConnected) TB.delete(t); else if (t._undo) { const nb = t._nb && t._nb(); t._undo.disabled = !(nb && nb.undo.length); t._redo.disabled = !(nb && nb.redo.length); } }
 /* opts: { nb(), input, onDone?, extraLeft?: [nodes], extraRight?: [nodes] } */
 function inkToolbar(opts) {
   const el = h("div", { class: "inkTB", role: "toolbar", "aria-label": "Pens" });
@@ -3837,6 +3849,7 @@ function inkToolbar(opts) {
     const sizes = isPen ? SIZES.map(([v, n]) => h("button", { class: "sz" + (INKP.size[t] === v ? " on" : ""), title: n, "aria-label": n, onclick: () => { INKP.size[t] = v; saveInkPrefs(); inkToolbarSync(); } }, h("i", { style: { width: 3 + v * 5 + "px", height: 3 + v * 5 + "px" } }))) : [];
     const undo = h("button", { class: "tb", title: "Undo", "aria-label": "Undo", disabled: !(nb && nb.undo.length), onclick: () => nb && inkUndoRedo(nb, false), html: '<svg viewBox="0 0 24 24" class="icon"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>' });
     const redo = h("button", { class: "tb", title: "Redo", "aria-label": "Redo", disabled: !(nb && nb.redo.length), onclick: () => nb && inkUndoRedo(nb, true), html: '<svg viewBox="0 0 24 24" class="icon"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg>' });
+    el._undo = undo; el._redo = redo; el._nb = opts.nb;
     el.replaceChildren(...[...(opts.extraLeft || []), h("div", { class: "tbPens" }, ...pens, washi, sticker, eraser, lasso), h("span", { class: "sep" }), ...mid, sizes.length ? h("span", { class: "sep" }) : null, ...sizes,
       h("span", { class: "grow" }), undo, redo, ...(opts.extraRight || [])].filter(Boolean));
   };

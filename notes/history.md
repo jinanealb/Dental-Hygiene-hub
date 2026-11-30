@@ -144,3 +144,12 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   local anesthesia 448–462); saved as `chapP` on the shelf doc. Workbook copies of chapter titles no longer win.
 - Readings: progress bar per line from her highlights / Pencil marks (server `/api/readstat`), "Continue p. N" opens
   where she stopped. Tested: CDHO ch 9 (pp. 99–107, marks to 105) → 78%, Continue p. 105.
+
+## 2026-11-30 · Smoother Pencil writing
+- Bug: on a page with no writing yet, the stroke stayed invisible until the Pencil lifted (live layer shrank to 1 px
+  because `sf.busy` was never set). Fixed; tested in WebKit: 0 → 4114 ink pixels visible mid-stroke.
+- Less work per stroke: undo/redo buttons update in place instead of rebuilding the whole toolbar; prefs only saved when
+  the recent colour changes; sending to the server waits ~0.4 s and never while the Pencil is down; the full device copy
+  of the notebook waits 2.5 s and never while writing.
+- Ink draws slightly ahead of the Pencil using predicted points (where the browser offers them); laptop Chrome/Edge use a
+  low-latency canvas. Holding the Pencil still can't start a text selection on notebook pages.

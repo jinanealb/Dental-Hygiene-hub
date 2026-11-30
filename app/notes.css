@@ -162,3 +162,5 @@ body.noting{padding-bottom:0!important;overflow:hidden}
 .pickI i.paper{background:#fffefa repeating-linear-gradient(to bottom,transparent 0,transparent 7px,#dfe7f3 7px,#dfe7f3 8px)}
 .pickI b{display:block;font-size:13px}
 .pickI small{display:block;font-size:11.5px;color:var(--muted)}
+/* Pencil: holding still must never start a text selection or a callout (that would cut the stroke) */
+#nbView .nbPages{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
