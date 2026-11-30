@@ -29,7 +29,9 @@
   // after this device writes, reload only what that write touches (the version poll still catches everything else)
   const changedAt = path => subs.forEach(s => { if (path === s.path || path.startsWith(s.path + "/") || s.path.startsWith(path + "/")) refresh(s); });
   let ver = null;
-  const poll = async () => { try { const v = (await api("GET", "/api/ver")).v; if (ver !== null && v !== ver) changed(); ver = v; } catch (e) {} };
+  let fcv = null;   // flashcards live outside the docs: tell app/cards.js when they change elsewhere
+  const poll = async () => { try { const j = await api("GET", "/api/ver"), v = j.v; if (ver !== null && v !== ver) changed(); ver = v;
+    if (j.fc !== undefined && j.fc !== fcv) { if (fcv !== null) window.dispatchEvent(new CustomEvent("cs-fc-changed")); fcv = j.fc; } } catch (e) {} };
   setInterval(poll, 2500); poll();
   document.addEventListener("visibilitychange", () => { if (!document.hidden) changed(); });
   const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);

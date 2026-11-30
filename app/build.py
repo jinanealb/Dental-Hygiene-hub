@@ -169,7 +169,7 @@ import page_patch
 s = page_patch.apply(s, rep)
 # ---------- scripts ----------
 local = open(os.path.join(D, 'local.js'), encoding='utf-8').read()
-extras = open(os.path.join(D, 'extras.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D, 'ink.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D, 'chapfix.js'), encoding='utf-8').read()
+extras = open(os.path.join(D, 'extras.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D, 'ink.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D, 'chapfix.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D, 'fsrs.js'), encoding='utf-8').read().replace('if (typeof module !== "undefined" && module.exports) module.exports = FSRS;', '') + '\n' + open(os.path.join(D, 'cards.js'), encoding='utf-8').read()
 s = rep(s, '<script>\n"use strict";\nconst PDFJS', '<script>\n' + local + '</script>\n<script>\n"use strict";\nconst PDFJS')
 s = rep(s, '\nboot();\n</script>', '\n' + extras + '\nboot();\n</script>\n<script>\n' + plan + '</script>')
 s = rep(s, '<title>Chairside Study</title>', '<title>Chairside Study</title>')

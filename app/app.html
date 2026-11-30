@@ -915,7 +915,9 @@ body.noting{padding-bottom:0!important;overflow:hidden}
   // after this device writes, reload only what that write touches (the version poll still catches everything else)
   const changedAt = path => subs.forEach(s => { if (path === s.path || path.startsWith(s.path + "/") || s.path.startsWith(path + "/")) refresh(s); });
   let ver = null;
-  const poll = async () => { try { const v = (await api("GET", "/api/ver")).v; if (ver !== null && v !== ver) changed(); ver = v; } catch (e) {} };
+  let fcv = null;   // flashcards live outside the docs: tell app/cards.js when they change elsewhere
+  const poll = async () => { try { const j = await api("GET", "/api/ver"), v = j.v; if (ver !== null && v !== ver) changed(); ver = v;
+    if (j.fc !== undefined && j.fc !== fcv) { if (fcv !== null) window.dispatchEvent(new CustomEvent("cs-fc-changed")); fcv = j.fc; } } catch (e) {} };
   setInterval(poll, 2500); poll();
   document.addEventListener("visibilitychange", () => { if (!document.hidden) changed(); });
   const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
@@ -4385,6 +4387,388 @@ function chapFillPages(outline, pages) {
   return res;
 }
 function chapApplyPages(outline, arr) { const f = chapFlat(outline); if (!Array.isArray(arr) || arr.length !== f.length) return false; f.forEach((o, i) => { if (!o.p && arr[i]) o.p = arr[i]; }); return true; }
+
+/* FSRS-5 spaced repetition (same maths as ts-fsrs 4.7 with short-term steps on, no fuzz unless asked).
+   Pure functions, no DOM: used by the app (global FSRS) and by tests (require("./fsrs.js")).
+   Ratings: 1 Again · 2 Hard · 3 Good · 4 Easy.  States: 0 New · 1 Learning · 2 Review · 3 Relearning.
+   A card's schedule: { st, due, s, d, reps, lapses, last, sd }  (times in ms, s = stability in days, d = difficulty 1–10,
+   sd = scheduled days of the current interval). */
+const FSRS = (() => {
+  const W5 = Object.freeze([0.40255, 1.18385, 3.173, 15.69105, 7.1949, 0.5345, 1.4604, 0.0046, 1.54575, 0.1192, 1.01925,
+    1.9395, 0.11, 0.29605, 2.2698, 0.2315, 2.9898, 0.51655, 0.6621]);
+  const DECAY = -0.5, FACTOR = 19 / 81, S_MIN = 0.01, S_MAX = 36500;
+  const MIN = 60e3, DAY = 864e5;
+  const Rating = Object.freeze({ Again: 1, Hard: 2, Good: 3, Easy: 4 });
+  const State = Object.freeze({ New: 0, Learning: 1, Review: 2, Relearning: 3 });
+  const r8 = x => +(+x).toFixed(8);
+  const clamp = (x, a, b) => Math.min(Math.max(x, a), b);
+
+  /* opts: retention (0.9), maxInterval (36500), w (19 numbers), dayStartHour (4: a "day" rolls over at 4 am local),
+     tzOffsetMin (function ms → minutes east of UTC; default: this device's local time), fuzz (false). */
+  function create(opts = {}) {
+    const w = (opts.w && opts.w.length === 19 ? opts.w : W5).slice();
+    const retention = opts.retention || 0.9, maxIvl = opts.maxInterval || S_MAX;
+    if (!(retention > 0 && retention <= 1)) throw new Error("retention must be in (0, 1]");
+    const dayStart = opts.dayStartHour == null ? 4 : opts.dayStartHour;
+    const tzOff = opts.tzOffsetMin || (ms => -new Date(ms).getTimezoneOffset());
+    const fuzz = !!opts.fuzz;
+    const ivlMod = r8((Math.pow(retention, 1 / DECAY) - 1) / FACTOR);
+
+    /* --- the FSRS-5 formulas --- */
+    const forgetting = (t, s) => r8(Math.pow(1 + FACTOR * t / s, DECAY));                       // R after t days
+    const initS = g => Math.max(w[g - 1], 0.1);
+    const constrainD = d => Math.min(Math.max(r8(d), 1), 10);
+    const initD = g => constrainD(w[4] - Math.exp((g - 1) * w[5]) + 1);
+    const nextD = (d, g) => {
+      const delta = -w[6] * (g - 3);
+      const damped = d + r8(delta * (10 - d) / 9);                       // linear damping
+      return constrainD(r8(w[7] * initD(4) + (1 - w[7]) * damped));      // mean reversion toward Easy's start
+    };
+    const recallS = (d, s, r, g) => r8(clamp(s * (1 + Math.exp(w[8]) * (11 - d) * Math.pow(s, -w[9]) *
+      (Math.exp((1 - r) * w[10]) - 1) * (g === 2 ? w[15] : 1) * (g === 4 ? w[16] : 1)), S_MIN, 36500));
+    const forgetS = (d, s, r) => r8(clamp(w[11] * Math.pow(d, -w[12]) * (Math.pow(s + 1, w[13]) - 1) *
+      Math.exp((1 - r) * w[14]), S_MIN, 36500));
+    const shortS = (s, g) => r8(clamp(s * Math.exp(w[17] * (g - 3 + w[18])), S_MIN, 36500));
+    const ivl = (s, elapsed, seed) => {
+      const i = Math.min(Math.max(1, Math.round(s * ivlMod)), maxIvl);
+      return fuzz ? applyFuzz(i, elapsed, seed) : i;
+    };
+
+    /* --- days: elapsed days count calendar days in her time zone, rolling over at dayStart --- */
+    const dayIndex = ms => Math.floor((ms + tzOff(ms) * MIN - dayStart * 3600e3) / DAY);
+    const elapsedDays = (last, now) => last ? Math.max(0, dayIndex(now) - dayIndex(last)) : 0;
+    const endOfDay = now => (dayIndex(now) + 1) * DAY - tzOff(now) * MIN + dayStart * 3600e3;   // next rollover
+
+    function applyFuzz(i, elapsed, seed) {          // same ranges as Anki / ts-fsrs, deterministic per card + review
+      if (i < 2.5) return Math.round(i);
+      let delta = 1;
+      for (const [a, b, f] of [[2.5, 7, 0.15], [7, 20, 0.1], [20, Infinity, 0.05]]) delta += f * Math.max(Math.min(i, b) - a, 0);
+      const v = Math.min(i, maxIvl);
+      let lo = Math.max(2, Math.round(v - delta)); const hi = Math.min(Math.round(v + delta), maxIvl);
+      if (v > elapsed) lo = Math.max(lo, elapsed + 1);
+      lo = Math.min(lo, hi);
+      let h = 2166136261; for (const ch of String(seed)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+      return Math.floor(((h >>> 0) / 4294967296) * (hi - lo + 1) + lo);
+    }
+
+    const blank = (now = Date.now()) => ({ st: State.New, due: now, s: 0, d: 0, reps: 0, lapses: 0, last: null, sd: 0 });
+
+    /* One answer. Returns { card, log } where log = what to keep in the review history. */
+    function next(card, now, g, seedKey = "") {
+      if (![1, 2, 3, 4].includes(g)) throw new Error("rating must be 1–4");
+      const c = { ...blank(now), ...card };
+      const el = c.st === State.New ? 0 : elapsedDays(c.last, now);
+      const n = { ...c, reps: c.reps + 1, last: now };
+      const seed = seedKey + ":" + n.reps;
+      const at = (mins) => now + mins * MIN, atDays = days => now + days * DAY;
+      if (c.st === State.New) {
+        n.d = initD(g); n.s = initS(g);
+        if (g === 4) { n.sd = ivl(n.s, el, seed); n.due = atDays(n.sd); n.st = State.Review; }
+        else { n.sd = 0; n.due = at([0, 1, 5, 10][g]); n.st = State.Learning; }
+      } else if (c.st === State.Learning || c.st === State.Relearning) {
+        n.d = nextD(c.d, g); n.s = shortS(c.s, g);
+        if (g === 1) { n.sd = 0; n.due = at(5); n.st = c.st; }
+        else if (g === 2) { n.sd = 0; n.due = at(10); n.st = c.st; }
+        else if (g === 3) { n.sd = ivl(n.s, el, seed); n.due = atDays(n.sd); n.st = State.Review; }
+        else { const good = ivl(shortS(c.s, 3), el, seed); n.sd = Math.max(ivl(n.s, el, seed), good + 1); n.due = atDays(n.sd); n.st = State.Review; }
+      } else {                                         // Review
+        const r = forgetting(el, c.s);
+        n.d = nextD(c.d, g);
+        if (g === 1) {
+          n.s = clamp(r8(c.s / Math.exp(w[17] * w[18])), S_MIN, forgetS(c.d, c.s, r));
+          n.sd = 0; n.due = at(5); n.st = State.Relearning; n.lapses = c.lapses + 1;
+        } else {
+          const sH = recallS(c.d, c.s, r, 2), sG = recallS(c.d, c.s, r, 3), sE = recallS(c.d, c.s, r, 4);
+          let iH = ivl(sH, el, seed), iG = ivl(sG, el, seed);
+          iH = Math.min(iH, iG); iG = Math.max(iG, iH + 1);
+          const iE = Math.max(ivl(sE, el, seed), iG + 1);
+          n.s = [0, 0, sH, sG, sE][g]; n.sd = [0, 0, iH, iG, iE][g]; n.due = atDays(n.sd); n.st = State.Review;
+        }
+      }
+      const log = { t: now, g, st: c.st, el, s: c.s, d: c.d, sd: c.sd };   // the state before this answer (enough to undo)
+      return { card: n, log };
+    }
+    const preview = (card, now) => ({ 1: next(card, now, 1).card, 2: next(card, now, 2).card, 3: next(card, now, 3).card, 4: next(card, now, 4).card });
+
+    /* Chance (0–1) she still remembers the card at time `at` (0 for a card never studied). */
+    const retrievability = (card, at = Date.now()) =>
+      !card || card.st === State.New || !card.s ? 0 : forgetting(Math.max(0, (at - (card.last || at)) / DAY), card.s);
+
+    const isDue = (card, now = Date.now()) => (card.due || 0) < endOfDay(now);
+    const isLearning = card => card.st === State.Learning || card.st === State.Relearning;
+    const mastered = card => card.st === State.Review && card.s >= 21;
+
+    /* Old cards (SM-2 style: interval days, ease, reps, lapses, due) → FSRS state, keeping the same due date. */
+    function fromSM2(old, now = Date.now()) {
+      const reps = old.reps || 0, lapses = old.lapses || 0, due = old.due || now;
+      if (!reps) return { ...blank(now), due: Math.min(due, now), lapses };
+      const interval = old.interval || 0, ease = old.ease || 2.5;
+      const s = Math.max(0.5, interval);
+      const d = clamp(5 + (2.5 - ease) * 3.75, 1, 10);                 // ease 2.5 → 5, 1.3 → 9.5, 3.0 → 3.1
+      const last = interval ? due - interval * DAY : due - 10 * MIN;
+      return { st: interval ? State.Review : State.Relearning, due, s: r8(s), d: r8(d), reps, lapses, last: Math.min(last, now), sd: interval };
+    }
+
+    return { w, retention, ivlMod, Rating, State, blank, next, preview, retrievability, forgetting, isDue, isLearning,
+      mastered, fromSM2, dayIndex, elapsedDays, endOfDay,
+      _f: { initS, initD, nextD, recallS, forgetS, shortS, ivl } };
+  }
+  return { create, W5, Rating, State, DECAY, FACTOR, DAY, MIN };
+})();
+
+
+/* ---------------- Flashcards data (FSRS) ----------------
+   Notes hold the content, cards hold the schedule (one note → 1+ cards: cloze c1/c2…, one per image mask).
+   Stored on the server outside db.json (/api/fc/*, server/cards.go); this device keeps a copy in localStorage so cards
+   open offline and answers made offline are sent later (outbox).
+   note: { u, type: basic|cloze|image|occl, f, b, x, img, masks, code, wk, tags[], ch, src:{k:book|slide|blank, id, p, ann},
+           status: active|inbox, ca, legacy }
+   card: { u, n: noteId, o: ord, st, due, s, d, reps, lapses, last, sd, sus? }
+   review: { id, c, n, code, t, g, ms, st, el, s, d, sd, due }  (state before the answer: enough to undo) */
+const FC = (() => {
+  const F = FSRS.create({ fuzz: true });
+  const LS = "cs-fc-v1", LSO = "cs-fc-out-v1";
+  const notes = new Map(), cards = new Map();
+  let epoch = 0, rev = 0, today = [], todayKey = -1;
+  let out = { put: {}, del: {}, rv: [] };          // put: {"n:id"|"c:id": u}, del: {"n:id": 1}, rv: [review…]
+  const subs = new Set();
+  let started = null, pulling = null, flushing = null, emitT = 0;
+
+  const now = () => Date.now();
+  const rid = () => now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const lsGet = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  let saveT = 0;
+  function saveLocal() {
+    clearTimeout(saveT);
+    saveT = setTimeout(() => lsSet(LS, { epoch, rev, notes: [...notes], cards: [...cards], today, todayKey }), 300);
+    lsSet(LSO, out);
+  }
+  function emit() { clearTimeout(emitT); emitT = setTimeout(() => subs.forEach(fn => { try { fn(); } catch (e) { console.error(e); } }), 30); }
+
+  async function api(method, url, body) {
+    const r = await fetch(url, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined, cache: "no-store" });
+    if (r.status === 401) throw new Error("signed_out");
+    if (!r.ok) throw new Error("The server answered " + r.status);
+    return r.json();
+  }
+
+  function start() {
+    if (started) return started;
+    const c = lsGet(LS);
+    if (c) {
+      epoch = c.epoch || 0; rev = c.rev || 0;
+      (c.notes || []).forEach(([k, v]) => notes.set(k, v)); (c.cards || []).forEach(([k, v]) => cards.set(k, v));
+      today = c.today || []; todayKey = c.todayKey ?? -1;
+    }
+    const o = lsGet(LSO); if (o && o.put) out = { put: o.put, del: o.del || {}, rv: o.rv || [] };
+    rollDay();
+    window.addEventListener("cs-fc-changed", () => pull());
+    window.addEventListener("online", () => flush());
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) pull(); });
+    started = (async () => {
+      await Promise.all([pull(), loadToday()]);
+      flush();
+    })();
+    emit();
+    return started;
+  }
+
+  /* today's answers (for "new cards left today" and the streak), kept locally and refreshed from the server */
+  function rollDay() { const k = F.dayIndex(now()); if (k !== todayKey) { todayKey = k; today = []; } }
+  async function loadToday() {
+    try {
+      const since = F.endOfDay(now()) - FSRS.DAY;
+      const j = await api("GET", "/api/fc/reviews?since=" + since);
+      const mine = new Map(today.map(r => [r.id, r]));
+      j.reviews.forEach(r => mine.set(r.id, r));
+      rollDay(); today = [...mine.values()].filter(r => r.t >= since);
+      saveLocal(); emit();
+    } catch (e) {}
+  }
+
+  async function pull() {
+    if (pulling) return pulling;
+    const run = async () => {
+      try {
+        const j = await api("GET", `/api/fc/sync?epoch=${epoch}&since=${rev}`);
+        if (j.full) {   // server rebuilt its journal (or first time here): start from its copy, keep what isn't sent yet
+          const keepN = new Map(), keepC = new Map();
+          for (const k of Object.keys(out.put)) { const [t, id] = [k[0], k.slice(2)]; const m = t === "n" ? notes : cards; if (m.has(id)) (t === "n" ? keepN : keepC).set(id, m.get(id)); }
+          notes.clear(); cards.clear(); keepN.forEach((v, k) => notes.set(k, v)); keepC.forEach((v, k) => cards.set(k, v));
+        }
+        const take = (m, t, { id, v }) => { const mine = m.get(id); if (out.put[t + ":" + id] && mine && (mine.u || 0) > (v.u || 0)) return; if (out.del[t + ":" + id]) return; m.set(id, v); };
+        j.notes.forEach(x => take(notes, "n", x)); j.cards.forEach(x => take(cards, "c", x));
+        (j.gone || []).forEach(({ k, id }) => { if (!out.put[k + ":" + id]) (k === "n" ? notes : cards).delete(id); });
+        epoch = j.epoch; rev = j.rev;
+        saveLocal(); emit();
+      } catch (e) {}
+    };
+    pulling = run().finally(() => { pulling = null; });
+    return pulling;
+  }
+
+  async function flush() {
+    if (flushing) return flushing;
+    const run = async () => {
+      try {
+        for (let round = 0; round < 50; round++) {
+          const rv = out.rv.slice(0, 200);
+          const keys = Object.keys(out.put).slice(0, 300), dels = Object.keys(out.del).slice(0, 300);
+          if (!rv.length && !keys.length && !dels.length) break;
+          const pick = k => { const id = k.slice(2), v = (k[0] === "n" ? notes : cards).get(id); return v ? { id, v } : null; };
+          const ns = keys.filter(k => k[0] === "n").map(pick).filter(Boolean), cs = keys.filter(k => k[0] === "c").map(pick).filter(Boolean);
+          const sentU = Object.fromEntries(keys.map(k => [k, out.put[k]]));
+          if (rv.length) await api("POST", "/api/fc/review", { reviews: rv, cards: [] });
+          if (ns.length || cs.length || dels.length) await api("POST", "/api/fc/put", { notes: ns, cards: cs, del: dels.map(k => ({ k: k[0], id: k.slice(2) })) });
+          out.rv = out.rv.slice(rv.length);
+          keys.forEach(k => { if (out.put[k] === sentU[k]) delete out.put[k]; });   // changed again meanwhile → send again
+          dels.forEach(k => delete out.del[k]);
+          lsSet(LSO, out);
+        }
+      } catch (e) { console.warn("Cards: not sent yet, will retry.", e); }
+      emit();
+    };
+    // cleared after a tick, not inside run(): with nothing to send run() ends synchronously and the flag would stick
+    flushing = run().finally(() => { flushing = null; });
+    return flushing;
+  }
+  let flushT = 0;
+  const later = () => { saveLocal(); emit(); clearTimeout(flushT); flushT = setTimeout(flush, 400); };
+
+  /* ---- writes ---- */
+  function putNote(id, v) { v.u = Math.max(now(), (notes.get(id)?.u || 0) + 1); notes.set(id, v); delete out.del["n:" + id]; out.put["n:" + id] = v.u; }
+  function putCard(id, v) { v.u = Math.max(now(), (cards.get(id)?.u || 0) + 1); cards.set(id, v); delete out.del["c:" + id]; out.put["c:" + id] = v.u; }
+  function ordsFor(n) {
+    if (n.type === "cloze") { const s = new Set(); for (const m of String(n.f || "").matchAll(/\{\{c(\d+)::/g)) s.add(+m[1]); return s.size ? [...s].sort((a, b) => a - b) : [1]; }
+    if (n.type === "occl") return (n.masks || []).map((m, i) => m.o || i + 1);
+    return [0];
+  }
+  /* Save a note (new or edited) and make sure its cards exist: new ords get a fresh card, removed ords are deleted. */
+  function saveNote(note, id) {
+    id = id || note.id || ("n" + rid());
+    const old = notes.get(id) || {};
+    const v = { ...old, ...note, ca: old.ca || note.ca || now(), status: note.status || old.status || "active" };
+    delete v.id;
+    putNote(id, v);
+    const want = new Set(ordsFor(v).map(String));
+    for (const [cid, c] of cards) if (c.n === id && !want.has(String(c.o))) { cards.delete(cid); delete out.put["c:" + cid]; out.del["c:" + cid] = 1; }
+    for (const o of want) { const cid = id + "." + o; if (!cards.has(cid)) putCard(cid, { n: id, o: +o, ...F.blank(now()) }); }
+    later();
+    return id;
+  }
+  function deleteNote(id) {
+    notes.delete(id); delete out.put["n:" + id]; out.del["n:" + id] = 1;
+    for (const [cid, c] of cards) if (c.n === id) { cards.delete(cid); delete out.put["c:" + cid]; out.del["c:" + cid] = 1; }
+    later();
+  }
+  function setSuspended(cid, on) { const c = cards.get(cid); if (!c) return; putCard(cid, { ...c, sus: on ? 1 : 0 }); later(); }
+
+  /* One answer: g = 1 Again · 2 Hard · 3 Good · 4 Easy, ms = time she took. Returns an undo token. */
+  function answer(cid, g, ms) {
+    const c = cards.get(cid); if (!c) return null;
+    const t = now(), { card, log } = F.next(c, t, g, cid);
+    const n = notes.get(c.n) || {};
+    const r = { id: "r" + rid(), c: cid, n: c.n, code: n.code || "", ms: Math.min(ms || 0, 600000), ...log, due: c.due };
+    const prev = { ...c };
+    putCard(cid, { ...c, ...card }); rollDay(); today.push(r); out.rv.push(r);
+    later();
+    return { cid, prev, rid: r.id };
+  }
+  function undo(tok) {
+    if (!tok) return;
+    putCard(tok.cid, { ...tok.prev });
+    today = today.filter(r => r.id !== tok.rid);
+    const i = out.rv.findIndex(r => r.id === tok.rid);
+    if (i >= 0) out.rv.splice(i, 1); else out.rv.push({ id: tok.rid, x: 1 });   // already sent: tell the server to drop it
+    later();
+  }
+
+  /* ---- reads ---- */
+  const live = c => !c.sus && notes.get(c.n)?.status !== "inbox";
+  function list(filter = {}) {
+    const res = [];
+    for (const [id, c] of cards) {
+      const n = notes.get(c.n); if (!n) continue;
+      if (filter.code != null && (n.code || "") !== filter.code) continue;
+      if (filter.inbox != null && (n.status === "inbox") !== filter.inbox) continue;
+      res.push({ id, ...c, note: n, nid: c.n });
+    }
+    return res;
+  }
+  /* What's left to study today: learning cards due, review cards due, then new cards up to the daily limit. */
+  function queue(filter = {}, newPerDay = 20) {
+    rollDay();
+    const t = now(), all = list({ ...filter, inbox: false }).filter(c => !c.sus);
+    const learn = all.filter(c => F.isLearning(c) && F.isDue(c, t)).sort((a, b) => a.due - b.due);
+    const review = all.filter(c => c.st === FSRS.State.Review && F.isDue(c, t)).sort((a, b) => F.retrievability(a, t) - F.retrievability(b, t));
+    const introduced = today.filter(r => r.st === FSRS.State.New && (filter.code == null || (r.code || "") === filter.code)).length;
+    const fresh = all.filter(c => c.st === FSRS.State.New).sort((a, b) => (a.note.ca || 0) - (b.note.ca || 0) || a.o - b.o)
+      .slice(0, Math.max(0, newPerDay - introduced));
+    return { learn, review, fresh, total: learn.length + review.length + fresh.length };
+  }
+  /* Due counts per class for the dashboard: { CODE: {due, fresh, total} } plus "" for cards without a class. */
+  function counts(newPerDay = 20) {
+    const codes = new Set([...notes.values()].map(n => n.code || ""));
+    const outc = {};
+    for (const code of codes) { const q = queue({ code }, newPerDay); outc[code] = { due: q.learn.length + q.review.length, fresh: q.fresh.length }; }
+    const all = queue({}, newPerDay);   // the daily new-card limit is shared: per-class "fresh" can add up to more than this
+    outc._all = { due: all.learn.length + all.review.length, fresh: all.fresh.length, total: all.total };
+    outc._inbox = list({ inbox: true }).length;
+    return outc;
+  }
+  const pending = () => Object.keys(out.put).length + Object.keys(out.del).length + out.rv.length;
+
+  /* ---- moving the old per-book cards over (idempotent: ids come from the old ids) ---- */
+  function oldId(bookId, cardId) {
+    const raw = ("L" + bookId + "_" + cardId).replace(/[^A-Za-z0-9_.:-]/g, "");
+    if (raw.length <= 70) return raw;
+    let h = 2166136261; for (const ch of bookId + "/" + cardId) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+    return "L" + (h >>> 0).toString(36) + "_" + raw.slice(-40);
+  }
+  /* Which classes use a book, from the readings list (RD + book keys) and her own readings. */
+  function codesForBook(bookId) {
+    const s = new Set();
+    try {
+      const keys = Object.keys(RD_BOOKS).filter(k => { const b = bookFor(k); return b && b.id === bookId; });
+      for (const r of RD) for (const x of r.s || []) if (keys.includes(x[1])) s.add(r.c);
+      const pl = typeof P !== "undefined" ? P : null;   // the planner doc (script 2)
+      for (const r of (pl && pl.custom && pl.custom.readings) || []) if (r.bid === bookId && r.c) s.add(r.c);
+    } catch (e) {}
+    return [...s];
+  }
+  /* dry: only count. pick: {bookId: code} for books used by several classes (or none). */
+  async function migrate({ dry = true, pick = {} } = {}) {
+    await start();
+    const t = now(), report = { books: [], cards: 0, already: 0, added: 0, inbox: 0, noClass: 0, errors: 0 };
+    if (!dry) await api("POST", "/api/fc/snapshot", {});   // copy of db.json before anything moves (throws → nothing done)
+    for (const b of S.books) {
+      let snap; try { snap = await cardCol(b.id).get(); } catch (e) { report.errors++; continue; }
+      if (!snap.docs.length) continue;
+      const codes = codesForBook(b.id), code = pick[b.id] || (codes.length === 1 ? codes[0] : "");
+      const row = { id: b.id, title: b.title || b.fileName || "Book", count: 0, code, choices: codes };
+      for (const d of snap.docs) {
+        const o = d.data(); if (!o || (!o.front && !o.back)) continue;
+        row.count++; report.cards++;
+        const nid = oldId(b.id, d.id);
+        if (notes.has(nid)) { report.already++; continue; }
+        report.added++; if (o.status === "suggested") report.inbox++; if (!code) report.noClass++;
+        if (dry) continue;
+        putNote(nid, { type: "basic", f: o.front || "", b: o.back || "", code, wk: null, tags: [], ch: "",
+          src: { k: "book", id: b.id, p: o.page || null, ann: o.annId || null }, status: o.status === "suggested" ? "inbox" : "active",
+          ca: o.createdAt || t, legacy: b.id + "/" + d.id });
+        putCard(nid + ".0", { n: nid, o: 0, ...F.fromSM2(o, t) });
+      }
+      if (row.count) report.books.push(row);
+    }
+    if (!dry && report.added) { saveLocal(); await flush(); report.unsent = pending(); emit(); }
+    return report;
+  }
+
+  return { F, start, pull, flush, saveNote, deleteNote, setSuspended, answer, undo, list, queue, counts, pending, migrate,
+    codesForBook, ordsFor, note: id => notes.get(id), card: id => cards.get(id), get notes() { return notes; }, get cards() { return cards; },
+    get today() { rollDay(); return today; }, onChange: fn => { subs.add(fn); return () => subs.delete(fn); } };
+})();
 
 boot();
 </script>

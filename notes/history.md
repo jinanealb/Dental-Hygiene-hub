@@ -234,3 +234,11 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   chunks under it (clipped) and redraws pieces after the last chunk + newest/predicted point.
 - Speed (slow test server, 3 × 250-point lines): realistic writing 1.4 ms/event vs 1.1 before, pen lift 21 ms vs 31;
   pathological zig-zag scribble 6 ms vs 1.8 (a full-redraw first try was 11 ms → rejected).
+
+## Nov 30 2026: flashcards step 2 (cloud session, branch `flashcards`)
+- Card store on the server outside db.json, like the ink: `server/cards.go`. Notes/cards journal (`items.jsonl`, a write
+  only wins if its "u" is newer, so an offline phone can't undo the iPad), answers in `reviews.jsonl` (never rewritten,
+  undo = an extra line), daily copies, Go tests.
+- `app/cards.js` (FC): local copy in localStorage (`cs-fc-v1`) + outbox (`cs-fc-out-v1`) so studying works offline;
+  "changes since" sync; queue (learning → due reviews weakest first → new up to 20/day); counts per class; migration.
+- Bug caught in testing: an async "sending" flag cleared inside the function stuck when there was nothing to send.

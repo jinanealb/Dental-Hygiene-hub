@@ -92,7 +92,7 @@ func main() {
 		mu.Lock()
 		v := ver
 		mu.Unlock()
-		writeJSON(w, map[string]any{"v": v})
+		writeJSON(w, map[string]any{"v": v, "fc": fcVer.Load()})
 	})))
 	mux.Handle("/api/doc", auth(http.HandlerFunc(handleDoc)))
 	mux.Handle("/api/col", auth(http.HandlerFunc(handleCol)))
@@ -102,6 +102,7 @@ func main() {
 	mux.Handle("/api/appver", auth(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { writeJSON(w, map[string]any{"build": appBuild()}) })))
 	mux.HandleFunc("/sw.js", serveSW)
 	mux.Handle("/api/ink/list", auth(http.HandlerFunc(handleInkList)))
+	mux.Handle("/api/fc/", auth(http.HandlerFunc(handleFC)))
 	mux.Handle("/api/lectures/search", auth(http.HandlerFunc(handleLectureSearch)))
 	mux.Handle("/api/readstat", auth(http.HandlerFunc(handleReadStat)))
 	mux.Handle("/api/assets/", auth(http.HandlerFunc(handleAssetDelete)))
@@ -378,6 +379,7 @@ func backup() {
 		names = names[1:]
 	}
 	inkBackup()
+	cardsBackup()
 }
 func cleanPath(p string) (string, bool) {
 	p = strings.Trim(p, "/")

@@ -138,6 +138,15 @@ GE120 Psychology · DH110 Professionalism · EN101 College English & Computers. 
   Pane functions take V; toolbar/zoom/find/pages/PDF act on ACT() = last touched pane (purple bar). Left/right when the
   iPad is sideways, stacked when upright; divider drag saves the split in localStorage `cs-split`.
 
+## Flashcards (rebuild in progress, branch `flashcards`; plan + her decisions: notes/plan-flashcards.md)
+- `app/fsrs.js` FSRS-5 scheduler (tests: `node --test tests/*.test.js`), `app/cards.js` = `FC` data layer (both inlined
+  in script 1 after chapfix.js). UI in English; Cards tab will replace Week; 20 new cards/day; no Anki import/export.
+- Server `server/cards.go`: store in `/var/lib/chairside/cards/` (`items.jsonl` journal of notes/cards, newest "u" wins,
+  compacted; `reviews.jsonl` append-only answers), `/api/fc/sync|put|review|reviews|snapshot`, daily copy
+  `backups/cards-YYYY-MM-DD/` (30 kept). `/api/ver` returns `fc` so devices pull card changes. Go tests: `cd server && go test ./...`.
+- Old per-book cards (`.../cards/<bookId>/<cardId>`) are copied by `FC.migrate({dry})` (snapshot of db.json first,
+  ids `L<bookId>_<cardId>`, class from the readings when one class uses the book, "suggested" → inbox). Old docs stay.
+
 ## Planned work
 - Smoother Pencil writing (option B): `notes/plan-smooth-ink.md` (speed meter, no scroll/loading while writing,
   memory diet, new pen-like ink). Steps 1–4 live Nov 30 (details + her meter results in notes/history.md);
