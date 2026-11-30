@@ -223,3 +223,14 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   current colour); ballpoint/fountain get v2 only if the stroke's pressure varies (else old look). One undo step.
 - Washi tape removed from the toolbar at her request (tape already placed still draws/erases/moves).
 - She authorized deploying as soon as a change is done and tested (Nov 30, for this request).
+
+## 2026-11-30 · Smooth ballpoint + fountain (one filled shape)
+- Her question: why does neon look so much smoother? Neon/highlighter are one path; ballpoint/fountain were many
+  stroked pieces (constant width each) → small steps at joints, worst on fountain curves.
+- v2 strokes (ballpoint/fountain since this morning, incl. her few from today) now draw as one filled outline
+  (`drawOutline`): same midpoint-quadratic centre line sampled every ~2.5 px, width as a quadratic along each piece,
+  round tips, extra round blob at sharp turns (cos < 0.5) so folds never open.
+- Live: finished pieces drawn once in chunks of ≥ 8 pieces; each event only clears the previous tip box, restores the
+  chunks under it (clipped) and redraws pieces after the last chunk + newest/predicted point.
+- Speed (slow test server, 3 × 250-point lines): realistic writing 1.4 ms/event vs 1.1 before, pen lift 21 ms vs 31;
+  pathological zig-zag scribble 6 ms vs 1.8 (a full-redraw first try was 11 ms → rejected).

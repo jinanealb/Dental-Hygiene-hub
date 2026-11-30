@@ -3457,8 +3457,58 @@ function drawSticker(ctx, s, K) {
   let a = Infinity, b = Infinity, c = -Infinity, e = -Infinity; for (let i = 0; i < d.length; i += 3) { a = Math.min(a, d[i]); b = Math.min(b, d[i + 1]); c = Math.max(c, d[i]); e = Math.max(e, d[i + 1]); }
   ctx.drawImage(im, a * K, b * K, (c - a) * K, (e - b) * K);
 }
+/* Smooth ink (ballpoint + fountain, v2): the whole stroke is ONE filled shape. Its middle line follows the same
+   curve as before (quadratic curves through the midpoints), sampled finely; the width also changes smoothly along
+   each curve, so there are no steps or bumps where pieces meet. Round tips at both ends. */
+const isOutline = s => s.v === 2 && (s.t === "ball" || s.t === "fountain");
+// draws pieces j0..j1 of the stroke as one shape (all of it by default); widths come from the whole stroke
+function drawOutline(ctx, s, K, j0, j1) {
+  const d = s.d, n = d.length / 3; if (!n) return;
+  if (j0 == null) { j0 = 0; j1 = n - 1; }
+  const st = strokeState(s), W = s.w * 10000 * K, Wu = s.w * 10000;
+  const X = i => d[i * 3] * K, Y = i => d[i * 3 + 1] * K;
+  ctx.fillStyle = s.c;
+  if (n === 1) { ctx.beginPath(); ctx.arc(X(0), Y(0), penWidth2(s.t, W, st.pr[0], 0) * 0.425, 0, 7); ctx.fill(); return; }
+  const wc = new Map(), w = i => { let v = wc.get(i); if (v === undefined) { v = penWidth2(s.t, W, st.pr[i], st.ang[i]) * taperAt(s, st, i, Wu); wc.set(i, v); } return v; };
+  const cx = [], cy = [], cw = [], blobs = [];
+  if (j0 === 0) { cx.push(X(0)); cy.push(Y(0)); cw.push(w(0)); }
+  else { cx.push((X(j0 - 1) + X(j0)) / 2); cy.push((Y(j0 - 1) + Y(j0)) / 2); cw.push((w(j0 - 1) + w(j0)) / 2); }
+  // one curve per piece: P0→M0, M(j-1)→M(j) bending through Pj, M(n-2)→P(n-1); widths follow the same kind of curve
+  for (let j = j0; j <= j1; j++) {
+    let ax, ay, bx, by, qx, qy, wa, wb, wq;
+    if (j === 0) { ax = X(0); ay = Y(0); bx = (X(0) + X(1)) / 2; by = (Y(0) + Y(1)) / 2; qx = (ax + bx) / 2; qy = (ay + by) / 2; wa = w(0); wb = (w(0) + w(1)) / 2; wq = (wa + wb) / 2; }
+    else if (j === n - 1) { ax = (X(j - 1) + X(j)) / 2; ay = (Y(j - 1) + Y(j)) / 2; bx = X(j); by = Y(j); qx = (ax + bx) / 2; qy = (ay + by) / 2; wa = (w(j - 1) + w(j)) / 2; wb = w(j); wq = (wa + wb) / 2; }
+    else { ax = (X(j - 1) + X(j)) / 2; ay = (Y(j - 1) + Y(j)) / 2; bx = (X(j) + X(j + 1)) / 2; by = (Y(j) + Y(j + 1)) / 2; qx = X(j); qy = Y(j); wa = (w(j - 1) + w(j)) / 2; wb = (w(j) + w(j + 1)) / 2; wq = w(j);
+      // a sharp turn here: add a round blob so the shape never folds open
+      const ux = X(j) - X(j - 1), uy = Y(j) - Y(j - 1), vx = X(j + 1) - X(j), vy = Y(j + 1) - Y(j), L = Math.hypot(ux, uy) * Math.hypot(vx, vy);
+      if (L > 0 && (ux * vx + uy * vy) / L < 0.5) blobs.push(0.25 * ax + 0.5 * qx + 0.25 * bx, 0.25 * ay + 0.5 * qy + 0.25 * by, (wa + 2 * wq + wb) / 8);
+    }
+    const len = Math.hypot(qx - ax, qy - ay) + Math.hypot(bx - qx, by - qy), k = Math.max(1, Math.min(10, Math.ceil(len / 2.5)));
+    for (let i = 1; i <= k; i++) {
+      const t = i / k, u = 1 - t;
+      cx.push(u * u * ax + 2 * u * t * qx + t * t * bx); cy.push(u * u * ay + 2 * u * t * qy + t * t * by); cw.push(u * u * wa + 2 * u * t * wq + t * t * wb);
+    }
+  }
+  const m = cx.length, lx = new Array(m), ly = new Array(m), rx = new Array(m), ry = new Array(m);
+  let nx = 0, ny = -1, n0x = null, n0y = null;
+  for (let i = 0; i < m; i++) {
+    const a = Math.max(0, i - 1), b = Math.min(m - 1, i + 1), tx = cx[b] - cx[a], ty = cy[b] - cy[a], L = Math.hypot(tx, ty);
+    if (L > 1e-6) { nx = -ty / L; ny = tx / L; if (n0x === null) { n0x = nx; n0y = ny; } }
+    const r = cw[i] / 2; lx[i] = cx[i] + nx * r; ly[i] = cy[i] + ny * r; rx[i] = cx[i] - nx * r; ry[i] = cy[i] - ny * r;
+  }
+  ctx.beginPath(); ctx.moveTo(lx[0], ly[0]);
+  for (let i = 1; i < m; i++) ctx.lineTo(lx[i], ly[i]);
+  const te = Math.atan2(ny, nx); ctx.arc(cx[m - 1], cy[m - 1], cw[m - 1] / 2, te, te - Math.PI, true);
+  for (let i = m - 1; i >= 0; i--) ctx.lineTo(rx[i], ry[i]);
+  const t0 = n0x === null ? te : Math.atan2(n0y, n0x); ctx.arc(cx[0], cy[0], cw[0] / 2, t0 + Math.PI, t0, true);
+  ctx.closePath(); ctx.fill();
+  for (let i = 0; i < blobs.length; i += 3) { ctx.beginPath(); ctx.arc(blobs[i], blobs[i + 1], blobs[i + 2], 0, 7); ctx.fill(); }
+}
+const piecesBox = (s, K, a, b, pad) => { const n = s.d.length / 3; let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (let i = Math.max(0, a - 1); i <= Math.min(n - 1, b + 1); i++) { const x = s.d[i * 3] * K, y = s.d[i * 3 + 1] * K; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } return [x0 - pad, y0 - pad, x1 + pad, y1 + pad]; };
+const boxHit = (a, b) => a && b && a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
 function drawStroke(ctx, s, K) {
-  if (s.t === "washi") drawWashi(ctx, s, K);
+  if (isOutline(s)) drawOutline(ctx, s, K);
+  else if (s.t === "washi") drawWashi(ctx, s, K);
   else if (s.t === "stk") drawSticker(ctx, s, K);
   else if (isPathPen(s.t)) drawPathPen(ctx, s, K);
   else { const n = s.d.length / 3; drawPieces(ctx, s, K, 0, n - 1); if (s.t === "glitter") sparkles(ctx, s, K, 0, n - 1); }
@@ -3834,6 +3884,21 @@ function inkInput(cfg) {
     const lc = liveCtx();
     const tail = [Math.round(cur.raw[0]), Math.round(cur.raw[1]), cur.raw[2]].concat(cur.pred || []);
     const pad = s.w * 10000 * K * (s.t === "neon" ? 4 : 1.5) + 4;
+    if (isOutline(s)) {
+      // while writing: finished parts are drawn once in chunks; only the newest bit (and the tip) is redrawn each time
+      const t = { ...s, d: s.d.concat(tail), _st: null }, tn = t.d.length / 3;
+      if (!cur.chunks) { cur.chunks = []; cur.cEnd = -1; }
+      if (cur.tbox) {
+        const tb = cur.tbox; clearBox(lc, tb); let clip = false;
+        for (const ch of cur.chunks) if (boxHit(ch.box, tb)) { if (!clip) { clip = true; lc.save(); lc.beginPath(); lc.rect(tb[0], tb[1], tb[2] - tb[0], tb[3] - tb[1]); lc.clip(); } drawOutline(lc, t, K, ch.a, ch.b); }
+        if (clip) lc.restore();
+      }
+      const stable = n - 2;
+      if (stable - cur.cEnd >= 8) { const a = cur.cEnd + 1; drawOutline(lc, t, K, a, stable); cur.chunks.push({ a, b: stable, box: piecesBox(t, K, a, stable, pad) }); cur.cEnd = stable; }
+      const a = cur.cEnd + 1;
+      if (a <= tn - 1) { drawOutline(lc, t, K, a, tn - 1); cur.tbox = piecesBox(t, K, a, tn - 1, pad); } else cur.tbox = null;
+      return;
+    }
     if (isPathPen(s.t)) { const d = s.d.concat(tail), bx = boxOf(d, K, pad); if (cur.box) bx[0] = Math.min(bx[0], cur.box[0]), bx[1] = Math.min(bx[1], cur.box[1]), bx[2] = Math.max(bx[2], cur.box[2]), bx[3] = Math.max(bx[3], cur.box[3]); clearBox(lc, bx); cur.box = bx; drawPathPen(lc, s, K, tail); return; }
     const tb = cur.tbox;
     if (tb) {
@@ -3954,7 +4019,7 @@ function inkInput(cfg) {
     if (s.d.length > 3000 * 3) s.d.length = 3000 * 3;
     s._st = null;
     inkAdd(sf, s);                         // draws onto the page canvas…
-    const bx = boxOf(s.d, sf.K, s.w * 10000 * sf.K * 4 + 8); clearBox(liveCtx(), bx); clearBox(liveCtx(), c.tbox); // …then clears the live layer in the same frame
+    const bx = boxOf(s.d, sf.K, s.w * 10000 * sf.K * 4 + 8); clearBox(liveCtx(), bx); clearBox(liveCtx(), c.tbox); clearBox(liveCtx(), c.box); // …then clears the live layer in the same frame
     if (INKP.tool !== "rainbow" && s.c && INKP.recent[0] !== s.c) { INKP.recent = [s.c, ...INKP.recent.filter(x => x !== s.c)].slice(0, 5); saveInkPrefs(); }
   }
   cfg.el.addEventListener("pointerdown", begin, true);
