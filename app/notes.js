@@ -262,21 +262,22 @@ function nbSurface(k,V=ACT()){
 }
 async function nbShow(k,V){
   const el=V.els.get(k);if(!el)return;
-  nbSurface(k,V);
+  el._vis=true;nbSurface(k,V);
   if(k[0]!=='p'||!V.pdf||el.querySelector('canvas.pdfC'))return;
-  const gen=V.gen||0;
+  const gen=V.gen||0;if(el._rg===gen)return;el._rg=gen;
   try{
+    await inkIdle();if(!alive(V)||!el.isConnected||gen!==(V.gen||0))return;
     const page=await V.pdf.getPage(+k.slice(1));if(!alive(V)||!el.isConnected)return;
     const W=el.clientWidth,v1=page.getViewport({scale:1});
     let dpr=Math.min(devicePixelRatio||1,2);const H=W*v1.height/v1.width,max=IS_IOS?(NB2?2.6e6:3.6e6):9e6;if(W*H*dpr*dpr>max)dpr=Math.sqrt(max/(W*H));
     const vp=page.getViewport({scale:W*dpr/v1.width});
     const c=document.createElement('canvas');c.className='pdfC';c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);
     await page.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp}).promise;
-    if(!alive(V)||!el.isConnected||gen!==(V.gen||0)){c.width=c.height=0;return}
+    if(!alive(V)||!el.isConnected||gen!==(V.gen||0)||!el._vis){c.width=c.height=0;return}  // scrolled away meanwhile: don't keep it
     el.querySelector('canvas.pdfC')?.remove();el.prepend(c);
-  }catch(e){console.warn('page',k,e)}
+  }catch(e){console.warn('page',k,e)}finally{if(el._rg===gen)el._rg=null}
 }
-function nbHide(k,V){const el=V.els.get(k);if(!el)return;const c=el.querySelector('canvas.pdfC');if(c){c.width=c.height=0;c.remove()}const sf=V.surf.get(k);if(sf){sf.release();V.surf.delete(k)}}
+function nbHide(k,V){const el=V.els.get(k);if(!el)return;el._vis=false;const c=el.querySelector('canvas.pdfC');if(c){c.width=c.height=0;c.remove()}const sf=V.surf.get(k);if(sf){sf.release();V.surf.delete(k)}}
 function nbOnScroll(V){if(!V||V.sraf)return;V.sraf=requestAnimationFrame(()=>{V.sraf=0;if(!alive(V))return;const mid=V.scroll.scrollTop+V.scroll.clientHeight/2;let cur=V.keys[0],i0=0;
   V.keys.forEach((k,i)=>{const el=V.els.get(k);if(el&&el.offsetTop<=mid){cur=k;i0=i}});V.cur=cur;V.pgInfo.textContent=V.keys.length?`${i0+1} / ${V.keys.length}`:'';if(V.topPg)V.topPg.textContent=V.pgInfo.textContent;
   clearTimeout(V.lastT);V.lastT=setTimeout(()=>{if(alive(V)&&V.doc.lastKey!==cur)nbSave({lastKey:cur},V)},1500)})}

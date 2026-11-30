@@ -1745,6 +1745,7 @@ async function renderPage(p, gen) {
   S.rendered.add(p); el.classList.remove("err");
   try {
     const page = await getPage(p);
+    if (typeof inkIdle === "function") await inkIdle(); // don't draw a page while the Pencil is writing
     if (gen !== S.gen || !S.rendered.has(p)) return;
     const vp = page.getViewport({ scale: S.scale });
     let dpr = Math.min(window.devicePixelRatio || 1, 2);

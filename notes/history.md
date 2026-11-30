@@ -165,3 +165,14 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   per event, pen-down / lift cost, slow frames while writing, pressure range, canvas memory.
 - "Send to Claude" saves a run to `data/users/local/inkstats/<id>` (read them from /var/lib/chairside/db.json).
 - Test machine (headless WebKit, no GPU): pen down avg 58 ms, worst 225 ms (live layers sized per page) → step 3 target.
+
+## 2026-11-30 · Smooth ink step 2: nothing moves or loads while writing
+- Her first meter runs (iPad 7, lecture, 156 strokes): our work per Pencil event 0.2 ms (max 3), pen down/up < 3 ms,
+  0 strokes cut, 0 off-page; but 7% slow frames (longest 81 ms) and event delay p95 43 ms / max 125 ms → the hitches
+  come from other work on the main thread, not the ink code. Pressure always ~0.1 → her pen probably has no pressure
+  (Logitech Crayon?) → ask; step 4 should simulate pressure from speed when it's flat.
+- Now: slides (notebooks) and book pages wait to start drawing until the Pencil has been up 350 ms (`inkIdle()`);
+  a render already running finishes. Pages finished after scrolling away are dropped (was a memory leak: `el._vis`).
+  One render per page per zoom level (`el._rg`).
+- Palm: touches that land while the Pencil is down (or ≤150 ms after) can't scroll the page. A page still sliding
+  when the Pencil lands stops (overflow:hidden for 2 frames). If the page moves anyway, ink stays attached to it.

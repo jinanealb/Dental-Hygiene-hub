@@ -241,6 +241,11 @@ const inkIDB = (() => {
 })();
 const clean = s => { const o = {}; for (const k in s) if (k[0] !== "_") o[k] = s[k]; return o; };
 let INK_DOWN = false; // true while the Pencil is on the page: background work waits
+let INK_UP_AT = 0, INK_SCROLLED = false, SCROLL_AT = 0, SCROLL_EL = null;
+// resolves once the Pencil has been up for a moment (slides wait for this before drawing)
+const inkIdle = () => new Promise(res => { const chk = () => (!INK_DOWN && performance.now() - INK_UP_AT > 350) ? res() : setTimeout(chk, 120); chk(); });
+// any scroll: remember it (to stop a sliding page when the Pencil lands, and to keep ink attached to a page that moved)
+document.addEventListener("scroll", e => { INK_SCROLLED = true; SCROLL_AT = performance.now(); SCROLL_EL = e.target; }, { capture: true, passive: true });
 const InkStore = {
   nbs: new Map(), out: null, sent: [], flushing: false, flushT: 0, status: "ok",
   async outbox() { if (!this.out) { this.out = (await inkIDB.get("outbox")) || []; } return this.out; },
@@ -507,6 +512,10 @@ function inkInput(cfg) {
   }
   function beginOn(e, sf) {
     e.preventDefault(); e.stopPropagation();
+    if (performance.now() - SCROLL_AT < 200 && SCROLL_EL && SCROLL_EL.style && SCROLL_EL.contains(sf.host)) {
+      const se = SCROLL_EL; se.style.overflow = "hidden"; requestAnimationFrame(() => requestAnimationFrame(() => { se.style.overflow = ""; }));
+    }
+    INK_SCROLLED = false;
     try { cfg.el.setPointerCapture(e.pointerId); } catch (err) {}
     const r = sf.host.getBoundingClientRect(), [x, y] = unitsOf(r, e), tool = INKP.tool;
     if (tool === "eraser") { INK_DOWN = true; cur = { mode: "erase", sf, r, gone: [] }; eraseAt(x, y); return; }
@@ -573,6 +582,7 @@ function inkInput(cfg) {
   }
   function moveOn(e) {
     e.preventDefault();
+    if (INK_SCROLLED) { INK_SCROLLED = false; const r0 = cur.r, r1 = cur.sf.host.getBoundingClientRect(); cur.r = r1; if (cur.mode === "move") { cur.x0 += (r0.left - r1.left) / r1.width * 10000; cur.y0 += (r0.top - r1.top) / r1.width * 10000; } }
     const evs = cur.evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
     if (cur.mode === "erase") { for (const ev of evs) { const [x, y] = unitsOf(cur.r, ev); eraseAt(x, y); } return; }
     if (cur.mode === "lasso") {
@@ -611,7 +621,7 @@ function inkInput(cfg) {
   }
   function end() {
     const c = cur; cur = null; if (!c) return;
-    INK_DOWN = false; c.sf.busy = false; c.pred = null;
+    INK_DOWN = false; INK_UP_AT = performance.now(); c.sf.busy = false; c.pred = null;
     if (c.mode === "erase") { if (c.raf) cancelAnimationFrame(c.raf); for (const s of c.gone) delete s._hidden; if (c.gone.length) inkDelete(c.sf, c.gone); else c.sf.redraw(); return; }
     if (c.mode === "lasso") {
       LIVE.cv.getContext("2d").clearRect(0, 0, LIVE.cv.width, LIVE.cv.height);
@@ -648,7 +658,19 @@ function inkInput(cfg) {
   cfg.el.addEventListener("pointerup", e => { if (cur) { e.preventDefault(); e.stopPropagation(); const T0 = performance.now(); end(); INKSTAT.up(performance.now() - T0); } }, true);
   cfg.el.addEventListener("pointercancel", () => { if (cur) { INKSTAT.cancel(); end(); INKSTAT.up(0); } }, true);
   // iPad: the Pencil must not scroll the page; fingers still do
-  const guard = e => { if (cfg.enabled() && [...e.touches].some(t => t.touchType === "stylus")) e.preventDefault(); };
+  const palms = new Set();
+  const guard = e => {
+    if (!cfg.enabled()) return;
+    const all = [...e.touches], pen = all.some(t => t.touchType === "stylus");
+    if (e.type === "touchstart") {
+      // a hand resting on the screen while the Pencil writes is a palm, not a scroll
+      if (pen || INK_DOWN || performance.now() - INK_UP_AT < 150) for (const t of all) if (t.touchType !== "stylus") palms.add(t.identifier);
+    }
+    if (pen || (e.type === "touchmove" && [...e.changedTouches].some(t => palms.has(t.identifier)))) { if (e.cancelable) e.preventDefault(); }
+  };
+  const forget = e => { for (const t of e.changedTouches) palms.delete(t.identifier); };
+  cfg.el.addEventListener("touchend", forget, { passive: true });
+  cfg.el.addEventListener("touchcancel", forget, { passive: true });
   cfg.el.addEventListener("touchstart", guard, { passive: false });
   cfg.el.addEventListener("touchmove", guard, { passive: false });
   return api;
