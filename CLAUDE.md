@@ -6,6 +6,8 @@ This file is read automatically by Claude Code. Keep it up to date: when somethi
 ## Who this is for
 - Jinane, Dental Hygiene student at Oxford College (Scarborough campus, Toronto), Semester 1: Nov 23 2026 – Apr 9 2027, Group A.
 - Uses an iPhone, an iPad with Apple Pencil, and a Windows laptop (MSI, French keyboard layout).
+  iPad = **7th generation** (A10, 3 GB RAM, 60 Hz, 1st-gen Pencil class), iPadOS 18.7, Scribble off, matte protector.
+  Old iPad: performance and canvas memory matter most for writing.
 - Writes casually and briefly. Answer in plain, short English. No jargon unless asked. Don't make her wait on
   long explanations; do the work, then say what changed and anything she must check.
 - Look she likes: light theme, **square-ish corners (2–4px), modern but professional**, compact text, colour per class,
@@ -136,6 +138,8 @@ GE120 Psychology · DH110 Professionalism · EN101 College English & Computers. 
   iPad is sideways, stacked when upright; divider drag saves the split in localStorage `cs-split`.
 
 ## Planned work
+- Smoother Pencil writing (option B): `notes/plan-smooth-ink.md` (speed meter, no scroll/loading while writing,
+  memory diet, new pen-like ink). Waiting for her go-ahead.
 - Maybe later: Google Calendar feed (.ics) from the server; see "Later" in `notes/plan-canvas-sync.md`.
 
 ## Open questions / still missing (ask her or update when known)
