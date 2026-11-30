@@ -3240,10 +3240,11 @@ const HL_COLS = [["#FFE45C", "Yellow"], ["#FF9EC7", "Pink"], ["#9EEB8F", "Green"
 const INKP = {
   tool: "ball", col: { ball: "#1F2A44", gel: "#2563EB", fountain: "#1F2A44", glitter: "#F28DB2", neon: "#FF2D87", hl: "#FFE45C" },
   size: { ball: 1, gel: 1, fountain: 1, glitter: 1, rainbow: 1, neon: 1, hl: 1, washi: 1, sticker: 1 }, washi: "pink", sticker: "tooth", paper: "lined", recent: ["#1F2A44", "#2563EB", "#C62828", "#F28DB2"], stab: 0.55,
+  flat: { pen: true, mouse: true }, // no real pressure from this kind of pen → thickness comes from writing speed
 };
-try { const v = JSON.parse(localStorage.getItem("cs-ink2") || "{}"); for (const k of ["tool", "stab", "washi", "sticker", "paper"]) if (v[k] != null) INKP[k] = v[k]; for (const k of ["col", "size"]) Object.assign(INKP[k], v[k] || {}); if (Array.isArray(v.recent)) INKP.recent = v.recent.slice(0, 5); } catch (e) {}
+try { const v = JSON.parse(localStorage.getItem("cs-ink2") || "{}"); for (const k of ["tool", "stab", "washi", "sticker", "paper"]) if (v[k] != null) INKP[k] = v[k]; for (const k of ["col", "size", "flat"]) Object.assign(INKP[k], v[k] || {}); if (Array.isArray(v.recent)) INKP.recent = v.recent.slice(0, 5); } catch (e) {}
 if (!PENS[INKP.tool] && !["eraser", "lasso", "washi", "sticker"].includes(INKP.tool)) INKP.tool = "ball";
-const saveInkPrefs = () => { try { localStorage.setItem("cs-ink2", JSON.stringify({ tool: INKP.tool, col: INKP.col, size: INKP.size, recent: INKP.recent, stab: INKP.stab, washi: INKP.washi, sticker: INKP.sticker, paper: INKP.paper })); } catch (e) {} };
+const saveInkPrefs = () => { try { localStorage.setItem("cs-ink2", JSON.stringify({ tool: INKP.tool, col: INKP.col, size: INKP.size, recent: INKP.recent, stab: INKP.stab, washi: INKP.washi, sticker: INKP.sticker, paper: INKP.paper, flat: INKP.flat })); } catch (e) {} };
 const SIZES = [[0.65, "Fine"], [1, "Medium"], [1.6, "Bold"]];
 
 /* ---------- drawing ---------- */
@@ -3257,6 +3258,21 @@ function penWidth(t, W, pr, ang) {
     default: return W * (0.9 + 0.2 * pf(pr));
   }
 }
+/* New ink (strokes with v:2, ballpoint + fountain): width follows pressure (or writing speed when the pen has no
+   pressure), the start of a line tapers in, and the end tapers out once the Pencil lifts. Older strokes look as before. */
+const pn = pr => Math.min(1, Math.max(0, (pr - 0.25) / 0.5));
+function penWidth2(t, W, pr, ang) {
+  if (t === "fountain") return W * (0.16 + 0.84 * Math.abs(Math.sin(ang + Math.PI / 4))) * (0.8 + 0.35 * pn(pr));
+  return W * (0.72 + 0.4 * pn(pr));
+}
+function taperAt(s, st, j, Wu) {
+  const c = (s._cum0 || 0) + st.cum[j], Ls = 3.2 * Wu;
+  let f = c < Ls ? 0.5 + 0.5 * Math.sqrt(c / Ls) : 1;
+  if (!s._live && st.n > 1) { const tot = st.cum[st.n - 1], Le = Math.min(2.4 * Wu, 0.3 * tot), r = tot - st.cum[j]; if (Le > 0 && r < Le) f *= 0.5 + 0.5 * Math.sqrt(r / Le); }
+  return f;
+}
+// speed (screen px per ms, smoothed) → stand-in pressure: slow = a bit thicker, fast = a bit thinner
+const speedPressure = v => 0.3 + 0.45 * Math.exp(-v / 0.6);
 // per-point state (smoothed pressure, direction, length so far), extended as points arrive
 function strokeState(s) {
   const d = s.d, n = d.length / 3; let st = s._st;
@@ -3295,15 +3311,15 @@ function sparkles(ctx, s, K, a, b) {
 }
 function drawPieces(ctx, s, K, a, b) {
   const d = s.d, n = d.length / 3; if (!n) return;
-  const st = strokeState(s), W = s.w * 10000 * K;
+  const st = strokeState(s), W = s.w * 10000 * K, v2 = s.v === 2, Wu = s.w * 10000;
   const X = i => d[i * 3] * K, Y = i => d[i * 3 + 1] * K;
   ctx.lineCap = "round"; ctx.lineJoin = "round";
   if (n === 1) {
     ctx.fillStyle = s.t === "rainbow" ? `hsl(${hueAt(s.h || 330, 0)},90%,60%)` : s.c;
-    ctx.beginPath(); ctx.arc(X(0), Y(0), penWidth(s.t, W, st.pr[0], 0) / 2, 0, 7); ctx.fill(); return;
+    ctx.beginPath(); ctx.arc(X(0), Y(0), (v2 ? penWidth2(s.t, W, st.pr[0], 0) * 0.85 : penWidth(s.t, W, st.pr[0], 0)) / 2, 0, 7); ctx.fill(); return;
   }
   for (let j = Math.max(0, a); j <= Math.min(b, n - 1); j++) {
-    ctx.lineWidth = penWidth(s.t, W, st.pr[j], st.ang[j]);
+    ctx.lineWidth = v2 ? penWidth2(s.t, W, st.pr[j], st.ang[j]) * taperAt(s, st, j, Wu) : penWidth(s.t, W, st.pr[j], st.ang[j]);
     ctx.strokeStyle = s.t === "rainbow" ? `hsl(${hueAt(s.h || 330, st.cum[j])},90%,60%)` : s.c;
     ctx.beginPath();
     if (j === 0) { ctx.moveTo(X(0), Y(0)); ctx.lineTo((X(0) + X(1)) / 2, (Y(0) + Y(1)) / 2); }
@@ -3756,16 +3772,19 @@ function inkInput(cfg) {
       cur = { mode: "shape", sf, r, s, W, H }; liveFull(); return;
     }
     const pen = PENS[tool];
-    const s = { id: uid36("k"), t: tool, c: tool === "rainbow" ? "" : INKP.col[tool], w: Math.round(pen.w * INKP.size[tool] * 1e5) / 1e5, d: [Math.round(x), Math.round(y), press(e)] };
+    const pt = e.pointerType, sim = INKP.flat[pt] !== false && (pt === "pen" || pt === "mouse"), p0 = sim ? Math.round(speedPressure(0.35) * 100) : press(e);
+    const s = { id: uid36("k"), t: tool, c: tool === "rainbow" ? "" : INKP.col[tool], w: Math.round(pen.w * INKP.size[tool] * 1e5) / 1e5, d: [Math.round(x), Math.round(y), p0] };
     if (tool === "rainbow") s.h = Math.round(Math.random() * 360);
-    cur = { mode: "pen", sf, r, s, sm: { x, y, t: e.timeStamp }, raw: [x, y, press(e)], drawn: -1, hold: [x, y] };
+    if (tool === "ball" || tool === "fountain") { s.v = 2; s._live = true; }
+    cur = { mode: "pen", sf, r, s, sm: { x, y, t: e.timeStamp }, raw: [x, y, p0], drawn: -1, hold: [x, y],
+      pt, sim, sv: 0.35, lt: e.timeStamp, lx: e.clientX, ly: e.clientY, rpMin: e.pressure, rpMax: e.pressure };
     paintLive();
   }
   function liveFull() { liveClear(); drawStroke(liveCtx(), cur.s, cur.sf.K); }
   function trySnap() {
     const c = cur; if (!c || c.mode !== "pen" || c.snapped) return;
     const r = recognizeShape(c.s.d); if (!r) return;
-    c.s.d = r.d; c.s._st = null; c.snapped = r.kind; liveFull();
+    c.s.d = r.d; c.s._st = null; delete c.s.v; c.snapped = r.kind; liveFull();
   }
   function moveDraw() {
     const lc = liveCtx(), K = cur.sf.K; liveClear();
@@ -3804,7 +3823,7 @@ function inkInput(cfg) {
     }
     if (n - 2 > cur.drawn) { drawPieces(lc, s, K, cur.drawn + 1, n - 2); cur.drawn = n - 2; }
     const i0 = Math.max(0, n - 2), st = strokeState(s);
-    const t = { ...s, d: s.d.slice(i0 * 3).concat(tail), _st: null };
+    const t = { ...s, d: s.d.slice(i0 * 3).concat(tail), _st: null, _cum0: st.cum[i0] };
     t.d[2] = Math.round(st.pr[i0] * 100); if (s.t === "rainbow") t.h = hueAt(s.h || 330, st.cum[i0]);
     const tn = t.d.length / 3; cur.tbox = boxOf(t.d, K, pad); drawPieces(lc, t, K, n >= 2 ? 1 : 0, tn - 1);
   }
@@ -3837,7 +3856,15 @@ function inkInput(cfg) {
       return;
     }
     for (const ev of evs) {
-      const [rx, ry] = unitsOf(cur.r, ev), p = press(ev); cur.raw = [rx, ry, p];
+      const [rx, ry] = unitsOf(cur.r, ev);
+      if (ev.pressure < cur.rpMin) cur.rpMin = ev.pressure; if (ev.pressure > cur.rpMax) cur.rpMax = ev.pressure;
+      let p;
+      if (cur.sim) {
+        const dt = Math.max(1, ev.timeStamp - cur.lt), v = Math.hypot(ev.clientX - cur.lx, ev.clientY - cur.ly) / dt;
+        cur.sv += (v - cur.sv) * (1 - Math.exp(-dt / 45)); cur.lt = ev.timeStamp; cur.lx = ev.clientX; cur.ly = ev.clientY;
+        p = Math.round(speedPressure(cur.sv) * 100);
+      } else p = press(ev);
+      cur.raw = [rx, ry, p];
       const keep = Math.pow(INKP.stab, Math.min(4, Math.max(0, ev.timeStamp - sm.t) / 16.7)); sm.t = ev.timeStamp;
       sm.x += (rx - sm.x) * (1 - keep); sm.y += (ry - sm.y) * (1 - keep);
       const n = s.d.length, dx = sm.x - s.d[n - 3], dy = sm.y - s.d[n - 2];
@@ -3877,7 +3904,12 @@ function inkInput(cfg) {
       inkAdd(c.sf, s); return;
     }
     const { s, sf } = c;
-    if (c.snapped) { inkAdd(sf, s); liveClear(); return; }
+    delete s._live;
+    if (c.pt === "pen" || c.pt === "mouse") {
+      const flat = c.rpMax - c.rpMin <= 0.03;
+      if (!flat || s.d.length >= 24) { if (INKP.flat[c.pt] !== flat) { INKP.flat[c.pt] = flat; saveInkPrefs(); } }
+    }
+    if (c.snapped) { delete s.v; inkAdd(sf, s); liveClear(); return; }
     // catch up: finish where the Pencil lifted
     const n = s.d.length, [x1, y1, p1] = c.raw, x0 = s.d[n - 3], y0 = s.d[n - 2], dist = Math.hypot(x1 - x0, y1 - y0);
     if (dist > 6) { const k = Math.min(4, Math.ceil(dist / 30)); for (let i = 1; i <= k; i++) s.d.push(Math.round(x0 + (x1 - x0) * i / k), Math.round(y0 + (y1 - y0) * i / k), p1); }

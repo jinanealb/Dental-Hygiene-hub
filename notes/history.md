@@ -204,3 +204,13 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - Fix: slides go through a queue (`NBQ`): two at a time, closest to the middle of the screen first (active pane first);
   pre-render distance back to 120%; slide sharpness back to 3.6 MP (the 2.6 MP cap didn't move her numbers).
   Test (cv111 open, slow test server): visible slides drawn ~1 s sooner (p13 6.0 s / p14 6.4 s vs 7.0 / 7.2 s).
+
+## 2026-11-30 · Smooth ink step 4: nicer ballpoint + fountain
+- New strokes from ballpoint/fountain carry `v: 2` (server keeps raw JSON); older strokes draw exactly as before.
+- v2 look: width from pressure, or from writing speed when the pen sends none (`INKP.flat[pointerType]`, learned per
+  stroke: raw pressure range ≤ 0.03 over ≥ 8 points = flat; her Metapen = flat). Speed = screen px/ms, smoothed over
+  ~45 ms → `speedPressure()` 0.3–0.75 stored as the point's pressure (so exports/other devices draw the same).
+- Start taper over 3.2× pen width (causal: same while writing and after), end taper over ≤ 2.4× width applied when
+  the Pencil lifts (`_live` flag while writing). Snapped shapes (line/oval/rectangle) drop v2 and stay even.
+- Tested: first stroke, undo/redo, server save, self-crossing loops, live layer empty after lift. Comparison image
+  made in WebKit (ends of short dashes show the taper; thickness change with speed is subtle on purpose).
