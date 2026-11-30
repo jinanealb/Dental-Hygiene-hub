@@ -185,3 +185,6 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   inkPauseRender`) and resume the moment it lifts; renders start immediately on scroll as before. Pre-render distance on
   iPad 120% → 60% of a screen. Meter also records raw Touch.force (her pointer pressure was a flat 0.12 on every point
   with a 1st-gen Apple Pencil, all 696 strokes in cv1496459).
+- Her run after the fix (88 strokes, lecture): delay avg 13 ms (p95 38, max 138), 7% slow frames, longest 89 ms,
+  canvases 67 MB (was 90). She: "it feels good". Touch.force is also a flat 0.120 → her pen sends no pressure at all
+  (likely a third-party "Pencil"-type stylus, or pressure off) → step 4 must simulate pressure from speed.
