@@ -242,3 +242,11 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - `app/cards.js` (FC): local copy in localStorage (`cs-fc-v1`) + outbox (`cs-fc-out-v1`) so studying works offline;
   "changes since" sync; queue (learning → due reviews weakest first → new up to 20/day); counts per class; migration.
 - Bug caught in testing: an async "sending" flag cleared inside the function stuck when there was nothing to send.
+
+## Nov 30 2026: flashcards step 3
+- Cards tab replaces Week in the bottom bar (badge = cards due). Review screen: Show answer → Again/Hard/Good/Easy with
+  the next interval on each button, undo, source link to the book page, learning cards come back in the same session,
+  a new card every ~4 reviews. Coming up: "Flashcards" card with per-class counts; calendar has 3 weeks / Month / Week.
+- Old cards: nothing moves until she taps "Bring over" (db.json snapshot first). The old reader card panel still makes
+  old-style cards until step 4; re-running "Bring over" picks up new ones (idempotent).
+- CSS class clashes found in testing: `.fc` (old review card) and `.month` (planner) → used `.fcb`, `.mcalm`, `.mcout`.

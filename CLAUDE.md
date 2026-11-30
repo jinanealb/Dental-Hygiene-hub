@@ -144,6 +144,11 @@ GE120 Psychology · DH110 Professionalism · EN101 College English & Computers. 
 - Server `server/cards.go`: store in `/var/lib/chairside/cards/` (`items.jsonl` journal of notes/cards, newest "u" wins,
   compacted; `reviews.jsonl` append-only answers), `/api/fc/sync|put|review|reviews|snapshot`, daily copy
   `backups/cards-YYYY-MM-DD/` (30 kept). `/api/ver` returns `fc` so devices pull card changes. Go tests: `cd server && go test ./...`.
+- UI `app/cards-ui.js` + `app/cards.css` (inlined into the planner script after notes.js): Cards tab `#cards` (replaced
+  Week in the bottom bar; `#week` still works and is the "Week" view of the Coming up calendar), review screen `#fcRev`
+  (Space = show, 1–4 = grade, Z = undo, Esc = close), "Flashcards" card on Coming up (per class), library due box and
+  old "Review" buttons now open the new review. New cards/day = `S.settings.fcNew` (default 20).
+- Coming up calendar: 3 weeks / Month / Week (`cs-calmode` in localStorage), ‹ › to move, "Back to today".
 - Old per-book cards (`.../cards/<bookId>/<cardId>`) are copied by `FC.migrate({dry})` (snapshot of db.json first,
   ids `L<bookId>_<cardId>`, class from the readings when one class uses the book, "suggested" → inbox). Old docs stay.
 

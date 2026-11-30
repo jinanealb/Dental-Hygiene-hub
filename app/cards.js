@@ -173,6 +173,7 @@ const FC = (() => {
       const n = notes.get(c.n); if (!n) continue;
       if (filter.code != null && (n.code || "") !== filter.code) continue;
       if (filter.inbox != null && (n.status === "inbox") !== filter.inbox) continue;
+      if (filter.book && !(n.src && n.src.id === filter.book)) continue;
       res.push({ id, ...c, note: n, nid: c.n });
     }
     return res;
@@ -183,7 +184,7 @@ const FC = (() => {
     const t = now(), all = list({ ...filter, inbox: false }).filter(c => !c.sus);
     const learn = all.filter(c => F.isLearning(c) && F.isDue(c, t)).sort((a, b) => a.due - b.due);
     const review = all.filter(c => c.st === FSRS.State.Review && F.isDue(c, t)).sort((a, b) => F.retrievability(a, t) - F.retrievability(b, t));
-    const introduced = today.filter(r => r.st === FSRS.State.New && (filter.code == null || (r.code || "") === filter.code)).length;
+    const introduced = today.filter(r => r.st === FSRS.State.New).length;   // the 20/day limit is for all classes together
     const fresh = all.filter(c => c.st === FSRS.State.New).sort((a, b) => (a.note.ca || 0) - (b.note.ca || 0) || a.o - b.o)
       .slice(0, Math.max(0, newPerDay - introduced));
     return { learn, review, fresh, total: learn.length + review.length + fresh.length };
@@ -193,7 +194,7 @@ const FC = (() => {
     const codes = new Set([...notes.values()].map(n => n.code || ""));
     const outc = {};
     for (const code of codes) { const q = queue({ code }, newPerDay); outc[code] = { due: q.learn.length + q.review.length, fresh: q.fresh.length }; }
-    const all = queue({}, newPerDay);   // the daily new-card limit is shared: per-class "fresh" can add up to more than this
+    const all = queue({}, newPerDay);   // the new-card limit is shared, so per-class "fresh" can add up to more than _all
     outc._all = { due: all.learn.length + all.review.length, fresh: all.fresh.length, total: all.total };
     outc._inbox = list({ inbox: true }).length;
     return outc;
@@ -213,7 +214,7 @@ const FC = (() => {
     try {
       const keys = Object.keys(RD_BOOKS).filter(k => { const b = bookFor(k); return b && b.id === bookId; });
       for (const r of RD) for (const x of r.s || []) if (keys.includes(x[1])) s.add(r.c);
-      const pl = typeof P !== "undefined" ? P : null;   // the planner doc (script 2)
+      const pl = self.planDoc && self.planDoc();   // the planner doc (set by the planner script)
       for (const r of (pl && pl.custom && pl.custom.readings) || []) if (r.bid === bookId && r.c) s.add(r.c);
     } catch (e) {}
     return [...s];
@@ -246,7 +247,8 @@ const FC = (() => {
     return report;
   }
 
-  return { F, start, pull, flush, saveNote, deleteNote, setSuspended, answer, undo, list, queue, counts, pending, migrate,
+  const self = { F, start, oldId, pull, flush, saveNote, deleteNote, setSuspended, answer, undo, list, queue, counts, pending, migrate,
     codesForBook, ordsFor, note: id => notes.get(id), card: id => cards.get(id), get notes() { return notes; }, get cards() { return cards; },
     get today() { rollDay(); return today; }, onChange: fn => { subs.add(fn); return () => subs.delete(fn); } };
+  return self;
 })();

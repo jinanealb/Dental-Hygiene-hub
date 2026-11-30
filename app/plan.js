@@ -380,7 +380,7 @@ function viewToday(){
   const tba=ITEMS.filter(i=>!i.d&&(isDeadline(i)||isTest(i)));
   const missingCount=GLOBAL_MISSING.length+COURSES.reduce((a,c)=>a+c.missing.length,0);
   return `<div class="row-head"><h1>Coming up</h1><span class="sub">${esc(fmtD(t))}</span></div>
-    ${cvTodayCard()}${hero}${tiles}
+    ${cvTodayCard()}${fcTodayCard()}${hero}${tiles}
     ${cal3()}
     ${tba.length?`<a href="#deadlines" class="pcard" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><h3>${tba.length} tests and deadlines have no date yet</h3><div class="sub">Add each date as soon as your profs announce it.</div></div><span class="pill warn">TBA</span></a>`:''}
     <details class="fold"><summary><span>What’s still missing <span class="pill warn">${missingCount}</span></span></summary><div class="inner">
@@ -395,26 +395,41 @@ function dayLines(ds){
     ...other.map(x=>({cls:'dl',c:x.code,txt:shortT(x)})),
     ...ses.filter(s=>!tests.some(x=>x.code===s.c)).map(s=>({cls:onCampus(s.r)?'oc':'',c:s.c,txt:fmtShort(s.s,s.e)}))];
 }
-function cal3(){
-  const start=mondayOf(today0()),t=iso(today0()),brk=new Set(CAL.breaks);
-  if(!calSel)calSel=t;
-  const end=addDays(start,20);
-  let g=`<div class="mcal" role="grid" aria-label="Calendar, next 3 weeks">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="mh">${d}</div>`).join('')}`;
-  for(let i=0;i<21;i++){
-    const d=addDays(start,i),ds=iso(d),L=dayLines(ds),max=4;
-    const cls=['mc'];if(ds===t)cls.push('today');if(ds<t)cls.push('past');if(ds===calSel)cls.push('sel');if(brk.has(ds)&&!sessionsOn(ds).length)cls.push('brk');
+let calMode=(()=>{try{return localStorage.getItem('cs-calmode')||'3w'}catch(e){return '3w'}})(),calOff=0,calMonth=null;
+function calCells(start,n,month){
+  const t=iso(today0()),brk=new Set(CAL.breaks),max=month==null?4:3;let g='';
+  for(let i=0;i<n;i++){
+    const d=addDays(start,i),ds=iso(d),L=dayLines(ds);
+    const cls=['mc'];if(ds===t)cls.push('today');if(ds<t)cls.push('past');if(ds===calSel)cls.push('sel');if(brk.has(ds)&&!sessionsOn(ds).length)cls.push('brk');if(month!=null&&d.getMonth()!==month)cls.push('mcout');
     g+=`<button class="${cls.join(' ')}" data-cday="${ds}" aria-label="${esc(fmtD(ds))}, ${L.length} items" aria-pressed="${ds===calSel}">
       <span class="dn">${(i===0||d.getDate()===1)?MON[d.getMonth()]+' ':''}${d.getDate()}</span>
       ${L.slice(0,L.length>max?max-1:max).map(l=>`<i class="${l.cls}" style="--c:${C[l.c].color}"><b>${esc(C[l.c].ab)}</b><span> ${esc(l.txt)}</span></i>`).join('')}
       ${L.length>max?`<em>+${L.length-max+1} more</em>`:''}</button>`;
   }
-  g+='</div>';
+  return g;
+}
+function cal3(){
+  const t=iso(today0()),brk=new Set(CAL.breaks);
+  if(!calSel)calSel=t;
+  const seg=`<div class="seg calseg" role="group" aria-label="Calendar view">${[['3w','3 weeks'],['month','Month'],['week','Week']].map(([k,l])=>`<button data-cmode="${k}" aria-pressed="${calMode===k}">${l}</button>`).join('')}</div>`;
+  if(calMode==='week')return `<section class="block"><div class="row-head"><h2>Calendar</h2>${seg}</div>${weekBody()}</section>`;
+  let start,n,month=null,label;
+  if(calMode==='month'){
+    if(!calMonth){const d=today0();calMonth=new Date(d.getFullYear(),d.getMonth(),1)}
+    start=mondayOf(calMonth);const last=new Date(calMonth.getFullYear(),calMonth.getMonth()+1,0);
+    n=Math.round((addDays(mondayOf(last),6)-start)/864e5)+1;month=calMonth.getMonth();label=`${MONL[month]} ${calMonth.getFullYear()}`;
+  }else{
+    start=addDays(mondayOf(today0()),7*calOff);n=21;const end=addDays(start,20);label=`${MON[start.getMonth()]} ${start.getDate()} – ${MON[end.getMonth()]} ${end.getDate()}`;
+  }
+  const g=`<div class="mcal ${calMode==='month'?'mcalm':''}" role="grid" aria-label="Calendar, ${esc(label)}">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="mh">${d}</div>`).join('')}${calCells(start,n,month)}</div>`;
+  const atNow=calMode==='month'?(calMonth.getMonth()===today0().getMonth()&&calMonth.getFullYear()===today0().getFullYear()):calOff===0;
+  const nav=`<div class="weeknav"><button class="btn" data-cnav="-1" aria-label="Earlier">‹</button><div style="text-align:center"><b class="num">${esc(label)}</b><div><button class="linkbtn" data-cnav="0" ${atNow?'hidden':''}>Back to today</button></div></div><button class="btn" data-cnav="1" aria-label="Later">›</button></div>`;
   const its=ITEMS.filter(x=>x.d===calSel).sort(byDate),ses=sessionsOn(calSel);
   const agenda=`<div class="list agenda"><div class="ah"><b>${esc(fmtD(calSel))}</b><span class="sub">${esc(rel(calSel))}</span></div>
     ${its.map(evRow).join('')}${ses.map(sesRow).join('')}
     ${!its.length&&!ses.length?`<div class="ses" style="--c:transparent;grid-template-columns:1fr"><span class="sub">${brk.has(calSel)?'Break. No classes.':'Nothing scheduled.'}</span></div>`:''}</div>`;
-  return `<section class="block"><div class="row-head"><h2>Next 3 weeks</h2><span class="sub num">${MON[start.getMonth()]} ${start.getDate()} – ${MON[end.getMonth()]} ${end.getDate()}</span></div>
-    ${g}
+  return `<section class="block"><div class="row-head"><h2>Calendar</h2>${seg}</div>
+    ${nav}${g}
     <div class="legend"><span><i style="background:#e6ecfb;border-left:2px solid #2563eb"></i>Online class</span><span><i style="background:#cfdcf8;border-left:2px solid #2563eb"></i>On campus ●</span><span><i style="border:1px dashed #2563eb;border-left:2px solid #2563eb"></i>Deadline</span><span><i style="background:var(--exam)"></i>Test or exam</span><span>Tap a day for details</span></div>
     ${agenda}</section>`;
 }
@@ -478,6 +493,14 @@ let weekStart=null;
 function lanes(bl){bl.sort((a,b)=>a.a-b.a||b.b-a.b);const ends=[];for(const x of bl){let l=ends.findIndex(e=>e<=x.a+1e-6);if(l<0){l=ends.length;ends.push(0)}ends[l]=x.b;x.lane=l}
   for(const x of bl){x.n=1+Math.max(...bl.filter(y=>y.a<x.b&&y.b>x.a).map(y=>y.lane))}return bl}
 function viewWeek(){
+  const body=weekBody(),end=addDays(weekStart,6);
+  const dueList=ITEMS.filter(x=>x.d&&x.d>=iso(weekStart)&&x.d<=iso(end)).sort(byDate);
+  return `<div class="row-head"><h1>Week</h1><span class="sub num">${weekMins?`${+(weekMins/60).toFixed(1)} h of class`:'No classes'}</span></div>
+    ${body}
+    ${dueList.length?`<section class="block"><h2>This week’s tests and deadlines</h2><div class="list">${dueList.map(evRow).join('')}</div></section>`:''}`;
+}
+let weekMins=0;
+function weekBody(){
   if(!weekStart){const t=today0();const first=pd(SESS.filter(s=>s.k==='class')[0].d);weekStart=mondayOf(t<first?first:t)}
   const t=iso(today0()),breaks=new Set(CAL.breaks);
   const days=[];
@@ -504,12 +527,10 @@ function viewWeek(){
   html+=`</div>`;
   const end=addDays(weekStart,6);
   let mins=0;for(const d of days)for(const s of sessionsOn(d.ds))mins+=(toH(s.e)-toH(s.s))*60;
-  const dueList=ITEMS.filter(x=>x.d&&x.d>=iso(weekStart)&&x.d<=iso(end)).sort(byDate);
-  return `<div class="row-head"><h1>Week</h1><span class="sub num">${mins?`${+(mins/60).toFixed(1)} h of class`:'No classes'}</span></div>
-    <div class="weeknav"><button class="btn" data-wk="-1" aria-label="Previous week">‹</button><div style="text-align:center"><b class="num">${MON[weekStart.getMonth()]} ${weekStart.getDate()} – ${MON[end.getMonth()]} ${end.getDate()}</b><div><button class="linkbtn" data-wk="0">This week</button></div></div><button class="btn" data-wk="1" aria-label="Next week">›</button></div>
+  weekMins=mins;
+  return `<div class="weeknav"><button class="btn" data-wk="-1" aria-label="Previous week">‹</button><div style="text-align:center"><b class="num">${MON[weekStart.getMonth()]} ${weekStart.getDate()} – ${MON[end.getMonth()]} ${end.getDate()}</b><div><button class="linkbtn" data-wk="0">This week</button></div></div><button class="btn" data-wk="1" aria-label="Next week">›</button></div>
     ${html}
-    <div class="legend"><span><i style="background:#e6ecfb;border-left:3px solid #2563eb"></i>Class</span><span><i style="background:var(--exam)"></i>Test or exam</span><span><i style="border:1.5px dashed #2563eb"></i>Deadline</span><span>Tap a block to open the class</span></div>
-    ${dueList.length?`<section class="block"><h2>This week’s tests and deadlines</h2><div class="list">${dueList.map(evRow).join('')}</div></section>`:''}`;
+    <div class="legend"><span><i style="background:#e6ecfb;border-left:3px solid #2563eb"></i>Class</span><span><i style="background:var(--exam)"></i>Test or exam</span><span><i style="border:1.5px dashed #2563eb"></i>Deadline</span><span>Tap a block to open the class</span></div>`;
 }
 
 /* ---------- Readings (per week, with checkmarks) ---------- */
@@ -729,22 +750,22 @@ async function openOwnBook(bid,ch,pg){
 }
 
 /* ---------- router ---------- */
-const TABS=['today','exams','deadlines','week','readings','classes','notes','library'];
+const TABS=['today','exams','deadlines','cards','readings','classes','notes','library'];
 function route(){let r=(location.hash||'#today').slice(1);if(r==='todo')r='deadlines';return r||'today'}
 function render(){
   const r=route();
-  let tab=r.startsWith('class-')||r==='rules'||r==='news'?'classes':r.startsWith('notes')||r.startsWith('nb-')?'notes':r;
+  let tab=r.startsWith('class-')||r==='rules'||r==='news'?'classes':r.startsWith('notes')||r.startsWith('nb-')?'notes':r==='week'?'today':r;
   if(r.startsWith('nb-')){if(!NBV||NBV.id!==r.slice(3)){const from=lastRoute&&!lastRoute.startsWith('nb-')?'#'+lastRoute:'#notes';openNotebook(r.slice(3)).then(()=>{if(NBV)NBV.from=from})}}
   else if(NBV)closeNotebook(true);
   if(!TABS.includes(tab))tab='today';
   $$('#appNav a').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const t=iso(today0()),h7=iso(addDays(today0(),7));
   const urgent=ITEMS.filter(i=>isDeadline(i)&&!isDone(i)&&i.d&&i.d>=t&&i.d<=h7).length;
-  const b=$('#dlBadge');if(b){b.hidden=!urgent;b.textContent=urgent}
+  const b=$('#dlBadge');if(b){b.hidden=!urgent;b.textContent=urgent}fcBadge();
   const lib=tab==='library';
   $('#libView').hidden=!lib;$('#planView').hidden=lib;
   if(lib)return;
-  const html=tab==='notes'?viewNotes(r.startsWith('notes-')?r.slice(6):null):r.startsWith('class-')?viewClass(r.slice(6)):r==='rules'?viewRules():r==='news'?viewNews():({today:viewToday,exams:viewExams,deadlines:viewDeadlines,week:viewWeek,readings:viewReadings,classes:viewClasses}[tab])();
+  const html=tab==='notes'?viewNotes(r.startsWith('notes-')?r.slice(6):null):r.startsWith('class-')?viewClass(r.slice(6)):r==='rules'?viewRules():r==='news'?viewNews():r==='week'?viewWeek():({cards:viewCards,today:viewToday,exams:viewExams,deadlines:viewDeadlines,week:viewWeek,readings:viewReadings,classes:viewClasses}[tab])();
   const v=$('#pv');
   const active=document.activeElement,aid=active&&active.id,sel=active&&active.selectionStart;
   v.innerHTML=html;
@@ -756,7 +777,7 @@ window.addEventListener('hashchange',()=>{editing=null;render();if(route()!==las
 
 const pv=$('#pv');
 pv.addEventListener('click',e=>{
-  const t=e.target.closest('[data-rl],[data-add],[data-iedit],[data-cedit],[data-cbo],[data-done],[data-rd],[data-rdo],[data-cday],[data-edit],[data-cancel],[data-clear],[data-tt],[data-tc],[data-rw],[data-ef],[data-wk],[data-copy],[data-cvsync],[data-cvseen],[data-cvdis],[data-nf]');
+  const t=e.target.closest('[data-rl],[data-add],[data-iedit],[data-cedit],[data-cbo],[data-done],[data-rd],[data-rdo],[data-cday],[data-edit],[data-cancel],[data-clear],[data-tt],[data-tc],[data-rw],[data-ef],[data-wk],[data-copy],[data-cmode],[data-cnav],[data-cvsync],[data-cvseen],[data-cvdis],[data-nf]');
   if(!t)return;
   const d=t.dataset;
   if(d.rl){const id=d.rid,x=ROWS.get(id);if(!x)return;const st=rowState(x),l=st.L.find(y=>y.k===d.rl);if(!l)return;
@@ -773,6 +794,8 @@ pv.addEventListener('click',e=>{
   else if(d.rdo!==undefined&&d.pg){const b=bookFor(d.rdo);if(b)openOwnBook(b.id,null,+d.pg);else rdPick(d.rdo,null)}
   else if(d.rdo!==undefined){rdOpen(d.rdo,d.ch?(isNaN(+d.ch)?d.ch:+d.ch):null)}
   else if(d.cday){calSel=d.cday;render()}
+  else if(d.cmode){calMode=d.cmode;try{localStorage.setItem('cs-calmode',calMode)}catch(e){}if(calMode==='month'){const s=pd(calSel);calMonth=new Date(s.getFullYear(),s.getMonth(),1)}render()}
+  else if(d.cnav){const n=+d.cnav;if(calMode==='month'){const t=today0();calMonth=n===0?new Date(t.getFullYear(),t.getMonth(),1):new Date(calMonth.getFullYear(),calMonth.getMonth()+n,1)}else calOff=n===0?0:calOff+n;if(n===0)calSel=iso(today0());render()}
   else if(d.edit){editing=d.edit;render();const el=document.getElementById('f-d-'+editing);if(el)el.focus()}
   else if(t.hasAttribute('data-cancel')){editing=null;render()}
   else if(d.clear){const id=d.clear;editing=null;delete P.dates[id];save();rebuild();render();toast('Date removed',1800)}

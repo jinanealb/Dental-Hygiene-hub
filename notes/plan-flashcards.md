@@ -35,7 +35,9 @@ Status: **in progress on branch `flashcards`** (Claude in the cloud session code
 2. ✅ Server store + API + migration (dry run first). `server/cards.go` (+ `cards_test.go`), `app/cards.js` (FC),
    `/api/ver` → `fc`. Tested in Chromium on a test server: dry run, migration with class picks, re-run adds nothing,
    answer + undo, second device, live update, cloze c1/c2 → 2 cards. The "bring over your old cards" screen comes in step 3.
-3. Review screen, "Due today" on Coming up (per class), Cards tab (replaces Week) + Coming up calendar views.
+3. ✅ Review screen, "Due today" on Coming up (per class), Cards tab (replaces Week) + Coming up calendar views.
+   "Bring over your old cards" sheet (dry run → class picks for books used by several classes → move). Tested on an
+   iPhone-size Chromium: migration, review, undo, end screen, month/week views, library box.
 4. Create from books (selection bar + highlight/note sheet; basic + cloze), card editor.
 5. Image cards + image occlusion.
 6. From slides (lasso → image card, "card from this slide").
