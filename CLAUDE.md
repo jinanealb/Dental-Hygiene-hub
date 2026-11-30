@@ -140,7 +140,8 @@ GE120 Psychology · DH110 Professionalism · EN101 College English & Computers. 
 
 ## Planned work
 - Smoother Pencil writing (option B): `notes/plan-smooth-ink.md` (speed meter, no scroll/loading while writing,
-  memory diet, new pen-like ink). Step 1 (speed meter) built Nov 30; her runs: docs `data/users/local/inkstats/*`.
+  memory diet, new pen-like ink). Steps 1–4 live Nov 30 (details + her meter results in notes/history.md);
+  her runs: docs `data/users/local/inkstats/*`. ~7% slow frames looks like the Safari/iPad 7 floor. Left: step 5 (optional).
 - Maybe later: Google Calendar feed (.ics) from the server; see "Later" in `notes/plan-canvas-sync.md`.
 
 ## Open questions / still missing (ask her or update when known)
