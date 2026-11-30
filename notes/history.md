@@ -198,3 +198,9 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   Book pages were already capped at 4.5 MP on iOS (ipad_patch.py).
 - Her report: zooming made the screen go blank for a moment. Zoom, rotation and side-by-side now keep the old slide
   pictures (stretched) until the sharp ones are drawn (`canvas._gen` = zoom level it was drawn at).
+- Her run after step 3 (160 strokes, 3 min): 7% slow frames (no change), delay avg 17 / p95 54 / max 229 ms,
+  one 362 ms freeze. Step 3 did NOT measurably help writing (my 4–5% estimate was wrong). She found scrolling right
+  after opening a lecture laggier → caused by the step-2-fix pre-render cut (120% → 60%) + all nearby slides drawing at once.
+- Fix: slides go through a queue (`NBQ`): two at a time, closest to the middle of the screen first (active pane first);
+  pre-render distance back to 120%; slide sharpness back to 3.6 MP (the 2.6 MP cap didn't move her numbers).
+  Test (cv111 open, slow test server): visible slides drawn ~1 s sooner (p13 6.0 s / p14 6.4 s vs 7.0 / 7.2 s).

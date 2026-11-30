@@ -253,7 +253,7 @@ function nbLayout(V=ACT()){
     V.els.set(k,el);frag.push(el);
   });
   V.pagesEl.replaceChildren(...frag);
-  V.obs=new IntersectionObserver(es=>{for(const e of es){const k=e.target.dataset.k;if(e.isIntersecting)nbShow(k,V);else nbHide(k,V)}},{root:V.scroll,rootMargin:IS_IOS?'60% 0px':'120% 0px'});
+  V.obs=new IntersectionObserver(es=>{for(const e of es){const k=e.target.dataset.k;if(e.isIntersecting)nbShow(k,V);else nbHide(k,V)}},{root:V.scroll,rootMargin:'120% 0px'});
   for(const el of V.els.values())V.obs.observe(el);
   V.scroll.scrollTop=keep*V.pagesEl.scrollHeight;
   nbOnScroll(V);
@@ -263,16 +263,33 @@ function nbSurface(k,V=ACT()){
   const el=V.els.get(k);if(!el)return null;
   sf=new InkSurface(InkStore.nb(V.id),k,el.querySelector('.inkHost'),nbPageAspect(k,V));V.surf.set(k,sf);return sf;
 }
-async function nbShow(k,V){
+/* Slides are drawn one at a time, always the one closest to the middle of the screen first
+   (before: every slide near the screen started at once, so the one you look at came last). */
+const NBQ={busy:0,list:[]};
+function nbShow(k,V){
   const el=V.els.get(k);if(!el)return;
   el._vis=true;nbSurface(k,V);
   if(k[0]!=='p'||!V.pdf)return;
+  if(!NBQ.list.some(x=>x.V===V&&x.k===k))NBQ.list.push({V,k});
+  nbPump();
+}
+async function nbPump(){
+  if(NBQ.busy>=2)return;   // two at a time: one draws while the next one is being read
+  let best=-1,bd=Infinity;
+  NBQ.list=NBQ.list.filter(x=>{const el=alive(x.V)&&x.V.els.get(x.k);return el&&el._vis&&el.isConnected});
+  NBQ.list.forEach((x,i)=>{const el=x.V.els.get(x.k),s=x.V.scroll,d=Math.abs(el.offsetTop+el.offsetHeight/2-(s.scrollTop+s.clientHeight/2))+(x.V===ACT()?0:1);if(d<bd){bd=d;best=i}});
+  if(best<0)return;
+  const [x]=NBQ.list.splice(best,1);NBQ.busy++;nbPump();
+  try{await nbDraw(x.k,x.V)}finally{NBQ.busy--;nbPump()}
+}
+async function nbDraw(k,V){
+  const el=V.els.get(k);if(!el||!el._vis)return;
   const gen=V.gen||0,old=el.querySelector('canvas.pdfC');if(old&&old._gen===gen)return;
   if(el._rg===gen)return;el._rg=gen;
   try{
     const page=await V.pdf.getPage(+k.slice(1));if(!alive(V)||!el.isConnected)return;
     const W=el.clientWidth,v1=page.getViewport({scale:1});
-    let dpr=Math.min(devicePixelRatio||1,2);const H=W*v1.height/v1.width,max=IS_IOS?(SMALL_IOS?(NB2?1.9e6:2.6e6):(NB2?2.6e6:3.6e6)):9e6;if(W*H*dpr*dpr>max)dpr=Math.sqrt(max/(W*H));
+    let dpr=Math.min(devicePixelRatio||1,2);const H=W*v1.height/v1.width,max=IS_IOS?(NB2?2.6e6:3.6e6):9e6;if(W*H*dpr*dpr>max)dpr=Math.sqrt(max/(W*H));
     const vp=page.getViewport({scale:W*dpr/v1.width});
     const c=document.createElement('canvas');c.className='pdfC';c._gen=gen;c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);
     const task=page.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp});task.onContinue=inkPauseRender;await task.promise;
