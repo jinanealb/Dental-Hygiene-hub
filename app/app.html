@@ -769,6 +769,7 @@ body.noting{padding-bottom:0!important;overflow:hidden}
 .inkMeter .grow{flex:1}
 .inkMeter input{width:100%;box-sizing:border-box;font:inherit;padding:5px 7px;border:1px solid var(--line);border-radius:3px;margin-bottom:6px}
 .inkMeter pre{margin:0;white-space:pre-wrap;font:11.5px/1.5 ui-monospace,Menlo,monospace;color:var(--ink)}
+.inkSel .inkSelH{position:absolute;right:-9px;bottom:-9px;width:16px;height:16px;border-radius:3px;background:#fff;border:2px solid #7c3aed;box-sizing:border-box;box-shadow:0 1px 3px rgba(30,20,60,.25)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -3243,9 +3244,10 @@ const INKP = {
   flat: { pen: true, mouse: true }, // no real pressure from this kind of pen → thickness comes from writing speed
 };
 try { const v = JSON.parse(localStorage.getItem("cs-ink2") || "{}"); for (const k of ["tool", "stab", "washi", "sticker", "paper"]) if (v[k] != null) INKP[k] = v[k]; for (const k of ["col", "size", "flat"]) Object.assign(INKP[k], v[k] || {}); if (Array.isArray(v.recent)) INKP.recent = v.recent.slice(0, 5); } catch (e) {}
-if (!PENS[INKP.tool] && !["eraser", "lasso", "washi", "sticker"].includes(INKP.tool)) INKP.tool = "ball";
+if (!PENS[INKP.tool] && !["eraser", "lasso", "sticker"].includes(INKP.tool)) INKP.tool = "ball"; // washi tape left the toolbar (old tape still shows)
 const saveInkPrefs = () => { try { localStorage.setItem("cs-ink2", JSON.stringify({ tool: INKP.tool, col: INKP.col, size: INKP.size, recent: INKP.recent, stab: INKP.stab, washi: INKP.washi, sticker: INKP.sticker, paper: INKP.paper, flat: INKP.flat })); } catch (e) {} };
 const SIZES = [[0.65, "Fine"], [1, "Medium"], [1.6, "Bold"]];
+const OLD_PEN_W = { gel: 0.0031, glitter: 0.0042, rainbow: 0.0036 }; // pens no longer in the toolbar
 
 /* ---------- drawing ---------- */
 const hueAt = (h0, cum) => (h0 + cum * 0.1) % 360;          // rainbow: ~1000° across a page width
@@ -3729,12 +3731,29 @@ function inkInput(cfg) {
     const list = (sel.sf.nb.pages.get(sel.sf.key) || []).filter(s => sel.ids.includes(s.id));
     if (!list.length) { clearSel(); return; }
     const [a, b, c, e] = sel.box = bboxOf(list), H = 10000 * sel.sf.aspect;
-    sel.el = h("div", { class: "inkSel", style: { left: a / 100 + "%", top: b / H * 100 + "%", width: (c - a) / 100 + "%", height: (e - b) / H * 100 + "%" } });
+    sel.el = h("div", { class: "inkSel", style: { left: a / 100 + "%", top: b / H * 100 + "%", width: (c - a) / 100 + "%", height: (e - b) / H * 100 + "%" } }, h("i", { class: "inkSelH" }));
     sel.sf.host.append(sel.el); cfg.onChange && cfg.onChange();
   };
   const api = {
     sel, clearSel,
     deleteSel() { if (!sel.sf) return; const nb = sel.sf.nb, arr = nb.pages.get(sel.sf.key) || [], gone = arr.filter(s => sel.ids.includes(s.id)); inkDelete(sel.sf, gone); clearSel(); },
+    // turn the selected writing into another pen (keeps its size relative to the pen; colour kept unless it can't fit)
+    retoolSel(tool) {
+      if (!sel.sf || !PENS[tool]) return false; const nb = sel.sf.nb, arr = nb.pages.get(sel.sf.key) || [];
+      const before = [], after = [];
+      for (const s of arr) {
+        if (!sel.ids.includes(s.id) || s.legacy || ["washi", "stk"].includes(s.t) || s.t === tool) continue;
+        before.push({ ...s, d: s.d.slice(), _st: null });
+        const ow = PENS[s.t] ? PENS[s.t].w : (OLD_PEN_W[s.t] || 0.0019);
+        if (s.t === "rainbow" || s.t === "hl" || tool === "hl" || !s.c) s.c = INKP.col[tool];
+        s.w = Math.round(PENS[tool].w * (s.w / ow) * 1e5) / 1e5; s.t = tool; delete s.h;
+        if (tool === "ball" || tool === "fountain") { let lo = 1e9, hi = -1; for (let i = 2; i < s.d.length; i += 3) { lo = Math.min(lo, s.d[i]); hi = Math.max(hi, s.d[i]); } if (hi - lo > 3) s.v = 2; else delete s.v; }
+        s._st = null; after.push(s);
+      }
+      if (!after.length) return true;
+      InkStore.write(nb, after.map(s => ({ o: "a", p: sel.sf.key, id: s.id, s })));
+      pushUndo(nb, { k: "put", p: sel.sf.key, before, after: after.map(s => ({ ...s, d: s.d.slice() })) }); sel.sf.redraw(); showSel(); return true;
+    },
     recolorSel(c) {
       if (!sel.sf) return false; const nb = sel.sf.nb, arr = nb.pages.get(sel.sf.key) || [];
       const before = [], after = [];
@@ -3756,6 +3775,11 @@ function inkInput(cfg) {
     const r = sf.host.getBoundingClientRect(), [x, y] = unitsOf(r, e), tool = INKP.tool;
     if (tool === "eraser") { INK_DOWN = true; cur = { mode: "erase", sf, r, gone: [] }; eraseAt(x, y); return; }
     if (tool === "lasso") {
+      if (sel.sf === sf && sel.box && Math.hypot(x - sel.box[2], y - sel.box[3]) < 24 * 10000 / r.width) {
+        const list = sf.strokes().filter(s => sel.ids.includes(s.id) && !s.legacy);
+        liveCanvases(sf); for (const s of list) s._hidden = true; sf.redraw();
+        cur = { mode: "scale", sf, r, ax: sel.box[0], ay: sel.box[1], cx: sel.box[2], cy: sel.box[3], f: 1, list }; scaleDraw(); return;
+      }
       if (sel.sf === sf && sel.box && x >= sel.box[0] && x <= sel.box[2] && y >= sel.box[1] && y <= sel.box[3]) {
         const list = sf.strokes().filter(s => sel.ids.includes(s.id) && !s.legacy);
         liveCanvases(sf); for (const s of list) s._hidden = true; sf.redraw();
@@ -3785,6 +3809,11 @@ function inkInput(cfg) {
     const c = cur; if (!c || c.mode !== "pen" || c.snapped) return;
     const r = recognizeShape(c.s.d); if (!r) return;
     c.s.d = r.d; c.s._st = null; delete c.s.v; c.snapped = r.kind; liveFull();
+  }
+  function scaleDraw() {
+    const lc = liveCtx(), K = cur.sf.K, f = cur.f, H = 10000 * cur.sf.aspect; liveClear();
+    lc.save(); lc.translate(cur.ax * K, cur.ay * K); lc.scale(f, f); lc.translate(-cur.ax * K, -cur.ay * K); for (const s of cur.list) drawStroke(lc, s, K); lc.restore();
+    Object.assign(sel.el.style, { width: (cur.cx - cur.ax) * f / 100 + "%", height: (cur.cy - cur.ay) * f / H * 100 + "%" });
   }
   function moveDraw() {
     const lc = liveCtx(), K = cur.sf.K; liveClear();
@@ -3844,6 +3873,10 @@ function inkInput(cfg) {
       lc.save(); lc.setLineDash([6, 5]); lc.lineWidth = 1.5 * DPR_CAP(); lc.strokeStyle = "#7c3aed"; lc.beginPath();
       for (let i = 0; i < cur.poly.length; i += 2) lc[i ? "lineTo" : "moveTo"](cur.poly[i] * K, cur.poly[i + 1] * K); lc.stroke(); lc.restore(); return;
     }
+    if (cur.mode === "scale") {
+      const [x, y] = unitsOf(cur.r, evs[evs.length - 1]), dx = cur.cx - cur.ax, dy = cur.cy - cur.ay;
+      cur.f = Math.max(0.2, Math.min(5, ((x - cur.ax) * dx + (y - cur.ay) * dy) / (dx * dx + dy * dy || 1))); scaleDraw(); return;
+    }
     if (cur.mode === "move") { const [x, y] = unitsOf(cur.r, evs[evs.length - 1]); cur.dx = x - cur.x0; cur.dy = y - cur.y0; moveDraw(); return; }
     if (cur.mode === "shape") {
       const [x, y] = unitsOf(cur.r, evs[evs.length - 1]), s = cur.s;
@@ -3889,6 +3922,11 @@ function inkInput(cfg) {
       if (c.poly.length < 6) return;
       const ids = c.sf.strokes().filter(s => { let n = 0, inn = 0; for (let i = 0; i < s.d.length; i += 3) { n++; if (pointIn(c.poly, s.d[i], s.d[i + 1])) inn++; } return n && inn / n >= 0.6; }).map(s => s.id);
       if (!ids.length) return; sel.sf = c.sf; sel.ids = ids; showSel(); return;
+    }
+    if (c.mode === "scale") {
+      for (const s of c.list) delete s._hidden; liveClear();
+      if (Math.abs(c.f - 1) < 0.02) { c.sf.redraw(); showSel(); return; }
+      inkScale(c.sf, sel.ids, c.ax, c.ay, c.f); showSel(); return;
     }
     if (c.mode === "move") {
       const dx = Math.round(c.dx), dy = Math.round(c.dy); sel.el.style.transform = "";
@@ -3963,6 +4001,16 @@ function inkMove(sf, ids, dx, dy) {
   if (!after.length) return;
   InkStore.write(nb, after.map(s => ({ o: "a", p: sf.key, id: s.id, s }))); pushUndo(nb, { k: "put", p: sf.key, before, after: after.map(s => ({ ...s, d: s.d.slice() })) }); sf.redraw();
 }
+function inkScale(sf, ids, ax, ay, f) {
+  const nb = sf.nb, arr = nb.pages.get(sf.key) || [], before = [], after = [];
+  for (const s of arr) if (ids.includes(s.id) && !s.legacy) {
+    before.push({ ...s, d: s.d.slice(), _st: null });
+    for (let i = 0; i < s.d.length; i += 3) { s.d[i] = Math.round(ax + (s.d[i] - ax) * f); s.d[i + 1] = Math.round(ay + (s.d[i + 1] - ay) * f); }
+    if (s.w) s.w = Math.round(s.w * f * 1e5) / 1e5; s._st = null; after.push(s);
+  }
+  if (!after.length) return;
+  InkStore.write(nb, after.map(s => ({ o: "a", p: sf.key, id: s.id, s }))); pushUndo(nb, { k: "put", p: sf.key, before, after: after.map(s => ({ ...s, d: s.d.slice() })) }); sf.redraw();
+}
 function inkUndoRedo(nb, redo) {
   const a = (redo ? nb.redo : nb.undo).pop(); if (!a) return;
   (redo ? nb.undo : nb.redo).push(a);
@@ -3992,7 +4040,9 @@ function inkToolbar(opts) {
   const el = h("div", { class: "inkTB", role: "toolbar", "aria-label": "Pens" });
   let pop = null;
   const closePop = () => { if (pop) { pop.remove(); pop = null; } };
-  const setTool = k => { INKP.tool = k; saveInkPrefs(); if (k !== "lasso") opts.input && opts.input.clearSel(); closePop(); inkToolbarSync(); };
+  const setTool = k => {
+    if (PENS[k] && opts.input && opts.input.sel.sf && opts.input.retoolSel && opts.input.retoolSel(k)) { closePop(); inkToolbarSync(); return; }
+    INKP.tool = k; saveInkPrefs(); if (k !== "lasso") opts.input && opts.input.clearSel(); closePop(); inkToolbarSync(); };
   const setCol = c => {
     if (opts.input && opts.input.sel.sf && opts.input.recolorSel(c)) { closePop(); return; }
     const t = PENS[INKP.tool] && INKP.tool !== "rainbow" ? INKP.tool : "ball"; if (t !== INKP.tool) INKP.tool = t;
@@ -4008,7 +4058,7 @@ function inkToolbar(opts) {
     const washi = toolBtn("washi", "Washi tape", '<svg viewBox="0 0 24 24" class="penI"><circle cx="10" cy="11" r="7.5" fill="#f9c6d7" stroke="#3b3950" stroke-width="1.2"/><circle cx="10" cy="11" r="3" fill="#fff" stroke="#3b3950" stroke-width="1.1"/><path d="M10 18.5h11v-4l-1.5 1-1.5-1-1.5 1-1.5-1-1.5 1" fill="#f9c6d7" stroke="#3b3950" stroke-width="1.1" stroke-linejoin="round"/><path d="M5 8l2 2M6 13l2-1" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>');
     const sticker = toolBtn("sticker", "Stickers", '<svg viewBox="0 0 24 24" class="penI"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5V14l-6 6H5.5A1.5 1.5 0 0 1 4 18.5z" fill="#fff3a6" stroke="#3b3950" stroke-width="1.2" stroke-linejoin="round"/><path d="M14 20v-4.5a1.5 1.5 0 0 1 1.5-1.5H20" fill="#ffe066" stroke="#3b3950" stroke-width="1.2" stroke-linejoin="round"/><circle cx="9.5" cy="10" r="1" fill="#3b3950"/><circle cx="14.5" cy="10" r="1" fill="#3b3950"/><path d="M9.5 13q2.5 2 5 0" fill="none" stroke="#3b3950" stroke-width="1.1" stroke-linecap="round"/></svg>');
     let mid = [];
-    if (sel) mid = [h("span", { class: "tbHint" }, "Drag to move · tap a colour to recolour"), h("button", { class: "tbBtn", onclick: () => opts.input.deleteSel() }, "Delete"), ...INKP.recent.slice(0, 4).map(c => h("button", { class: "sw", style: { background: c }, title: "Recolour", "aria-label": "Recolour", onclick: () => setCol(c) }))];
+    if (sel) mid = [h("span", { class: "tbHint" }, "Drag to move · corner to resize · tap a pen or colour to change it"), h("button", { class: "tbBtn", onclick: () => opts.input.deleteSel() }, "Delete"), ...INKP.recent.slice(0, 4).map(c => h("button", { class: "sw", style: { background: c }, title: "Recolour", "aria-label": "Recolour", onclick: () => setCol(c) }))];
     else if (PENS[t] && t !== "rainbow") {
       const cols = t === "hl" ? HL_COLS.map(x => x[0]) : INKP.recent.slice(0, 4);
       mid = [...cols.map(c => h("button", { class: "sw" + (INKP.col[t] === c ? " on" : ""), style: { background: c }, title: "Colour", "aria-label": "Colour " + c, onclick: () => setCol(c) })),
@@ -4031,7 +4081,7 @@ function inkToolbar(opts) {
     const undo = h("button", { class: "tb", title: "Undo", "aria-label": "Undo", disabled: !(nb && nb.undo.length), onclick: () => nb && inkUndoRedo(nb, false), html: '<svg viewBox="0 0 24 24" class="icon"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>' });
     const redo = h("button", { class: "tb", title: "Redo", "aria-label": "Redo", disabled: !(nb && nb.redo.length), onclick: () => nb && inkUndoRedo(nb, true), html: '<svg viewBox="0 0 24 24" class="icon"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg>' });
     el._undo = undo; el._redo = redo; el._nb = opts.nb;
-    el.replaceChildren(...[...(opts.extraLeft || []), h("div", { class: "tbPens" }, ...pens, washi, sticker, eraser, lasso), h("span", { class: "sep" }), ...mid, sizes.length ? h("span", { class: "sep" }) : null, ...sizes, stab ? h("span", { class: "sep" }) : null, stab,
+    el.replaceChildren(...[...(opts.extraLeft || []), h("div", { class: "tbPens" }, ...pens, sticker, eraser, lasso), h("span", { class: "sep" }), ...mid, sizes.length ? h("span", { class: "sep" }) : null, ...sizes, stab ? h("span", { class: "sep" }) : null, stab,
       h("span", { class: "grow" }), undo, redo, ...(opts.extraRight || [])].filter(Boolean));
   };
   function openPop(anchor) {
@@ -5534,7 +5584,7 @@ async function openNotebook(id){
   const pdfB=nbIcon('Save as PDF (with your writing)','<svg viewBox="0 0 24 24" class="icon"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5"/><path d="M5 15v4.5h14V15"/></svg>',nbExport);
   const splitB=h('button',{class:'tbBtn split',title:'Open another document beside this one',onclick:e=>{e.stopPropagation();if(NB2)closeSecond();else nbPickSecond()},html:ICON_SPLIT+'<span>Side by side</span>'});
   V.splitB=splitB;
-  const inputProxy={get sel(){return ACT().input.sel},clearSel:()=>ACT()&&ACT().input.clearSel(),deleteSel:()=>ACT().input.deleteSel(),recolorSel:c=>ACT().input.recolorSel(c)};
+  const inputProxy={get sel(){return ACT().input.sel},clearSel:()=>ACT()&&ACT().input.clearSel(),deleteSel:()=>ACT().input.deleteSel(),recolorSel:c=>ACT().input.recolorSel(c),retoolSel:t=>ACT().input.retoolSel(t)};
   V.tb=inkToolbar({nb:()=>InkStore.nb(ACT().id),input:inputProxy});
   V.panes=h('div',{class:'nbPanes'},V.wrap);
   V.topPg=h('span',{class:'nbPg num top'},'');

@@ -174,3 +174,4 @@ body.noting{padding-bottom:0!important;overflow:hidden}
 .inkMeter .grow{flex:1}
 .inkMeter input{width:100%;box-sizing:border-box;font:inherit;padding:5px 7px;border:1px solid var(--line);border-radius:3px;margin-bottom:6px}
 .inkMeter pre{margin:0;white-space:pre-wrap;font:11.5px/1.5 ui-monospace,Menlo,monospace;color:var(--ink)}
+.inkSel .inkSelH{position:absolute;right:-9px;bottom:-9px;width:16px;height:16px;border-radius:3px;background:#fff;border:2px solid #7c3aed;box-sizing:border-box;box-shadow:0 1px 3px rgba(30,20,60,.25)}

@@ -214,3 +214,12 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   the Pencil lifts (`_live` flag while writing). Snapped shapes (line/oval/rectangle) drop v2 and stay even.
 - Tested: first stroke, undo/redo, server save, self-crossing loops, live layer empty after lift. Comparison image
   made in WebKit (ends of short dashes show the taper; thickness change with speed is subtle on purpose).
+
+## 2026-11-30 · Lasso: resize + change pen; washi tape out of the toolbar
+- Selection box has a corner handle (bottom-right, `.inkSelH`): drag to scale the selection from its top-left corner
+  (0.2×–5×); points and pen width scale together (`inkScale`, one undo step).
+- With a selection, tapping Ballpoint/Fountain/Neon/Highlighter changes the selected strokes to that pen
+  (`retoolSel`): width keeps its size relative to the pen, colour kept (highlighter or rainbow ↔ others take the pen's
+  current colour); ballpoint/fountain get v2 only if the stroke's pressure varies (else old look). One undo step.
+- Washi tape removed from the toolbar at her request (tape already placed still draws/erases/moves).
+- She authorized deploying as soon as a change is done and tested (Nov 30, for this request).

@@ -176,7 +176,7 @@ async function openNotebook(id){
   const pdfB=nbIcon('Save as PDF (with your writing)','<svg viewBox="0 0 24 24" class="icon"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5"/><path d="M5 15v4.5h14V15"/></svg>',nbExport);
   const splitB=h('button',{class:'tbBtn split',title:'Open another document beside this one',onclick:e=>{e.stopPropagation();if(NB2)closeSecond();else nbPickSecond()},html:ICON_SPLIT+'<span>Side by side</span>'});
   V.splitB=splitB;
-  const inputProxy={get sel(){return ACT().input.sel},clearSel:()=>ACT()&&ACT().input.clearSel(),deleteSel:()=>ACT().input.deleteSel(),recolorSel:c=>ACT().input.recolorSel(c)};
+  const inputProxy={get sel(){return ACT().input.sel},clearSel:()=>ACT()&&ACT().input.clearSel(),deleteSel:()=>ACT().input.deleteSel(),recolorSel:c=>ACT().input.recolorSel(c),retoolSel:t=>ACT().input.retoolSel(t)};
   V.tb=inkToolbar({nb:()=>InkStore.nb(ACT().id),input:inputProxy});
   V.panes=h('div',{class:'nbPanes'},V.wrap);
   V.topPg=h('span',{class:'nbPg num top'},'');
