@@ -25,19 +25,18 @@ Week 1
 
 
 
-
 Week 2
  Monday            Tuesday               Wednesday               Thursday           Friday
  Nov 30, 2026      Dec. 1, 2026          Dec. 2, 2026            Dec. 3, 2026       Dec. 4, 2026
 
-                   9:00-12:00            9:00 – 11:00            8:00-11:00        9:00-11:30
+                   9:00-12:00            9:00 – 11:00            8:00-11:00        9:00-11:00
                    Dental Hygiene        Dental Anatomy          Dental Hygiene    Infection
  12:00-2:00        Theory I                                      Theory I          Control
  Introduction to                         12:30-2:30
- Professionalism                         Introduction to         11:30-1:30        2:00-5:00
-                                         Statistics and          Dental Anatomy    Dental
-                                         Research                                  Hygiene
- 2:30-4:30                                                       2:00-5:00         Theory I
+ Professionalism                         Introduction to         11:30-1:30
+                   2:00-3:30             Statistics and          Dental Anatomy
+                   Dental Hygiene        Research
+ 2:30-4:30         Theory I                                      2:00-5:00
  Introduction to                                                 College English
  Psychology                              3:00-5:00               and Computers
                                          Microbiology
@@ -48,7 +47,6 @@ Week 2
 Draft Date: October 14, 2026                               Semester Start Date: November 23, 2026
                                Oxford College of Arts, Business and Technology
                                          Dental Hygiene Semester I
-
 Week 3
  Monday              Tuesday              Wednesday             Thursday             Friday
  Dec. 7, 2026        Dec. 8, 2026         Dec. 9, 2026          Dec. 10, 2026        Dec. 11, 2026
@@ -72,7 +70,7 @@ Week 3
 Week 4
  Monday              Tuesday              Wednesday             Thursday             Friday
  Dec. 14, 2026       Dec. 15, 2026        Dec. 16, 2026         Dec. 17, 2026        Dec. 18, 2026
- 9:00-11:00          9:00-12:00           9:30-12:00            9:00 – 11:00         9:30-11:00
+ 9:00-11:00          9:00-12:00           9:30 – 11:30          9:00 – 11:00         9:30-11:00
  Infection Control   Dental Hygiene       Histology and         DH Clinic I          Infection
  LAB ON              Theory I             Embryology            Instrument Pick-Up   Control
  CAMPUS                                                         On Campus            FINAL EXAM
@@ -101,7 +99,7 @@ Draft Date: October 14, 2026                             Semester Start Date: No
 Week 5
  Monday             Tuesday               Wednesday            Thursday           Friday
  Jan. 4, 2027       Jan. 5, 2027          Jan. 6, 2027         Jan. 7, 2027       Jan. 8, 2027
-                    9:00 – 12:00          9:30-12:00           9:00 – 12:00       9:00-12:00
+                    9:00 – 12:00          9:30-11:30           9:00 – 12:00       9:00-12:00
                     DH Clinic I           Histology and        DH Clinic I        Dental Hygiene
                                           Embryology                              Theory I
 
@@ -120,7 +118,7 @@ Week 5
 Week 6
  Monday             Tuesday               Wednesday            Thursday            Friday
  Jan. 11, 2027      Jan. 12, 2027         Jan. 13, 2027        Jan. 14, 2027       Jan. 15, 2027
-                    9:00 – 12:00          9:30-12:00           9:00 – 12:00        9:00-12:00
+                    9:00 – 12:00          9:30-11:30           9:00 – 12:00        9:00-12:00
  12:00-2:00         DH Clinic I           Histology and        DH Clinic I         Dental Hygiene
  Introduction to                          Embryology                               Theory I
  Professionalism
@@ -139,6 +137,7 @@ Week 6
 Draft Date: October 14, 2026                           Semester Start Date: November 23, 2026
                                Oxford College of Arts, Business and Technology
                                          Dental Hygiene Semester I
+
 
 Week 7
  Monday             Tuesday               Wednesday            Thursday            Friday
@@ -168,11 +167,11 @@ Week 8
  Professionalism                          Embryology                               1:00-4:00
  FINAL EXAM                                                                        College English
                                                                                    and Computers
-                    3:30 – 5:30           12:30-2:30           2:00-4:00
- 2:30-4:30          Dental Anatomy        Introduction to      Introduction to
- Introduction to                          Statistics and       Psychology
- Psychology                               Research             MIDTERM
-                                                               EXAM
+                    3:30 – 5:30           12:30-2:30
+ 2:30-4:30          Dental Anatomy        Introduction to
+ Introduction to                          Statistics and
+ Psychology                               Research
+
                     5:00-7:00             3:00-5:00
                     Introduction to       Microbiology
                     Psychology
@@ -184,6 +183,8 @@ Draft Date: October 14, 2026                           Semester Start Date: Nove
                                Oxford College of Arts, Business and Technology
                                          Dental Hygiene Semester I
 
+
+
 Week 9
  Monday             Tuesday               Wednesday              Thursday           Friday
  Feb. 1, 2027       Feb. 2, 2027          Feb. 3, 2027           Feb. 4, 2027       Feb. 5, 2027
@@ -191,11 +192,11 @@ Week 9
  College English    DH Clinic I           Histology and          DH Clinic I
  and Computers                            Embryology                                1:00-4:00
  MIDTERM                                                                            College English
- EXAM                                                                               and Computers
-                                          12:30-3:30
-                    3:30 – 5:30           Introduction to
-                    Dental Anatomy        Statistics and
- 2:30-4:30                                Research
+ EXAM                                                             2:00-4:00         and Computers
+                                          12:30-3:30             Introduction to
+                    3:30 – 5:30           Introduction to        Psychology
+                    Dental Anatomy        Statistics and         MIDTERM
+ 2:30-4:30                                Research               EXAM
  Introduction to
  Psychology
 
@@ -288,10 +289,10 @@ Week 14
  9:00-12:00         9:00 – 12:00          9:30-12:00           9:00 – 12:00        9:00-12:00
  Anatomy and        DH Clinic I           Histology and        DH Clinic I         Anatomy and
  Physiology                               Embryology                               Physiology
-
-                    2:00-4:00
- 2:30-4:30          Dental Anatomy        12:30-3:30                               1:00-3:00
- Introduction to    FINAL EXAM            Microbiology                             College English
+                    3:30 – 5:30
+                    Dental Anatomy
+ 2:30-4:30                                12:30-3:30                               1:00-3:00
+ Introduction to                          Microbiology                             College English
  Psychology                                                                        and Computers
                                           4:00-5:00
                                           Introduction to
@@ -328,28 +329,28 @@ Week 15
                                                                                    Group B
                                                                                     (40 students)
                                                                                    PARTNER
-                                                                                   CARE
-                                                                                   (Chair Set –Up)
-
+                       2:30-4:30                                                   CARE
+                       Dental Anatomy                                              (Chair Set –Up)
+                       FINAL EXAM
 
 
 Week 16
- Monday             Tuesday               Wednesday            Thursday            Friday
- Mar. 22, 2027      Mar. 23, 2027         Mar. 24, 2027        Mar. 25, 2027       Mar. 26, 2027
- 9:00-12:00         8:00 – 12:00          9:00-12:00           8:00 – 12:00
- Anatomy and        DH Clinic I           Anatomy and          DH Clinic I
- Physiology                               Physiology
-                                                               12:00-12:30         GOOD
-                    2:00-4:00                                  Dental Hygiene      FRIDAY
- 2:30-4:30          College English       12:30-3:30           Theory I
- Introduction to    and Computers         Introduction to      Instrument          COLLEGE
- Psychology         FINAL EXAM            Statistics and       Identification      CLOSED
-                                          Research             Exam
+ Monday             Tuesday                Wednesday            Thursday            Friday
+ Mar. 22, 2027      Mar. 23, 2027          Mar. 24, 2027        Mar. 25, 2027       Mar. 26, 2027
+ 9:00-12:00         8:00 – 12:00           9:00-12:00           8:00 – 12:00
+ Anatomy and        DH Clinic I            Anatomy and          DH Clinic I
+ Physiology                                Physiology
+                                                                12:00-12:30         GOOD
+                    2:00-4:00                                   Dental Hygiene      FRIDAY
+ 2:30-4:30          College English        12:30-3:30           Theory I
+ Introduction to    and Computers          Introduction to      Instrument          COLLEGE
+ Psychology         FINAL EXAM             Statistics and       Identification      CLOSED
+                                           Research             Exam
 
-                                          8:00-10:00           9:00-11:00
-                                          Microbiology         Histology and
-                                          FINAL EXAM           Embryology
-                                                               FINAL EXAM
+                                           8:00-10:00           9:00-11:00
+                                           Microbiology         Histology and
+                                           FINAL EXAM           Embryology
+                                                                FINAL EXAM
 
 
 
@@ -358,39 +359,40 @@ Draft Date: October 14, 2026                           Semester Start Date: Nove
                                Oxford College of Arts, Business and Technology
                                          Dental Hygiene Semester I
 Week 17
- Monday             Tuesday               Wednesday              Thursday           Friday
- Mar. 29, 2027      Mar. 30, 2027         Mar. 31, 2027          Apr. 1, 2027       Apr. 2, 2027
- 9:00-12:00         9:00 – 12:00          9:00-12:00             9:00 – 12:00       8:00 – 12:00
- Anatomy and        DH Clinic I           Anatomy and            DH Clinic I        Sem I Clinic
- Physiology                               Physiology                                Group B (40
-                                                                                    students)
-                    OPEN FORUM                                                      PARTNER CARE
-                                          12:30-3:30
- 2:30-4:30                                Introduction to
- Introduction to                          Statistics and                            1:00 – 5:00
- Psychology                               Research                                  Sem I Clinic
-                                                                                    Group A
-                                                                                     (40 students)
-                                                                                    PARTNER CARE
-
-
+ Monday            Tuesday             Wednesday           Thursday          Friday
+ Mar. 29, 2027     Mar. 30, 2027       Mar. 31, 2027       Apr. 1, 2027      Apr. 2, 2027
+ 9:00-12:00        9:00 – 12:00        9:00-12:00          9:00 – 12:00      8:00 – 12:00
+ Anatomy and       DH Clinic I         Anatomy and         DH Clinic I       Sem I Clinic
+ Physiology                            Physiology                            Group B (40
+                                                                             students)
+                   OPEN FORUM                                                PARTNER
+                                       12:30-3:30                            CARE
+ 2:30-4:30                             Introduction to
+ Introduction to                       Statistics and
+ Psychology                            Research                              1:00 – 5:00
+                                                                             Sem I Clinic
+                                                                             Group A
+                                                                              (40 students)
+                                                                             PARTNER
+                                                                             CARE
 
 Week 18
- Monday             Tuesday               Wednesday               Thursday           Friday
- Apr. 5, 2027       Apr. 6, 2027          Apr. 7, 2027            Apr. 8, 2027       Apr. 9, 2027
- 9:00-12:00         8:00 – 12:00                                  9:00-11:00         9:00-11:00
- Anatomy and        Sem I Clinic                                  Introduction to    Anatomy and
- Physiology         Group A (40                                   Psychology         Physiology
-                    students)                                     FINAL EXAM         FINAL EXAM
-                    PARTNER               2:00-4:00
-                    CARE                  Introduction to
- 2:30-4:30                                Statistics and
- Introduction to                          Research FINAL
- Psychology         1:00 – 5:00           EXAM
-                    Sem I Clinic
-                    Group B
-                     (40 students)
-                    PARTNER CARE
+ Monday            Tuesday             Wednesday           Thursday          Friday
+ Apr. 5, 2027      Apr. 6, 2027        Apr. 7, 2027        Apr. 8, 2027      Apr. 9, 2027
+ 9:00-12:00        8:00 – 12:00                            9:00-11:00        9:00-11:00
+ Anatomy and       Sem I Clinic                            Introduction to   Anatomy and
+ Physiology        Group A (40                             Psychology        Physiology
+                   students)                               FINAL EXAM        FINAL
+                   PARTNER             2:00-4:00                             EXAM
+                   CARE                Introduction to
+ 2:30-4:30                             Statistics and
+ Introduction to                       Research FINAL
+ Psychology        1:00 – 5:00         EXAM
+                   Sem I Clinic
+                   Group B
+                    (40 students)
+                   PARTNER
+                   CARE
 
 
 

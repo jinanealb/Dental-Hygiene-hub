@@ -166,4 +166,3 @@ GE120 Psychology · DH110 Professionalism · EN101 College English & Computers. 
 - Test start times for Stats, Micro, Infection Control (set to class times for now).
 - Due dates: Stats Research Paper Critique, Micro pathogenic bacteria assignment, Histology & A&P assignments/tests, English items.
 - Clinic I skill-evaluation dates. Where each exam is held.
-- DH133 final (Mon Mar 8, 8–10) overlaps A&P class (Mon 9–12): she should ask.
