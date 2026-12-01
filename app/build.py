@@ -28,7 +28,7 @@ data += '\n' + tpl[r1:r2]
 plan = open(os.path.join(D, 'plan.js'), encoding='utf-8').read().replace('/*DATA*/', data)
 _n = '\nloadLocal();rebuild();render();lastRoute=route();'
 assert plan.count(_n) == 1
-plan = plan.replace(_n, '\n' + open(os.path.join(D, 'notes.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D, 'cards-ui.js'), encoding='utf-8').read() + _n)
+plan = plan.replace(_n, '\n' + open(os.path.join(D, 'notes.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D, 'cards-ui.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D, 'mock-data.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D, 'mock.js'), encoding='utf-8').read() + _n)
 
 s = src
 # ---------- fonts + look ----------

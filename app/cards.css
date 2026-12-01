@@ -71,3 +71,46 @@ body.fcopen{overflow:hidden}
 #fcRev .fcdone .btn{margin-top:8px;border-radius:var(--pr);padding:9px 20px}
 #fcRev .linkbtn{background:none;border:0;padding:0;color:var(--accent);font-weight:600;font:inherit;font-size:12px;cursor:pointer;text-align:right;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #fcRev .fctop .btn:disabled{opacity:.4}
+
+/* mock exams (mock.js): screen #mkx shares the review screen's look */
+#pv .mkrow .fcrn .sub+.sub{margin-top:1px}
+#pv .mkrow .btn{white-space:nowrap}
+@media (max-width:519px){#pv .mkrow{flex-wrap:wrap}#pv .mkrow .fcrn{flex:1 1 60%}}
+#mkx{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#mkx .fctop{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+#mkx .fctop .btn{border-radius:var(--pr);padding:6px 11px;font-size:13px;border-width:1px;min-width:40px;justify-content:center}
+#mkx .fcttl{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+#mkx .fcttl b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#mkx .fcttl span,#mkx .mksc{font-size:11.5px;color:var(--muted)}
+#mkx .mksc{min-width:40px;text-align:right;color:var(--good);font-weight:700}
+#mkx .fcbody{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px;max-width:760px;width:100%;margin:0 auto;box-sizing:border-box}
+#mkx .fcmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}
+#mkx .cchip{font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:2px;background:color-mix(in srgb,var(--c) 14%,white);color:color-mix(in srgb,var(--c) 75%,black);border-left:2px solid var(--c)}
+#mkx .pill{font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:2px;background:var(--line);color:var(--muted)}
+#mkx .mkq{font-size:15px;line-height:1.4;font-weight:600}
+#mkx .mkq.big{font-size:19px;font-family:var(--font-display);margin:4px 0 6px}
+#mkx .mkopts{display:flex;flex-direction:column;gap:8px}
+#mkx .mko{display:flex;align-items:flex-start;gap:10px;text-align:left;padding:12px 12px;border:1px solid var(--line);border-radius:var(--pr);background:var(--surface);font:inherit;font-size:15px;line-height:1.35;color:var(--ink);cursor:pointer}
+#mkx .mko:not([disabled]):hover{border-color:var(--accent)}
+#mkx .mkl{flex:none;width:22px;height:22px;display:grid;place-items:center;border-radius:2px;background:var(--line);font-size:12px;font-weight:700}
+#mkx .mko.right{border-color:var(--good);background:var(--good-soft)}#mkx .mko.right .mkl{background:var(--good);color:#fff}
+#mkx .mko.wrong{border-color:var(--bad);background:var(--bad-soft)}#mkx .mko.wrong .mkl{background:var(--bad);color:#fff}
+#mkx .mko.dim{opacity:.55}
+#mkx .mko[disabled]{cursor:default}
+#mkx .mkwhy{font-size:14px;line-height:1.45;padding:10px 12px;border-radius:var(--pr);background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--muted)}
+#mkx .mkwhy.ok{border-left-color:var(--good)}#mkx .mkwhy.no{border-left-color:var(--bad)}
+#mkx .mkwhy b{margin-right:4px}
+#mkx .fcbar{display:flex;gap:8px;justify-content:flex-end;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface);max-width:760px;width:100%;margin:0 auto;box-sizing:border-box}
+#mkx .fcbar .btn{border-radius:var(--pr);padding:11px 16px;font-size:15px;justify-content:center}
+#mkx .fcbar .btn.primary{flex:1}
+#mkx .mkres{padding:16px;border-radius:var(--pr);background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--good);text-align:center}
+#mkx .mkres.no{border-left-color:var(--bad)}
+#mkx .mkres .big{font-family:var(--font-display);font-size:40px;font-weight:700;line-height:1.1}
+#mkx .mkres.ok .big{color:var(--good)}#mkx .mkres.no .big{color:var(--bad)}
+#mkx .mkres .sub,#mkx .sub{color:var(--muted);font-size:13px;margin-top:4px}
+#mkx .mkh{font-size:14px;margin:8px 0 0}
+#mkx .mkrev{padding:10px 12px;border:1px solid var(--line);border-radius:var(--pr);background:var(--surface);display:flex;flex-direction:column;gap:5px}
+#mkx .mkrev .mkq{font-size:14px}
+#mkx .mkbad{color:var(--bad);font-size:13.5px}#mkx .mkgood{color:var(--good);font-size:13.5px;font-weight:600}
+#mkx .mkrev .mkwhy{border:0;padding:0;background:none;font-size:13px;color:var(--muted)}

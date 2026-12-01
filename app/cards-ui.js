@@ -137,6 +137,7 @@ function viewCards(){
     ${old?`<button class="pcard fcmig" data-fcmig><b>${old} old card${old===1?'':'s'} to bring over</b><span class="sub">Same next-review dates. Your old cards stay saved too.</span></button>`:''}
     <div class="fchero"><div><div class="eyebrow">Today</div><div class="big num">${all.total}<small> card${all.total===1?'':'s'}</small></div><div class="sub num">${all.due} due · ${all.fresh} new (of ${fcNewPerDay()} a day)</div></div>
       <button class="btn primary" data-fcstudy="*" ${all.total?'':'disabled'}>Study now</button></div>
+    ${typeof mkSection==='function'?mkSection():''}
     ${codes.length?`<section class="block"><h2>By class</h2><div class="list">${codes.map(c=>{const x=byCode[c],q=k[c]||{due:0,fresh:0},n=q.due+Math.min(q.fresh,all.fresh);
       return `<div class="fcrow">${fcChip(c)}<div class="fcrn"><b>${esc(fcClassName(c))}</b><span class="sub num">${x.n} card${x.n===1?'':'s'} · ${x.m} mastered</span></div><span class="num fcdue ${q.due?'on':''}">${q.due} due${q.fresh?` · ${Math.min(q.fresh,all.fresh)} new`:''}</span><button class="btn" data-fcstudy="${c||'-'}" ${n?'':'disabled'}>Study</button></div>`}).join('')}</div></section>`
       :`<div class="pcard"><h3>No cards yet</h3><div class="sub">Soon you’ll make cards from highlights and notes in your books and slides. ${old?'Bring your old cards over above to start.':''}</div></div>`}

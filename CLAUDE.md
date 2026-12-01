@@ -148,6 +148,10 @@ GE120 Psychology · DH110 Professionalism · EN101 College English & Computers. 
   Week in the bottom bar; `#week` still works and is the "Week" view of the Coming up calendar), review screen `#fcRev`
   (Space = show, 1–4 = grade, Z = undo, Esc = close), "Flashcards" card on Coming up (per class), library due box and
   old "Review" buttons now open the new review. New cards/day = `S.settings.fcNew` (default 20).
+- Mock exams (Dec 1, for DH150 Quiz 1): `app/mock-data.js` (MOCKS: questions with the right option FIRST; the screen
+  shuffles) + `app/mock.js` (Cards tab "Mock exams" section, screen `#mkx`: answer → right/wrong + why, results, retry missed).
+  In-progress run per device in localStorage `cs-mock-v1`; finished scores in doc `data/users/local/mock` {hist}.
+  New exam = add an entry to MOCKS. Not part of the FSRS deck.
 - Coming up calendar: 3 weeks / Month / Week (`cs-calmode` in localStorage), ‹ › to move, "Back to today".
 - Old per-book cards (`.../cards/<bookId>/<cardId>`) are copied by `FC.migrate({dry})` (snapshot of db.json first,
   ids `L<bookId>_<cardId>`, class from the readings when one class uses the book, "suggested" → inbox). Old docs stay.
