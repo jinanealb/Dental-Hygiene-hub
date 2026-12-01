@@ -219,6 +219,30 @@ const FC = (() => {
     } catch (e) {}
     return [...s];
   }
+  /* The class for a card from this book (and page), from the Readings tab, without asking her:
+     1. the class whose reading covers that page (chapter range or her own page range),
+     2. else the class that reads the most chapters of this book. "" only when no reading uses the book. */
+  function codeForBook(bookId, page) {
+    const hit = {}, votes = {};
+    const add = (o, c, n = 1) => { if (c) o[c] = (o[c] || 0) + n; };
+    try {
+      const b = S.books.find(x => x.id === bookId);
+      const inCh = ch => { try { const g = b && self.chapterRange && self.chapterRange(b, ch); return !!(g && page >= g[0] && page <= g[1]); } catch (e) { return false; } };
+      const keys = Object.keys(RD_BOOKS).filter(k => { const x = bookFor(k); return x && x.id === bookId; });
+      for (const r of RD) for (const x of r.s || []) if (keys.includes(x[1])) {
+        const chs = x[2] || [];
+        add(votes, r.c, Math.max(1, chs.length));
+        if (page && chs.some(inCh)) add(hit, r.c);
+      }
+      const pl = self.planDoc && self.planDoc();
+      for (const r of (pl && pl.custom && pl.custom.readings) || []) if (r.bid === bookId && r.c) {
+        add(votes, r.c, Math.max(1, (r.chs || []).length));
+        if (page && ((r.p1 && r.p2 && page >= r.p1 && page <= r.p2) || (r.chs || []).some(inCh))) add(hit, r.c);
+      }
+    } catch (e) {}
+    const best = o => (Object.entries(o).sort((a, z) => z[1] - a[1])[0] || [""])[0];
+    return best(hit) || best(votes);
+  }
   /* dry: only count. pick: {bookId: code} for books used by several classes (or none). */
   async function migrate({ dry = true, pick = {} } = {}) {
     await start();
@@ -227,10 +251,12 @@ const FC = (() => {
     for (const b of S.books) {
       let snap; try { snap = await cardCol(b.id).get(); } catch (e) { report.errors++; continue; }
       if (!snap.docs.length) continue;
-      const codes = codesForBook(b.id), code = pick[b.id] || (codes.length === 1 ? codes[0] : "");
-      const row = { id: b.id, title: b.title || b.fileName || "Book", count: 0, code, choices: codes };
+      // class per card from the Readings tab (page → chapter → class); she's only asked for books no reading uses
+      const codes = codesForBook(b.id), bookCode = codeForBook(b.id);
+      const row = { id: b.id, title: b.title || b.fileName || "Book", count: 0, code: pick[b.id] || bookCode, choices: codes };
       for (const d of snap.docs) {
         const o = d.data(); if (!o || (!o.front && !o.back)) continue;
+        const code = pick[b.id] || codeForBook(b.id, o.page) || bookCode;
         row.count++; report.cards++;
         const nid = oldId(b.id, d.id);
         if (notes.has(nid)) { report.already++; continue; }
@@ -248,7 +274,7 @@ const FC = (() => {
   }
 
   const self = { F, start, oldId, pull, flush, saveNote, deleteNote, setSuspended, answer, undo, list, queue, counts, pending, migrate,
-    codesForBook, ordsFor, note: id => notes.get(id), card: id => cards.get(id), get notes() { return notes; }, get cards() { return cards; },
+    codesForBook, codeForBook, ordsFor, note: id => notes.get(id), card: id => cards.get(id), get notes() { return notes; }, get cards() { return cards; },
     get today() { rollDay(); return today; }, onChange: fn => { subs.add(fn); return () => subs.delete(fn); } };
   return self;
 })();

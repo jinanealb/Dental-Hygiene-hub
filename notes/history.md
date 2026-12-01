@@ -250,3 +250,12 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - Old cards: nothing moves until she taps "Bring over" (db.json snapshot first). The old reader card panel still makes
   old-style cards until step 4; re-running "Bring over" picks up new ones (idempotent).
 - CSS class clashes found in testing: `.fc` (old review card) and `.month` (planner) → used `.fcb`, `.mcalm`, `.mcout`.
+
+## Dec 1 2026: her 11 old cards deleted, DH150 Quiz 1 cards, class picked from Readings (server session)
+- She asked to delete her 11 old cards (all AI "suggested" leftovers): removed from db.json (copy first:
+  `backups/db-before-card-delete-20261201-012528.json`). Server stopped during the edit.
+- 50 basic cards for DH150 Quiz 1 (Dec 1, L1–L6) written from her Canvas slides straight into `cards/items.jsonl`
+  (ids `q1dh150_NN`, tags "Quiz 1" + lesson, `x` = slide source). New cards a day set to 50 so all show today.
+- "Bring over" no longer asks which class: `FC.codeForBook(bookId, page)` = class whose reading covers that page
+  (chapter range via `FC.chapterRange`, set by cards-ui.js, or her own page range), else the class that reads the most
+  chapters of the book. She's only asked for books no reading uses.

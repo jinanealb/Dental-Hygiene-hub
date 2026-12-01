@@ -1,5 +1,5 @@
 /* ---------- Flashcards: Cards tab, review screen, "Flashcards" card on Coming up (data: app/cards.js FC) ---------- */
-FC.planDoc=()=>P;
+FC.planDoc=()=>P;FC.chapterRange=(b,n)=>chapterRange(b,n);
 const fcNewPerDay=()=>Math.max(0,+(S.settings.fcNew??20));
 const fcClassName=code=>code&&C[code]?C[code].name:'No class';
 const fcChip=code=>code&&C[code]?chip(code):'<span class="cchip" style="--c:#8b8a99">Other</span>';
@@ -105,7 +105,7 @@ async function fcMigrateSheet(){
     return `<option value="">No class</option>${first.map(c=>`<option value="${c}">${esc(C[c].name)}</option>`).join('')}${first.length&&rest.length?'<option disabled>──────</option>':''}${rest.map(c=>`<option value="${c}">${esc(C[c].name)}</option>`).join('')}`};
   el.innerHTML=`<h3>Bring over your old cards</h3>
     <p>${r.added} card${r.added===1?'':'s'} from ${r.books.length} book${r.books.length===1?'':'s'} will move to the new Cards, with the same next-review dates.${r.inbox?` ${r.inbox} that were waiting for your OK go to “To sort”.`:''} Your old cards stay saved too.</p>
-    ${need.length?`<p class="sub">These books are used by more than one class (or none). Pick the class for their cards:</p>${need.map(b=>`<label>${esc(b.title)} · ${b.count} card${b.count===1?'':'s'}<select data-bk="${esc(b.id)}">${opts(b)}</select></label>`).join('')}`:''}
+    ${need.length?`<p class="sub">These books aren’t in your Readings, so the class can’t be found from them. Pick the class for their cards:</p>${need.map(b=>`<label>${esc(b.title)} · ${b.count} card${b.count===1?'':'s'}<select data-bk="${esc(b.id)}">${opts(b)}</select></label>`).join('')}`:''}
     <div class="row end" style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn" data-x="cancel">Not now</button><button type="button" class="btn primary" data-x="go">Move ${r.added} card${r.added===1?'':'s'}</button></div>`;
   el.querySelector('[data-x=cancel]').onclick=()=>closeSheet();
   el.querySelector('[data-x=go]').onclick=async e=>{
