@@ -1,0 +1,226 @@
+/* ================= Claude (her own API key, on the server) =================
+   - Blank-page sessions: a blank notebook tied to a lecture (doc.bp = {lec}); opens with the slides beside it.
+     "Check with Claude" → score, what she got, what she missed (tap → that slide), mistakes, cards for the gaps.
+   - Cards from a lecture: slides + everything she wrote on them + her reading highlights → cards to review, then add.
+   - Mock exams: chosen lectures + readings → multiple choice, listed with the other mock exams (mock.js).
+   Jobs run on the server one at a time; each is a doc data/users/<uid>/ai/<id> {kind,status,step,result,usd}. */
+let AIJ={},AIST=null,aiStAt=0,aiSeen=new Set(JSON.parse(localStorage.getItem('cs-ai-seen')||'[]'));
+const aiDoc=id=>S.db.doc(`data/users/${S.uid}/ai/${id}`);
+function aiInit(){
+  if(!S.db||!S.uid)return;
+  S.db.collection(`data/users/${S.uid}/ai`).onSnapshot(s=>{
+    const prev=AIJ;AIJ={};for(const d of s.docs)AIJ[d.id]=d.data();
+    for(const [id,j] of Object.entries(AIJ)){const was=prev[id];
+      if(was&&was.status!==j.status&&j.status==='done'&&!aiSeen.has(id))toast(j.kind==='mock'?'Your mock exam is ready':j.kind==='blank'?'Claude checked your blank page':'Your new cards are ready to review',3500);
+      if(was&&was.status!==j.status&&j.status==='failed')toast('Claude: '+(j.error||'that didn’t work'),5000)}
+    aiPaint();const r=route();if(r==='cards'||r==='today'||r.startsWith('notes'))render()},()=>{});
+}
+function aiStatus(force){
+  if(!force&&Date.now()-aiStAt<60000)return AIST;aiStAt=Date.now();
+  fetch('/api/ai/key',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j){AIST=j;if(route()==='cards')render()}},()=>{});
+  return AIST;
+}
+const aiReady=()=>!!(AIST&&AIST.key);
+const aiJobs=()=>Object.entries(AIJ).map(([id,j])=>({id,...j})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+const aiBusy=()=>aiJobs().filter(j=>j.status==='running'||j.status==='waiting');
+const aiMarkSeen=id=>{aiSeen.add(id);try{localStorage.setItem('cs-ai-seen',JSON.stringify([...aiSeen].slice(-200)))}catch(e){}aiPaint()};
+
+/* ---- what to send: readings of a class up to today, cards she already has ---- */
+function aiReads(code){
+  const out=[],seen=new Set();
+  try{for(const x of readingsIn('2000-01-01',iso(new Date())).filter(x=>x.r.c===code))for(const l of rowLines(x.r,x.id)){
+    if(!l.b||!l.range||l.opt)continue;const k=l.b.id+':'+l.range[0];if(seen.has(k))continue;seen.add(k);
+    out.push({book:l.b.id,p1:l.range[0],p2:l.range[1]||l.range[0],label:l.lab})}}catch(e){console.warn(e)}
+  return out.slice(-30);
+}
+const aiHave=code=>[...FC.notes.values()].filter(n=>n.code===code&&n.status!=='deleted').map(n=>n.f).filter(Boolean).slice(-300);
+
+async function aiRun(p){
+  if(!aiReady()){aiKeySheet();return null}
+  try{const r=await fetch('/api/ai/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});const j=await r.json();
+    if(!j.ok){toast(j.error||'Couldn’t start that.',4500);return null}
+    AIJ[j.id]={...p,status:'waiting',step:'Starting…',createdAt:Date.now()};aiPaint();return j.id}
+  catch(e){toast('Couldn’t reach the server. Check your connection.');return null}
+}
+
+/* ---- bottom bar: jobs in progress / ready ---- */
+const aiBar=h('div',{id:'aiBar',hidden:true});document.body.append(aiBar);
+setInterval(()=>{if(!aiBar.hidden)aiPaint()},1000);
+function aiLabel(j){return j.kind==='mock'?(j.title||'Mock exam'):j.kind==='blank'?'Blank-page check'+(j.title?' · '+j.title:''):'Cards'+(j.title?' · '+j.title:'')}
+function aiPaint(){
+  const L=aiJobs().filter(j=>j.status==='running'||j.status==='waiting'||(j.status==='done'&&!aiSeen.has(j.id)&&Date.now()-(j.endedAt||0)<6*3600e3));
+  aiBar.hidden=!L.length;
+  aiBar.replaceChildren(...L.slice(0,3).map(j=>{const sec=Math.max(0,Math.round((Date.now()-(j.createdAt||Date.now()))/1000));
+    return h('div',{class:'imp ai'+(j.status==='done'?' ok':'')},
+      h('div',{class:'impT'},h('b',{},'✦ '+aiLabel(j)),h('span',{},j.status==='done'?'Ready':`${j.step||'Working…'} · ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`)),
+      j.status==='done'?h('span',{class:'impA'},h('button',{class:'btn primary',onclick:()=>aiOpen(j.id)},'Open'),h('button',{class:'linkbtn',onclick:()=>aiMarkSeen(j.id)},'Later'))
+        :h('div',{class:'impP'},h('i',{class:'run'})))}));
+}
+function aiOpen(id){const j=AIJ[id];if(!j)return;aiMarkSeen(id);
+  if(j.status==='failed'){toast(j.error||'That didn’t work.',4000);return}
+  if(j.status!=='done'){toast('Still working on it…');return}
+  if(j.kind==='mock'){closeSheet();if(route()!=='cards')location.hash='#cards';setTimeout(()=>mkStart('ai'+id),50);return}
+  if(j.kind==='blank')aiBlankSheet(id);else aiCardsSheet(id)}
+
+/* ---- key ---- */
+function aiKeySheet(){
+  const inp=h('input',{type:'password',placeholder:'sk-ant-…',autocomplete:'off',spellcheck:'false',style:{width:'100%'}});
+  const msg=h('p',{class:'small muted'},'From console.anthropic.com → API keys. It’s saved on your server only and never shown again.');
+  const go=h('button',{class:'btn primary',onclick:async()=>{go.disabled=true;go.textContent='Checking…';
+    try{const r=await fetch('/api/ai/key',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:inp.value})});const j=await r.json();
+      if(j.ok){inp.value='';closeSheet();toast('Key saved. Claude is ready.',3000);aiStatus(true)}else{msg.textContent=j.error;msg.style.color='var(--bad)'}}
+    catch(e){msg.textContent='Couldn’t reach the server.'}
+    go.disabled=false;go.textContent='Save key'}},'Save key');
+  openSheet(h('h3',{},'Claude API key'),msg,inp,h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Cancel'),go));
+}
+
+/* ---- Cards tab section ---- */
+function aiSection(){
+  const st=aiStatus();
+  if(!st)return '';
+  if(!st.key)return `<section class="block"><h2>✦ Claude</h2><div class="pcard aicard"><div><b>Make cards and mock exams from your own notes</b><div class="sub">Claude reads your slides, everything you wrote on them, your blank pages and your reading highlights.</div></div><button class="btn primary" data-aikey>Add API key</button></div></section>`;
+  const jobs=aiJobs().slice(0,6);
+  return `<section class="block"><div class="row-head"><h2>✦ Claude</h2><span class="sub num">This month: $${(st.month.usd||0).toFixed(2)} · ${st.month.runs} run${st.month.runs===1?'':'s'}</span></div>
+    <div class="aiacts"><button class="pcard aiact" data-aicards><b>Cards from a lecture</b><span class="sub">Uses your notes and highlights · about $0.30</span></button>
+      <button class="pcard aiact" data-aimock><b>Mock exam</b><span class="sub">Pick lectures, get exam-style questions · about $0.50–1</span></button>
+      <button class="pcard aiact" data-aiblank><b>Blank-page session</b><span class="sub">Write what you remember, slides beside you · about $0.15</span></button></div>
+    ${jobs.length?`<div class="list aijobs">${jobs.map(j=>`<button class="fcrow" data-aiopen="${esc(j.id)}">${fcChip(j.code||'')}<div class="fcrn"><b>${esc(aiLabel(j))}</b><span class="sub">${j.status==='done'?aiDoneText(j):j.status==='failed'?'<span style="color:var(--bad)">'+esc(j.error||'Failed')+'</span>':esc(j.step||'Working…')}</span></div><span class="sub num">${j.usd!=null?'$'+j.usd.toFixed(2):''}</span></button>`).join('')}</div>`:''}
+    <div class="sub" style="margin-top:6px">Model: Claude Opus 5.5 · <button class="linkbtn" data-aikey>Change key</button> · <button class="linkbtn" data-aikeydel>Remove key</button></div></section>`;
+}
+function aiDoneText(j){const r=j.result||{};
+  if(j.kind==='mock')return `${(r.qs||[]).length} questions · ready`;
+  if(j.kind==='blank')return `Score ${r.score}% · ${(r.missed||[]).length} missed point${(r.missed||[]).length===1?'':'s'}${j.added?' · cards added':''}`;
+  return `${(r.cards||[]).length} cards${j.added?` · ${j.added} added`:' · tap to review'}`}
+
+/* ---- picking a lecture ---- */
+function aiLectures(code){
+  const L=lecList().filter(f=>f.code===code&&f.blob&&!PPT_SKIP.test(f.name)).sort(lecSort).map(f=>({id:'cv'+f.id,name:lecName(f.name),thumb:f.thumb,ink:!!INKLIST['cv'+f.id]}));
+  for(const [id,n] of Object.entries(NBS))if(!id.startsWith('cv')&&n.kind==='pdf'&&n.code===code)L.push({id,name:n.title||'PDF',thumb:n.thumb,ink:!!INKLIST[id]});
+  return L;
+}
+function aiClassPicker(title,next){
+  const list=h('div',{class:'pickList'});
+  for(const c of COURSES){const n=aiLectures(c.code).length;if(!n)continue;
+    list.append(h('button',{class:'pickI',onclick:()=>next(c.code)},h('i',{style:{background:c.color}}),h('span',{},h('b',{},c.name),h('small',{},`${n} lecture${n===1?'':'s'}`))))}
+  openSheet(h('h3',{},title),list,h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Cancel')));
+}
+function aiLecturePicker(code,title,hint,next){
+  const list=h('div',{class:'pickList'});
+  for(const x of aiLectures(code))list.append(h('button',{class:'pickI',onclick:()=>next(x)},x.thumb?h('img',{src:blobUrl(x.thumb),alt:'',loading:'lazy'}):h('i',{}),h('span',{},h('b',{},x.name),h('small',{},x.ink?'✎ You wrote on it':'No notes on it yet'))));
+  openSheet(h('h3',{},title),h('p',{class:'small muted',style:{margin:0}},hint),list,h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Cancel')));
+}
+async function aiCardsFor(id){
+  const d=nbDocFor(id);if(!d)return;closeSheet();
+  const jid=await aiRun({kind:'cards',nb:id,code:d.code,title:d.title,n:20,reads:aiReads(d.code),have:aiHave(d.code)});
+  if(jid)toast('Claude is reading your notes. Keep studying, it’ll tell you when the cards are ready.',4000);
+}
+
+/* ---- mock exam builder ---- */
+function aiMockSheet(code){
+  const L=aiLectures(code),chk=new Map();
+  const list=h('div',{class:'pickList'});
+  for(const x of L){const cb=h('input',{type:'checkbox',checked:true});chk.set(x.id,cb);list.append(h('label',{class:'pickI aichk'},cb,h('span',{},h('b',{},x.name),h('small',{},x.ink?'✎ You wrote on it':''))))}
+  const n=h('select',{},...[15,20,30,40,50].map(v=>h('option',{value:v,selected:v===30},v+' questions')));
+  const go=h('button',{class:'btn primary',onclick:async()=>{const lecs=[...chk].filter(([,cb])=>cb.checked).map(([id])=>id);
+    if(!lecs.length){toast('Pick at least one lecture.');return}if(lecs.length>12){toast('Pick 12 lectures or fewer.');return}
+    closeSheet();const jid=await aiRun({kind:'mock',code,lecs,n:+n.value,reads:aiReads(code),title:`${C[code].short} · Claude mock exam`});
+    if(jid)toast('Claude is writing your exam. It takes a few minutes.',4000)}},'Make the exam');
+  openSheet(h('h3',{},`Mock exam · ${C[code].name}`),h('p',{class:'small muted',style:{margin:0}},'Questions come from these lectures, what you wrote on them, and your highlighted readings for this class.'),list,
+    h('div',{class:'row end'},n,h('span',{class:'grow'}),h('button',{class:'btn',onclick:closeSheet},'Cancel'),go));
+}
+const aiMocks=()=>aiJobs().filter(j=>j.kind==='mock'&&j.status==='done'&&j.result&&(j.result.qs||[]).length)
+  .map(j=>({id:'ai'+j.id,code:j.code,title:j.result.title||'Claude mock exam',sub:'Made by Claude from your notes · '+new Date(j.createdAt).toLocaleDateString(undefined,{month:'short',day:'numeric'}),qs:j.result.qs.filter(q=>Array.isArray(q.o)&&q.o.length>=2),ai:j.id}));
+
+/* ---- cards to review → add ---- */
+function aiCardList(cards,code,src){
+  const rows=cards.map((c,i)=>{const cb=h('input',{type:'checkbox',checked:true});
+    return {c,cb,el:h('label',{class:'aicardrow'},cb,h('span',{},h('b',{},c.f),h('span',{},c.b),c.x?h('small',{},c.x):'',c.slide?h('small',{class:'muted'},'Slide '+c.slide):''))}});
+  const add=async(jid)=>{const pick=rows.filter(r=>r.cb.checked);if(!pick.length){toast('Nothing picked.');return 0}
+    for(const {c} of pick)FC.saveNote({type:'basic',f:c.f,b:c.b,x:c.x||'',code,wk:null,tags:['claude'],src:{k:'slide',id:src||'',p:c.slide||0},status:'active'});
+    try{await aiDoc(jid).update({added:pick.length})}catch(e){}
+    toast(`${pick.length} card${pick.length===1?'':'s'} added to ${C[code]?C[code].short:'your deck'}`,3000);return pick.length};
+  return {el:h('div',{class:'aicards'},...rows.map(r=>r.el)),add,rows};
+}
+function aiCardsSheet(id){
+  const j=AIJ[id],r=j.result||{},code=j.code||'';
+  const L=aiCardList(r.cards||[],code,j.nb);
+  const all=h('button',{class:'linkbtn',onclick:()=>{const on=!L.rows.every(x=>x.cb.checked);for(const x of L.rows)x.cb.checked=on}},'All / none');
+  openSheet(h('h3',{},`✦ ${(r.cards||[]).length} cards · ${j.title||''}`),h('p',{class:'small muted',style:{margin:0}},j.added?`You already added ${j.added} of these.`:'Untick the ones you don’t want, then add.'),all,L.el,
+    h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Close'),h('button',{class:'btn primary',onclick:async()=>{if(await L.add(id))closeSheet()}},'Add to my cards')));
+}
+
+/* ---- blank-page sessions ---- */
+async function aiStartBlank(lecId){
+  const ld=nbDocFor(lecId);if(!ld){toast('Couldn’t find that lecture.');return}
+  const id=uidc('nb').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const doc={title:`Blank page · ${ld.title||'Lecture'}`,code:ld.code,kind:'blank',pages:['b1'],blank:{b1:{paper:'plain'}},aspect:1.294,createdAt:Date.now(),bp:{lec:lecId}};
+  try{await nbDoc(id).set(doc)}catch(e){toast('Couldn’t save. Check your connection.');return}
+  NBS[id]=doc;closeSheet();location.hash='#nb-'+id;
+}
+const bpFor=lecId=>Object.entries(NBS).filter(([,n])=>n.bp&&n.bp.lec===lecId).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+async function aiCheckBlank(bpId){
+  const d=NBS[bpId]||(NBV&&NBV.id===bpId?NBV.doc:null);if(!d||!d.bp)return;
+  try{await InkStore.flush&&InkStore.flush()}catch(e){}
+  const jid=await aiRun({kind:'blank',bp:bpId,lec:d.bp.lec,code:d.code,title:(d.title||'').replace(/^Blank page · /,'')});
+  if(jid){nbDoc(bpId).update({bpJob:jid}).catch(()=>{});toast('Claude is reading your page. Takes about a minute.',3500)}
+}
+function aiBlankSheet(id){
+  const j=AIJ[id],r=j.result||{},code=j.code||'',lec=(j.p&&j.p.lec)||'';
+  const jump=n=>{closeSheet();if(NBV&&NB2&&NB2.id===lec)nbJumpTo('p'+n,NB2);else if(NBV&&NBV.id===lec)nbJumpTo('p'+n,NBV);else{NBJUMP={id:lec,k:'p'+n};location.hash='#nb-'+lec}};
+  const L=aiCardList(r.cards||[],code,lec);
+  const sc=Math.max(0,Math.min(100,r.score|0));
+  openSheet(h('h3',{},'✦ Blank page · '+(j.title||'')),
+    h('div',{class:'aiscore'},h('b',{class:'num',style:{color:sc>=80?'var(--ok,#15803d)':sc>=60?'#b45309':'var(--bad)'}},sc+'%'),h('span',{},r.summary||'')),
+    (r.missed||[]).length?h('div',{class:'aisec'},h('h4',{},`Missed (${r.missed.length})`),...r.missed.map(m=>h('div',{class:'aimiss'},h('span',{},m.point),m.slide?h('button',{class:'linkbtn',onclick:()=>jump(m.slide)},'Slide '+m.slide):''))):'',
+    (r.wrong||[]).length?h('div',{class:'aisec'},h('h4',{},'Mixed up'),...r.wrong.map(w=>h('div',{class:'aiwrong'},h('s',{},w.wrote),h('span',{},'→ '+w.fix)))):'',
+    (r.covered||[]).length?h('details',{class:'aisec'},h('summary',{},`You got (${r.covered.length})`),h('ul',{},...r.covered.map(c=>h('li',{},c)))):'',
+    (r.cards||[]).length?h('div',{class:'aisec'},h('h4',{},`Cards for what you missed (${r.cards.length})`),j.added?h('p',{class:'small muted'},`Added ${j.added} already.`):'',L.el):'',
+    h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Close'),(r.cards||[]).length?h('button',{class:'btn primary',onclick:async()=>{if(await L.add(id))closeSheet()}},'Add these cards'):''));
+}
+// lectures she opened in the last 2 weeks with no blank-page session yet (classes that have started)
+function bpDue(){
+  const cut=Date.now()-14*864e5,out=[];
+  for(const [id,n] of Object.entries(NBS)){
+    if(!(n.kind==='cv'||n.kind==='pdf')||!n.openedAt||n.openedAt<cut||PPT_SKIP.test(n.title||'')||/syllabus|cue cards|numbering/i.test(n.title||''))continue;
+    if(bpFor(id).length||(n.bpSkip))continue;
+    out.push({id,...n});
+  }
+  return out.sort((a,b)=>b.openedAt-a.openedAt);
+}
+function bpTodayCard(){
+  if(!aiReady())return '';
+  const L=bpDue();if(!L.length)return '';
+  return `<div class="pcard bpday"><div class="fch"><div><h3>Blank pages to do</h3><div class="sub">Write what you remember from each lecture, slides beside you. Claude checks it.</div></div></div>
+    <div class="list">${L.slice(0,4).map(n=>`<div class="fcrow">${fcChip(n.code)}<div class="fcrn"><b>${esc(n.title||'Lecture')}</b><span class="sub">Opened ${esc(cvAgo(new Date(n.openedAt).toISOString()))}</span></div><button class="btn primary" data-bpstart="${esc(n.id)}">Start</button><button class="linkbtn" data-bpskip="${esc(n.id)}">Skip</button></div>`).join('')}</div>
+    ${L.length>4?`<div class="sub">+ ${L.length-4} more</div>`:''}</div>`;
+}
+
+/* ---- the notebook's ✦ button ---- */
+function aiNbButton(V){
+  const d=V.doc;
+  if(d.bp)return h('button',{class:'tbBtn primary aiChk',title:'Check this blank page with Claude',onclick:e=>{e.stopPropagation();aiCheckBlank(V.id)}},'✦ Check with Claude');
+  if(d.kind!=='cv'&&d.kind!=='pdf')return null;
+  return h('button',{class:'tbBtn aiB',title:'Claude',onclick:e=>{e.stopPropagation();aiNbSheet(V.id)}},'✦ Claude');
+}
+function aiNbSheet(id){
+  const d=nbDocFor(id);if(!d)return;const past=bpFor(id);
+  openSheet(h('h3',{},'✦ '+(d.title||'Lecture')),
+    h('button',{class:'pcard aiact',onclick:()=>aiStartBlank(id)},h('b',{},'Start a blank-page session'),h('span',{class:'sub'},'A blank page opens with these slides beside it. Write everything you remember, then tap “Check with Claude”.')),
+    h('button',{class:'pcard aiact',onclick:()=>{if(!aiReady()){aiKeySheet();return}aiCardsFor(id)}},h('b',{},'Make 20 cards from this lecture'),h('span',{class:'sub'},'Uses the slides, everything you wrote on them and your highlighted readings. You pick which to keep.')),
+    past.length?h('div',{class:'aisec'},h('h4',{},'Your blank pages for this lecture'),...past.map(([bid,n])=>{const j=n.bpJob&&AIJ[n.bpJob];
+      return h('div',{class:'aimiss'},h('a',{href:'#nb-'+bid,onclick:closeSheet},new Date(n.createdAt).toLocaleDateString(undefined,{month:'short',day:'numeric'})),h('span',{class:'sub'},j&&j.status==='done'?`Score ${j.result.score}%`:'Not checked yet'),j&&j.status==='done'?h('button',{class:'linkbtn',onclick:()=>aiBlankSheet(n.bpJob)},'See feedback'):'')})):'',
+    h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Close')));
+}
+
+/* ---- clicks on the planner/cards screens ---- */
+pv.addEventListener('click',e=>{
+  const t=e.target.closest('[data-aikey],[data-aikeydel],[data-aicards],[data-aimock],[data-aiblank],[data-aiopen],[data-bpstart],[data-bpskip]');if(!t)return;const d=t.dataset;
+  if(t.hasAttribute('data-aikey'))aiKeySheet();
+  else if(t.hasAttribute('data-aikeydel')){if(confirm('Remove your Claude API key from the server?'))fetch('/api/ai/key',{method:'DELETE'}).then(()=>{toast('Key removed');aiStatus(true)})}
+  else if(t.hasAttribute('data-aicards'))aiClassPicker('Cards from which class?',code=>aiLecturePicker(code,'Cards from which lecture?','Claude writes 20 cards; you pick which to keep.',x=>aiCardsFor(x.id)));
+  else if(t.hasAttribute('data-aimock'))aiClassPicker('Mock exam for which class?',code=>aiMockSheet(code));
+  else if(t.hasAttribute('data-aiblank'))aiClassPicker('Blank page for which class?',code=>aiLecturePicker(code,'Which lecture?','A blank page opens with the slides beside it.',x=>aiStartBlank(x.id)));
+  else if(d.aiopen)aiOpen(d.aiopen);
+  else if(d.bpstart)aiStartBlank(d.bpstart);
+  else if(d.bpskip)nbDoc(d.bpskip).update({bpSkip:Date.now()}).then(()=>{NBS[d.bpskip]={...NBS[d.bpskip],bpSkip:Date.now()};render()}).catch(()=>{});
+});

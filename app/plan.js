@@ -72,7 +72,7 @@ window.planStoreReady=function(){
   if(!S.db||!S.uid){setSync(S.offline?'Not signed in · saved in this browser':'Saved in this browser');return}
   semRef=S.db.doc(`data/users/${S.uid}/plan`);
   S.db.doc(`data/users/${S.uid}/canvas`).onSnapshot(s=>{CV=s.exists?s.data():null;rebuild();render()},()=>{});
-  notesInit();
+  notesInit();if(typeof aiInit==='function'){aiInit();aiStatus(true)}
   let first=true;
   semRef.onSnapshot(async s=>{
     if(!s.exists){
@@ -380,7 +380,7 @@ function viewToday(){
   const tba=ITEMS.filter(i=>!i.d&&(isDeadline(i)||isTest(i)));
   const missingCount=GLOBAL_MISSING.length+COURSES.reduce((a,c)=>a+c.missing.length,0);
   return `<div class="row-head"><h1>Coming up</h1><span class="sub">${esc(fmtD(t))}</span></div>
-    ${cvTodayCard()}${fcTodayCard()}${hero}${tiles}
+    ${cvTodayCard()}${fcTodayCard()}${typeof bpTodayCard==='function'?bpTodayCard():''}${hero}${tiles}
     ${cal3()}
     ${tba.length?`<a href="#deadlines" class="pcard" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><h3>${tba.length} tests and deadlines have no date yet</h3><div class="sub">Add each date as soon as your profs announce it.</div></div><span class="pill warn">TBA</span></a>`:''}
     <details class="fold"><summary><span>What’s still missing <span class="pill warn">${missingCount}</span></span></summary><div class="inner">

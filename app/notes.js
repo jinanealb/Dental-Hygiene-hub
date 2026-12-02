@@ -44,7 +44,7 @@ function viewNotes(code){
     const cn=fs.filter(lecNew).length;
     return `<div><a class="linkbtn" href="#notes">‹ All classes</a></div>
       <div class="nbHead" style="--c:${C[c].color}"><div>${chip(c)}<h1>${esc(C[c].name)}</h1><div class="sub">${fs.length} lecture${fs.length===1?'':'s'}${cn?` · <b>${cn} new</b>`:''}</div></div>
-        <span class="acts"><button class="btn" data-nbnew="${c}">+ Notebook</button><button class="btn" data-nbpdf="${c}">+ PDF</button></span></div>
+        <span class="acts">${nbSyncBtn(true)}<button class="btn" data-nbnew="${c}">+ Notebook</button><button class="btn" data-nbpdf="${c}">+ PDF</button></span></div>
       ${notesSearchBox(c)}
       <section class="block"><h2>My notebooks</h2><div class="lecs">${Object.entries(IMPORTS).filter(([,x])=>x.code===c).map(([k,x])=>impCard(k,x)).join('')}${mine.sort((a,b)=>(b[1].openedAt||b[1].createdAt||0)-(a[1].openedAt||a[1].createdAt||0)).map(([id,nb])=>ownCard(id,nb)).join('')}
         <button class="lec newnb" data-nbnew="${c}" style="--c:${C[c].color}"><span class="th"><i class="ph plus">+</i></span><span class="lt">New notebook</span><span class="lm"><span class="sub">Blank pages for your own notes</span></span></button></div></section>
@@ -62,7 +62,7 @@ function viewNotes(code){
       <span class="fname">${esc(c.name)}</span>
       <span class="fmeta">${n?`${n} lecture${n===1?'':'s'}`:'Nothing yet'}${nn?` <span class="pill new">${nn} new</span>`:''}</span>
     </a>`}).join('');
-  return `<h1>Notes</h1><div class="sub">${esc(sync)}${nNew?` · <b>${nNew} new</b> <button class="linkbtn" data-nbseenall>Mark all as seen</button>`:''}</div>
+  return `<h1>Notes</h1><div class="sub">${esc(sync)} ${nbSyncBtn()}${nNew?` · <b>${nNew} new</b> <button class="linkbtn" data-nbseenall>Mark all as seen</button>`:''}</div>
     ${notesSearchBox('')}
     ${recent.length?`<section class="block"><h2>Recently opened</h2><div class="lecs">${recent.map(([id,nb])=>id.startsWith('cv')&&LEC&&LEC.files[id.slice(2)]?lecCard(LEC.files[id.slice(2)]):ownCard(id,nb)).join('')}</div></section>`:''}
     <section class="block"><h2>Classes</h2><div class="folders">${folders}</div></section>`;
@@ -262,10 +262,12 @@ async function openNotebook(id){
   V.tb=inkToolbar({nb:()=>InkStore.nb(ACT().id),input:inputProxy});
   V.panes=h('div',{class:'nbPanes'},V.wrap);
   V.topPg=h('span',{class:'nbPg num top'},'');
-  nbView.replaceChildren(h('div',{class:'nbTop'},back,title,h('span',{class:'grow'}),V.topPg,findB,gridB,pdfB,splitB,addPg,zoomOut,zoomIn,save),h('div',{class:'nbTools'},V.tb),V.panes);
+  const aiB=typeof aiNbButton==='function'?aiNbButton(V):null;
+  nbView.replaceChildren(h('div',{class:'nbTop'},back,title,h('span',{class:'grow'}),aiB,V.topPg,findB,gridB,pdfB,splitB,addPg,zoomOut,zoomIn,save),h('div',{class:'nbTools'},V.tb),V.panes);
   nbView.classList.remove('split');
   const jump=NBJUMP&&NBJUMP.id===id?NBJUMP.k:null;NBJUMP=null;
   await paneLoad(V,jump);
+  if(doc.bp&&doc.bp.lec&&NBV===V&&!NB2)openSecond(doc.bp.lec);
 }
 /* ---------- a second document beside the first ---------- */
 function nbPickSecond(){
@@ -506,3 +508,16 @@ async function nbExport(){
     else{const a=h('a',{href:URL.createObjectURL(file),download:name+'.pdf'});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
   }catch(e){console.warn(e);toast('Couldn’t make the PDF. Try again with internet.',4000)}
 }
+
+/* ---------- "Sync now": ask Canvas right away (teachers post slides mid-class) ---------- */
+let NSYNC=null; // null | 'busy'
+const nbSyncBtn=big=>NSYNC==='busy'?`<button class="${big?'btn':'linkbtn'}" disabled>Checking Canvas…</button>`:`<button class="${big?'btn':'linkbtn'}" data-nbsync>↻ Sync now</button>`;
+async function nbSyncNow(){
+  if(NSYNC)return;NSYNC='busy';render();
+  try{const r=await fetch('/api/canvas/sync?wait=1',{method:'POST'}),j=await r.json();
+    if(!j.ok)toast('Canvas sync failed: '+(j.error||''),4500);
+    else toast(j.newFiles>0?`${j.newFiles} new file${j.newFiles===1?'':'s'} from Canvas`:'Up to date. Nothing new on Canvas.',3500);
+  }catch(e){toast('Couldn’t reach the server.')}
+  NSYNC=null;render();
+}
+pv.addEventListener('click',e=>{if(e.target.closest('[data-nbsync]'))nbSyncNow()});

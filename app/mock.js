@@ -5,14 +5,15 @@ const MKL='cs-mock-v1';
 let MK=null,MKH={},mkF=false;   // MK = the run on screen; MKH = finished attempts per exam
 const mkLoad=()=>{try{return JSON.parse(localStorage.getItem(MKL)||'{}')}catch(e){return{}}};
 const mkSave=()=>{try{const all=mkLoad();if(MK&&!MK.done)all[MK.id]=MK;else if(MK)delete all[MK.id];localStorage.setItem(MKL,JSON.stringify(all))}catch(e){}};
-const mkExam=id=>MOCKS.find(x=>x.id===id);
+const mkAll=()=>[...(typeof MOCKS!=='undefined'?MOCKS:[]),...(typeof aiMocks==='function'?aiMocks():[])];
+const mkExam=id=>mkAll().find(x=>x.id===id);
 const mkShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const mkRef=()=>S.db&&S.uid?S.db.doc(`data/users/${S.uid}/mock`):null;
 function mkFetch(){const r=mkRef();if(!r||mkF)return;mkF=true;r.get().then(s=>{if(s.exists){MKH=(s.data()||{}).hist||{};if(route()==='cards'&&!MK)render()}}).catch(()=>{})}
 function mkSection(){
-  if(typeof MOCKS==='undefined'||!MOCKS.length)return '';
+  const ALL=mkAll();if(!ALL.length)return '';
   mkFetch();const run=mkLoad();
-  return `<section class="block"><h2>Mock exams</h2><div class="list">${MOCKS.map(x=>{
+  return `<section class="block"><h2>Mock exams</h2><div class="list">${ALL.map(x=>{
     const h=MKH[x.id]||[],last=h[h.length-1],best=h.length?Math.max(...h.filter(a=>a.full).map(a=>a.pct),0):null,r=run[x.id];
     const info=r?`In progress · question ${Math.min(r.i+1,r.order.length)} of ${r.order.length}`:last?`Last: ${last.pct}%${best!=null&&h.some(a=>a.full)?` · best: ${best}%`:''} · ${h.length} attempt${h.length===1?'':'s'}`:`${x.qs.length} questions · not done yet`;
     const miss=last&&last.miss&&last.miss.length;

@@ -50,8 +50,12 @@ notes/history.md          what was built and why, decisions, known issues
 - Build + put live: `./deploy.sh` (builds, keeps the previous live file as `/opt/chairside/app.html.prev`, copies the new one).
   Refreshing the app shows changes; no restart needed for app changes.
 - Undo the last deploy fast: `cp /opt/chairside/app.html.prev /opt/chairside/app.html`
-- Server program changes (server/main.go) need Go: `apt-get install -y golang-go`, then
-  `cd server && go build -o chairside . && install -m 755 chairside /opt/chairside/chairside && systemctl restart chairside`
+- Server program changes (server/*.go): **build on GitHub, not on the droplet** (her preference for bigger changes, Dec 2):
+  the droplet has 1 GB RAM and compiling the Anthropic SDK there swaps for 30+ min and starves the live server.
+  Commit + push → workflow `.github/workflows/server.yml` (vet, test, build) → `scripts/fetch-server.sh` downloads that
+  build for the current commit, keeps `/opt/chairside/chairside.prev`, installs and restarts (`--no-install` = just
+  save `server/chairside` for testing). Small edits that don't touch the SDK can still build locally with
+  `GOTOOLCHAIN=go1.25.5 go build -p 1 -o chairside .` (go.mod needs Go ≥ 1.25; the system Go is 1.22).
 - Logs: `journalctl -u chairside -f` · Status: `systemctl status chairside` · Password: `sudo chairside-password`
 - Commit every working change with a clear message. Push if a remote is set.
 

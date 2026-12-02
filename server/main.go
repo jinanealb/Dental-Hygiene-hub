@@ -56,8 +56,16 @@ func main() {
 	flag.StringVar(&plainHTTP, "http", "", "serve plain HTTP on this address instead (testing only), e.g. :8080")
 	setPw := flag.Bool("set-password", false, "set the login password and exit")
 	dry := flag.Bool("canvas-dry-run", false, "read Canvas once, print a summary, save nothing")
+	aiPrev := flag.String("ai-preview", "", "notebook id: write what Claude would see (text + page pictures) into -ai-out, send nothing")
+	aiOut := flag.String("ai-out", "", "folder for -ai-preview")
+	aiReadsF := flag.String("ai-reads", "", `with -ai-preview: readings JSON, e.g. [{"book":"bm…","p1":10,"p2":20}]`)
 	flag.Parse()
 	blobDir = filepath.Join(dataDir, "blobs")
+	if *aiPrev != "" {
+		load()
+		aiPreview(*aiPrev, *aiOut, *aiReadsF)
+		return
+	}
 	must(os.MkdirAll(blobDir, 0o700))
 	if *dry {
 		canvasDryRun()
@@ -80,6 +88,7 @@ func main() {
 	}()
 	ver = time.Now().UnixMilli()
 	canvasStart()
+	aiStart()
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/login", handleLogin)
@@ -106,6 +115,8 @@ func main() {
 	mux.Handle("/api/lectures/search", auth(http.HandlerFunc(handleLectureSearch)))
 	mux.Handle("/api/readstat", auth(http.HandlerFunc(handleReadStat)))
 	mux.Handle("/api/thumb", auth(http.HandlerFunc(handleThumb)))
+	mux.Handle("/api/ai/key", auth(http.HandlerFunc(handleAIKey)))
+	mux.Handle("/api/ai/run", auth(http.HandlerFunc(handleAIRun)))
 	mux.Handle("/api/assets/", auth(http.HandlerFunc(handleAssetDelete)))
 	mux.Handle("/_blob/", auth(http.HandlerFunc(serveBlob)))
 	mux.Handle("/vendor/", auth(http.StripPrefix("/vendor/", http.FileServer(http.Dir(filepath.Join(appDir, "vendor"))))))

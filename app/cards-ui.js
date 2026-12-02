@@ -140,6 +140,7 @@ function viewCards(){
     <div class="fchero"><div><div class="eyebrow">Today</div><div class="big num">${all.total}<small> card${all.total===1?'':'s'}</small></div><div class="sub num">${all.due} due · ${all.fresh} new (of ${fcNewPerDay()} a day)</div></div>
       <button class="btn primary" data-fcstudy="*" ${all.total?'':'disabled'}>Study now</button></div>
     ${(()=>{const w=fcFreshAll({})-all.fresh;return w>0?`<div class="pcard fcmore"><span><b class="num">${w}</b> more new card${w===1?'':'s'} waiting after today’s ${fcNewPerDay()}.</span><button class="btn" data-fcstudy="+">Study them now</button></div>`:''})()}
+    ${typeof aiSection==='function'?aiSection():''}
     ${typeof mkSection==='function'?mkSection():''}
     ${codes.length?`<section class="block"><h2>By class</h2><div class="list">${codes.map(c=>{const x=byCode[c],q=k[c]||{due:0,fresh:0},fr=fcFreshAll({code:c}),n=q.due+fr;
       return `<div class="fcrow">${fcChip(c)}<div class="fcrn"><b>${esc(fcClassName(c))}</b><span class="sub num">${x.n} card${x.n===1?'':'s'} · ${x.m} mastered</span></div><span class="num fcdue ${q.due?'on':''}">${q.due} due${fr?` · ${fr} new`:''}</span><button class="btn" data-fcstudy="${c||'-'}" ${n?'':'disabled'}>Study</button></div>`}).join('')}</div></section>`

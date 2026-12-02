@@ -1,0 +1,27 @@
+# Builds the Go server on GitHub's machines (the droplet has 1 GB RAM: compiling the Anthropic SDK there swaps for ages).
+# On the server: scripts/fetch-server.sh downloads the newest build of the current branch and installs it.
+name: Build server
+on:
+  push:
+    paths: ['server/**', '.github/workflows/server.yml']
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      - name: Vet, test, build
+        working-directory: server
+        run: |
+          go vet ./...
+          go test ./...
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o chairside .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chairside-linux-amd64
+          path: server/chairside
+          retention-days: 30

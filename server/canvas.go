@@ -65,9 +65,22 @@ func handleCanvasSync(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, map[string]any{"ok": false, "error": "not connected"})
 		return
 	}
+	before := lecCount()
 	res, err := canvasSync()
 	if err != nil {
 		writeJSON(w, map[string]any{"ok": false, "error": err.Error()})
+		return
+	}
+	// ?wait=1 (Notes "Sync now"): also wait for the lecture files to be listed and downloaded, then say how many are new
+	if r.URL.Query().Get("wait") == "1" {
+		lecRun.Lock()
+		lerr := lecturesSync()
+		lecRun.Unlock()
+		out := map[string]any{"ok": true, "syncedAt": res["syncedAt"], "newFiles": lecCount() - before}
+		if lerr != nil {
+			out["lecError"] = lerr.Error()
+		}
+		writeJSON(w, out)
 		return
 	}
 	writeJSON(w, map[string]any{"ok": true, "syncedAt": res["syncedAt"]})
@@ -548,4 +561,18 @@ func canvasDryRun() {
 		}
 		fmt.Printf("  %s  %s · %s\n", str(a, "postedAt"), cname[str(a, "cid")], a["title"])
 	}
+}
+
+// lecCount: lecture files listed (and not gone) right now.
+func lecCount() int {
+	mu.Lock()
+	defer mu.Unlock()
+	fs, _ := db[lecturesDoc]["files"].(map[string]any)
+	n := 0
+	for _, v := range fs {
+		if f, ok := v.(map[string]any); ok && f["gone"] != true {
+			n++
+		}
+	}
+	return n
 }
