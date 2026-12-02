@@ -87,8 +87,24 @@ notes/history.md          what was built and why, decisions, known issues
   `node -e "const h=require('fs').readFileSync('app/app.html','utf8');for(const m of h.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(m[1]);console.log('ok')"`
 
 ## Things that don't exist on this server
-- AI flashcard suggestions and automatic book naming (they used the artifact's built-in Claude). They're hidden here.
-  Could be rebuilt with an Anthropic API key in the server if she wants (costs a little per use).
+- Automatic book naming (it used the artifact's built-in Claude).
+
+## Claude features (built Dec 2 2026, her own Anthropic API key, model claude-opus-5-5)
+- Server `server/ai.go`: key in `/var/lib/chairside/ai/key` (0600; set from the app: Cards tab → ✦ Claude → Add API key;
+  `GET/POST/DELETE /api/ai/key`, never sent back). Spend log `ai/usage.jsonl` ($4/$20 per M tokens), month total in the app.
+- `POST /api/ai/run {kind:cards|blank|mock}` → job doc `data/users/local/ai/<id>` {status waiting/running/done/failed, step,
+  result, usd}; one job at a time (streamed, structured JSON output, server-side refusal fallback). Long inputs (her card
+  fronts, readings) stay in memory, not db.json. A restart marks running jobs failed.
+- What Claude sees: slide text (pdftotext / `<blob>x`) + a JPEG of every page she wrote on (pdftoppm page + her ink drawn
+  in Go, `drawInk`), her blank pages, and for readings (`reads` = book page ranges of the class's readings up to today,
+  computed in the app by `aiReads`) her highlights/notes text + book pages with her Pencil marks (rendered from the
+  book's part PDFs). Check offline without sending: `chairside -data … -ai-preview <nbId> -ai-out <dir> [-ai-reads JSON]`.
+- App `app/ai.js` + `ai.css`: Cards tab "✦ Claude" (cards from a lecture, mock exam builder, blank page, recent jobs),
+  bottom bar while a job runs, ✦ Claude button in lecture notebooks, blank-page notebooks (`doc.bp={lec}`) open with the
+  slides beside them and have "✦ Check with Claude"; feedback sheet (score, missed → slide, mixed up, cards to add).
+  Coming up shows "Blank pages to do" (lectures opened in the last 14 days with no blank page; Skip = `bpSkip`).
+  Claude mock exams appear in Mock exams (`aiMocks()`, ids `ai<jobId>`). Added cards get tag `claude`.
+- Automatic book naming is still off (old artifact feature).
 - Her Google Calendar ("Dental Hygiene Sem 1") is managed from claude.ai chats with the Google Calendar connector, not from here.
   Colours there: exams red (11); Theory 9, Clinic & IC 7, Dental Anatomy 3, Histology 1, Micro 10, Stats 5, Psych 4,
   English 2, Professionalism & A&P 6, admin/closures 8. Exams have reminders 1 week + 1 day before.
@@ -99,7 +115,7 @@ HS131 Anatomy & Physiology · HS120 Microbiology · HS121 Infection Control · S
 GE120 Psychology · DH110 Professionalism · EN101 College English & Computers. Passing grade is 70% in every theory course.
 
 ## Canvas sync (built Nov 29 2026)
-- `server/canvas.go`: every 30 min (and "Sync now" in Classes → `POST /api/canvas/sync`) reads her Canvas, **GET only**,
+- `server/canvas.go`: every 30 min (and "Sync now" in Classes, and in Notes → `POST /api/canvas/sync?wait=1`, which also waits for lecture files and returns `newFiles`) reads her Canvas, **GET only**,
   and saves it to doc `data/users/local/canvas` (courses, items, announcements, scores, changes, firstSeen).
 - Token: `/etc/chairside/canvas.env` (root:chairside, 640), loaded by systemd `EnvironmentFile`. Never print/log/commit it.
   Expires Apr 30 2027. To rotate: new token in Canvas, rerun the `read -rsp` command in `notes/plan-canvas-sync.md`, restart.

@@ -274,3 +274,13 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   Histology and A&P haven't started). Ids `d2<code>_NN`, tags "Up to Dec 2" + lesson. Source: notes/cards/cards_dec2.py.
   From her Canvas slides (Micro: her own imported PDF). EN101 and SR134 have no slides on Canvas yet → written
   from the syllabus topics (said so on each card). DH150 cards avoid repeating the 50 Quiz 1 cards.
+
+## Dec 2 (evening): Claude features, Sync now in Notes, duplicate cleanup, GitHub builds
+- Claude (her API key, Opus 5.5): cards from a lecture with her notes + reading highlights, blank-page sessions with the
+  slides beside her (she asked to see the PowerPoint: 120-slide decks are too much to recall cold), mock exams. See CLAUDE.md.
+- Notes home + class folders: "↻ Sync now" (teachers post files mid-class).
+- Removed her 6 imported PDFs that were byte-identical to the Canvas copies (Micro 1-2/2-1/3-1, Stats L1–3); her Stats L1
+  writing was copied to `ink/cv1501361.jsonl` first. Backup: backups/db-before-dedupe-20261202-195414.json.
+- Compiling the Anthropic Go SDK on the 1 GB droplet swapped for 30+ min and got sessions killed → server now builds on
+  GitHub Actions (`.github/workflows/server.yml`, ~3 min) and `scripts/fetch-server.sh` installs it. Her preference.
+- go.mod now Go 1.25 (SDK needs ≥1.24); local builds need `GOTOOLCHAIN=go1.25.5`.
