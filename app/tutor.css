@@ -1,0 +1,34 @@
+/* ---------- Tutor panel (tutor.js) ---------- */
+#tutor{position:fixed;top:0;right:0;bottom:0;z-index:85;width:min(440px,100vw);background:var(--surface,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-8px 0 24px rgba(30,20,60,.12);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#tutor[hidden]{display:none}
+.tuHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line,#ddd);border-top:3px solid var(--c)}
+.tuT{display:flex;flex-direction:column;min-width:0}
+.tuT b{font-family:var(--font-display);font-size:15px;color:#7c3aed}
+.tuT span{font-size:12px;color:var(--muted,#666);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tuA{display:flex;gap:6px;flex:none}
+.tuA .btn{padding:5px 9px;font-size:12.5px}
+.tuBody{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.tuBody h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted,#666)}
+.tuMsg{max-width:92%;font-size:15px;line-height:1.5}
+.tuMsg.u{align-self:flex-end;background:color-mix(in srgb,#7c3aed 10%,var(--surface,#fff));border:1px solid color-mix(in srgb,#7c3aed 25%,transparent);border-radius:3px;padding:7px 10px;white-space:pre-wrap}
+.tuMsg.a{align-self:flex-start;max-width:100%}
+.tuMsg.a>:first-child{margin-top:0}
+.tuErr{color:#b3261e;font-size:13.5px;border-left:3px solid #b3261e;padding:6px 10px;background:color-mix(in srgb,#b3261e 6%,transparent)}
+.tuHello{display:flex;flex-direction:column;gap:6px;padding:6px 0}
+.tuEx{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:6px}
+.tuEx .xplChip::before{content:none}
+.tuIn{display:flex;gap:8px;align-items:flex-end;padding:10px 12px;border-top:1px solid var(--line,#ddd)}
+.tuIn textarea{flex:1;resize:none;border:1px solid var(--line,#ddd);border-radius:3px;padding:8px 10px;font:inherit;font-size:16px;background:var(--bg,#f7f7f7);color:var(--ink,#111);max-height:30vh}
+.tuFoot{padding:0 12px 8px;font-size:11.5px}
+.tuRow{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line,#eee)}
+.tuOpen{flex:1;display:flex;flex-direction:column;gap:2px;text-align:left;background:none;border:0;padding:8px 0;font:inherit;cursor:pointer;min-width:0}
+.tuOpen b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tuDots{display:inline-flex;gap:4px;padding:6px 0}
+.tuDots i{width:7px;height:7px;border-radius:50%;background:#7c3aed;opacity:.3;animation:tuDot 1.2s infinite}
+.tuDots i:nth-child(2){animation-delay:.2s}.tuDots i:nth-child(3){animation-delay:.4s}
+@keyframes tuDot{0%,100%{opacity:.25}50%{opacity:1}}
+.tuList{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.tuCard{display:flex;flex-direction:column;gap:3px;text-align:left;cursor:pointer;font:inherit;border-left:3px solid #7c3aed;min-width:0}
+.tuCard b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbBtn.tuB{color:#7c3aed;font-weight:600}
+.btn.tuAsk{color:#7c3aed;border-color:color-mix(in srgb,#7c3aed 40%,transparent);font-weight:600}

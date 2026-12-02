@@ -79,9 +79,10 @@ function viewNotes(code){
     const cn=fs.filter(lecNew).length;
     return `<div><a class="linkbtn" href="#notes">‹ All classes</a></div>
       <div class="nbHead" style="--c:${C[c].color}"><div>${chip(c)}<h1>${esc(C[c].name)}</h1><div class="sub">${fs.length} lecture${fs.length===1?'':'s'}${cn?` · <b>${cn} new</b>`:''}</div></div>
-        <span class="acts">${nbSyncBtn(true)}<button class="btn" data-nbnew="${c}">+ Notebook</button><button class="btn" data-nbpdf="${c}">+ PDF</button></span></div>
+        <span class="acts">${nbSyncBtn(true)}<button class="btn tuAsk" data-tuclass="${c}">✦ Ask the tutor</button><button class="btn" data-nbnew="${c}">+ Notebook</button><button class="btn" data-nbpdf="${c}">+ PDF</button></span></div>
       ${notesSearchBox(c)}
       ${xplOf(c).length?`<section class="block"><h2>Explanations</h2><div class="xplList">${xplOf(c).map(x=>`<button class="xplChip big" data-xpl="${esc(x.file)}">${esc(x.title||x.file)}</button>`).join('')}</div></section>`:''}
+      ${typeof tutorClassBlock==='function'?tutorClassBlock(c):''}
       <section class="block"><h2>My notebooks</h2><div class="lecs">${Object.entries(IMPORTS).filter(([,x])=>x.code===c).map(([k,x])=>impCard(k,x)).join('')}${mine.sort((a,b)=>(b[1].openedAt||b[1].createdAt||0)-(a[1].openedAt||a[1].createdAt||0)).map(([id,nb])=>ownCard(id,nb)).join('')}
         <button class="lec newnb" data-nbnew="${c}" style="--c:${C[c].color}"><span class="th"><i class="ph plus">+</i></span><span class="lt">New notebook</span><span class="lm"><span class="sub">Blank pages for your own notes</span></span></button></div></section>
       ${fs.length?'<h2 class="secT">Lectures from Canvas</h2>':''}
@@ -299,7 +300,7 @@ async function openNotebook(id){
   V.panes=h('div',{class:'nbPanes'},V.wrap);
   V.topPg=h('span',{class:'nbPg num top'},'');
   const aiB=typeof aiNbButton==='function'?aiNbButton(V):null;
-  nbView.replaceChildren(h('div',{class:'nbTop'},back,title,h('span',{class:'grow'}),aiB,V.topPg,findB,gridB,pdfB,splitB,addPg,zoomOut,zoomIn,save),h('div',{class:'nbTools'},V.tb),V.panes);
+  nbView.replaceChildren(h('div',{class:'nbTop'},back,title,h('span',{class:'grow'}),typeof tutorNbButton==='function'?tutorNbButton(V):null,aiB,V.topPg,findB,gridB,pdfB,splitB,addPg,zoomOut,zoomIn,save),h('div',{class:'nbTools'},V.tb),V.panes);
   nbView.classList.remove('split');
   const jump=NBJUMP&&NBJUMP.id===id?NBJUMP.k:null;NBJUMP=null;
   await paneLoad(V,jump);

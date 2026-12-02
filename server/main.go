@@ -117,6 +117,8 @@ func main() {
 	mux.Handle("/api/thumb", auth(http.HandlerFunc(handleThumb)))
 	mux.Handle("/api/ai/key", auth(http.HandlerFunc(handleAIKey)))
 	mux.Handle("/api/ai/run", auth(http.HandlerFunc(handleAIRun)))
+	mux.Handle("/api/tutor/ask", auth(http.HandlerFunc(handleTutorAsk)))
+	mux.Handle("/api/tutor/status", auth(http.HandlerFunc(handleTutorStatus)))
 	mux.Handle("/api/assets/", auth(http.HandlerFunc(handleAssetDelete)))
 	mux.Handle("/_blob/", auth(http.HandlerFunc(serveBlob)))
 	mux.Handle("/vendor/", auth(http.StripPrefix("/vendor/", http.FileServer(http.Dir(filepath.Join(appDir, "vendor"))))))

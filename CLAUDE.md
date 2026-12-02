@@ -183,6 +183,22 @@ GE120 Psychology · DH110 Professionalism · EN101 College English & Computers. 
 - Old per-book cards (`.../cards/<bookId>/<cardId>`) are copied by `FC.migrate({dry})` (snapshot of db.json first,
   ids `L<bookId>_<cardId>`, class from the readings when one class uses the book, "suggested" → inbox). Old docs stay.
 
+## Tutor ("✦ Ask", built Dec 2 2026): chat with Claude about a class or a lecture
+- Her choices: **Sonnet 5.5** (`claude-sonnet-5-5`, $2/$10 per M, cache reads $0.10, writes $2.50), **hard cap $5 per calendar
+  month for the tutor only** (`tutorCap` in `server/tutor.go`; usage lines `kind:"tutor"` in ai/usage.jsonl; other Claude
+  features don't count toward it; one answer can go a few cents over). It uses her API key: her Claude subscription
+  can't power the app (she asked; tools that reuse subscription logins break Anthropic's terms and risk the shared account).
+- Server `server/tutor.go`: `POST /api/tutor/ask {id?,code,cname,lec?,q}` streams NDJSON ({id} → {d} pieces → {done,usd,month}
+  or {error}); finishes and saves even if the app leaves. `GET /api/tutor/status` {key,month,cap,model}. One answer at a time
+  per chat. Context = `addLecture(lec, 14 pictures)` (slides + pages she wrote on) cached with a breakpoint, plus the chat so far
+  (last 16 messages, top-level auto cache). Effort low, max 8000 tokens, server-side refusal fallback. Errors via `aiErr` (ai.go).
+- Docs `data/users/local/tutor/<id>` {code,cname,lec,lecTitle,title,msgs:[{r:u|a,t,at,usd}],usd,err,createdAt,updatedAt}.
+- App `app/tutor.js` + `tutor.css`: right-side panel `#tutor` (History / New / ✕, month spend, example questions, answers in
+  `mdLite`). Entry points: "✦ Ask" in lecture notebooks (`tutorNbButton`, blank pages use their lecture), "✦ Ask the tutor" in a
+  class folder, "Tutor chats" row in the folder (`tutorClassBlock`).
+- Tested here with a fake Anthropic server (ANTHROPIC_BASE_URL): streaming, follow-up history, caching breakpoints, cap,
+  panel in folder + notebook (Chromium). Not yet tried with the real API or on her iPad.
+
 ## Explanations ("Explain" in Notes, built Dec 2 2026)
 - Why: she finds some lectures (HS120 Micro) assume biology she did 3 years ago. Claude writes a plain-language
   "from zero" explanation per lecture. **Optional, on request only** (no automatic pre-class step), keep the app light,

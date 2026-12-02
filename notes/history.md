@@ -300,3 +300,13 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - Her ask: the server should check GitHub on an interval and pull changes itself. Built `scripts/auto-update.sh` +
   systemd timer (every 5 min, `scripts/install-auto-update.sh`). See CLAUDE.md "Everyday commands".
 - Auto-update tested: a commit pushed from another clone was pulled by the timer.
+
+## 2026-12-02 · Tutor: chat with Claude in the hub
+- Her ask: a Claude "teacher" inside the hub with its own conversation history, so she doesn't have to send slides to a
+  separate chat. She wanted it on her weekly subscription; explained that an app can't use the subscription (terms, risk
+  to the shared account), so it uses her API key. Her choices: Sonnet 5.5, hard cap $5/month for the tutor.
+- Built: server/tutor.go (streamed answers, saved chats, lecture + her handwriting as context, prompt caching, cap),
+  app/tutor.js + tutor.css (side panel, history, example questions), "✦ Ask" in notebooks and "✦ Ask the tutor" in class
+  folders. ai.go: error messages moved into aiErr() so both features share them.
+- Estimated cost: first question of a lecture chat ~$0.03–0.05 (writes the lecture to the cache), follow-ups ~$0.01.
+

@@ -313,23 +313,7 @@ func aiCall(sys string, blocks []anthropic.BetaContentBlockParamUnion, schema st
 		}
 	}
 	if err := stream.Err(); err != nil {
-		var ae *anthropic.Error
-		if errorsAs(err, &ae) {
-			switch {
-			case ae.StatusCode == 401:
-				return nil, 0, fmt.Errorf("Anthropic refused the API key (deleted or expired?). Add a new one in Settings.")
-			case ae.StatusCode == 402 || strings.Contains(strings.ToLower(ae.Error()), "credit"):
-				return nil, 0, fmt.Errorf("Your Anthropic account is out of credit. Add some at console.anthropic.com.")
-			case ae.StatusCode == 429:
-				return nil, 0, fmt.Errorf("Anthropic says too many requests right now. Try again in a minute.")
-			case ae.StatusCode == 413 || ae.StatusCode == 400 && strings.Contains(ae.Error(), "too long"):
-				return nil, 0, fmt.Errorf("That's too much material for one request. Pick fewer lectures.")
-			case ae.StatusCode >= 500:
-				return nil, 0, fmt.Errorf("Anthropic is having trouble right now. Try again in a few minutes.")
-			}
-			return nil, 0, fmt.Errorf("Anthropic said no (%d).", ae.StatusCode)
-		}
-		return nil, 0, fmt.Errorf("Lost the connection to Anthropic. Try again.")
+		return nil, 0, aiErr(err)
 	}
 	u := msg.Usage
 	in := u.InputTokens + u.CacheCreationInputTokens + u.CacheReadInputTokens
@@ -352,6 +336,27 @@ func aiCall(sys string, blocks []anthropic.BetaContentBlockParamUnion, schema st
 		return nil, cost, fmt.Errorf("Claude's answer came back garbled. Try again.")
 	}
 	return out, cost, nil
+}
+
+// aiErr turns an Anthropic error into a short sentence for her.
+func aiErr(err error) error {
+	var ae *anthropic.Error
+	if errorsAs(err, &ae) {
+		switch {
+		case ae.StatusCode == 401:
+			return fmt.Errorf("Anthropic refused the API key (deleted or expired?). Add a new one in Settings.")
+		case ae.StatusCode == 402 || strings.Contains(strings.ToLower(ae.Error()), "credit"):
+			return fmt.Errorf("Your Anthropic account is out of credit. Add some at console.anthropic.com.")
+		case ae.StatusCode == 429:
+			return fmt.Errorf("Anthropic says too many requests right now. Try again in a minute.")
+		case ae.StatusCode == 413 || ae.StatusCode == 400 && strings.Contains(ae.Error(), "too long"):
+			return fmt.Errorf("That's too much material for one request. Pick fewer lectures.")
+		case ae.StatusCode >= 500:
+			return fmt.Errorf("Anthropic is having trouble right now. Try again in a few minutes.")
+		}
+		return fmt.Errorf("Anthropic said no (%d).", ae.StatusCode)
+	}
+	return fmt.Errorf("Lost the connection to Anthropic. Try again.")
 }
 
 func aiLogUsage(model string, in, out int64, cost float64) {
