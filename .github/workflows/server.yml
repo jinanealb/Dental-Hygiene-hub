@@ -1,3 +1,4 @@
+# Build server program
 # Builds the Go server on GitHub's machines (the droplet has 1 GB RAM: compiling the Anthropic SDK there swaps for ages).
 # On the server: scripts/fetch-server.sh downloads the newest build of the current branch and installs it.
 name: Build server
