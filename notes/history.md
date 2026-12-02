@@ -234,3 +234,14 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   chunks under it (clipped) and redraws pieces after the last chunk + newest/predicted point.
 - Speed (slow test server, 3 × 250-point lines): realistic writing 1.4 ms/event vs 1.1 before, pen lift 21 ms vs 31;
   pathological zig-zag scribble 6 ms vs 1.8 (a full-redraw first try was 11 ms → rejected).
+
+## 2026-12-02 · Explanations ("Explain") in Notes
+- Her ask: the HS120 instructor goes slowly and assumes high-school biology; she doesn't want to stop the class.
+  She wants plain explanations next to each lecture in Notes, optional (not a forced pre-class step), app not
+  overloaded, and no API spending (she doesn't want ~$25/month of API).
+- Built: `explain/` folder (markdown + index.json) copied by deploy.sh to /vendor/explain/; "? Explain" chip on lecture
+  cards + "Explanations" row in the class folder; reader in the sheet. No server change, nothing loaded until opened
+  (only the small index). First one: HS120 Lecture 1 Basic Bacteriology.
+- Tested: build + scripts parse; matching ("Lecture 1", "Lec01", "Basic_Bacteriology" yes; "Lecture 10", "Lecture 5
+  Medical Bacteriology" no); rendering in Chromium. Not yet tried on her iPad.
+

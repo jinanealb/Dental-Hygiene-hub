@@ -10,4 +10,6 @@ LIVE=/opt/chairside
 [ -f $LIVE/app.html ] && cp $LIVE/app.html $LIVE/app.html.prev
 install -m 644 app/app.html $LIVE/app.html
 mkdir -p $LIVE/vendor && cp -r vendor/. $LIVE/vendor/ && chmod -R a+rX $LIVE/vendor
+# Explanations (plain-language lecture notes written in Claude chats) are served from /vendor/explain/
+if [ -d explain ]; then mkdir -p $LIVE/vendor/explain && cp explain/*.json explain/*.md $LIVE/vendor/explain/ && chmod -R a+rX $LIVE/vendor/explain; fi
 echo "Live. Refresh the app to see it. (Undo: cp $LIVE/app.html.prev $LIVE/app.html)"

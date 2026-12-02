@@ -788,8 +788,9 @@ pv.addEventListener('click',e=>{
   else if(d.copy){const v=d.copy;navigator.clipboard?.writeText(v).then(()=>toast('Email copied',1800),()=>toast(v))}
 });
 pv.addEventListener('click',e=>{
-  const t=e.target.closest('[data-nbopen],[data-nbwait],[data-nbnew],[data-nbpdf],[data-nbseenall],[data-nf2]');if(!t)return;const d=t.dataset;
-  if(d.nbopen){if(d.pg){NBJUMP={id:d.nbopen,k:'p'+d.pg};if(NBV&&NBV.id===d.nbopen){nbJumpTo('p'+d.pg);NBJUMP=null}}location.hash='#nb-'+d.nbopen}
+  const t=e.target.closest('[data-xpl],[data-nbopen],[data-nbwait],[data-nbnew],[data-nbpdf],[data-nbseenall],[data-nf2]');if(!t)return;const d=t.dataset;
+  if(d.xpl){e.preventDefault();openXpl(d.xpl)}
+  else if(d.nbopen){if(d.pg){NBJUMP={id:d.nbopen,k:'p'+d.pg};if(NBV&&NBV.id===d.nbopen){nbJumpTo('p'+d.pg);NBJUMP=null}}location.hash='#nb-'+d.nbopen}
   else if(d.nbwait)toast(d.nbwait==='pdf'?'Still downloading from Canvas. Try again in a minute.':'PowerPoint and Word files will open once that support is added (next step).',3200);
   else if(d.nbnew)newNotebook(d.nbnew);
   else if(d.nbpdf){nbFile.dataset.code=d.nbpdf;nbFile.click()}
