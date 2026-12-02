@@ -870,6 +870,7 @@ func addReadings(m *aiMat, reads []any, maxImg int) {
 		}
 		mu.Unlock()
 		sort.Strings(lines)
+		lines = slicesCompact(lines)
 		ink := pageStrokes("bk" + b)
 		for k, v := range legacy {
 			ink[k] = append(v, ink[k]...)
@@ -1076,4 +1077,14 @@ func aiPreview(id, out, reads string) {
 	}
 	os.WriteFile(filepath.Join(out, "material.txt"), []byte(txt.String()), 0o644)
 	fmt.Printf("%d blocks, %d images, %d chars of text -> %s\n", len(m.blocks), img, txt.Len(), out)
+}
+
+func slicesCompact(a []string) []string {
+	out := a[:0]
+	for i, s := range a {
+		if i == 0 || s != a[i-1] {
+			out = append(out, s)
+		}
+	}
+	return out
 }

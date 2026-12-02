@@ -181,7 +181,7 @@ function aiBlankSheet(id){
 function bpDue(){
   const cut=Date.now()-14*864e5,out=[];
   for(const [id,n] of Object.entries(NBS)){
-    if(!(n.kind==='cv'||n.kind==='pdf')||!n.openedAt||n.openedAt<cut||PPT_SKIP.test(n.title||'')||/syllabus|cue cards|numbering/i.test(n.title||''))continue;
+    if(!(n.kind==='cv'||n.kind==='pdf')||!n.openedAt||n.openedAt<cut||PPT_SKIP.test(n.title||'')||/syllabus|cue cards|numbering|paper|article|rubric|assignment|template|guide/i.test(n.title||''))continue;
     if(bpFor(id).length||(n.bpSkip))continue;
     out.push({id,...n});
   }
