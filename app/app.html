@@ -7152,7 +7152,7 @@ function aiNbSheet(id){
   const d=nbDocFor(id);if(!d)return;const past=bpFor(id);
   openSheet(h('h3',{},'✦ '+(d.title||'Lecture')),
     h('button',{class:'pcard aiact',onclick:()=>aiStartBlank(id)},h('b',{},'Start a blank-page session'),h('span',{class:'sub'},'A blank page opens with these slides beside it. Write everything you remember, then tap “Check with Claude”.')),
-    h('button',{class:'pcard aiact',onclick:()=>{if(!aiReady()){aiKeySheet();return}aiCardsFor(id)}},h('b',{},'Make 20 cards from this lecture'),h('span',{class:'sub'},'Uses the slides, everything you wrote on them and your highlighted readings. You pick which to keep.')),
+    h('button',{class:'pcard aiact',onclick:()=>{if(!aiReady()){aiKeySheet();return}aiCardsFor(id)}},h('b',{},'Make cards from this lecture'),h('span',{class:'sub'},'Uses the slides, everything you wrote on them and your highlighted readings. You pick which to keep.')),
     past.length?h('div',{class:'aisec'},h('h4',{},'Your blank pages for this lecture'),...past.map(([bid,n])=>{const j=n.bpJob&&AIJ[n.bpJob];
       return h('div',{class:'aimiss'},h('a',{href:'#nb-'+bid,onclick:closeSheet},new Date(n.createdAt).toLocaleDateString(undefined,{month:'short',day:'numeric'})),h('span',{class:'sub'},j&&j.status==='done'?`Score ${j.result.score}%`:'Not checked yet'),j&&j.status==='done'?h('button',{class:'linkbtn',onclick:()=>aiBlankSheet(n.bpJob)},'See feedback'):'')})):'',
     h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Close')));
@@ -7163,7 +7163,7 @@ pv.addEventListener('click',e=>{
   const t=e.target.closest('[data-aikey],[data-aikeydel],[data-aicards],[data-aimock],[data-aiblank],[data-aiopen],[data-bpstart],[data-bpskip]');if(!t)return;const d=t.dataset;
   if(t.hasAttribute('data-aikey'))aiKeySheet();
   else if(t.hasAttribute('data-aikeydel')){if(confirm('Remove your Claude API key from the server?'))fetch('/api/ai/key',{method:'DELETE'}).then(()=>{toast('Key removed');aiStatus(true)})}
-  else if(t.hasAttribute('data-aicards'))aiClassPicker('Cards from which class?',code=>aiLecturePicker(code,'Cards from which lecture?','Claude writes 20 cards; you pick which to keep.',x=>aiCardsFor(x.id)));
+  else if(t.hasAttribute('data-aicards'))aiClassPicker('Cards from which class?',code=>aiLecturePicker(code,'Cards from which lecture?','Claude writes up to 20 cards; you pick which to keep.',x=>aiCardsFor(x.id)));
   else if(t.hasAttribute('data-aimock'))aiClassPicker('Mock exam for which class?',code=>aiMockSheet(code));
   else if(t.hasAttribute('data-aiblank'))aiClassPicker('Blank page for which class?',code=>aiLecturePicker(code,'Which lecture?','A blank page opens with the slides beside it.',x=>aiStartBlank(x.id)));
   else if(d.aiopen)aiOpen(d.aiopen);

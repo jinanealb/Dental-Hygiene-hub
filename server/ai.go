@@ -922,6 +922,7 @@ func listOf(v any) []any { a, _ := v.([]any); return a }
 
 const aiAbout = `You help a first-year dental hygiene student in Ontario, Canada (Oxford College, Toronto) study. She learns best with active recall: short flashcards, mock exams, and blank-page sessions.
 What she handwrote, circled, underlined or highlighted on her slides and textbook pages shows what her teacher stressed in class — give it extra weight. Her handwriting is in the page pictures; read it carefully (it may mix English and French, and use abbreviations).
+Her exams are mostly multiple choice, where wrong options are close neighbours: cards that contrast look-alike notions ("X vs Y?") help her most.
 Stay within the material given. Use the terms and numbers exactly as her slides and books do. Plain, short English.`
 
 const cardSchema = `{"type":"object","properties":{"f":{"type":"string","description":"front: one clear question"},"b":{"type":"string","description":"back: short answer"},"x":{"type":"string","description":"optional extra: why / memory hook / where it came from; empty if none"},"slide":{"type":"integer","description":"slide number it comes from, 0 if from a reading"}},"required":["f","b","x","slide"],"additionalProperties":false}`
@@ -950,11 +951,12 @@ func aiCardsInput(p map[string]any) ([]anthropic.BetaContentBlockParamUnion, str
 		}
 		m.text("=== CARDS SHE ALREADY HAS FOR THIS CLASS (don't repeat these) ===\n" + strings.Join(hs, "\n"))
 	}
-	m.text(fmt.Sprintf(`Write %d flashcards for this lecture.
+	m.text(fmt.Sprintf(`Write up to %d flashcards for this lecture (fewer if the lecture is light: only what's worth testing).
 - Cover what's most testable, starting with what she marked or wrote about. Her readings count only where they match this lecture.
 - One fact per card. Front: a direct question (no yes/no). Back: the answer in a few words or one short sentence.
 - Use "x" for a short why or memory hook when it helps; otherwise "".
 - "slide" = the slide number the card comes from (0 if it comes from a reading).
+- Include a few "X vs Y" cards for notions that are easy to mix up.
 - Don't repeat cards she already has.`, int(n)))
 	return m.blocks, aiAbout, `{"type":"object","properties":{"cards":{"type":"array","items":` + cardSchema + `}},"required":["cards"],"additionalProperties":false}`, nil
 }
@@ -993,7 +995,7 @@ func aiBlankInput(p map[string]any) ([]anthropic.BetaContentBlockParamUnion, str
 - "covered": the main ideas she got (short phrases).
 - "missed": the important points she left out, most important first, each with the slide number where it is.
 - "wrong": anything she wrote that is incorrect or mixed up: what she wrote, and the correct version.
-- "cards": one flashcard for each missed or wrong point (max 15), same rules as good flashcards: one fact, direct question, short answer.`)
+- "cards": flashcards only for what she forgot, got wrong or mixed up — none for what she recalled well. So the count follows her gaps (about 5 for an easy lecture, up to 15 for a hard one). One fact per card, direct question, short answer; for anything she mixed up, make an "X vs Y" card.`)
 	schema := `{"type":"object","properties":{"score":{"type":"integer"},"summary":{"type":"string"},"covered":{"type":"array","items":{"type":"string"}},"missed":{"type":"array","items":{"type":"object","properties":{"point":{"type":"string"},"slide":{"type":"integer"}},"required":["point","slide"],"additionalProperties":false}},"wrong":{"type":"array","items":{"type":"object","properties":{"wrote":{"type":"string"},"fix":{"type":"string"}},"required":["wrote","fix"],"additionalProperties":false}},"cards":{"type":"array","items":` + cardSchema + `}},"required":["score","summary","covered","missed","wrong","cards"],"additionalProperties":false}`
 	return m.blocks, aiAbout, schema, nil
 }
