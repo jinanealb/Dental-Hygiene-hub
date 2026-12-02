@@ -190,32 +190,32 @@ S('HS121', I,
   ('Occupational exposure: definition, and the 3 levels of prevention?', 'Percutaneous injury, or contact of mucous membrane / non-intact skin, with blood, saliva, tissue or other potentially infectious fluids.\nPrimary: prevent the injury · Secondary: contain it · Tertiary: return to function.\nNever recap needles by hand → one-handed scoop.', 42),
 )
 
-# ---------------- SR134 Statistics & Research (Days 1–2) ----------------
-R1 = ('Day 1 · Parts of a research article', 'From: SR134 syllabus Day 1 topics + Davies & Logan basics. No class slides on Canvas yet.')
-R2 = ('Day 2 · Research ethics', 'From: SR134 syllabus Day 2 topics + Davies & Logan basics. No class slides on Canvas yet.')
+# ---------------- SR134 Statistics & Research (Days 1–2 = Lecture 1) ----------------
+R1 = ('Lecture 1 · Parts of a research article', 'From: Statistics and Research - Lecture 1 (Introduction to Research)')
+R2 = ('Lecture 1 · Research ethics', 'From: Statistics and Research - Lecture 1 (Introduction to Research)')
 S('SR134', R1,
-  ('The main parts of a research article, in order?', 'Title · Abstract · Introduction · Methods (materials and methods) · Results · Discussion · Conclusion · References.', 0),
-  ('What should a good research title tell you?', 'The topic and key variables, the population studied, and often the design, in a concise, specific way.', 0),
-  ('What is the abstract and what does it contain?', 'A short summary (often ~150–300 words) of the whole study: purpose, methods, main results, conclusion.\nRead it to decide if the article is relevant, but don\'t judge a study from the abstract alone.', 0),
-  ('What does the introduction do?', 'Gives background and a review of earlier research, shows the problem or gap, and states the purpose / research question / hypothesis.', 0),
-  ('What does the methods section describe?', 'The design, participants (sample and how they were chosen), setting, tools/materials, procedures, ethics approval, and how data were analyzed: enough detail for someone else to repeat the study.', 0),
-  ('Results vs discussion?', 'Results: WHAT was found (data, tables, figures, statistics), no interpretation.\nDiscussion: what it MEANS: interpretation, comparison with other studies, limitations, implications, future research.', 0),
-  ('What should the conclusion do?', 'Answer the research question / purpose in a few sentences, based ONLY on the results (no new data, no overreaching).', 0),
-  ('What is peer review?', 'Before publication, experts in the field check the study\'s quality, methods and conclusions. Peer-reviewed journals are more trustworthy sources.', 0),
-  ('Primary vs secondary source?', 'Primary: the original study written by the researchers who did it.\nSecondary: someone else describing or summarizing others\' work (textbooks, reviews, news).', 0),
+  ('The components (headings) of a research article, in order?', '1) Title\n2) Abstract (may have keywords)\n3) Introduction\n4) Materials and methods\n5) Results (findings)\n6) Discussion\n7) Conclusion\n8) Acknowledgment (and/or authors\' contributions)\n9) References', 0),
+  ('What is the IMRaD format?', 'Introduction · Methods · Results and Discussion. Most journals expect this traditional format.', 0),
+  ('What does a title reveal, and the 3 basic tips for writing one?', 'It reveals the topic of the study.\nI. Simple, attractive and brief (about 10–12 words).\nII. Appropriate, descriptive words (the manuscript\'s key words; defines the nature of the study).\nIII. No abbreviations or jargon.\nTip: write down the hypothesis first, then build the title from it.', 0),
+  ('Which title is better, and why?\nA) "Imipenem has an effect of inhibiting cell wall synthesis in gram-positive and gram-negative bacteria"\nB) "Imipenem inhibits cell wall synthesis in gram-positive and gram-negative bacteria"', 'B: simple and brief (tip I).', 0),
+  ('Which title is better, and why?\nA) "Psychosocial effects of trilafon on schizophrenia patients: a multicenter randomized controlled trial"\nB) "Effects of trilafon on schizophrenia patients: study of a multicenter mixed group"', 'A: descriptive key words that define the nature of the study (tip II).', 0),
+  ('Which title is better, and why?\nA) "HAART is more functional on different stages of HIV life-cycle"\nB) "Highly active antiretroviral therapy is more functional on different stages of HIV life-cycle"', 'B: no abbreviations or jargon (tip III).', 0),
+  ('What does the abstract do, and why does it matter so much?', 'Briefly explains what the researchers did and concluded; shows whether the results are useful for your project.\nIt is the first, and maybe the ONLY, part readers see in electronic searches; a poor abstract can get the paper rejected at the outset.', 0),
+  ('A structured scientific abstract has which 4 parts, in order?', 'Background · Methods · Results · Conclusions (with or without subheadings).', 0),
+  ('Steps for writing an abstract?', '1) Write it AFTER the paper is finished.\n2) Take the main objectives/hypotheses and conclusions from the Introduction and Conclusion.\n3) Take key sentences from the Methods.\n4) Take the major results from the Results.\n5) Arrange them in one paragraph: Background → Methods → Results → Conclusions.\n6) Remove what doesn\'t belong.\n7) Check the journal\'s guidelines (word limit, type, subheadings, keywords).', 0),
+  ('What must an abstract NOT contain?', 'New information not in the paper · undefined abbreviations or group names · a discussion of previous literature or reference citations · unnecessary details about the methods.', 0),
+  ('What does the introduction contain?', 'Background of the problem · summary of existing research (literature review) · research questions, objectives and maybe hypotheses · the key ideas (concepts).\nReferences: some older ones are OK, but most should be RECENT.', 0),
+  ('What is a hypothesis?', 'A statement of the potential relationship between two or more variables related to the main research theme.', 0),
+  ('The 5 questions to check in an introduction?', 'i. What is the main problem?\nii. What is the research purpose?\niii. What are the key concepts?\niv. Are most references recent?\nv. Are papers by experts cited as sources?', 0),
+  ('Materials and methods: what does it describe, and what is the key requirement?', 'The techniques and materials used.\nThe study must be REPLICABLE: another researcher can repeat it and get the same results. So state where materials/samples came from, make and model of equipment, quantities and duration, and data collection.', 0),
+  ('The 3 research approaches in the methods section?', 'Qualitative: comprehensive approach based on observation.\nQuantitative: objective approach based on numbers.\nMixed methods: a combination of both; more practical.', 0),
 )
 S('SR134', R2,
-  ('What does "FFP" research misconduct stand for?', 'Fabrication · Falsification · Plagiarism.', 0),
-  ('What is data fabrication?', 'MAKING UP data or results that were never collected, and reporting them as real.', 0),
-  ('What is data falsification?', 'CHANGING real data: manipulating, altering or leaving out data, results, materials or procedures so the research is not accurately represented.', 0),
-  ('Fabrication or falsification? A researcher deletes the 5 participants whose results didn\'t fit.', 'Falsification (real data were changed/omitted). Fabrication would be inventing participants who never existed.', 0),
-  ('What is plagiarism?', 'Using someone else\'s words, ideas, data or work without giving proper credit, presenting it as your own.', 0),
-  ('Intentional vs unintentional plagiarism?', 'Intentional: knowingly copying, buying or submitting others\' work as yours.\nUnintentional: by mistake: forgetting a citation, poor paraphrasing (too close to the original), missing quotation marks, citing the wrong source. Still plagiarism.', 0),
-  ('What is a conflict of interest in research? Example and how it\'s handled?', 'When a researcher\'s personal or financial interests could bias the study.\nE.g. a study of a toothpaste funded by the company that makes it.\nHandled by DISCLOSING funding and interests in the article.', 0),
-  ('What does a Research Ethics Board (REB) do?', 'Reviews and approves studies BEFORE they start to protect participants (risks, consent, privacy). In Canada studies follow the Tri-Council Policy Statement (TCPS 2).', 0),
-  ('The 3 core principles of research ethics in Canada (TCPS 2)?', 'Respect for persons · concern for welfare · justice.', 0),
-  ('Informed consent in research: what must participants know?', 'The purpose, what they\'ll do, risks and benefits, that participation is VOLUNTARY, that they can withdraw at any time without penalty, and how their data stay confidential.', 0),
-  ('Why does research ethics matter to a dental hygienist?', 'Evidence-based practice relies on honest research: fabricated, falsified or biased studies lead to wrong care decisions and harm clients.', 0),
+  ('The 5 unethical practices in research?', 'A) Data falsification\nB) Data fabrication\nC) Unintentional plagiarism\nD) Intentional plagiarism\nE) Conflict of interest\n(All research needs ethical review and approval.)', 0),
+  ('Data falsification vs data fabrication?', 'Falsification: CHANGING the results obtained from experiments so the research question is answered favourably.\nFabrication: MAKING UP data with no basis or facts, without doing the experiments.', 0),
+  ('Unintentional vs intentional plagiarism?', 'Unintentional: referencing previous work so heavily (often in the introduction) that you end up using too much of the original text.\nIntentional (more serious): presenting results or ideas from other published articles as your own instead of citing the real authors.', 0),
+  ('Conflict of interest: the lecture\'s example, and what should the team do?', 'A drug company funds a study of its own drug and pushes the team not to report the negative outcomes.\nThe team should NOT accept: negative results must not be suppressed.', 0),
+  ('Key ethics issues in medical/clinical research?', 'Respect human dignity · obtain informed consent · no coercion (voluntary participation) · privacy and confidentiality of participants · equal treatment of participants.', 0),
 )
 
 # ---------------- write the journal lines ----------------

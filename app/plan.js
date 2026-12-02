@@ -544,7 +544,7 @@ function rowLines(r,id){
     else if(x.p1)L.push({k:`${id}:p`,lab:`${bn?bn+' ':''}pp. ${x.p1}${x.p2?'–'+x.p2:''}`,pages:x.p2?Math.max(1,x.p2-x.p1+1):null,open:b?{cbo:b.id,pg:x.p1}:null,b,range:b?[x.p1,x.p2||x.p1]:null});
     return L;}
   r.s.forEach(([label,key,chs,opt,pg],i)=>{
-    if(!key){const m=label.match(/pp?\.?\s*(\d+)\s*[–—-]\s*(\d+)/);L.push({k:`${id}:t${i}`,lab:label,wide:true,pages:m?Math.max(1,+m[2]-+m[1]+1):null});return}
+    if(!key){const m=label.match(/pp?\.?\s*(\d+)\s*[–—-]\s*(\d+)/),pp=label.match(/^PPT\s*(\d+)$/i);L.push({k:`${id}:t${i}`,lab:label,wide:true,pages:m?Math.max(1,+m[2]-+m[1]+1):null,ppt:pp?{code:r.c,n:+pp[1]}:null});return}
     const b=bookFor(key),ab=ABBR[key]||RD_BOOKS[key].n,ep=!!b&&b.kind==='epub';
     if(pg){L.push({k:`${id}:${key}p${pg[0]}`,lab:label,pages:pg[1]-pg[0]+1,open:{rdo:key,pg:pg[0]},b,range:b?[pg[0],pg[1]]:null});return}
     if(!chs.length&&!opt.length){L.push({k:`${id}:${key}`,lab:label.replace(/\s*·.*$/,'')||ab,open:{rdo:key,ch:''}});return}
@@ -601,6 +601,7 @@ function viewReadings(){
             <button class="cb" role="checkbox" aria-checked="${on}" aria-label="${esc(l.lab)} done" data-rl="${esc(l.k)}" data-rid="${id}">${CHECK}</button>
             <button class="lt" data-rl="${esc(l.k)}" data-rid="${id}">${esc(l.lab)}${l.opt?' · optional':''}</button>
             ${l.pages!=null?`<span class="lp">${l.est?'≈':''}${l.pages} p</span>`:''}
+            ${l.ppt?(()=>{const sl=slidesFor(l.ppt.code,l.ppt.n);return sl.length?sl.map(x=>`<button class="lo sl" data-nbopen="${esc(x.id)}" title="${esc(x.name)}" aria-label="Open the slides: ${esc(x.name)}">${sl.length>1?esc(x.name.replace(/\s*chapter[\s_]*\d+$/i,'')):'Open slides'}</button>`).join(''):'<span class="lp">Not on Canvas yet</span>'})():''}
             ${(()=>{if(!l.open)return '';const pr=on?null:lineProgress(l.b,l.range),cont=pr&&pr.at&&pr.pct<100,pg=cont?pr.at:l.open.pg;
               const attrs=l.open.rdo!==undefined?`data-rdo="${esc(l.open.rdo)}" ${pg?`data-pg="${pg}"`:`data-ch="${esc(l.open.ch)}"`}`:`data-cbo="${esc(l.open.cbo)}" ${pg?`data-pg="${pg}"`:`data-ch="${esc(l.open.ch)}"`}`;
               return `<button class="lo${cont?' cont':''}" ${attrs} aria-label="${cont?'Continue':'Open'} ${esc(l.lab)}">${cont?`Continue p. ${pr.at}`:'Open'}</button>`})()}

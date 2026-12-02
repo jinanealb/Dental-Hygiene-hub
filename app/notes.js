@@ -155,6 +155,21 @@ function backfillThumbs(){
   }
 }
 
+/* ---------- readings that are lecture slides ("PPT 3") → open that lecture ---------- */
+// Micro, Stats and A&P list "PPT n" as a reading. Lecture n = a file named "Lecture n" / "Lec n" / "L n", or one in
+// "Module n" (A&P). Canvas files and PDFs she imported both count; the same lecture twice (Canvas + her import,
+// PDF + PowerPoint) shows once: the copy she wrote on, else the Canvas one, else the newest.
+const pptNum=(name,module)=>{let m=String(name||'').match(/\b(?:lecture|lect|lec|ppt|l)\s*[-_#]?\s*(\d+)/i);if(m)return +m[1];m=String(module||'').match(/\b(?:module|lecture|lec)\s*[-_#]?\s*(\d+)/i);return m?+m[1]:null};
+const PPT_SKIP=/syllabus|outline|exercise|answers|worksheet|template/i;
+function slidesFor(code,n){
+  const out=[];
+  for(const f of lecList())if(f.code===code&&f.blob&&!PPT_SKIP.test(f.name)&&pptNum(f.name,f.module)===n)out.push({id:'cv'+f.id,name:lecName(f.name),cv:1,ink:!!INKLIST['cv'+f.id],t:Date.parse(f.updatedAt)||0});
+  for(const [id,nb] of Object.entries(NBS))if(!id.startsWith('cv')&&nb.kind==='pdf'&&nb.code===code&&!PPT_SKIP.test(nb.title||'')&&pptNum(nb.title,'')===n)out.push({id,name:nb.title||'PDF',cv:0,ink:!!INKLIST[id],t:nb.createdAt||0});
+  out.sort((a,b)=>(b.ink-a.ink)||(b.cv-a.cv)||b.t-a.t);
+  const seen=new Set(),key=x=>x.name.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  return out.filter(x=>{const k=key(x);if(seen.has(k))return false;seen.add(k);return true});
+}
+
 /* ---------- the notebook screen ---------- */
 /* A notebook screen can show one or two documents ("panes"): NBV is the main one (in the address), NB2 the one opened
    beside it. Pens, zoom, find, pages and Save as PDF act on the pane you last touched (ACT()). */

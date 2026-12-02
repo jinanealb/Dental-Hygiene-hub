@@ -53,6 +53,46 @@ type cvFile struct {
 	Locked      bool   `json:"locked_for_user"`
 	FolderID    int64  `json:"folder_id"`
 }
+type cvPage struct {
+	URL       string `json:"url"`
+	Title     string `json:"title"`
+	UpdatedAt string `json:"updated_at"`
+	Locked    bool   `json:"locked_for_user"`
+	Body      string `json:"body"`
+}
+
+var (
+	lecPageMu     sync.Mutex
+	lecPageCache  = map[string][]string{} // course/page@updated → linked file ids
+	lecPageFileRe = regexp.MustCompile(`/courses/\d+/files/(\d+)`)
+)
+
+// lecPageFiles returns the ids of the files a Canvas page links to, in page order (asks Canvas only when the page changed).
+func lecPageFiles(cid string, pg cvPage) []string {
+	key := cid + "/" + pg.URL + "@" + pg.UpdatedAt
+	lecPageMu.Lock()
+	ids, ok := lecPageCache[key]
+	lecPageMu.Unlock()
+	if ok {
+		return ids
+	}
+	var full cvPage
+	if err := canvasGet("/api/v1/courses/"+cid+"/pages/"+pg.URL, &full); err != nil {
+		return nil
+	}
+	seen := map[string]bool{}
+	for _, m := range lecPageFileRe.FindAllStringSubmatch(full.Body, -1) {
+		if !seen[m[1]] {
+			seen[m[1]] = true
+			ids = append(ids, m[1])
+		}
+	}
+	lecPageMu.Lock()
+	lecPageCache[key] = ids
+	lecPageMu.Unlock()
+	return ids
+}
+
 type cvModule struct {
 	ID       int64  `json:"id"`
 	Name     string `json:"name"`
@@ -227,6 +267,24 @@ func lecturesSync() error {
 			}
 		} else if strings.Contains(err.Error(), "token") {
 			return err
+		}
+		// Some teachers (Stats, Micro) post each lecture as a Canvas Page with the PDF linked inside it, and keep
+		// Modules empty and the Files tab closed. Read those pages too (bodies cached until the page changes).
+		var pages []cvPage
+		if err := canvasGet("/api/v1/courses/"+cid+"/pages?per_page=100&sort=created_at&order=asc&published=true", &pages); err == nil {
+			for pi, pg := range pages {
+				if pg.Locked || pg.URL == "" {
+					continue
+				}
+				ids := lecPageFiles(cid, pg)
+				for i, id := range ids {
+					var f cvFile
+					if err := canvasGet("/api/v1/courses/"+cid+"/files/"+id, &f); err != nil {
+						continue
+					}
+					add(f, pg.Title, 5000+pi, i)
+				}
+			}
 		}
 		var fl []cvFile
 		if err := canvasGet("/api/v1/courses/"+cid+"/files?per_page=100&sort=created_at", &fl); err == nil {

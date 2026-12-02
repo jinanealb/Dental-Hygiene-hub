@@ -114,3 +114,4 @@ body.fcopen{overflow:hidden}
 #mkx .mkrev .mkq{font-size:14px}
 #mkx .mkbad{color:var(--bad);font-size:13.5px}#mkx .mkgood{color:var(--good);font-size:13.5px;font-weight:600}
 #mkx .mkrev .mkwhy{border:0;padding:0;background:none;font-size:13px;color:var(--muted)}
+#pv .fcmore{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:10px 12px;font-size:13px}

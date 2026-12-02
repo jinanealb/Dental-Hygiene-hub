@@ -25,8 +25,9 @@ function fcOldLeft(){let n=0;for(const[bid,arr]of Object.entries(S.cardsByBook||
 
 /* ---------- review session ---------- */
 let RV=null;
-function fcStudy(filter={},label='All classes'){
-  const q=FC.queue(filter,fcNewPerDay());
+// noLimit: every new card waiting (a class picked on purpose, or "study them now"), not just today's share
+function fcStudy(filter={},label='All classes',noLimit=false){
+  const q=FC.queue(filter,noLimit?1e9:fcNewPerDay());
   const rev=q.review.map(c=>c.id),fresh=q.fresh.map(c=>c.id),mix=[];
   while(rev.length||fresh.length){for(let i=0;i<4&&rev.length;i++)mix.push(rev.shift());if(fresh.length)mix.push(fresh.shift())}   // a new card every ~4 reviews
   const list=[...q.learn.map(c=>c.id),...mix];
@@ -125,7 +126,8 @@ function fcTodayCard(){
   return `<div class="pcard fcday"><div class="fch"><div><h3>Flashcards</h3><div class="sub num">${all.due} due · ${all.fresh} new today</div></div><button class="btn primary" data-fcstudy="*">Study ${all.total}</button></div>
     <div class="fcchips">${codes.map(c=>`<button class="fcc" data-fcstudy="${c||'-'}" style="--c:${C[c]?C[c].color:'#8b8a99'}"><b>${esc(C[c]?C[c].ab:'No class')}</b><span class="num">${k[c].due}${k[c].fresh?`<small> +${Math.min(k[c].fresh,all.fresh)}</small>`:''}</span></button>`).join('')}</div></div>`;
 }
-function fcStudyCode(v){if(v==='*')fcStudy({},'All classes');else{const code=v==='-'?'':v;fcStudy({code},fcClassName(code))}}
+function fcStudyCode(v){if(v==='*')fcStudy({},'All classes');else if(v==='+')fcStudy({},'All new cards',true);else{const code=v==='-'?'':v;fcStudy({code},fcClassName(code),true)}}
+const fcFreshAll=f=>FC.queue(f,1e9).fresh.length;
 
 /* ---------- Cards tab ---------- */
 function viewCards(){
@@ -137,12 +139,13 @@ function viewCards(){
     ${old?`<button class="pcard fcmig" data-fcmig><b>${old} old card${old===1?'':'s'} to bring over</b><span class="sub">Same next-review dates. Your old cards stay saved too.</span></button>`:''}
     <div class="fchero"><div><div class="eyebrow">Today</div><div class="big num">${all.total}<small> card${all.total===1?'':'s'}</small></div><div class="sub num">${all.due} due · ${all.fresh} new (of ${fcNewPerDay()} a day)</div></div>
       <button class="btn primary" data-fcstudy="*" ${all.total?'':'disabled'}>Study now</button></div>
+    ${(()=>{const w=fcFreshAll({})-all.fresh;return w>0?`<div class="pcard fcmore"><span><b class="num">${w}</b> more new card${w===1?'':'s'} waiting after today’s ${fcNewPerDay()}.</span><button class="btn" data-fcstudy="+">Study them now</button></div>`:''})()}
     ${typeof mkSection==='function'?mkSection():''}
-    ${codes.length?`<section class="block"><h2>By class</h2><div class="list">${codes.map(c=>{const x=byCode[c],q=k[c]||{due:0,fresh:0},n=q.due+Math.min(q.fresh,all.fresh);
-      return `<div class="fcrow">${fcChip(c)}<div class="fcrn"><b>${esc(fcClassName(c))}</b><span class="sub num">${x.n} card${x.n===1?'':'s'} · ${x.m} mastered</span></div><span class="num fcdue ${q.due?'on':''}">${q.due} due${q.fresh?` · ${Math.min(q.fresh,all.fresh)} new`:''}</span><button class="btn" data-fcstudy="${c||'-'}" ${n?'':'disabled'}>Study</button></div>`}).join('')}</div></section>`
+    ${codes.length?`<section class="block"><h2>By class</h2><div class="list">${codes.map(c=>{const x=byCode[c],q=k[c]||{due:0,fresh:0},fr=fcFreshAll({code:c}),n=q.due+fr;
+      return `<div class="fcrow">${fcChip(c)}<div class="fcrn"><b>${esc(fcClassName(c))}</b><span class="sub num">${x.n} card${x.n===1?'':'s'} · ${x.m} mastered</span></div><span class="num fcdue ${q.due?'on':''}">${q.due} due${fr?` · ${fr} new`:''}</span><button class="btn" data-fcstudy="${c||'-'}" ${n?'':'disabled'}>Study</button></div>`}).join('')}</div></section>`
       :`<div class="pcard"><h3>No cards yet</h3><div class="sub">Soon you’ll make cards from highlights and notes in your books and slides. ${old?'Bring your old cards over above to start.':''}</div></div>`}
     ${inbox.length?`<section class="block"><h2>To sort <span class="pill warn">${inbox.length}</span></h2><div class="sub" style="margin-bottom:6px">Suggested cards waiting for your OK. Keep the good ones.</div><div class="list">${inbox.slice(0,50).map(c=>`<div class="fcrow">${fcChip(c.note.code)}<div class="fcrn"><b>${esc(c.note.f||'')}</b><span class="sub">${esc(c.note.b||'')}</span></div><button class="btn" data-fckeep="${esc(c.nid)}">Keep</button><button class="btn ghost" data-fcdel="${esc(c.nid)}">Delete</button></div>`).join('')}</div></section>`:''}
-    <section class="block"><h2>Settings</h2><div class="pcard fcset"><label>New cards a day <select data-fcnew>${[0,5,10,15,20,25,30,40,50].map(v=>`<option ${v===fcNewPerDay()?'selected':''}>${v}</option>`).join('')}</select></label><span class="sub">Fewer new cards = fewer reviews later. 20 is a good pace for a semester.</span></div></section>`;
+    <section class="block"><h2>Settings</h2><div class="pcard fcset"><label>New cards a day <select data-fcnew>${[0,5,10,15,20,25,30,40,50,100,999].map(v=>`<option value="${v}" ${v===fcNewPerDay()?'selected':''}>${v===999?'All':v}</option>`).join('')}</select></label><span class="sub">Fewer new cards = fewer reviews later. 20 is a good pace for a semester. Tapping Study on one class always gives you all its new cards.</span></div></section>`;
 }
 pv.addEventListener('click',e=>{
   const t=e.target.closest('[data-fcstudy],[data-fcmig],[data-fckeep],[data-fcdel]');if(!t)return;const d=t.dataset;

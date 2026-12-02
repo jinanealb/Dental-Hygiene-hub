@@ -327,3 +327,4 @@ html.server #btnPhone{display:none!important}
 #pv .ln .lpct{font-size:10.5px;color:var(--accent);font-weight:700;white-space:nowrap;min-width:28px;text-align:right}
 #pv .ln.on .lpct{color:var(--good)}
 #pv .ln .lo.cont{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:700}
+#pv .ln .lo.sl{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
