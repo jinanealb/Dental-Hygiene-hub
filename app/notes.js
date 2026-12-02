@@ -30,11 +30,11 @@ function lecCard(f){
   </button>`;
 }
 function ownCard(id,nb){
-  const th=nb.kind==='blank'?'<i class="ph paper"></i>':nb.thumb?`<img loading="lazy" src="${esc(blobUrl(nb.thumb))}" alt="">`:'<i class="ph">PDF</i>';
+  const th=nb.kind==='blank'?'<i class="ph paper"></i>':nb.thumb?`<img decoding="async" src="${esc(blobUrl(nb.thumb))}" alt="">`:'<i class="ph">PDF</i>';
   return `<button class="lec own" data-nbopen="${id}" style="--c:${C[nb.code]?C[nb.code].color:'#888'}"><span class="th">${th}<span class="flags">${INKLIST[id]?'<span class="pill ink">✎</span>':''}</span></span><span class="lt">${esc(nb.title||'Notebook')}</span><span class="lm"><span class="lk">${nb.kind==='blank'?'Notebook':'PDF'}</span></span></button>`;
 }
 function viewNotes(code){
-  refreshInkList();
+  refreshInkList();setTimeout(backfillThumbs,0);
   const L=lecList(),own=Object.entries(NBS).filter(([id,nb])=>!id.startsWith('cv')&&nb.kind);
   const nNew=L.filter(lecNew).length;
   const sync=LEC&&LEC.syncedAt?`Lectures from Canvas · checked ${cvAgo(LEC.syncedAt)}`:'Lectures appear here once the server has read Canvas.';
@@ -46,7 +46,7 @@ function viewNotes(code){
       <div class="nbHead" style="--c:${C[c].color}"><div>${chip(c)}<h1>${esc(C[c].name)}</h1><div class="sub">${fs.length} lecture${fs.length===1?'':'s'}${cn?` · <b>${cn} new</b>`:''}</div></div>
         <span class="acts"><button class="btn" data-nbnew="${c}">+ Notebook</button><button class="btn" data-nbpdf="${c}">+ PDF</button></span></div>
       ${notesSearchBox(c)}
-      <section class="block"><h2>My notebooks</h2><div class="lecs">${mine.sort((a,b)=>(b[1].openedAt||b[1].createdAt||0)-(a[1].openedAt||a[1].createdAt||0)).map(([id,nb])=>ownCard(id,nb)).join('')}
+      <section class="block"><h2>My notebooks</h2><div class="lecs">${Object.entries(IMPORTS).filter(([,x])=>x.code===c).map(([k,x])=>impCard(k,x)).join('')}${mine.sort((a,b)=>(b[1].openedAt||b[1].createdAt||0)-(a[1].openedAt||a[1].createdAt||0)).map(([id,nb])=>ownCard(id,nb)).join('')}
         <button class="lec newnb" data-nbnew="${c}" style="--c:${C[c].color}"><span class="th"><i class="ph plus">+</i></span><span class="lt">New notebook</span><span class="lm"><span class="sub">Blank pages for your own notes</span></span></button></div></section>
       ${fs.length?'<h2 class="secT">Lectures from Canvas</h2>':''}
       ${mods.map(g=>`<section class="block"><h2 class="mod">${esc(g.m)}</h2><div class="lecs">${g.fs.map(lecCard).join('')}</div></section>`).join('')}
@@ -55,7 +55,7 @@ function viewNotes(code){
   const recent=Object.entries(NBS).filter(([,n])=>n.openedAt).sort((a,b)=>b[1].openedAt-a[1].openedAt).slice(0,4);
   const folders=COURSES.map(c=>{
     const fs=L.filter(f=>f.code===c.code).sort(lecSort),mine=own.filter(([,n])=>n.code===c.code),n=fs.length+mine.length,nn=fs.filter(lecNew).length;
-    const pv=fs.filter(f=>f.thumb).slice(-3).reverse();
+    const pv=[...fs.filter(f=>f.thumb),...mine.map(([,n])=>n).filter(n=>n.thumb).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0))].slice(-3).reverse();
     return `<a class="folder${n?'':' empty'}" href="#notes-${c.code}" style="--c:${c.color}">
       <span class="ftab"></span>
       <span class="fpv">${pv.map((f,i)=>`<img loading="lazy" src="${esc(blobUrl(f.thumb))}" alt="" style="--i:${i}">`).join('')}</span>
@@ -77,15 +77,82 @@ async function markSeen(patch){try{await S.db.doc(`data/users/${S.uid}/nbseen`).
 async function newNotebook(code,file){
   const id=uidc('nb').toLowerCase().replace(/[^a-z0-9]/g,'');
   let doc={title:'',code,kind:'blank',pages:['b1'],blank:{b1:{paper:INKP.paper||'lined'}},aspect:1.294,createdAt:Date.now()};
-  if(file){
-    toast('Adding your PDF…');
-    try{const r=await S.assets.upload(file,{type:'application/pdf'});doc={title:lecName(file.name),code,kind:'pdf',blob:r.id,pages:null,blank:{},createdAt:Date.now()}}
-    catch(e){toast('Couldn’t upload that PDF.');return}
-  }else{
+  if(file)return importPdf(code,file);
+  {
     const t=prompt('Name this notebook',`${C[code].short} notes`);if(t===null)return;doc.title=t.trim()||`${C[code].short} notes`;
   }
   try{await nbDoc(id).set(doc)}catch(e){toast('Couldn’t save. Check your connection.');return}
   NBS[id]=doc;location.hash='#nb-'+id;
+}
+
+/* ---------- importing her own PDFs: visible progress, preview, instant open ---------- */
+// IMPORTS[key] = {code,name,size,pct,stage:'up'|'thumb'|'save'|'fail',err,file}; shown as a tile in the class folder
+// and as a bar at the bottom of every screen until it's done.
+const IMPORTS={};let impSeq=0;
+const impBar=h('div',{id:'impBar',hidden:true});document.body.append(impBar);
+const mb=n=>n>=1048576?(n/1048576).toFixed(n>=10485760?0:1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+function impText(x){
+  if(x.stage==='fail')return x.err||'Couldn’t add this PDF';
+  if(x.stage==='up')return x.pct<100?`Uploading ${x.pct}% · ${mb(x.size*x.pct/100)} of ${mb(x.size)}`:'Uploaded · finishing…';
+  if(x.stage==='thumb')return 'Making the preview…';
+  return 'Saving…';
+}
+function impPaint(){
+  const L=Object.entries(IMPORTS);
+  impBar.hidden=!L.length;
+  impBar.replaceChildren(...L.map(([k,x])=>h('div',{class:'imp'+(x.stage==='fail'?' fail':''),style:'--c:'+(C[x.code]?C[x.code].color:'#888')},
+    h('div',{class:'impT'},h('b',{},x.name),h('span',{},impText(x))),
+    x.stage==='fail'?h('span',{class:'impA'},h('button',{class:'btn',onclick:()=>{delete IMPORTS[k];importPdf(x.code,x.file)}},'Try again'),h('button',{class:'linkbtn',onclick:()=>{delete IMPORTS[k];impPaint()}},'Dismiss'))
+      :h('div',{class:'impP'},h('i',{style:{width:(x.stage==='up'?Math.max(3,x.pct*0.85):x.stage==='thumb'?92:97)+'%'}})))));
+  // the tiles in an open class folder update in place (no full re-render while bytes are moving)
+  for(const el of document.querySelectorAll('[data-imp]')){const x=IMPORTS[el.dataset.imp];if(!x)continue;
+    const t=el.querySelector('.sub');if(t)t.textContent=impText(x);const b=el.querySelector('.impP i');if(b)b.style.width=(x.stage==='up'?Math.max(3,x.pct*0.85):x.stage==='thumb'?92:97)+'%';el.classList.toggle('fail',x.stage==='fail')}
+}
+function impCard(k,x){
+  return `<div class="lec own importing${x.stage==='fail'?' fail':''}" data-imp="${k}" style="--c:${C[x.code]?C[x.code].color:'#888'}"><span class="th"><i class="ph">PDF</i><span class="impP"><i style="width:3%"></i></span></span><span class="lt">${esc(x.name)}</span><span class="lm"><span class="sub">${esc(impText(x))}</span></span></div>`;
+}
+function uploadWithProgress(file,onPct){
+  return new Promise((res,rej)=>{
+    const x=new XMLHttpRequest();x.open('POST','/api/assets');x.setRequestHeader('Content-Type','application/pdf');
+    x.upload.onprogress=e=>{if(e.lengthComputable)onPct(Math.min(100,Math.round(e.loaded/e.total*100)))};
+    x.onload=()=>{if(x.status>=200&&x.status<300){try{res(JSON.parse(x.responseText))}catch(e){rej(new Error('bad reply'))}}else rej(new Error(x.status===413?'That PDF is too big (max 200 MB).':x.status===401?'Signed out. Log in again, then retry.':'The server said no ('+x.status+').'))};
+    x.onerror=()=>rej(new Error(navigator.onLine===false?'You’re offline. Try again with internet.':'Connection dropped while uploading.'));
+    x.send(file);
+  });
+}
+async function makeThumb(blob){
+  const r=await fetch('/api/thumb?blob='+encodeURIComponent(blob),{method:'POST'});
+  if(!r.ok)throw new Error('thumb '+r.status);return (await r.json()).id;
+}
+async function importPdf(code,file){
+  const k='i'+(++impSeq),name=lecName(file.name)||'PDF',x=IMPORTS[k]={code,name,size:file.size||1,pct:0,stage:'up',file};
+  const from=location.hash;impPaint();if(route()==='notes-'+code)render();
+  try{
+    const r=await uploadWithProgress(file,p=>{x.pct=p;impPaint()});
+    // keep the bytes on this device so the notebook opens right away (no second download)
+    try{const c=await caches.open('cs-files');await c.put(blobUrl(r.id),new Response(file,{headers:{'Content-Type':'application/pdf'}}))}catch(e){}
+    x.stage='thumb';impPaint();
+    let thumb=null;try{thumb=await makeThumb(r.id)}catch(e){console.warn(e)}
+    x.stage='save';impPaint();
+    const id=uidc('nb').toLowerCase().replace(/[^a-z0-9]/g,'');
+    const doc={title:name,code,kind:'pdf',blob:r.id,pages:null,blank:{},createdAt:Date.now(),...(thumb?{thumb}:{})};
+    try{await nbDoc(id).set(doc)}catch(e){throw new Error('Uploaded, but couldn’t save. Check your connection.')}
+    NBS[id]=doc;delete IMPORTS[k];impPaint();
+    // open it if she's still waiting on the same screen; otherwise just tell her it's there
+    if(location.hash===from&&!NBV)location.hash='#nb-'+id;
+    else{toast(`“${name}” added to ${C[code]?C[code].short:'Notes'}`,3200);if(route().startsWith('notes'))render()}
+  }catch(e){
+    x.stage='fail';x.err=e&&e.message&&!/^thumb|bad reply/.test(e.message)?e.message:'Couldn’t add this PDF.';impPaint();
+  }
+}
+// PDFs added before previews existed (or whose preview failed) get one the next time their folder is shown
+const thumbTried=new Set();
+function backfillThumbs(){
+  for(const [id,nb] of Object.entries(NBS)){
+    if(id.startsWith('cv')||nb.kind!=='pdf'||!nb.blob||nb.thumb||thumbTried.has(id))continue;
+    thumbTried.add(id);
+    makeThumb(nb.blob).then(t=>nbDoc(id).update({thumb:t}).then(()=>{NBS[id]={...NBS[id],thumb:t};if(route().startsWith('notes'))render()})).catch(e=>console.warn('thumb',id,e));
+  }
 }
 
 /* ---------- the notebook screen ---------- */
@@ -337,8 +404,8 @@ function closeNotebook(silent){
   if(!silent&&window.planRender)planRender();
 }
 addEventListener('resize',()=>{if(!NBV)return;clearTimeout(nbView.rsT);nbView.rsT=setTimeout(relayoutAll,200)});
-const nbFile=h('input',{type:'file',accept:'application/pdf,.pdf',hidden:true});document.body.append(nbFile);
-nbFile.addEventListener('change',()=>{const f=nbFile.files[0];nbFile.value='';if(f&&nbFile.dataset.code)newNotebook(nbFile.dataset.code,f)});
+const nbFile=h('input',{type:'file',accept:'application/pdf,.pdf',multiple:true,hidden:true});document.body.append(nbFile);
+nbFile.addEventListener('change',()=>{const fs=[...nbFile.files];nbFile.value='';if(nbFile.dataset.code)for(const f of fs)importPdf(nbFile.dataset.code,f)});
 
 /* ---------- step 3: search, page grid, save as PDF ---------- */
 let NSEARCH={q:'',code:'',res:null,busy:false,t:0},NBJUMP=null;

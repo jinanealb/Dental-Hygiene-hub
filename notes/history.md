@@ -259,3 +259,18 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - "Bring over" no longer asks which class: `FC.codeForBook(bookId, page)` = class whose reading covers that page
   (chapter range via `FC.chapterRange`, set by cards-ui.js, or her own page range), else the class that reads the most
   chapters of the book. She's only asked for books no reading uses.
+
+## Dec 2 2026: PDF import progress + previews, 160 flashcards
+- She imported Micro PDFs and only saw a short "Adding your PDF…" toast, then nothing until it opened later.
+  Now `importPdf` (notes.js): upload by XHR with a % / MB counter in a tile in the class folder AND a bar at the
+  bottom of every screen (`#impBar`), then "Making the preview…", then it opens (only if she's still on that
+  screen; otherwise a toast). Failure → message + Try again. Several PDFs can be picked at once.
+- The uploaded file goes straight into Cache "cs-files" so the notebook opens without downloading it again
+  (test: first page 0.3 s after the upload finished).
+- Previews: server `POST /api/thumb?blob=` (lectures.go `handleThumb`, pdftoppm page 1 → blob `<blob>t`),
+  saved as `thumb` on the nb doc. Older imported PDFs get one the next time Notes is opened (`backfillThumbs`).
+  Class folders on the Notes home now also show her own PDFs' previews.
+- Flashcards: 20 per class that has started (DH110, DH133, DH150, EN101, GE120, HS120, HS121, SR134; Clinic,
+  Histology and A&P haven't started). Ids `d2<code>_NN`, tags "Up to Dec 2" + lesson. Source: notes/cards/cards_dec2.py.
+  From her Canvas slides (Micro: her own imported PDF). EN101 and SR134 have no slides on Canvas yet → written
+  from the syllabus topics (said so on each card). DH150 cards avoid repeating the 50 Quiz 1 cards.

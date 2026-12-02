@@ -741,3 +741,37 @@ func handleReadStat(w http.ResponseWriter, r *http.Request) {
 	}
 	writeJSON(w, map[string]any{"pages": pages})
 }
+
+// handleThumb makes (once) the first-page preview of an uploaded PDF and returns its blob id.
+// POST /api/thumb?blob=<id> → {"id": "<id>t"}. Used for PDFs she imports into Notes.
+func handleThumb(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "method", 405)
+		return
+	}
+	bid := r.URL.Query().Get("blob")
+	if bid == "" || len(bid) > 80 || strings.Trim(bid, "abcdefghijklmnopqrstuvwxyz0123456789") != "" {
+		http.Error(w, "bad blob", 400)
+		return
+	}
+	if !fileExists(filepath.Join(blobDir, bid)) {
+		http.Error(w, "no such file", 404)
+		return
+	}
+	tid := bid + "t"
+	if !fileExists(filepath.Join(blobDir, tid)) {
+		thumbMu.Lock()
+		err := error(nil)
+		if !fileExists(filepath.Join(blobDir, tid)) {
+			err = lecThumb(bid, tid)
+		}
+		thumbMu.Unlock()
+		if err != nil {
+			http.Error(w, "couldn't make a preview", 500)
+			return
+		}
+	}
+	writeJSON(w, map[string]any{"id": tid})
+}
+
+var thumbMu sync.Mutex

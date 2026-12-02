@@ -105,6 +105,7 @@ func main() {
 	mux.Handle("/api/fc/", auth(http.HandlerFunc(handleFC)))
 	mux.Handle("/api/lectures/search", auth(http.HandlerFunc(handleLectureSearch)))
 	mux.Handle("/api/readstat", auth(http.HandlerFunc(handleReadStat)))
+	mux.Handle("/api/thumb", auth(http.HandlerFunc(handleThumb)))
 	mux.Handle("/api/assets/", auth(http.HandlerFunc(handleAssetDelete)))
 	mux.Handle("/_blob/", auth(http.HandlerFunc(serveBlob)))
 	mux.Handle("/vendor/", auth(http.StripPrefix("/vendor/", http.FileServer(http.Dir(filepath.Join(appDir, "vendor"))))))
