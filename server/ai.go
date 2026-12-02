@@ -110,7 +110,7 @@ func docPatch(p string, patch map[string]any) {
 	persist()
 	mu.Unlock()
 }
-func sv(v any) string {
+func anyStr(v any) string {
 	switch x := v.(type) {
 	case string:
 		return x
@@ -183,7 +183,7 @@ func handleAIRun(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "bad json", 400)
 		return
 	}
-	kind := sv(p["kind"])
+	kind := anyStr(p["kind"])
 	if kind != "cards" && kind != "blank" && kind != "mock" {
 		http.Error(w, "bad kind", 400)
 		return
@@ -236,7 +236,7 @@ func aiRun(id string) {
 		fail("Lost the job details. Try again.")
 		return
 	}
-	kind := sv(d["kind"])
+	kind := anyStr(d["kind"])
 	step("Gathering your slides and notes…")
 	var (
 		blocks []anthropic.BetaContentBlockParamUnion
@@ -405,7 +405,7 @@ func nbInfo(id string) (title, code, blob string, doc map[string]any) {
 		if lec := docGet(lecturesDoc); lec != nil {
 			if fs, ok := lec["files"].(map[string]any); ok {
 				if f, ok := fs[id[2:]].(map[string]any); ok {
-					return lecTitle(sv(f["name"])), sv(f["code"]), sv(f["blob"]), map[string]any{}
+					return lecTitle(anyStr(f["name"])), anyStr(f["code"]), anyStr(f["blob"]), map[string]any{}
 				}
 			}
 		}
@@ -414,7 +414,7 @@ func nbInfo(id string) (title, code, blob string, doc map[string]any) {
 	if doc == nil {
 		return "", "", "", nil
 	}
-	return sv(doc["title"]), sv(doc["code"]), sv(doc["blob"]), doc
+	return anyStr(doc["title"]), anyStr(doc["code"]), anyStr(doc["blob"]), doc
 }
 
 var extRe = regexp.MustCompile(`(?i)\.(pdf|pptx?|docx?)$`)
@@ -650,7 +650,7 @@ func pageKeys(doc map[string]any, nPDF int) []string {
 	if arr, ok := doc["pages"].([]any); ok && len(arr) > 0 {
 		out := []string{}
 		for _, v := range arr {
-			out = append(out, sv(v))
+			out = append(out, anyStr(v))
 		}
 		return out
 	}
@@ -788,7 +788,7 @@ func addReadings(m *aiMat, reads []any, maxImg int) {
 	order := []string{}
 	for _, v := range reads {
 		x, _ := v.(map[string]any)
-		b := sv(x["book"])
+		b := anyStr(x["book"])
 		p1, _ := x["p1"].(float64)
 		p2, _ := x["p2"].(float64)
 		if !nbIDRe.MatchString(b) || p1 < 1 {
@@ -800,7 +800,7 @@ func addReadings(m *aiMat, reads []any, maxImg int) {
 		if _, ok := byBook[b]; !ok {
 			order = append(order, b)
 		}
-		byBook[b] = append(byBook[b], rng{b, sv(x["label"]), int(p1), int(p2)})
+		byBook[b] = append(byBook[b], rng{b, anyStr(x["label"]), int(p1), int(p2)})
 	}
 	if len(order) == 0 {
 		return
@@ -822,7 +822,7 @@ func addReadings(m *aiMat, reads []any, maxImg int) {
 			return false
 		}
 		var pagesTxt []string
-		if t := sv(book["text"]); t != "" {
+		if t := anyStr(book["text"]); t != "" {
 			if raw, err := os.ReadFile(filepath.Join(blobDir, t)); err == nil {
 				var x struct {
 					Pages []string `json:"pages"`
@@ -844,13 +844,13 @@ func addReadings(m *aiMat, reads []any, maxImg int) {
 			if !in(int(pg)) {
 				continue
 			}
-			switch sv(v["type"]) {
+			switch anyStr(v["type"]) {
 			case "ink":
 				var s inkStroke
 				raw, _ := json.Marshal(v)
 				if json.Unmarshal(raw, &s) == nil && len(s.D) >= 3 {
 					if s.C == "" {
-						s.C = sv(v["color"])
+						s.C = anyStr(v["color"])
 					}
 					if _, isHL := hlLetter[s.C]; isHL {
 						s.T = "hl"
@@ -861,8 +861,8 @@ func addReadings(m *aiMat, reads []any, maxImg int) {
 					legacy["p"+strconv.Itoa(int(pg))] = append(legacy["p"+strconv.Itoa(int(pg))], s)
 				}
 			default:
-				l := fmt.Sprintf("- p.%d [%s] %s", int(pg), colorName[sv(v["color"])], clip(sv(v["text"]), 600))
-				if n := sv(v["note"]); n != "" {
+				l := fmt.Sprintf("- p.%d [%s] %s", int(pg), colorName[anyStr(v["color"])], clip(anyStr(v["text"]), 600))
+				if n := anyStr(v["note"]); n != "" {
 					l += " — her note: " + clip(n, 400)
 				}
 				lines = append(lines, l)
@@ -885,11 +885,11 @@ func addReadings(m *aiMat, reads []any, maxImg int) {
 		for _, r := range byBook[b] {
 			labels = append(labels, fmt.Sprintf("%s pp. %d–%d", r.label, r.p1, r.p2))
 		}
-		m.text(fmt.Sprintf("--- %s (%s) ---\nHighlights/notes:\n%s", sv(book["title"]), strings.Join(labels, "; "), strings.Join(append(lines, map[bool]string{true: "(none)", false: ""}[len(lines) == 0]), "\n")))
+		m.text(fmt.Sprintf("--- %s (%s) ---\nHighlights/notes:\n%s", anyStr(book["title"]), strings.Join(labels, "; "), strings.Join(append(lines, map[bool]string{true: "(none)", false: ""}[len(lines) == 0]), "\n")))
 		parts, _ := book["parts"].([]any)
 		for _, n := range inked {
 			if imgs >= maxImg {
-				m.text(fmt.Sprintf("(She also wrote on %s pages not shown.)", sv(book["title"])))
+				m.text(fmt.Sprintf("(She also wrote on %s pages not shown.)", anyStr(book["title"])))
 				break
 			}
 			var im *image.RGBA
@@ -898,14 +898,14 @@ func addReadings(m *aiMat, reads []any, maxImg int) {
 				s, _ := pp["s"].(float64)
 				e, _ := pp["e"].(float64)
 				if n >= int(s) && n <= int(e) {
-					im, _ = pdfPage(sv(pp["a"]), n-int(s)+1, 1000)
+					im, _ = pdfPage(anyStr(pp["a"]), n-int(s)+1, 1000)
 				}
 			}
 			t := ""
 			if n-1 < len(pagesTxt) {
 				t = pagesTxt[n-1]
 			}
-			label := fmt.Sprintf("[%s p.%d — her Pencil marks on this page]", sv(book["title"]), n)
+			label := fmt.Sprintf("[%s p.%d — her Pencil marks on this page]", anyStr(book["title"]), n)
 			if im == nil {
 				im = whitePage(900, 1.3)
 				label += " (only her marks; page text: " + clip(t, 1500) + ")"
@@ -926,7 +926,7 @@ Stay within the material given. Use the terms and numbers exactly as her slides 
 const cardSchema = `{"type":"object","properties":{"f":{"type":"string","description":"front: one clear question"},"b":{"type":"string","description":"back: short answer"},"x":{"type":"string","description":"optional extra: why / memory hook / where it came from; empty if none"},"slide":{"type":"integer","description":"slide number it comes from, 0 if from a reading"}},"required":["f","b","x","slide"],"additionalProperties":false}`
 
 func aiCardsInput(p map[string]any) ([]anthropic.BetaContentBlockParamUnion, string, string, error) {
-	nb := sv(p["nb"])
+	nb := anyStr(p["nb"])
 	if !nbIDRe.MatchString(nb) {
 		return nil, "", "", fmt.Errorf("Pick a lecture first.")
 	}
@@ -945,7 +945,7 @@ func aiCardsInput(p map[string]any) ([]anthropic.BetaContentBlockParamUnion, str
 			if i >= 300 {
 				break
 			}
-			hs = append(hs, "- "+clip(sv(h), 200))
+			hs = append(hs, "- "+clip(anyStr(h), 200))
 		}
 		m.text("=== CARDS SHE ALREADY HAS FOR THIS CLASS (don't repeat these) ===\n" + strings.Join(hs, "\n"))
 	}
@@ -959,7 +959,7 @@ func aiCardsInput(p map[string]any) ([]anthropic.BetaContentBlockParamUnion, str
 }
 
 func aiBlankInput(p map[string]any) ([]anthropic.BetaContentBlockParamUnion, string, string, error) {
-	bp, lec := sv(p["bp"]), sv(p["lec"])
+	bp, lec := anyStr(p["bp"]), anyStr(p["lec"])
 	if !nbIDRe.MatchString(bp) || !nbIDRe.MatchString(lec) {
 		return nil, "", "", fmt.Errorf("Missing the blank page or its lecture.")
 	}
@@ -1016,7 +1016,7 @@ func aiMockInput(p map[string]any) ([]anthropic.BetaContentBlockParamUnion, stri
 	}
 	var names []string
 	for _, v := range lecs {
-		id := sv(v)
+		id := anyStr(v)
 		if !nbIDRe.MatchString(id) {
 			continue
 		}
@@ -1051,7 +1051,7 @@ func aiPreview(id, out, reads string) {
 	var err error
 	if d != nil && d["bp"] != nil {
 		bp, _ := d["bp"].(map[string]any)
-		m.blocks, _, _, err = aiBlankInput(map[string]any{"bp": id, "lec": sv(bp["lec"])})
+		m.blocks, _, _, err = aiBlankInput(map[string]any{"bp": id, "lec": anyStr(bp["lec"])})
 	} else {
 		_, _, err = addLecture(m, id, 45)
 		var rs []any
