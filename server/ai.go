@@ -923,7 +923,8 @@ func listOf(v any) []any { a, _ := v.([]any); return a }
 const aiAbout = `You help a first-year dental hygiene student in Ontario, Canada (Oxford College, Toronto) study. She learns best with active recall: short flashcards, mock exams, and blank-page sessions.
 What she handwrote, circled, underlined or highlighted on her slides and textbook pages shows what her teacher stressed in class — give it extra weight. Her handwriting is in the page pictures; read it carefully (it may mix English and French, and use abbreviations).
 Her exams are mostly multiple choice, where wrong options are close neighbours: cards that contrast look-alike notions ("X vs Y?") help her most.
-Stay within the material given. Use the terms and numbers exactly as her slides and books do. Plain, short English.`
+Stay within the material given. Use the terms and numbers exactly as her slides and books do. Plain, short English.
+Everything you write is shown to her: speak to her as "you" ("you wrote…", "you mixed up…"), never "she".`
 
 const cardSchema = `{"type":"object","properties":{"f":{"type":"string","description":"front: one clear question"},"b":{"type":"string","description":"back: short answer"},"x":{"type":"string","description":"optional extra: why / memory hook / where it came from; empty if none"},"slide":{"type":"integer","description":"slide number it comes from, 0 if from a reading"}},"required":["f","b","x","slide"],"additionalProperties":false}`
 

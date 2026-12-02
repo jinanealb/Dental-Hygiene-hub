@@ -7027,9 +7027,9 @@ function aiSection(){
   if(!st.key)return `<section class="block"><h2>✦ Claude</h2><div class="pcard aicard"><div><b>Make cards and mock exams from your own notes</b><div class="sub">Claude reads your slides, everything you wrote on them, your blank pages and your reading highlights.</div></div><button class="btn primary" data-aikey>Add API key</button></div></section>`;
   const jobs=aiJobs().slice(0,6);
   return `<section class="block"><div class="row-head"><h2>✦ Claude</h2><span class="sub num">This month: $${(st.month.usd||0).toFixed(2)} · ${st.month.runs} run${st.month.runs===1?'':'s'}</span></div>
-    <div class="aiacts"><button class="pcard aiact" data-aicards><b>Cards from a lecture</b><span class="sub">Uses your notes and highlights · about $0.30</span></button>
-      <button class="pcard aiact" data-aimock><b>Mock exam</b><span class="sub">Pick lectures, get exam-style questions · about $0.50–1</span></button>
-      <button class="pcard aiact" data-aiblank><b>Blank-page session</b><span class="sub">Write what you remember, slides beside you · about $0.15</span></button></div>
+    <div class="aiacts"><button class="pcard aiact" data-aicards><b>Cards from a lecture</b><span class="sub">Uses your notes and highlights · about $0.10</span></button>
+      <button class="pcard aiact" data-aimock><b>Mock exam</b><span class="sub">Pick lectures, get exam-style questions · about $0.20–0.60</span></button>
+      <button class="pcard aiact" data-aiblank><b>Blank-page session</b><span class="sub">Write what you remember, slides beside you · about $0.10</span></button></div>
     ${jobs.length?`<div class="list aijobs">${jobs.map(j=>`<button class="fcrow" data-aiopen="${esc(j.id)}">${fcChip(j.code||'')}<div class="fcrn"><b>${esc(aiLabel(j))}</b><span class="sub">${j.status==='done'?aiDoneText(j):j.status==='failed'?'<span style="color:var(--bad)">'+esc(j.error||'Failed')+'</span>':esc(j.step||'Working…')}</span></div><span class="sub num">${j.usd!=null?'$'+j.usd.toFixed(2):''}</span></button>`).join('')}</div>`:''}
     <div class="sub" style="margin-top:6px">Model: Claude Opus 5.5 · <button class="linkbtn" data-aikey>Change key</button> · <button class="linkbtn" data-aikeydel>Remove key</button></div></section>`;
 }
