@@ -56,6 +56,13 @@ notes/history.md          what was built and why, decisions, known issues
   build for the current commit, keeps `/opt/chairside/chairside.prev`, installs and restarts (`--no-install` = just
   save `server/chairside` for testing). Small edits that don't touch the SDK can still build locally with
   `GOTOOLCHAIN=go1.25.5 go build -p 1 -o chairside .` (go.mod needs Go ≥ 1.25; the system Go is 1.22).
+- **Auto-update (Dec 2 2026): pushing to `main` on GitHub = live within ~5 min.** Timer `chairside-update.timer` runs
+  `scripts/auto-update.sh`: fast-forwards this repo to origin/main, then `fetch-server.sh` if server/ changed and
+  `./deploy.sh` if app files changed (app/, chairside.html, semester.template.html, sessions.json, vendor/, explain/).
+  Docs-only commits deploy nothing. It skips (and logs why) if the repo here is not on main, has uncommitted edits, or has
+  unpushed commits, so work in progress on the droplet is never overwritten. What's live: `.git/chairside-live-app|server`
+  (a failed step retries next run). Log: `journalctl -u chairside-update -n 50` · Pause: `systemctl stop chairside-update.timer`
+  · Reinstall/change interval: `scripts/install-auto-update.sh`. Cloud sessions: work on a branch, merge to main to ship.
 - Logs: `journalctl -u chairside -f` · Status: `systemctl status chairside` · Password: `sudo chairside-password`
 - Commit every working change with a clear message. Push if a remote is set.
 
@@ -158,7 +165,7 @@ GE120 Psychology · DH110 Professionalism · EN101 College English & Computers. 
   Pane functions take V; toolbar/zoom/find/pages/PDF act on ACT() = last touched pane (purple bar). Left/right when the
   iPad is sideways, stacked when upright; divider drag saves the split in localStorage `cs-split`.
 
-## Flashcards (rebuild in progress, branch `flashcards`; plan + her decisions: notes/plan-flashcards.md)
+## Flashcards (merged into main Dec 2; plan + her decisions: notes/plan-flashcards.md)
 - `app/fsrs.js` FSRS-5 scheduler (tests: `node --test tests/*.test.js`), `app/cards.js` = `FC` data layer (both inlined
   in script 1 after chapfix.js). UI in English; Cards tab will replace Week; 20 new cards/day; no Anki import/export.
 - Server `server/cards.go`: store in `/var/lib/chairside/cards/` (`items.jsonl` journal of notes/cards, newest "u" wins,

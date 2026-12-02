@@ -295,3 +295,7 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - Tested: build + scripts parse; matching ("Lecture 1", "Lec01", "Basic_Bacteriology" yes; "Lecture 10", "Lecture 5
   Medical Bacteriology" no); rendering in Chromium. Not yet tried on her iPad.
 
+## Dec 2 2026 (night): branches merged, auto-update from GitHub
+- main fast-forwarded to `flashcards` (Claude features, cards, imports) + merged `claude/loving-newton-jpylk7` (Explain).
+- Her ask: the server should check GitHub on an interval and pull changes itself. Built `scripts/auto-update.sh` +
+  systemd timer (every 5 min, `scripts/install-auto-update.sh`). See CLAUDE.md "Everyday commands".
