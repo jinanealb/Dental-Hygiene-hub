@@ -299,3 +299,4 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - main fast-forwarded to `flashcards` (Claude features, cards, imports) + merged `claude/loving-newton-jpylk7` (Explain).
 - Her ask: the server should check GitHub on an interval and pull changes itself. Built `scripts/auto-update.sh` +
   systemd timer (every 5 min, `scripts/install-auto-update.sh`). See CLAUDE.md "Everyday commands".
+- Auto-update tested: a commit pushed from another clone was pulled by the timer.
