@@ -1,0 +1,8 @@
+[
+  {
+    "code": "HS120",
+    "title": "Lecture 1 · Basic Bacteriology, from zero",
+    "file": "HS120-lecture-1-basic-bacteriology.md",
+    "match": "\\b(lecture|lec)[\\s_-]*0?1\\b|basic[\\s_-]*bacteriolog"
+  }
+]

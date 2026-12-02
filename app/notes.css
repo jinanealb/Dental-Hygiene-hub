@@ -192,3 +192,17 @@ body.noting{padding-bottom:0!important;overflow:hidden}
 #impBar .imp.fail .impT span{color:#b3261e;white-space:normal;text-align:right}
 #impBar .impA{display:flex;gap:10px;align-items:center;justify-content:flex-end}
 body.noting #impBar{bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
+
+/* Explanations (Explain chip + reader in the sheet) */
+.xplChip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--c,#7a5af5);color:var(--c,#7a5af5);background:transparent;border-radius:3px;padding:1px 6px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit}
+.xplChip::before{content:"?";font-weight:700}
+.xplChip.big{font-size:13px;padding:6px 10px;color:var(--ink);border-color:var(--line);background:var(--surface)}
+.xplList{display:flex;flex-wrap:wrap;gap:8px}
+#sheet:has(.xplDoc){width:min(760px,100%)}
+.xplTop{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-18px;background:var(--surface);padding:4px 0 8px;border-bottom:1px solid var(--line)}
+.xplTop h3{margin:0;font-family:var(--font-display);font-size:17px}
+.xplBody{font-size:15px;line-height:1.55;color:var(--ink)}
+.xplBody h2{font-size:18px;margin:18px 0 6px}.xplBody h3{font-size:16px;margin:14px 0 4px}.xplBody h4,.xplBody h5{font-size:15px;margin:10px 0 4px}
+.xplBody p{margin:6px 0}.xplBody ul,.xplBody ol{margin:4px 0;padding-left:22px}.xplBody li{margin:3px 0}.xplBody li.in{margin-left:18px;list-style:circle}
+.xplBody blockquote{margin:8px 0;padding:8px 12px;border-left:3px solid #7a5af5;background:var(--bg);border-radius:2px;max-height:none}
+.xplBody code{background:var(--bg);padding:0 4px;border-radius:2px}

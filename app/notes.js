@@ -19,6 +19,41 @@ const lecSort=(a,b)=>(a.mpos||0)-(b.mpos||0)||String(a.module).localeCompare(Str
 const lecNew=f=>!NBS['cv'+f.id]&&!NBSEEN.ids[f.id]&&(f.firstSeen||'')>(NBSEEN.all||'');
 const lecName=n=>String(n||'').replace(/\.(pdf|pptx?|docx?)$/i,'').replace(/[_]+/g,' ').trim();
 const KINDTXT={pdf:'PDF',pptx:'PowerPoint',ppt:'PowerPoint',docx:'Word',doc:'Word'};
+/* ---- Explanations: plain-language notes Claude writes in a chat session (no API key, no cost per use).
+   Files: repo explain/ (index.json + <file>.md). deploy.sh copies them to /opt/chairside/vendor/explain/.
+   /vendor is cache-first in the service worker, so URLs carry ?b=<app build> (every deploy = fresh copy, offline after). */
+let XPL=null,xplAt=0;
+try{XPL=JSON.parse(localStorage.getItem('cs-xpl')||'null')}catch(e){}
+const xplUrl=f=>'/vendor/explain/'+encodeURIComponent(f)+'?b='+encodeURIComponent((window.__LOCAL__&&window.__LOCAL__.build)||'');
+function loadXpl(){if(Date.now()-xplAt<300000)return;xplAt=Date.now();fetch(xplUrl('index.json')).then(r=>r.ok?r.json():null).then(j=>{if(!Array.isArray(j))return;const t=JSON.stringify(j);if(t===JSON.stringify(XPL))return;XPL=j;try{localStorage.setItem('cs-xpl',t)}catch(e){}if(route().startsWith('notes'))render()},()=>{})}
+const xplOf=code=>(XPL||[]).filter(x=>x&&x.code===code&&x.file);
+const xplFor=f=>xplOf(f.code).find(x=>{if(!x.match)return false;try{return new RegExp(x.match,'i').test(lecName(f.name))}catch(e){return false}});
+function mdLite(src){
+  src=String(src).replace(/^---\n[\s\S]*?\n---\n/,'');
+  const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*\w])\*([^*\s][^*]*?)\*/g,'$1<i>$2</i>').replace(/`([^`]+)`/g,'<code>$1</code>');
+  let out='',list=null,para=[];
+  const fp=()=>{if(para.length){out+=`<p>${inl(para.join(' '))}</p>`;para=[]}},cl=()=>{if(list){out+=`</${list}>`;list=null}};
+  for(const raw of src.split('\n')){
+    const ln=raw.replace(/\s+$/,'');let m;
+    if(!ln.trim()){fp();cl();continue}
+    if(m=ln.match(/^(#{1,4})\s+(.*)/)){fp();cl();const n=Math.min(m[1].length+1,5);out+=`<h${n}>${inl(m[2])}</h${n}>`;continue}
+    if(m=ln.match(/^(\s*)[-*]\s+(.*)/)){fp();if(list!=='ul'){cl();out+='<ul>';list='ul'}out+=`<li${m[1].length>=2?' class="in"':''}>${inl(m[2])}</li>`;continue}
+    if(m=ln.match(/^\s*\d+[.)]\s+(.*)/)){fp();if(list!=='ol'){cl();out+='<ol>';list='ol'}out+=`<li>${inl(m[1])}</li>`;continue}
+    if(m=ln.match(/^>\s?(.*)/)){fp();cl();out+=`<blockquote>${inl(m[1])}</blockquote>`;continue}
+    cl();para.push(ln.trim());
+  }
+  fp();cl();return out;
+}
+async function openXpl(file){
+  const x=(XPL||[]).find(e=>e&&e.file===file)||{title:'Explanation'};
+  const el=document.createElement('div');el.className='xplDoc';
+  el.innerHTML=`<div class="xplTop"><h3>${esc(x.title||'Explanation')}</h3><button type="button" class="btn" data-x="close">Close</button></div><div class="xplBody sub">Loading…</div>`;
+  el.addEventListener('click',e=>{if(e.target.closest('[data-x=close]'))closeSheet()});
+  openSheet(el);
+  const body=el.querySelector('.xplBody');
+  try{const r=await fetch(xplUrl(file));if(!r.ok)throw 0;body.className='xplBody';body.innerHTML=mdLite(await r.text())}
+  catch(e){body.textContent='Couldn’t load this explanation. Check your connection.'}
+}
 const thumbOf=f=>f&&f.thumb?`<img loading="lazy" decoding="async" src="${esc(blobUrl(f.thumb))}" alt="">`:'';
 function lecCard(f){
   const id='cv'+f.id,nb=NBS[id],ink=INKLIST[id],ready=!!f.blob;
@@ -26,7 +61,7 @@ function lecCard(f){
   return `<button class="lec${ready?'':' off'}" ${ready?`data-nbopen="${id}"`:`data-nbwait="${esc(f.kind)}"`} style="--c:${C[f.code].color}">
     <span class="th">${thumbOf(f)||`<i class="ph">${KINDTXT[f.kind]||'File'}</i>`}<span class="flags">${lecNew(f)?'<span class="pill new">New</span>':''}${ink?'<span class="pill ink">✎</span>':''}</span></span>
     <span class="lt">${esc(lecName(f.name))}</span>
-    <span class="lm"><span class="lk k-${esc(f.kind)}">${KINDTXT[f.kind]||'File'}</span>${upd?'<span class="pill">New version</span>':''}${!ready?`<span class="sub">${f.status==='failed'?'Couldn’t download yet':f.status==='convfailed'?'Couldn’t convert this file':f.kind==='pdf'?'Downloading…':'Converting to PDF…'}</span>`:''}</span>
+    <span class="lm"><span class="lk k-${esc(f.kind)}">${KINDTXT[f.kind]||'File'}</span>${upd?'<span class="pill">New version</span>':''}${xplFor(f)?`<span class="xplChip" data-xpl="${esc(xplFor(f).file)}">Explain</span>`:''}${!ready?`<span class="sub">${f.status==='failed'?'Couldn’t download yet':f.status==='convfailed'?'Couldn’t convert this file':f.kind==='pdf'?'Downloading…':'Converting to PDF…'}</span>`:''}</span>
   </button>`;
 }
 function ownCard(id,nb){
@@ -34,7 +69,7 @@ function ownCard(id,nb){
   return `<button class="lec own" data-nbopen="${id}" style="--c:${C[nb.code]?C[nb.code].color:'#888'}"><span class="th">${th}<span class="flags">${INKLIST[id]?'<span class="pill ink">✎</span>':''}</span></span><span class="lt">${esc(nb.title||'Notebook')}</span><span class="lm"><span class="lk">${nb.kind==='blank'?'Notebook':'PDF'}</span></span></button>`;
 }
 function viewNotes(code){
-  refreshInkList();setTimeout(backfillThumbs,0);
+  refreshInkList();loadXpl();setTimeout(backfillThumbs,0);
   const L=lecList(),own=Object.entries(NBS).filter(([id,nb])=>!id.startsWith('cv')&&nb.kind);
   const nNew=L.filter(lecNew).length;
   const sync=LEC&&LEC.syncedAt?`Lectures from Canvas · checked ${cvAgo(LEC.syncedAt)}`:'Lectures appear here once the server has read Canvas.';
@@ -46,6 +81,7 @@ function viewNotes(code){
       <div class="nbHead" style="--c:${C[c].color}"><div>${chip(c)}<h1>${esc(C[c].name)}</h1><div class="sub">${fs.length} lecture${fs.length===1?'':'s'}${cn?` · <b>${cn} new</b>`:''}</div></div>
         <span class="acts">${nbSyncBtn(true)}<button class="btn" data-nbnew="${c}">+ Notebook</button><button class="btn" data-nbpdf="${c}">+ PDF</button></span></div>
       ${notesSearchBox(c)}
+      ${xplOf(c).length?`<section class="block"><h2>Explanations</h2><div class="xplList">${xplOf(c).map(x=>`<button class="xplChip big" data-xpl="${esc(x.file)}">${esc(x.title||x.file)}</button>`).join('')}</div></section>`:''}
       <section class="block"><h2>My notebooks</h2><div class="lecs">${Object.entries(IMPORTS).filter(([,x])=>x.code===c).map(([k,x])=>impCard(k,x)).join('')}${mine.sort((a,b)=>(b[1].openedAt||b[1].createdAt||0)-(a[1].openedAt||a[1].createdAt||0)).map(([id,nb])=>ownCard(id,nb)).join('')}
         <button class="lec newnb" data-nbnew="${c}" style="--c:${C[c].color}"><span class="th"><i class="ph plus">+</i></span><span class="lt">New notebook</span><span class="lm"><span class="sub">Blank pages for your own notes</span></span></button></div></section>
       ${fs.length?'<h2 class="secT">Lectures from Canvas</h2>':''}
