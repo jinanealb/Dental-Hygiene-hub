@@ -10,6 +10,16 @@ Status: **in progress on branch `flashcards`** (Claude in the cloud session code
 - **20 new cards per day** by default (setting).
 - **No Anki import/export** (she won't use it): dropped.
 
+## Her decisions (Dec 2): daily study workflow
+- Her day: classes → a **blank page after each lecture/reading** (writes everything she remembers) → Claude
+  compares the blank page with the slides/reading and **makes cards from the gaps** → she reviews.
+- **Number of cards per lecture depends on her gaps, not a fixed 10.** Card what she forgot, got wrong or mixed up
+  on the blank page; don't card what she already recalled well. Roughly 5 cards for an easy lecture, 15 for a hard one.
+- Her exams are mostly **multiple choice**: prefer cards that **contrast look-alike notions** ("X vs Y?"), since
+  wrong options are usually close neighbours. Mock exams stay useful before tests.
+- **Reviews before new cards**; keep the daily new-card cap (20/day) so reviews don't pile up on 3-class days.
+- She grades strictly. Correct but hesitant = **Hard**; **Again** only when wrong (Again too often bloats reviews).
+
 ## Old system (what we're replacing)
 - Cards per book: `data/users/<uid>/cards/<bookId>/<cardId>` {front, back, page, annId, status active|suggested, due,
   interval, ease, reps, lapses, createdAt}. Hand-tuned SM-2 (`schedule()` in chairside.html), no review history,
