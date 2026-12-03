@@ -122,8 +122,9 @@ notes/history.md          what was built and why, decisions, known issues
   "Blank pages to do" lists a lecture again when a part ending at a bookmark has no blank page.
   Dec 3: 166 of her ~220 earlier cards were linked to the bookmarked lecture file (`src.id`), slide = best text match to
   that file's slides (some came from another copy of the deck). Backup: `/var/lib/chairside/cards.pre-link-20261203-003455`.
-  15 new ones now wait (DH150 L6 Explorers after slide 8, SR134 L1 after slide 10). Not linked: EN101 (from the course
-  outline/APA guide, not class slides), HS121 IPAC 1a and DH110 L3 (no bookmark in those lectures yet).
+  15 new ones now wait (DH150 L6 Explorers after slide 8, SR134 L1 after slide 10). Not linked: HS121 IPAC 1a (no lecture
+  slides: the prof doesn't post them; cards come from the IPAC policies doc) and DH110 L3 (no bookmark yet).
+  Her 20 EN101 cards were deleted at her request (backup `/var/lib/chairside/cards.pre-en101-delete-20261203-010924`).
 - Automatic book naming is still off (old artifact feature).
 - Her Google Calendar ("Dental Hygiene Sem 1") is managed from claude.ai chats with the Google Calendar connector, not from here.
   Colours there: exams red (11); Theory 9, Clinic & IC 7, Dental Anatomy 3, Histology 1, Micro 10, Stats 5, Psych 4,
