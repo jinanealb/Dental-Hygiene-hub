@@ -185,7 +185,8 @@ const FC = (() => {
     const learn = all.filter(c => F.isLearning(c) && F.isDue(c, t)).sort((a, b) => a.due - b.due);
     const review = all.filter(c => c.st === FSRS.State.Review && F.isDue(c, t)).sort((a, b) => F.retrievability(a, t) - F.retrievability(b, t));
     const introduced = today.filter(r => r.st === FSRS.State.New).length;   // the 20/day limit is for all classes together
-    const fresh = all.filter(c => c.st === FSRS.State.New).sort((a, b) => (a.note.ca || 0) - (b.note.ca || 0) || a.o - b.o)
+    const held = self.held || (() => false);   // new cards from slides not taught yet (set by ai.js from the lecture's 🔖 bookmarks)
+    const fresh = all.filter(c => c.st === FSRS.State.New && !held(c.note)).sort((a, b) => (a.note.ca || 0) - (b.note.ca || 0) || a.o - b.o)
       .slice(0, Math.max(0, newPerDay - introduced));
     return { learn, review, fresh, total: learn.length + review.length + fresh.length };
   }

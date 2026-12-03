@@ -690,6 +690,32 @@ func clip(s string, n int) string {
 
 // addLecture: all slide text + a picture of every page she wrote on (at most maxImg, the most-written first).
 func addLecture(m *aiMat, id string, maxImg int) (string, string, error) {
+	return addLectureRange(m, id, maxImg, 0, 0)
+}
+
+// slideRange: the part of a lecture covered in one class, from a blank page's bp {from,to} (to 0 = to the end).
+// 0,0 = the whole lecture.
+func slideRange(bp map[string]any) (int, int) {
+	f, _ := bp["from"].(float64)
+	t, _ := bp["to"].(float64)
+	if f < 1 || f > 5000 {
+		return 0, 0
+	}
+	if t < f || t > 5000 {
+		t = 0
+	}
+	return int(f), int(t)
+}
+
+func rangeText(from, to int) string {
+	if to > 0 {
+		return fmt.Sprintf("slides %d–%d", from, to)
+	}
+	return fmt.Sprintf("slide %d to the end", from)
+}
+
+// addLectureRange: like addLecture, but only slides from..to (and her pages inserted among them) when from > 0.
+func addLectureRange(m *aiMat, id string, maxImg, from, to int) (string, string, error) {
 	title, code, blob, doc := nbInfo(id)
 	if doc == nil {
 		return "", "", fmt.Errorf("Couldn’t find that lecture.")
@@ -699,6 +725,19 @@ func addLecture(m *aiMat, id string, maxImg int) (string, string, error) {
 		txt = pdfText(blob)
 	}
 	keys := pageKeys(doc, len(txt))
+	if from > 0 { // keep only the slides of this part (a page she inserted goes with the slide before it)
+		var kept []string
+		s := 0
+		for _, k := range keys {
+			if k[0] == 'p' {
+				s, _ = strconv.Atoi(k[1:])
+			}
+			if (from <= 1 || s >= from) && (to == 0 || s <= to) {
+				kept = append(kept, k)
+			}
+		}
+		keys = kept
+	}
 	ink := pageStrokes(id)
 	total := 0
 	for _, t := range txt {
@@ -733,7 +772,11 @@ func addLecture(m *aiMat, id string, maxImg int) (string, string, error) {
 			}
 		}
 	}
-	m.text(fmt.Sprintf("=== LECTURE: %s (%s) · %d pages · she wrote on %d of them ===", title, code, len(keys), len(inked)))
+	if from > 0 {
+		m.text(fmt.Sprintf("=== LECTURE: %s (%s) · ONLY %s (the part taught in this class) · %d pages · she wrote on %d of them ===", title, code, rangeText(from, to), len(keys), len(inked)))
+	} else {
+		m.text(fmt.Sprintf("=== LECTURE: %s (%s) · %d pages · she wrote on %d of them ===", title, code, len(keys), len(inked)))
+	}
 	slide := 0
 	var buf strings.Builder
 	flush := func() {
@@ -943,7 +986,8 @@ func aiCardsInput(p map[string]any) ([]anthropic.BetaContentBlockParamUnion, str
 		n = 20
 	}
 	m := &aiMat{}
-	if _, _, err := addLecture(m, nb, 45); err != nil {
+	from, to := slideRange(p)
+	if _, _, err := addLectureRange(m, nb, 45, from, to); err != nil {
 		return nil, "", "", err
 	}
 	addReadings(m, listOf(p["reads"]), 12)
@@ -978,7 +1022,9 @@ func aiBlankInput(p map[string]any) ([]anthropic.BetaContentBlockParamUnion, str
 	}
 	ink := pageStrokes(bp)
 	m := &aiMat{}
-	if _, _, err := addLecture(m, lec, 30); err != nil {
+	bpd, _ := doc["bp"].(map[string]any)
+	from, to := slideRange(bpd)
+	if _, _, err := addLectureRange(m, lec, 30, from, to); err != nil {
 		return nil, "", "", err
 	}
 	m.text("=== HER BLANK-PAGE SESSION: everything she wrote about this lecture ===")
@@ -995,7 +1041,11 @@ func aiBlankInput(p map[string]any) ([]anthropic.BetaContentBlockParamUnion, str
 	if wrote == 0 {
 		return nil, "", "", fmt.Errorf("Your blank page is still empty. Write what you remember first.")
 	}
-	m.text(`Check her blank-page session against the lecture.
+	part := ""
+	if from > 0 {
+		part = "This lecture is taught over several classes. This session covers ONLY " + rangeText(from, to) + ": the slides above. Score her only on those slides; nothing from other slides counts as missed.\n"
+	}
+	m.text(part + `Check her blank-page session against the lecture.
 - "score": 0–100, how much of the lecture's important content she got down correctly (be fair, not harsh: wording doesn't matter, ideas do).
 - "summary": 1–2 encouraging, honest sentences.
 - "covered": the main ideas she got (short phrases).
@@ -1029,7 +1079,14 @@ func aiMockInput(p map[string]any) ([]anthropic.BetaContentBlockParamUnion, stri
 		if !nbIDRe.MatchString(id) {
 			continue
 		}
-		t, _, err := addLecture(m, id, per)
+		// a lecture taught over several classes: only the slides taught so far (up to her last 🔖 bookmark)
+		from, to := 0, 0
+		if rg, ok := p["ranges"].(map[string]any); ok {
+			if a, ok := rg[id].([]any); ok && len(a) == 2 {
+				from, to = slideRange(map[string]any{"from": a[0], "to": a[1]})
+			}
+		}
+		t, _, err := addLectureRange(m, id, per, from, to)
 		if err != nil {
 			continue
 		}

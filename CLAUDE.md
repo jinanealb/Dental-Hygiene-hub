@@ -111,6 +111,17 @@ notes/history.md          what was built and why, decisions, known issues
   slides beside them and have "✦ Check with Claude"; feedback sheet (score, missed → slide, mixed up, cards to add).
   Coming up shows "Blank pages to do" (lectures opened in the last 14 days with no blank page; Skip = `bpSkip`).
   Claude mock exams appear in Mock exams (`aiMocks()`, ids `ai<jobId>`). Added cards get tag `claude`.
+- Class bookmarks (Dec 3 2026: a lecture often runs over 2–3 classes). "🔖 Class ended" in a lecture notebook toggles a
+  bookmark on the current slide: lecture doc `stops:[{p,at}]`, purple "Class ended here" tab on the slide (tap = remove).
+  Parts = slides 1–s1, s1+1–s2, …, then "the rest". Starting a blank page always asks which part (parts / whole / "slides
+  a to b"); blank page doc `bp={lec,from,to}` (to 0 = to the end) or `{lec,whole:1}`. Older pages with neither are asked on
+  "Check with Claude". Server `addLectureRange` sends Claude only those slides (+ her inserted pages among them) and the
+  prompt says to score only them. Cards from a lecture with bookmarks ask which part (`from/to`). Mock exams use slides
+  1–last bookmark per lecture (`ranges:{lecId:[from,to]}`; a bookmark on the final slide = whole lecture). New (never
+  studied) cards whose `src` is a slide after the last bookmark wait (`FC.held`, set in ai.js) until that part is taught.
+  "Blank pages to do" lists a lecture again when a part ending at a bookmark has no blank page.
+  Her ~220 hand-made cards (from an earlier Claude chat) have `src.id:''` (only `ch`/`x` name the lecture), so they
+  aren't linked to a lecture file yet and are never held: link them once she has bookmarks in.
 - Automatic book naming is still off (old artifact feature).
 - Her Google Calendar ("Dental Hygiene Sem 1") is managed from claude.ai chats with the Google Calendar connector, not from here.
   Colours there: exams red (11); Theory 9, Clinic & IC 7, Dental Anatomy 3, Histology 1, Micro 10, Stats 5, Psych 4,

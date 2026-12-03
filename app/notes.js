@@ -299,12 +299,12 @@ async function openNotebook(id){
   V.tb=inkToolbar({nb:()=>InkStore.nb(ACT().id),input:inputProxy});
   V.panes=h('div',{class:'nbPanes'},V.wrap);
   V.topPg=h('span',{class:'nbPg num top'},'');
-  const aiB=typeof aiNbButton==='function'?aiNbButton(V):null;
-  nbView.replaceChildren(h('div',{class:'nbTop'},back,title,h('span',{class:'grow'}),typeof tutorNbButton==='function'?tutorNbButton(V):null,aiB,V.topPg,findB,gridB,pdfB,splitB,addPg,zoomOut,zoomIn,save),h('div',{class:'nbTools'},V.tb),V.panes);
+  const aiB=typeof aiNbButton==='function'?aiNbButton(V):null,stopB=typeof bpStopButton==='function'?bpStopButton(V):null;
+  nbView.replaceChildren(h('div',{class:'nbTop'},back,title,h('span',{class:'grow'}),typeof tutorNbButton==='function'?tutorNbButton(V):null,stopB,aiB,V.topPg,findB,gridB,pdfB,splitB,addPg,zoomOut,zoomIn,save),h('div',{class:'nbTools'},V.tb),V.panes);
   nbView.classList.remove('split');
   const jump=NBJUMP&&NBJUMP.id===id?NBJUMP.k:null;NBJUMP=null;
   await paneLoad(V,jump);
-  if(doc.bp&&doc.bp.lec&&NBV===V&&!NB2)openSecond(doc.bp.lec);
+  if(doc.bp&&doc.bp.lec&&NBV===V&&!NB2)openSecond(doc.bp.lec,doc.bp.from>1?'p'+doc.bp.from:null);
 }
 /* ---------- a second document beside the first ---------- */
 function nbPickSecond(){
@@ -324,7 +324,7 @@ function nbPickSecond(){
 }
 let SPLIT=0.5;try{SPLIT=Math.min(0.8,Math.max(0.2,+localStorage.getItem('cs-split')||0.5))}catch(e){}
 function applySplit(){if(NBV&&NB2){NBV.wrap.style.flex=`${SPLIT} 1 0`;NB2.wrap.style.flex=`${1-SPLIT} 1 0`}else if(NBV)NBV.wrap.style.flex=''}
-async function openSecond(id){
+async function openSecond(id,jump){
   if(!NBV)return;if(id===NBV.id){toast('That one is already open.');return}
   if(NB2)closePane(NB2);
   const doc=nbDocFor(id);if(!doc){toast('Couldn’t find that document.');return}
@@ -339,7 +339,7 @@ async function openSecond(id){
     div.addEventListener('pointermove',mv);div.addEventListener('pointerup',up)});
   NBV.panes.append(div,V.wrap);nbView.classList.add('split');NBV.splitB.classList.add('on');applySplit();
   nbActivate(V);relayoutAll();
-  await paneLoad(V,null);
+  await paneLoad(V,jump||null);
 }
 function closePane(V){
   if(!V)return;
@@ -377,6 +377,7 @@ function nbLayout(V=ACT()){
   V.obs=new IntersectionObserver(es=>{for(const e of es){const k=e.target.dataset.k;if(e.isIntersecting)nbShow(k,V);else nbHide(k,V)}},{root:V.scroll,rootMargin:'120% 0px'});
   for(const el of V.els.values())V.obs.observe(el);
   V.scroll.scrollTop=keep*V.pagesEl.scrollHeight;
+  if(typeof bpPaintStops==='function')bpPaintStops(V);
   nbOnScroll(V);
 }
 function nbSurface(k,V=ACT()){
