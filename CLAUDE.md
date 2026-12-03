@@ -120,8 +120,10 @@ notes/history.md          what was built and why, decisions, known issues
   1–last bookmark per lecture (`ranges:{lecId:[from,to]}`; a bookmark on the final slide = whole lecture). New (never
   studied) cards whose `src` is a slide after the last bookmark wait (`FC.held`, set in ai.js) until that part is taught.
   "Blank pages to do" lists a lecture again when a part ending at a bookmark has no blank page.
-  Her ~220 hand-made cards (from an earlier Claude chat) have `src.id:''` (only `ch`/`x` name the lecture), so they
-  aren't linked to a lecture file yet and are never held: link them once she has bookmarks in.
+  Dec 3: 166 of her ~220 earlier cards were linked to the bookmarked lecture file (`src.id`), slide = best text match to
+  that file's slides (some came from another copy of the deck). Backup: `/var/lib/chairside/cards.pre-link-20261203-003455`.
+  15 new ones now wait (DH150 L6 Explorers after slide 8, SR134 L1 after slide 10). Not linked: EN101 (from the course
+  outline/APA guide, not class slides), HS121 IPAC 1a and DH110 L3 (no bookmark in those lectures yet).
 - Automatic book naming is still off (old artifact feature).
 - Her Google Calendar ("Dental Hygiene Sem 1") is managed from claude.ai chats with the Google Calendar connector, not from here.
   Colours there: exams red (11); Theory 9, Clinic & IC 7, Dental Anatomy 3, Histology 1, Micro 10, Stats 5, Psych 4,
