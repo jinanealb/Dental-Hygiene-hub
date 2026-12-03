@@ -125,6 +125,8 @@ notes/history.md          what was built and why, decisions, known issues
   15 new ones now wait (DH150 L6 Explorers after slide 8, SR134 L1 after slide 10). Not linked: HS121 IPAC 1a (no lecture
   slides: the prof doesn't post them; cards come from the IPAC policies doc) and DH110 L3 (no bookmark yet).
   Her 20 EN101 cards were deleted at her request (backup `/var/lib/chairside/cards.pre-en101-delete-20261203-010924`).
+  Dec 3 (catching up before midnight): 94 never-studied cards were merged into 42 bigger ones (same facts, ids `mg_<first old id>`,
+  src/tags/ca from the first old card; studied cards untouched). Backup `/var/lib/chairside/cards.pre-merge-20261203-012934`.
 - Automatic book naming is still off (old artifact feature).
 - Her Google Calendar ("Dental Hygiene Sem 1") is managed from claude.ai chats with the Google Calendar connector, not from here.
   Colours there: exams red (11); Theory 9, Clinic & IC 7, Dental Anatomy 3, Histology 1, Micro 10, Stats 5, Psych 4,
