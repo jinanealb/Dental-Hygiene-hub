@@ -176,6 +176,11 @@ notes/history.md          what was built and why, decisions, known issues
   data URL never use "#", it breaks the image). In `h()` code: `h('i',{class:'ic ic-spark'})`.
 - **Books** restyled in plan.css (`#libView …`): colour picker and old "Review cards" hidden, theme always purple (build.py patch).
 
+## Real past tests = style guide for mocks and cards
+- `course-docs/past-tests/`: her real test questions (copied from photos after she wrote them), no answer keys.
+  First one: DH110 Test 1 (Dec 7 2026). **Before writing mock exams or flashcards for a class, read that class's file
+  there** and match the prof's style (question types, lookalike distractors, wording). Add new tests there as she sends them.
+
 ## Courses (codes used everywhere)
 DH150 Theory I · DH160 Clinic I (pass/fail, on campus) · DH133 Dental Anatomy · HS132 Histology & Embryology ·
 HS131 Anatomy & Physiology · HS120 Microbiology · HS121 Infection Control · SR134 Statistics & Research ·
