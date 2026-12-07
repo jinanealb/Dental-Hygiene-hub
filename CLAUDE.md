@@ -132,6 +132,26 @@ notes/history.md          what was built and why, decisions, known issues
   Colours there: exams red (11); Theory 9, Clinic & IC 7, Dental Anatomy 3, Histology 1, Micro 10, Stats 5, Psych 4,
   English 2, Professionalism & A&P 6, admin/closures 8. Exams have reminders 1 week + 1 day before.
 
+## Listen, card editing, picture cards (built Dec 7 2026)
+- **🎧 Listen** (Cards tab): cards read out loud with her **ElevenLabs cloned voice**. Server `server/tts.go`: key in
+  `/var/lib/chairside/tts/key` (0600, set in the app), `config.json` {voice, voiceName, noAuto}; one clip per spoken text in
+  `tts/a/<hash>.mp3` (hash = voice+model+format+text, so edits/new voice = new clip), model `eleven_multilingual_v2`,
+  `mp3_44100_64`. "Make audio for N cards" once (her Pro month), then **3 am Toronto nightly** for new/edited cards.
+  A session = ONE mp3 built on the server (0.6 s, then question · pause (default 8 s, 3–15) · answer · 2 s per card) in
+  `tts/s/` (6 kept): keeps playing on a locked iPhone; lock-screen/AirPods ⏮ ⏭ = previous/next card (Media Session).
+  Cards without a clip play after, with the iPhone voice (screen on, Wake Lock). Listening never changes the FSRS schedule.
+  Picture cards are skipped. App `app/listen.js` + `listen.css`. Test with a fake server: `ELEVEN_BASE_URL=http://127.0.0.1:8098`.
+- **Editing** (`app/cards-edit.js`): ✎ in the review screen (key E), "Cards" button per class (search, edit, delete),
+  ✎ in "To sort". Saving keeps the schedule; "Start over" = `FC.resetNote` (new card, history kept).
+- **Picture cards** (`server/pic.go`, `app/pic.js`): Claude job kind `pic` (her Claude key, Opus). Sources: lecture slides
+  (Claude first picks ≤12 diagram slides from 480 px previews, or she types slide numbers), book pages, photos (shrunk to
+  1600 px, uploaded as an asset). Printed labels come from `pdftotext -bbox-layout` (exact covers); Claude names each part
+  and gives the arrow tip (end of the leader line). Note `{type:'occl', img, ar, hide:[[x0,y0,x1,y1]], masks:[{o,a,p:[x,y],l}]}`
+  (0–1), one card per mask, ids `pic_<jobId>_<n>`; **all labels covered** while asking, the answer uncovers its own.
+  They go **straight into the deck** (her choice). Editor: move arrow, rename, add/delete spots, remove/draw covers.
+  Entry: Cards → ✦ Claude → 🖼 Picture cards, or ✦ Claude in a lecture notebook (current slide pre-filled).
+  Not yet tried with the real ElevenLabs/Claude APIs or on her iPhone.
+
 ## Courses (codes used everywhere)
 DH150 Theory I · DH160 Clinic I (pass/fail, on campus) · DH133 Dental Anatomy · HS132 Histology & Embryology ·
 HS131 Anatomy & Physiology · HS120 Microbiology · HS121 Infection Control · SR134 Statistics & Research ·

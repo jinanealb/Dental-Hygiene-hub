@@ -28,7 +28,7 @@ data += '\n' + tpl[r1:r2]
 plan = open(os.path.join(D, 'plan.js'), encoding='utf-8').read().replace('/*DATA*/', data)
 _n = '\nloadLocal();rebuild();render();lastRoute=route();'
 assert plan.count(_n) == 1
-plan = plan.replace(_n, '\n' + open(os.path.join(D, 'notes.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D, 'cards-ui.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D, 'mock-data.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D, 'mock.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D, 'ai.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D, 'tutor.js'), encoding='utf-8').read() + _n)
+plan = plan.replace(_n, '\n' + open(os.path.join(D, 'notes.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D, 'cards-ui.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D, 'cards-edit.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D, 'pic.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D, 'mock-data.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D, 'mock.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D, 'ai.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D, 'tutor.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D, 'listen.js'), encoding='utf-8').read() + _n)
 
 s = src
 # ---------- fonts + look ----------
@@ -69,6 +69,7 @@ css += '\n' + open(os.path.join(D, 'notes.css'), encoding='utf-8').read()
 css += '\n' + open(os.path.join(D, 'cards.css'), encoding='utf-8').read()
 css += '\n' + open(os.path.join(D, 'ai.css'), encoding='utf-8').read()
 css += '\n' + open(os.path.join(D, 'tutor.css'), encoding='utf-8').read()
+css += '\n' + open(os.path.join(D, 'listen.css'), encoding='utf-8').read()
 s = s[:st] + css + s[en:]
 
 # ---------- shell: header with tab bar, planner view, library as a tab ----------

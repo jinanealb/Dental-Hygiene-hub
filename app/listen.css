@@ -1,0 +1,60 @@
+/* ---------- 🎧 Listen, card editing, picture cards ---------- */
+.lsncard{display:flex;flex-direction:column;gap:8px}
+.lsnrow{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.lsnvoice{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.lsnlinks{width:100%;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.lsnlinks label{display:inline-flex;gap:4px;align-items:center}
+.lsnmk{width:100%;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.lsnmk i{display:block;height:100%;background:var(--accent);transition:width .4s}
+.lsnpause select{margin-left:6px}
+#lsn{position:fixed;inset:0;z-index:45;background:var(--bg);display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#lsn .fctop{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+#lsn .fcttl{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+#lsn .fcttl b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#lsn .fcttl span{font-size:12px;color:var(--muted)}
+.lsnmid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}
+.lsnmid i.run{width:36px;height:36px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:lsnSpin 1s linear infinite}
+@keyframes lsnSpin{to{transform:rotate(360deg)}}
+.lsnbody{flex:1;overflow:auto;padding:24px 18px;display:flex;flex-direction:column;gap:16px;max-width:680px;width:100%;margin:0 auto}
+.lsnq{font-size:20px;font-weight:600;line-height:1.35}
+.lsna{font-size:17px;line-height:1.45;padding:12px 14px;border-left:3px solid var(--accent);background:var(--surface);border-radius:2px}
+.lsna hr{display:none}
+.lsnwait{font-style:italic}
+.lsnbar{height:3px;background:var(--line);margin:0 18px}
+.lsnbar i{display:block;height:100%;width:0;background:var(--accent)}
+.lsnctl{display:flex;justify-content:center;gap:18px;padding:16px}
+.lsnctl .btn{min-width:64px;min-height:56px;font-size:20px;justify-content:center;border-radius:4px}
+.lsnctl .lsnplay{min-width:96px}
+.lsnfoot{text-align:center;padding:0 18px 14px;margin:0}
+/* edit */
+.fcedl{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted)}
+.fcedl textarea,.fcedl input,.fcedl select{font:inherit;font-size:15px;color:var(--ink);width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:3px;padding:7px 8px;background:#fff}
+.fcedrow{flex-wrap:wrap;gap:6px}
+.fcedlist{max-height:60vh;overflow:auto}
+.fcedit{text-align:left;width:100%;font:inherit;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer}
+.fcthumb{width:56px;height:42px;object-fit:cover;border-radius:2px;flex:none}
+/* picture cards */
+.pcwrap{position:relative;line-height:0;max-width:100%;margin:0 auto;user-select:none;-webkit-user-select:none}
+.pcwrap img{width:100%;height:auto;display:block;border-radius:2px}
+.pcwrap svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.pccov{fill:#ece9f4;stroke:#9a93b3;stroke-width:2}
+.pcarrow line{stroke:#e11d48;stroke-width:6;stroke-linecap:round}
+.pcarrow polygon{fill:#e11d48}
+.pcarrow .h{stroke:#fff;stroke-width:12;fill:#fff}
+.pcarrow polygon.h{stroke-width:6;stroke-linejoin:round}
+.pcarrow:not(.sel) line{stroke:#9a93b3}
+.pcarrow:not(.sel) polygon:not(.h){fill:#9a93b3}
+.pcnew{fill:rgba(124,58,237,.15);stroke:#7c3aed;stroke-width:3;stroke-dasharray:8 6}
+.pcq{text-align:center;font-weight:700;margin-top:10px}
+.pca{text-align:center;font-size:20px;font-weight:700;margin-top:10px;color:var(--ink)}
+.pced{max-height:55vh;overflow:auto}
+.pcrows{display:flex;flex-direction:column;gap:4px}
+.pcrow{display:flex;align-items:center;gap:6px;padding:4px;border:1px solid var(--line);border-radius:3px;cursor:pointer}
+.pcrow.on{border-color:#e11d48;background:#fff5f7}
+.pcrow b{width:22px;text-align:center}
+.pcrow input{flex:1;font:inherit;font-size:14.5px;border:1px solid var(--line);border-radius:3px;padding:5px 7px}
+#sheet .seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:2px;gap:2px}
+#sheet .seg button{flex:1;border:0;background:none;padding:6px 8px;border-radius:2px;font:inherit;font-weight:600;font-size:13px;color:var(--muted);cursor:pointer}
+#sheet .seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pickI.on{border-color:var(--accent);background:#f7f5ff}

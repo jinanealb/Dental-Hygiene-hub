@@ -10,6 +10,7 @@ function fcCloze(text,ord,back){
 }
 function fcFaces(c){
   const n=c.note||FC.note(c.n)||{};
+  if(n.type==='occl')return picFaces(c,n);
   if(n.type==='cloze')return{front:fcCloze(n.f,c.o,false),back:fcCloze(n.f,c.o,true)+(n.x?`<div class="fcx">${fcPlain(n.x)}</div>`:'')};
   return{front:fcPlain(n.f),back:fcPlain(n.f)+`<hr>`+fcPlain(n.b)+(n.x?`<div class="fcx">${fcPlain(n.x)}</div>`:'')};
 }
@@ -50,7 +51,7 @@ function fcNext(){
 function fcLeft(){return RV.list.length+RV.later.length+(RV.cur?1:0)}
 function fcRevRender(){
   const el=$('#fcRev');if(!el||!RV)return;
-  const top=`<div class="fctop"><button class="btn ghost" data-fcx="close" aria-label="Close">✕</button><div class="fcttl"><b>${esc(RV.label)}</b><span class="num">${fcLeft()} left</span></div><button class="btn ghost" data-fcx="undo" ${RV.undo.length?'':'disabled'} aria-label="Undo last answer">Undo</button></div>`;
+  const top=`<div class="fctop"><button class="btn ghost" data-fcx="close" aria-label="Close">✕</button><div class="fcttl"><b>${esc(RV.label)}</b><span class="num">${fcLeft()} left</span></div><button class="btn ghost" data-fcx="edit" ${RV.cur?'':'disabled'} aria-label="Edit this card">✎</button><button class="btn ghost" data-fcx="undo" ${RV.undo.length?'':'disabled'} aria-label="Undo last answer">Undo</button></div>`;
   if(!RV.cur){
     const mins=Math.max(1,Math.round((Date.now()-RV.t0)/6e4)),ok=RV.n?Math.round((RV.n-RV.again)/RV.n*100):0;
     const tom=FC.list({inbox:false}).filter(c=>!c.sus&&c.st!==0&&c.due<FC.F.endOfDay(Date.now())+864e5).length;
@@ -85,6 +86,7 @@ function fcRevClick(e){
   else if(d.fcx==='flip'){if(!RV.revealed){RV.revealed=true;fcRevRender()}}
   else if(d.fcx==='close')fcClose();
   else if(d.fcx==='undo')fcUndo();
+  else if(d.fcx==='edit'&&RV.cur){const c=FC.card(RV.cur);if(c)fcEditSheet(c.n,()=>{if(!RV)return;if(!FC.card(RV.cur))fcNext();else fcRevRender()})}
   else if(d.fcsrc){const bid=d.fcsrc,pg=d.pg;fcClose();openOwnBook(bid,null,pg?+pg:undefined)}
 }
 document.addEventListener('keydown',e=>{
@@ -93,6 +95,7 @@ document.addEventListener('keydown',e=>{
   if(!RV.revealed&&(e.key===' '||e.key==='Enter')){e.preventDefault();RV.revealed=true;fcRevRender();return}
   if(RV.revealed&&/^[1-4]$/.test(e.key)){e.preventDefault();fcGrade(+e.key)}
   else if(e.key==='z'||e.key==='Backspace'){e.preventDefault();fcUndo()}
+  else if(e.key==='e'&&RV.cur){e.preventDefault();const c=FC.card(RV.cur);if(c)fcEditSheet(c.n,()=>{if(!RV)return;if(!FC.card(RV.cur))fcNext();else fcRevRender()})}
 });
 
 /* ---------- bringing the old cards over ---------- */
@@ -140,17 +143,20 @@ function viewCards(){
     <div class="fchero"><div><div class="eyebrow">Today</div><div class="big num">${all.total}<small> card${all.total===1?'':'s'}</small></div><div class="sub num">${all.due} due · ${all.fresh} new (of ${fcNewPerDay()} a day)</div></div>
       <button class="btn primary" data-fcstudy="*" ${all.total?'':'disabled'}>Study now</button></div>
     ${(()=>{const w=fcFreshAll({})-all.fresh;return w>0?`<div class="pcard fcmore"><span><b class="num">${w}</b> more new card${w===1?'':'s'} waiting after today’s ${fcNewPerDay()}.</span><button class="btn" data-fcstudy="+">Study them now</button></div>`:''})()}
+    ${typeof lsnSection==='function'?lsnSection():''}
     ${typeof aiSection==='function'?aiSection():''}
     ${typeof mkSection==='function'?mkSection():''}
     ${codes.length?`<section class="block"><h2>By class</h2><div class="list">${codes.map(c=>{const x=byCode[c],q=k[c]||{due:0,fresh:0},fr=fcFreshAll({code:c}),n=q.due+fr;
-      return `<div class="fcrow">${fcChip(c)}<div class="fcrn"><b>${esc(fcClassName(c))}</b><span class="sub num">${x.n} card${x.n===1?'':'s'} · ${x.m} mastered</span></div><span class="num fcdue ${q.due?'on':''}">${q.due} due${fr?` · ${fr} new`:''}</span><button class="btn" data-fcstudy="${c||'-'}" ${n?'':'disabled'}>Study</button></div>`}).join('')}</div></section>`
+      return `<div class="fcrow">${fcChip(c)}<div class="fcrn"><b>${esc(fcClassName(c))}</b><span class="sub num">${x.n} card${x.n===1?'':'s'} · ${x.m} mastered</span></div><span class="num fcdue ${q.due?'on':''}">${q.due} due${fr?` · ${fr} new`:''}</span><button class="btn ghost" data-fclist="${c||'-'}">Cards</button><button class="btn" data-fcstudy="${c||'-'}" ${n?'':'disabled'}>Study</button></div>`}).join('')}</div></section>`
       :`<div class="pcard"><h3>No cards yet</h3><div class="sub">Soon you’ll make cards from highlights and notes in your books and slides. ${old?'Bring your old cards over above to start.':''}</div></div>`}
-    ${inbox.length?`<section class="block"><h2>To sort <span class="pill warn">${inbox.length}</span></h2><div class="sub" style="margin-bottom:6px">Suggested cards waiting for your OK. Keep the good ones.</div><div class="list">${inbox.slice(0,50).map(c=>`<div class="fcrow">${fcChip(c.note.code)}<div class="fcrn"><b>${esc(c.note.f||'')}</b><span class="sub">${esc(c.note.b||'')}</span></div><button class="btn" data-fckeep="${esc(c.nid)}">Keep</button><button class="btn ghost" data-fcdel="${esc(c.nid)}">Delete</button></div>`).join('')}</div></section>`:''}
+    ${inbox.length?`<section class="block"><h2>To sort <span class="pill warn">${inbox.length}</span></h2><div class="sub" style="margin-bottom:6px">Suggested cards waiting for your OK. Keep the good ones.</div><div class="list">${inbox.slice(0,50).map(c=>`<div class="fcrow">${fcChip(c.note.code)}<div class="fcrn"><b>${esc(c.note.f||'')}</b><span class="sub">${esc(c.note.b||'')}</span></div><button class="btn ghost" data-fcedit="${esc(c.nid)}">✎</button><button class="btn" data-fckeep="${esc(c.nid)}">Keep</button><button class="btn ghost" data-fcdel="${esc(c.nid)}">Delete</button></div>`).join('')}</div></section>`:''}
     <section class="block"><h2>Settings</h2><div class="pcard fcset"><label>New cards a day <select data-fcnew>${[0,5,10,15,20,25,30,40,50,100,999].map(v=>`<option value="${v}" ${v===fcNewPerDay()?'selected':''}>${v===999?'All':v}</option>`).join('')}</select></label><span class="sub">Fewer new cards = fewer reviews later. 20 is a good pace for a semester. Tapping Study on one class always gives you all its new cards.</span></div></section>`;
 }
 pv.addEventListener('click',e=>{
-  const t=e.target.closest('[data-fcstudy],[data-fcmig],[data-fckeep],[data-fcdel]');if(!t)return;const d=t.dataset;
+  const t=e.target.closest('[data-fcstudy],[data-fcmig],[data-fckeep],[data-fcdel],[data-fclist],[data-fcedit]');if(!t)return;const d=t.dataset;
   if(d.fcstudy)fcStudyCode(d.fcstudy);
+  else if(d.fclist)fcListSheet(d.fclist==='-'?'':d.fclist);
+  else if(d.fcedit)fcEditSheet(d.fcedit);
   else if(t.hasAttribute('data-fcmig'))fcMigrateSheet();
   else if(d.fckeep){FC.saveNote({...FC.note(d.fckeep),status:'active'},d.fckeep);toast('Kept',1400)}
   else if(d.fcdel){if(confirm('Delete this card?')){FC.deleteNote(d.fcdel);toast('Deleted',1400)}}

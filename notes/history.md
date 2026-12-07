@@ -310,3 +310,15 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   folders. ai.go: error messages moved into aiErr() so both features share them.
 - Estimated cost: first question of a lecture chat ~$0.03–0.05 (writes the lecture to the cache), follow-ups ~$0.01.
 
+## 2026-12-07 · DH110 mock exams, Listen (ElevenLabs), card editing, picture cards
+- DH110 Test 1 (Dec 7, 12 pm): two 25-question mocks from her LEC 1–3 notes + Ms. Nicole's Test #1 Review page. Shipped first (her priority).
+- Her ask: study in the shower with sound. Her answers: pick cards each time; no effect on the schedule; hands-free with the
+  phone locked; her ElevenLabs cloned voice (she has Pro this month); 8 s pause; make all audio now, then nightly;
+  iPhone voice as backup. Built server/tts.go + app/listen.js (one joined mp3 per session for locked-phone playback).
+- Her ask: edit cards (✎ while studying + list per class; edits keep the schedule).
+- Her ask: picture cards for Dental Anatomy ("point to a place, which part is this?"). Her answers: from slides, book pages
+  and photos; Claude makes them; arrow style; all labels hidden; straight into the deck; she picks which lectures.
+- Tested here: Go tests (speech text, MP3 joining timings + constant bitrate, bbox parsing, picture build), real ffmpeg MP3s
+  joined and decoded (pauses exactly 8 s / 2 s), Chromium phone run with a fake ElevenLabs (key → cloned voice picked,
+  make audio, play, ⏭, answer reveal, edit, picture card front/back/editor). Not yet with the real APIs or on her iPhone.
+

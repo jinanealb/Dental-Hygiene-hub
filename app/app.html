@@ -1000,6 +1000,67 @@ body.noting #aiBar{bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
 .tuCard b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tbBtn.tuB{color:#7c3aed;font-weight:600}
 .btn.tuAsk{color:#7c3aed;border-color:color-mix(in srgb,#7c3aed 40%,transparent);font-weight:600}
+
+/* ---------- 🎧 Listen, card editing, picture cards ---------- */
+.lsncard{display:flex;flex-direction:column;gap:8px}
+.lsnrow{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.lsnvoice{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.lsnlinks{width:100%;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.lsnlinks label{display:inline-flex;gap:4px;align-items:center}
+.lsnmk{width:100%;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.lsnmk i{display:block;height:100%;background:var(--accent);transition:width .4s}
+.lsnpause select{margin-left:6px}
+#lsn{position:fixed;inset:0;z-index:45;background:var(--bg);display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#lsn .fctop{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+#lsn .fcttl{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+#lsn .fcttl b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#lsn .fcttl span{font-size:12px;color:var(--muted)}
+.lsnmid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}
+.lsnmid i.run{width:36px;height:36px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:lsnSpin 1s linear infinite}
+@keyframes lsnSpin{to{transform:rotate(360deg)}}
+.lsnbody{flex:1;overflow:auto;padding:24px 18px;display:flex;flex-direction:column;gap:16px;max-width:680px;width:100%;margin:0 auto}
+.lsnq{font-size:20px;font-weight:600;line-height:1.35}
+.lsna{font-size:17px;line-height:1.45;padding:12px 14px;border-left:3px solid var(--accent);background:var(--surface);border-radius:2px}
+.lsna hr{display:none}
+.lsnwait{font-style:italic}
+.lsnbar{height:3px;background:var(--line);margin:0 18px}
+.lsnbar i{display:block;height:100%;width:0;background:var(--accent)}
+.lsnctl{display:flex;justify-content:center;gap:18px;padding:16px}
+.lsnctl .btn{min-width:64px;min-height:56px;font-size:20px;justify-content:center;border-radius:4px}
+.lsnctl .lsnplay{min-width:96px}
+.lsnfoot{text-align:center;padding:0 18px 14px;margin:0}
+/* edit */
+.fcedl{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted)}
+.fcedl textarea,.fcedl input,.fcedl select{font:inherit;font-size:15px;color:var(--ink);width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:3px;padding:7px 8px;background:#fff}
+.fcedrow{flex-wrap:wrap;gap:6px}
+.fcedlist{max-height:60vh;overflow:auto}
+.fcedit{text-align:left;width:100%;font:inherit;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer}
+.fcthumb{width:56px;height:42px;object-fit:cover;border-radius:2px;flex:none}
+/* picture cards */
+.pcwrap{position:relative;line-height:0;max-width:100%;margin:0 auto;user-select:none;-webkit-user-select:none}
+.pcwrap img{width:100%;height:auto;display:block;border-radius:2px}
+.pcwrap svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.pccov{fill:#ece9f4;stroke:#9a93b3;stroke-width:2}
+.pcarrow line{stroke:#e11d48;stroke-width:6;stroke-linecap:round}
+.pcarrow polygon{fill:#e11d48}
+.pcarrow .h{stroke:#fff;stroke-width:12;fill:#fff}
+.pcarrow polygon.h{stroke-width:6;stroke-linejoin:round}
+.pcarrow:not(.sel) line{stroke:#9a93b3}
+.pcarrow:not(.sel) polygon:not(.h){fill:#9a93b3}
+.pcnew{fill:rgba(124,58,237,.15);stroke:#7c3aed;stroke-width:3;stroke-dasharray:8 6}
+.pcq{text-align:center;font-weight:700;margin-top:10px}
+.pca{text-align:center;font-size:20px;font-weight:700;margin-top:10px;color:var(--ink)}
+.pced{max-height:55vh;overflow:auto}
+.pcrows{display:flex;flex-direction:column;gap:4px}
+.pcrow{display:flex;align-items:center;gap:6px;padding:4px;border:1px solid var(--line);border-radius:3px;cursor:pointer}
+.pcrow.on{border-color:#e11d48;background:#fff5f7}
+.pcrow b{width:22px;text-align:center}
+.pcrow input{flex:1;font:inherit;font-size:14.5px;border:1px solid var(--line);border-radius:3px;padding:5px 7px}
+#sheet .seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:2px;gap:2px}
+#sheet .seg button{flex:1;border:0;background:none;padding:6px 8px;border-radius:2px;font:inherit;font-weight:600;font-size:13px;color:var(--muted);cursor:pointer}
+#sheet .seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pickI.on{border-color:var(--accent);background:#f7f5ff}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -4892,6 +4953,8 @@ const FC = (() => {
     for (const [cid, c] of cards) if (c.n === id) { cards.delete(cid); delete out.put["c:" + cid]; out.del["c:" + cid] = 1; }
     later();
   }
+  /* Start a note's cards over as new (after changing what it means); the review history stays. */
+  function resetNote(id) { for (const [cid, c] of cards) if (c.n === id) putCard(cid, { n: c.n, o: c.o, ...(c.sus ? { sus: c.sus } : {}), ...F.blank(now()) }); later(); }
   function setSuspended(cid, on) { const c = cards.get(cid); if (!c) return; putCard(cid, { ...c, sus: on ? 1 : 0 }); later(); }
 
   /* One answer: g = 1 Again · 2 Hard · 3 Good · 4 Easy, ms = time she took. Returns an undo token. */
@@ -5023,7 +5086,7 @@ const FC = (() => {
     return report;
   }
 
-  const self = { F, start, oldId, pull, flush, saveNote, deleteNote, setSuspended, answer, undo, list, queue, counts, pending, migrate,
+  const self = { F, start, oldId, pull, flush, saveNote, deleteNote, resetNote, setSuspended, answer, undo, list, queue, counts, pending, migrate,
     codesForBook, codeForBook, ordsFor, note: id => notes.get(id), card: id => cards.get(id), get notes() { return notes; }, get cards() { return cards; },
     get today() { rollDay(); return today; }, onChange: fn => { subs.add(fn); return () => subs.delete(fn); } };
   return self;
@@ -6715,6 +6778,7 @@ function fcCloze(text,ord,back){
 }
 function fcFaces(c){
   const n=c.note||FC.note(c.n)||{};
+  if(n.type==='occl')return picFaces(c,n);
   if(n.type==='cloze')return{front:fcCloze(n.f,c.o,false),back:fcCloze(n.f,c.o,true)+(n.x?`<div class="fcx">${fcPlain(n.x)}</div>`:'')};
   return{front:fcPlain(n.f),back:fcPlain(n.f)+`<hr>`+fcPlain(n.b)+(n.x?`<div class="fcx">${fcPlain(n.x)}</div>`:'')};
 }
@@ -6755,7 +6819,7 @@ function fcNext(){
 function fcLeft(){return RV.list.length+RV.later.length+(RV.cur?1:0)}
 function fcRevRender(){
   const el=$('#fcRev');if(!el||!RV)return;
-  const top=`<div class="fctop"><button class="btn ghost" data-fcx="close" aria-label="Close">✕</button><div class="fcttl"><b>${esc(RV.label)}</b><span class="num">${fcLeft()} left</span></div><button class="btn ghost" data-fcx="undo" ${RV.undo.length?'':'disabled'} aria-label="Undo last answer">Undo</button></div>`;
+  const top=`<div class="fctop"><button class="btn ghost" data-fcx="close" aria-label="Close">✕</button><div class="fcttl"><b>${esc(RV.label)}</b><span class="num">${fcLeft()} left</span></div><button class="btn ghost" data-fcx="edit" ${RV.cur?'':'disabled'} aria-label="Edit this card">✎</button><button class="btn ghost" data-fcx="undo" ${RV.undo.length?'':'disabled'} aria-label="Undo last answer">Undo</button></div>`;
   if(!RV.cur){
     const mins=Math.max(1,Math.round((Date.now()-RV.t0)/6e4)),ok=RV.n?Math.round((RV.n-RV.again)/RV.n*100):0;
     const tom=FC.list({inbox:false}).filter(c=>!c.sus&&c.st!==0&&c.due<FC.F.endOfDay(Date.now())+864e5).length;
@@ -6790,6 +6854,7 @@ function fcRevClick(e){
   else if(d.fcx==='flip'){if(!RV.revealed){RV.revealed=true;fcRevRender()}}
   else if(d.fcx==='close')fcClose();
   else if(d.fcx==='undo')fcUndo();
+  else if(d.fcx==='edit'&&RV.cur){const c=FC.card(RV.cur);if(c)fcEditSheet(c.n,()=>{if(!RV)return;if(!FC.card(RV.cur))fcNext();else fcRevRender()})}
   else if(d.fcsrc){const bid=d.fcsrc,pg=d.pg;fcClose();openOwnBook(bid,null,pg?+pg:undefined)}
 }
 document.addEventListener('keydown',e=>{
@@ -6798,6 +6863,7 @@ document.addEventListener('keydown',e=>{
   if(!RV.revealed&&(e.key===' '||e.key==='Enter')){e.preventDefault();RV.revealed=true;fcRevRender();return}
   if(RV.revealed&&/^[1-4]$/.test(e.key)){e.preventDefault();fcGrade(+e.key)}
   else if(e.key==='z'||e.key==='Backspace'){e.preventDefault();fcUndo()}
+  else if(e.key==='e'&&RV.cur){e.preventDefault();const c=FC.card(RV.cur);if(c)fcEditSheet(c.n,()=>{if(!RV)return;if(!FC.card(RV.cur))fcNext();else fcRevRender()})}
 });
 
 /* ---------- bringing the old cards over ---------- */
@@ -6845,17 +6911,20 @@ function viewCards(){
     <div class="fchero"><div><div class="eyebrow">Today</div><div class="big num">${all.total}<small> card${all.total===1?'':'s'}</small></div><div class="sub num">${all.due} due · ${all.fresh} new (of ${fcNewPerDay()} a day)</div></div>
       <button class="btn primary" data-fcstudy="*" ${all.total?'':'disabled'}>Study now</button></div>
     ${(()=>{const w=fcFreshAll({})-all.fresh;return w>0?`<div class="pcard fcmore"><span><b class="num">${w}</b> more new card${w===1?'':'s'} waiting after today’s ${fcNewPerDay()}.</span><button class="btn" data-fcstudy="+">Study them now</button></div>`:''})()}
+    ${typeof lsnSection==='function'?lsnSection():''}
     ${typeof aiSection==='function'?aiSection():''}
     ${typeof mkSection==='function'?mkSection():''}
     ${codes.length?`<section class="block"><h2>By class</h2><div class="list">${codes.map(c=>{const x=byCode[c],q=k[c]||{due:0,fresh:0},fr=fcFreshAll({code:c}),n=q.due+fr;
-      return `<div class="fcrow">${fcChip(c)}<div class="fcrn"><b>${esc(fcClassName(c))}</b><span class="sub num">${x.n} card${x.n===1?'':'s'} · ${x.m} mastered</span></div><span class="num fcdue ${q.due?'on':''}">${q.due} due${fr?` · ${fr} new`:''}</span><button class="btn" data-fcstudy="${c||'-'}" ${n?'':'disabled'}>Study</button></div>`}).join('')}</div></section>`
+      return `<div class="fcrow">${fcChip(c)}<div class="fcrn"><b>${esc(fcClassName(c))}</b><span class="sub num">${x.n} card${x.n===1?'':'s'} · ${x.m} mastered</span></div><span class="num fcdue ${q.due?'on':''}">${q.due} due${fr?` · ${fr} new`:''}</span><button class="btn ghost" data-fclist="${c||'-'}">Cards</button><button class="btn" data-fcstudy="${c||'-'}" ${n?'':'disabled'}>Study</button></div>`}).join('')}</div></section>`
       :`<div class="pcard"><h3>No cards yet</h3><div class="sub">Soon you’ll make cards from highlights and notes in your books and slides. ${old?'Bring your old cards over above to start.':''}</div></div>`}
-    ${inbox.length?`<section class="block"><h2>To sort <span class="pill warn">${inbox.length}</span></h2><div class="sub" style="margin-bottom:6px">Suggested cards waiting for your OK. Keep the good ones.</div><div class="list">${inbox.slice(0,50).map(c=>`<div class="fcrow">${fcChip(c.note.code)}<div class="fcrn"><b>${esc(c.note.f||'')}</b><span class="sub">${esc(c.note.b||'')}</span></div><button class="btn" data-fckeep="${esc(c.nid)}">Keep</button><button class="btn ghost" data-fcdel="${esc(c.nid)}">Delete</button></div>`).join('')}</div></section>`:''}
+    ${inbox.length?`<section class="block"><h2>To sort <span class="pill warn">${inbox.length}</span></h2><div class="sub" style="margin-bottom:6px">Suggested cards waiting for your OK. Keep the good ones.</div><div class="list">${inbox.slice(0,50).map(c=>`<div class="fcrow">${fcChip(c.note.code)}<div class="fcrn"><b>${esc(c.note.f||'')}</b><span class="sub">${esc(c.note.b||'')}</span></div><button class="btn ghost" data-fcedit="${esc(c.nid)}">✎</button><button class="btn" data-fckeep="${esc(c.nid)}">Keep</button><button class="btn ghost" data-fcdel="${esc(c.nid)}">Delete</button></div>`).join('')}</div></section>`:''}
     <section class="block"><h2>Settings</h2><div class="pcard fcset"><label>New cards a day <select data-fcnew>${[0,5,10,15,20,25,30,40,50,100,999].map(v=>`<option value="${v}" ${v===fcNewPerDay()?'selected':''}>${v===999?'All':v}</option>`).join('')}</select></label><span class="sub">Fewer new cards = fewer reviews later. 20 is a good pace for a semester. Tapping Study on one class always gives you all its new cards.</span></div></section>`;
 }
 pv.addEventListener('click',e=>{
-  const t=e.target.closest('[data-fcstudy],[data-fcmig],[data-fckeep],[data-fcdel]');if(!t)return;const d=t.dataset;
+  const t=e.target.closest('[data-fcstudy],[data-fcmig],[data-fckeep],[data-fcdel],[data-fclist],[data-fcedit]');if(!t)return;const d=t.dataset;
   if(d.fcstudy)fcStudyCode(d.fcstudy);
+  else if(d.fclist)fcListSheet(d.fclist==='-'?'':d.fclist);
+  else if(d.fcedit)fcEditSheet(d.fcedit);
   else if(t.hasAttribute('data-fcmig'))fcMigrateSheet();
   else if(d.fckeep){FC.saveNote({...FC.note(d.fckeep),status:'active'},d.fckeep);toast('Kept',1400)}
   else if(d.fcdel){if(confirm('Delete this card?')){FC.deleteNote(d.fcdel);toast('Deleted',1400)}}
@@ -6874,6 +6943,167 @@ startReview=bookId=>{if(fcOldLeft()){fcMigrateSheet();return}const b=bookId&&S.b
   if(big)big.textContent=k.total;if(sub)sub.textContent=`${k.due} due · ${k.fresh} new today`;if(go){go.disabled=!k.total;go.onclick=()=>fcStudy({},'All classes')}
   const all=$('#btnReviewAll');if(all){all.disabled=false;all.onclick=()=>{location.hash='#cards'}}}
   const rt=route();if(!RV&&(rt==='today'||rt==='cards'))render()}catch(e){}return r}}   // old cards just loaded: show the "bring over" prompt
+
+/* ---------- Editing cards: ✎ in the review screen, "Cards" list per class (search, edit, delete) ----------
+   Editing keeps the review schedule (a typo fix shouldn't reset it); "Start over" makes it new again.
+   Picture cards open the picture editor (pic.js). */
+function fcEditSheet(nid,after){
+  const n=FC.note(nid);if(!n){toast('That card is gone.');return}
+  if(n.type==='occl'){picEditor(nid,after);return}
+  const cl=n.type==='cloze';
+  const ta=(v,rows,ph)=>{const t=h('textarea',{rows,placeholder:ph||'',spellcheck:'true'});t.value=v||'';return t};
+  const f=ta(n.f,cl?5:3,cl?'Text with gaps: {{c1::answer}}':'Question'),b=cl?null:ta(n.b,4,'Answer'),x=ta(n.x,2,'Optional: why, a memory hook…');
+  const code=h('select',{},...[...COURSES.map(c=>h('option',{value:c.code},c.name)),h('option',{value:''},'No class')]);code.value=n.code||'';
+  const done=()=>{closeSheet();after&&after()};
+  const save=h('button',{class:'btn primary',onclick:()=>{
+    if(!f.value.trim()||(b&&!b.value.trim())){toast('The question and the answer can’t be empty.');return}
+    if(cl&&!/\{\{c\d+::/.test(f.value)){toast('A gap card needs at least one {{c1::…}}.');return}
+    FC.saveNote({...n,f:f.value.trim(),...(b?{b:b.value.trim()}:{}),x:x.value.trim(),code:code.value},nid);toast('Saved',1400);done()}},'Save');
+  const del=h('button',{class:'btn ghost',style:{color:'var(--bad)'},onclick:()=>{if(!confirm('Delete this card for good?'))return;FC.deleteNote(nid);toast('Deleted',1400);done()}},'Delete');
+  const reset=h('button',{class:'btn ghost',onclick:()=>{if(!confirm('Start this card over as a new card? (Use this if you changed what it means.)'))return;
+    FC.saveNote({...n,f:f.value.trim()||n.f,...(b?{b:b.value.trim()||n.b}:{}),x:x.value.trim(),code:code.value},nid);FC.resetNote(nid);toast('Saved · starts over as new',2000);done()}},'Start over');
+  const lab=(t,el)=>h('label',{class:'fcedl'},h('span',{},t),el);
+  openSheet(h('h3',{},'Edit card'),lab(cl?'Text (gaps in {{c1::…}})':'Question',f),b?lab('Answer',b):'',lab('Extra note',x),lab('Class',code),
+    h('p',{class:'small muted',style:{margin:0}},'Saving keeps its review schedule. The audio for 🎧 Listen is remade tonight.'),
+    h('div',{class:'row fcedrow'},del,reset,h('span',{style:{flex:1}}),h('button',{class:'btn',onclick:closeSheet},'Cancel'),save));
+  setTimeout(()=>f.focus(),50);
+}
+
+/* the cards of one class, newest first, with a search box */
+function fcListSheet(code,query=''){
+  const notes=[...FC.notes].filter(([id,n])=>(n.code||'')===code&&n.status!=='inbox').sort((a,b)=>(b[1].ca||0)-(a[1].ca||0));
+  const q=h('input',{type:'search',placeholder:`Search ${notes.length} card${notes.length===1?'':'s'}…`,style:{width:'100%'}});q.value=query;
+  const list=h('div',{class:'list fcedlist'});
+  const txt=n=>n.type==='occl'?(n.masks||[]).map(m=>m.a).join(' · '):String(n.f||'').replace(/\{\{c\d+::(.*?)(::.*?)?\}\}/g,'$1');
+  const paint=()=>{const s=q.value.trim().toLowerCase();list.replaceChildren();let k=0;
+    for(const [id,n] of notes){const t=txt(n),bk=n.type==='occl'?'':String(n.b||'');
+      if(s&&!(t+' '+bk+' '+(n.x||'')).toLowerCase().includes(s))continue;if(++k>200)break;
+      list.append(h('button',{class:'fcrow fcedit',onclick:()=>fcEditSheet(id,()=>fcListSheet(code,q.value))},
+        n.type==='occl'&&n.img?h('img',{class:'fcthumb',src:blobUrl(n.img),alt:'',loading:'lazy'}):'',
+        h('div',{class:'fcrn'},h('b',{},n.type==='occl'?`🖼 ${(n.masks||[]).length} spot${(n.masks||[]).length===1?'':'s'}`:t),h('span',{class:'sub'},n.type==='occl'?t:bk)),h('span',{class:'sub'},'✎')))}
+    if(!k)list.append(h('p',{class:'sub'},'No card matches.'))};
+  q.oninput=paint;paint();
+  openSheet(h('h3',{},`${fcClassName(code)} · cards`),q,list,h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Close')));
+}
+
+/* ---------- Picture cards: "What is this?" with an arrow on a slide / book page / photo ----------
+   Note {type:'occl', img: blob of the picture, ar: height/width, hide: [[x0,y0,x1,y1]…] label covers (0–1),
+         masks: [{o, a: name, p: [x,y] arrow tip (0–1), l: [indexes in hide that name it]}]}  → one card per mask.
+   Every label stays covered while a card is asked (harder, like the exam); the answer uncovers its own label.
+   Claude makes them (server/pic.go, job kind "pic"); they go straight into the deck; ✎ opens the editor. */
+function picArrow(p,H,sel){
+  const T=[p[0]*1000,p[1]*H];let d=[T[0]-500,T[1]-H/2],L=Math.hypot(d[0],d[1]);if(L<1){d=[-1,-1];L=Math.SQRT2}
+  let u=[d[0]/L,d[1]/L],S=[T[0]+u[0]*150,T[1]+u[1]*150];
+  if(S[0]<8||S[0]>992||S[1]<8||S[1]>H-8){u=[-u[0],-u[1]];S=[T[0]+u[0]*150,T[1]+u[1]*150]}   // no room outside: come from the inside
+  const v=[-u[0],-u[1]],n=[-v[1],v[0]],B=[T[0]-v[0]*30,T[1]-v[1]*30];
+  const head=`${T[0]},${T[1]} ${B[0]+n[0]*13},${B[1]+n[1]*13} ${B[0]-n[0]*13},${B[1]-n[1]*13}`;
+  return `<g class="pcarrow${sel?' sel':''}"><line x1="${S[0]}" y1="${S[1]}" x2="${B[0]}" y2="${B[1]}" class="h"/><polygon points="${head}" class="h"/><line x1="${S[0]}" y1="${S[1]}" x2="${B[0]}" y2="${B[1]}"/><polygon points="${head}"/></g>`;
+}
+function picSvg(n,spot,reveal,o={}){
+  const ar=n.ar||0.75,H=Math.round(1000*ar);
+  const covers=(n.hide||[]).map((b,i)=>reveal&&spot&&(spot.l||[]).includes(i)?'':`<rect x="${b[0]*1000}" y="${b[1]*H}" width="${Math.max(4,(b[2]-b[0])*1000)}" height="${Math.max(4,(b[3]-b[1])*H)}" class="pccov" data-cov="${i}"/>`).join('');
+  const arrows=o.all?(n.masks||[]).filter(m=>m.p).map(m=>picArrow(m.p,H,spot&&m.o===spot.o)).join(''):spot&&spot.p?picArrow(spot.p,H,true):'';
+  return `<div class="pcwrap"><img src="${blobUrl(n.img)}" alt="" draggable="false"><svg viewBox="0 0 1000 ${H}" preserveAspectRatio="none">${covers}${arrows}${o.extra||''}</svg></div>`;
+}
+function picFaces(c,n){
+  const m=(n.masks||[]).find(x=>+x.o===+c.o)||{};
+  return{front:picSvg(n,m,false)+'<div class="pcq">What is this?</div>',back:picSvg(n,m,true)+`<div class="pca">${esc(m.a||'')}</div>`+(m.x?`<div class="fcx">${fcPlain(m.x)}</div>`:'')+(n.x?`<div class="fcx">${fcPlain(n.x)}</div>`:'')};
+}
+
+/* ---- editor: rename / move / add / delete spots, remove or draw label covers ---- */
+function picEditor(nid,after){
+  const n0=FC.note(nid);if(!n0)return;
+  const n={...n0,masks:(n0.masks||[]).map(m=>({...m,l:(m.l||[]).slice()})),hide:(n0.hide||[]).map(b=>b.slice())};
+  let sel=n.masks[0]?n.masks[0].o:0,mode='arrow',drag=null;
+  const pic=h('div',{class:'pced'}),rows=h('div',{class:'pcrows'});
+  const tabs=h('div',{class:'seg'});
+  const setMode=m=>{mode=m;paint()};
+  const paint=()=>{
+    const spot=n.masks.find(m=>m.o===sel);
+    const ex=drag?`<rect x="${Math.min(drag[0],drag[2])*1000}" y="${Math.min(drag[1],drag[3])*1000*(n.ar||.75)}" width="${Math.abs(drag[2]-drag[0])*1000}" height="${Math.abs(drag[3]-drag[1])*1000*(n.ar||.75)}" class="pcnew"/>`:'';
+    pic.innerHTML=picSvg(n,spot,false,{all:true,extra:ex});
+    tabs.replaceChildren(h('button',{class:mode==='arrow'?'on':'',onclick:()=>setMode('arrow')},'Move arrow'),h('button',{class:mode==='cover'?'on':'',onclick:()=>setMode('cover')},'Label covers'));
+    rows.replaceChildren(...n.masks.map((m,i)=>{const inp=h('input',{value:m.a||'',placeholder:'Name of this part',oninput:()=>{m.a=inp.value}});inp.value=m.a||'';
+      return h('div',{class:'pcrow'+(m.o===sel?' on':''),onclick:e=>{if(e.target.closest('button'))return;sel=m.o;mode='arrow';paint()}},h('b',{class:'num'},String(i+1)),inp,
+        h('button',{class:'btn ghost',title:'Delete this spot',onclick:()=>{n.masks=n.masks.filter(x=>x!==m);if(sel===m.o)sel=n.masks[0]?n.masks[0].o:0;paint()}},'✕'))}),
+      h('button',{class:'btn',onclick:()=>{const o=Math.max(0,...n.masks.map(m=>+m.o||0))+1;n.masks.push({o,a:'',p:null,l:[]});sel=o;mode='arrow';paint();toast('Tap the picture where the arrow should point.',2500)}},'+ Add a spot'));
+    hint.textContent=mode==='arrow'?'Tap the picture to move the arrow of the selected spot.':'Tap a grey cover to remove it. Drag on the picture to cover a label.';
+  };
+  const hint=h('p',{class:'small muted',style:{margin:0}});
+  const pt=e=>{const r=pic.querySelector('svg').getBoundingClientRect();return[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]};
+  pic.addEventListener('pointerdown',e=>{
+    if(mode==='arrow'){const m=n.masks.find(x=>x.o===sel);if(!m)return;m.p=pt(e);paint();return}
+    const cov=e.target.closest('[data-cov]');
+    if(cov){const i=+cov.dataset.cov;n.hide.splice(i,1);for(const m of n.masks)m.l=(m.l||[]).filter(k=>k!==i).map(k=>k>i?k-1:k);paint();return}
+    const p=pt(e);drag=[p[0],p[1],p[0],p[1]];pic.setPointerCapture(e.pointerId);e.preventDefault();
+  });
+  pic.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);drag[2]=p[0];drag[3]=p[1];paint()});
+  pic.addEventListener('pointerup',()=>{if(!drag)return;const b=[Math.min(drag[0],drag[2]),Math.min(drag[1],drag[3]),Math.max(drag[0],drag[2]),Math.max(drag[1],drag[3])];drag=null;
+    if(b[2]-b[0]>0.01&&b[3]-b[1]>0.01){n.hide.push(b);const m=n.masks.find(x=>x.o===sel);if(m)m.l.push(n.hide.length-1)}paint()});
+  const done=()=>{closeSheet();after&&after()};
+  const save=h('button',{class:'btn primary',onclick:()=>{
+    const masks=n.masks.filter(m=>(m.a||'').trim()&&m.p);if(!masks.length){toast('Keep at least one spot with a name and an arrow.');return}
+    FC.saveNote({...n0,masks:masks.map(m=>({...m,a:m.a.trim()})),hide:n.hide},nid);toast('Saved',1400);done()}},'Save');
+  openSheet(h('h3',{},'Edit picture card'),tabs,pic,hint,rows,
+    h('div',{class:'row fcedrow'},h('button',{class:'btn ghost',style:{color:'var(--bad)'},onclick:()=>{if(!confirm('Delete this picture and all its spots?'))return;FC.deleteNote(nid);toast('Deleted',1400);done()}},'Delete'),
+      h('button',{class:'btn ghost',onclick:()=>{if(!confirm('Start these cards over as new?'))return;FC.resetNote(nid);toast('Starts over as new',1600)}},'Start over'),
+      h('span',{style:{flex:1}}),h('button',{class:'btn',onclick:closeSheet},'Cancel'),save));
+  paint();
+}
+
+/* ---- making them with Claude ---- */
+function picStart(p){aiRun({kind:'pic',...p}).then(id=>{if(id){closeSheet();toast('Claude is looking at your pictures… they’ll go straight into your cards.',3500)}})}
+function picNeedKey(){if(!aiReady()){aiKeySheet();return true}return false}
+function picPages(s){const out=new Set();for(const part of String(s||'').split(/[,\s]+/)){const m=part.match(/^(\d+)(?:-(\d+))?$/);if(!m)continue;const a=+m[1],b=+(m[2]||m[1]);for(let k=Math.min(a,b);k<=Math.max(a,b)&&out.size<30;k++)out.add(k)}return [...out].slice(0,12)}
+function picSheet(){
+  if(picNeedKey())return;
+  openSheet(h('h3',{},'🖼 Picture cards'),h('p',{class:'small muted',style:{margin:0}},'Claude finds labelled diagrams, covers every label and points an arrow at each part: “What is this?”. They go straight into your cards; ✎ fixes a wrong arrow.'),
+    h('button',{class:'pcard aiact',onclick:()=>aiClassPicker('Which class?',code=>aiLecturePicker(code,'From which lecture?','Next: let Claude pick the diagram slides, or choose slides yourself.',x=>picLectureSheet(code,x)))},h('b',{},'From lecture slides'),h('span',{class:'sub'},'Claude picks the slides with labelled diagrams · about $0.10–0.25 a lecture')),
+    h('button',{class:'pcard aiact',onclick:picBookSheet},h('b',{},'From a textbook page'),h('span',{class:'sub'},'A figure in one of your books · about $0.03 a page')),
+    h('button',{class:'pcard aiact',onclick:picPhotoSheet},h('b',{},'From a photo'),h('span',{class:'sub'},'Typodont, skull, handout… · about $0.03')),
+    h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Cancel')));
+}
+function picLectureSheet(code,x,page){
+  const inp=h('input',{placeholder:'e.g. 12, 15-18',inputmode:'numeric',style:{width:'100%'}});if(page)inp.value=page;
+  openSheet(h('h3',{},'🖼 '+x.name),
+    h('button',{class:'pcard aiact',onclick:()=>picStart({code,title:x.name,src:[{k:'slide',id:x.id,all:true}]})},h('b',{},'Let Claude pick the diagram slides'),h('span',{class:'sub'},'Up to 12 slides')),
+    h('div',{class:'pcard'},h('b',{},'Only these slides'),inp,h('div',{class:'row end'},h('button',{class:'btn primary',onclick:()=>{const p=picPages(inp.value);if(!p.length){toast('Type slide numbers, e.g. 12, 15-18');return}picStart({code,title:x.name,src:[{k:'slide',id:x.id,pages:p}]})}},'Make cards'))),
+    h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Cancel')));
+}
+function picCodeSelect(){const s=h('select',{},...COURSES.map(c=>h('option',{value:c.code},c.name)));s.value=COURSES.some(c=>c.code==='DH133')?'DH133':COURSES[0].code;return s}
+function picBookSheet(){
+  const books=(S.books||[]).slice();
+  const bs=h('select',{},...books.map(b=>h('option',{value:b.id},b.title||'Book')));
+  const pg=h('input',{placeholder:'Page numbers, e.g. 214 or 214-216',inputmode:'numeric',style:{width:'100%'}}),code=picCodeSelect();
+  openSheet(h('h3',{},'🖼 From a textbook page'),h('label',{class:'fcedl'},h('span',{},'Book'),bs),h('label',{class:'fcedl'},h('span',{},'Page (as the reader shows it)'),pg),h('label',{class:'fcedl'},h('span',{},'Class'),code),
+    h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Cancel'),h('button',{class:'btn primary',onclick:()=>{const p=picPages(pg.value);if(!p.length){toast('Type a page number.');return}
+      const b=books.find(x=>x.id===bs.value);picStart({code:code.value,title:(b&&b.title||'Book')+' p. '+p.join(', '),src:[{k:'book',id:bs.value,pages:p}]})}},'Make cards')));
+}
+function picPhotoSheet(){
+  const file=h('input',{type:'file',accept:'image/*'}),code=picCodeSelect(),msg=h('p',{class:'small muted',style:{margin:0}},'Take a photo or pick one. It’s shrunk before upload.');
+  const go=h('button',{class:'btn primary',onclick:async()=>{const f=file.files&&file.files[0];if(!f){toast('Pick a photo first.');return}
+    go.disabled=true;go.textContent='Uploading…';
+    try{const blob=await picShrink(f,1600);const r=await fetch('/api/assets',{method:'POST',headers:{'Content-Type':'image/jpeg'},body:blob});const j=await r.json();
+      picStart({code:code.value,title:'Photo',src:[{k:'photo',blob:j.id}]})}
+    catch(e){msg.textContent='Couldn’t read or upload that photo.';msg.style.color='var(--bad)';go.disabled=false;go.textContent='Make cards'}}},'Make cards');
+  openSheet(h('h3',{},'🖼 From a photo'),msg,file,h('label',{class:'fcedl'},h('span',{},'Class'),code),h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Cancel'),go));
+}
+function picShrink(file,max){return new Promise((res,rej)=>{const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{const k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(b=>b?res(b):rej(new Error('jpeg')),'image/jpeg',0.86)};
+  img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('image'))};img.src=url})}
+
+/* a finished job → cards (ids come from the job, so a second device adding them changes nothing) */
+function picAdd(jid){
+  const j=AIJ[jid];if(!j||j.kind!=='pic'||j.status!=='done'||j.added!=null)return;
+  let k=0;
+  (j.result&&j.result.pictures||[]).forEach((pc,i)=>{const spots=(pc.spots||[]).filter(s=>s.a&&s.p);if(!spots.length||!pc.img)return;
+    const nid=`pic_${jid}_${i}`;k+=spots.length;if(FC.note(nid))return;
+    FC.saveNote({type:'occl',f:'',b:'',x:'',img:pc.img,ar:pc.ar,hide:pc.hide||[],masks:spots.map((s,m)=>({o:m+1,a:s.a,p:s.p,l:s.l||[]})),
+      code:j.code||'',tags:['claude','picture'],src:pc.src||null,status:'active'},nid)});
+  j.added=k;aiDoc(jid).update({added:k}).catch(()=>{});
+  if(Date.now()-(j.endedAt||0)<10*60e3)toast(k?`${k} picture card${k===1?'':'s'} added to ${fcClassName(j.code||'')}.`:'Claude found no labelled diagram there.',4000);
+}
 
 /* ---------- Mock exams (multiple choice) ----------
    Each question: q = question, o = options with the RIGHT answer FIRST (the screen shuffles them),
@@ -7112,8 +7342,9 @@ function aiInit(){
   S.db.collection(`data/users/${S.uid}/ai`).onSnapshot(s=>{
     const prev=AIJ;AIJ={};for(const d of s.docs)AIJ[d.id]=d.data();
     for(const [id,j] of Object.entries(AIJ)){const was=prev[id];
-      if(was&&was.status!==j.status&&j.status==='done'&&!aiSeen.has(id))toast(j.kind==='mock'?'Your mock exam is ready':j.kind==='blank'?'Claude checked your blank page':'Your new cards are ready to review',3500);
+      if(was&&was.status!==j.status&&j.status==='done'&&!aiSeen.has(id)&&j.kind!=='pic')toast(j.kind==='mock'?'Your mock exam is ready':j.kind==='blank'?'Claude checked your blank page':'Your new cards are ready to review',3500);
       if(was&&was.status!==j.status&&j.status==='failed')toast('Claude: '+(j.error||'that didn’t work'),5000)}
+    for(const [id,j] of Object.entries(AIJ))if(j.kind==='pic'&&j.status==='done'&&j.added==null)picAdd(id);
     aiPaint();const r=route();if(r==='cards'||r==='today'||r.startsWith('notes'))render()},()=>{});
 }
 function aiStatus(force){
@@ -7147,7 +7378,7 @@ async function aiRun(p){
 /* ---- bottom bar: jobs in progress / ready ---- */
 const aiBar=h('div',{id:'aiBar',hidden:true});document.body.append(aiBar);
 setInterval(()=>{if(!aiBar.hidden)aiPaint()},1000);
-function aiLabel(j){return j.kind==='mock'?(j.title||'Mock exam'):j.kind==='blank'?'Blank-page check'+(j.title?' · '+j.title:''):'Cards'+(j.title?' · '+j.title:'')}
+function aiLabel(j){return j.kind==='pic'?'Picture cards'+(j.title?' · '+j.title:''):j.kind==='mock'?(j.title||'Mock exam'):j.kind==='blank'?'Blank-page check'+(j.title?' · '+j.title:''):'Cards'+(j.title?' · '+j.title:'')}
 function aiPaint(){
   const L=aiJobs().filter(j=>j.status==='running'||j.status==='waiting'||(j.status==='done'&&!aiSeen.has(j.id)&&Date.now()-(j.endedAt||0)<6*3600e3));
   aiBar.hidden=!L.length;
@@ -7161,6 +7392,7 @@ function aiOpen(id){const j=AIJ[id];if(!j)return;aiMarkSeen(id);
   if(j.status==='failed'){toast(j.error||'That didn’t work.',4000);return}
   if(j.status!=='done'){toast('Still working on it…');return}
   if(j.kind==='mock'){closeSheet();if(route()!=='cards')location.hash='#cards';setTimeout(()=>mkStart('ai'+id),50);return}
+  if(j.kind==='pic'){picAdd(id);fcListSheet(j.code||'');return}
   if(j.kind==='blank')aiBlankSheet(id);else aiCardsSheet(id)}
 
 /* ---- key ---- */
@@ -7184,11 +7416,13 @@ function aiSection(){
   return `<section class="block"><div class="row-head"><h2>✦ Claude</h2><span class="sub num">This month: $${(st.month.usd||0).toFixed(2)} · ${st.month.runs} run${st.month.runs===1?'':'s'}</span></div>
     <div class="aiacts"><button class="pcard aiact" data-aicards><b>Cards from a lecture</b><span class="sub">Uses your notes and highlights · about $0.10</span></button>
       <button class="pcard aiact" data-aimock><b>Mock exam</b><span class="sub">Pick lectures, get exam-style questions · about $0.20–0.60</span></button>
-      <button class="pcard aiact" data-aiblank><b>Blank-page session</b><span class="sub">Write what you remember, slides beside you · about $0.10</span></button></div>
+      <button class="pcard aiact" data-aiblank><b>Blank-page session</b><span class="sub">Write what you remember, slides beside you · about $0.10</span></button>
+      <button class="pcard aiact" data-aipic><b>🖼 Picture cards</b><span class="sub">Arrow on a diagram: “What is this?” From slides, book pages or photos · about $0.03–0.25</span></button></div>
     ${jobs.length?`<div class="list aijobs">${jobs.map(j=>`<button class="fcrow" data-aiopen="${esc(j.id)}">${fcChip(j.code||'')}<div class="fcrn"><b>${esc(aiLabel(j))}</b><span class="sub">${j.status==='done'?aiDoneText(j):j.status==='failed'?'<span style="color:var(--bad)">'+esc(j.error||'Failed')+'</span>':esc(j.step||'Working…')}</span></div><span class="sub num">${j.usd!=null?'$'+j.usd.toFixed(2):''}</span></button>`).join('')}</div>`:''}
     <div class="sub" style="margin-top:6px">Model: Claude Opus 5.5 · <button class="linkbtn" data-aikey>Change key</button> · <button class="linkbtn" data-aikeydel>Remove key</button></div></section>`;
 }
 function aiDoneText(j){const r=j.result||{};
+  if(j.kind==='pic')return j.added!=null?`${j.added} picture card${j.added===1?'':'s'} added · tap to see them`:'Adding…';
   if(j.kind==='mock')return `${(r.qs||[]).length} questions · ready`;
   if(j.kind==='blank')return `Score ${r.score}% · ${(r.missed||[]).length} missed point${(r.missed||[]).length===1?'':'s'}${j.added?' · cards added':''}`;
   return `${(r.cards||[]).length} cards${j.added?` · ${j.added} added`:' · tap to review'}`}
@@ -7386,6 +7620,7 @@ function aiNbSheet(id){
     st.length?h('p',{class:'small muted',style:{margin:0}},`🔖 Classes ended on slide ${st.join(', ')}.`):'',
     h('button',{class:'pcard aiact',onclick:()=>aiStartBlank(id)},h('b',{},'Start a blank-page session'),h('span',{class:'sub'},'A blank page opens with these slides beside it. Write everything you remember, then tap “Check with Claude”.')),
     h('button',{class:'pcard aiact',onclick:()=>{if(!aiReady()){aiKeySheet();return}aiCardsFor(id)}},h('b',{},'Make cards from this lecture'),h('span',{class:'sub'},'Uses the slides, everything you wrote on them and your highlighted readings. You pick which to keep.')),
+    h('button',{class:'pcard aiact',onclick:()=>{if(picNeedKey())return;const V=[NBV,NB2].find(P=>P&&P.id===id),m=V&&/^p(\d+)$/.exec(V.cur||'');picLectureSheet(d.code||'',{id,name:d.title||'Lecture'},m?m[1]:'')}},h('b',{},'🖼 Picture cards'),h('span',{class:'sub'},'Claude covers the labels and points an arrow at each part: “What is this?”. Straight into your cards.')),
     past.length?h('div',{class:'aisec'},h('h4',{},'Your blank pages for this lecture'),...past.map(([bid,n])=>{const j=n.bpJob&&AIJ[n.bpJob];
       return h('div',{class:'aimiss'},h('a',{href:'#nb-'+bid,onclick:closeSheet},new Date(n.createdAt).toLocaleDateString(undefined,{month:'short',day:'numeric'})+(bpRange(n.bp)?' · '+bpLabel(bpRange(n.bp)):'')),h('span',{class:'sub'},j&&j.status==='done'?`Score ${j.result.score}%`:'Not checked yet'),j&&j.status==='done'?h('button',{class:'linkbtn',onclick:()=>aiBlankSheet(n.bpJob)},'See feedback'):'')})):'',
     h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Close')));
@@ -7393,12 +7628,13 @@ function aiNbSheet(id){
 
 /* ---- clicks on the planner/cards screens ---- */
 pv.addEventListener('click',e=>{
-  const t=e.target.closest('[data-aikey],[data-aikeydel],[data-aicards],[data-aimock],[data-aiblank],[data-aiopen],[data-bpstart],[data-bpskip]');if(!t)return;const d=t.dataset;
+  const t=e.target.closest('[data-aikey],[data-aikeydel],[data-aicards],[data-aimock],[data-aiblank],[data-aiopen],[data-bpstart],[data-bpskip],[data-aipic]');if(!t)return;const d=t.dataset;
   if(t.hasAttribute('data-aikey'))aiKeySheet();
   else if(t.hasAttribute('data-aikeydel')){if(confirm('Remove your Claude API key from the server?'))fetch('/api/ai/key',{method:'DELETE'}).then(()=>{toast('Key removed');aiStatus(true)})}
   else if(t.hasAttribute('data-aicards'))aiClassPicker('Cards from which class?',code=>aiLecturePicker(code,'Cards from which lecture?','Claude writes up to 20 cards; you pick which to keep.',x=>aiCardsFor(x.id)));
   else if(t.hasAttribute('data-aimock'))aiClassPicker('Mock exam for which class?',code=>aiMockSheet(code));
   else if(t.hasAttribute('data-aiblank'))aiClassPicker('Blank page for which class?',code=>aiLecturePicker(code,'Which lecture?','A blank page opens with the slides beside it.',x=>aiStartBlank(x.id)));
+  else if(t.hasAttribute('data-aipic'))picSheet();
   else if(d.aiopen)aiOpen(d.aiopen);
   else if(d.bpstart)aiStartBlank(d.bpstart);
   else if(d.bpskip)nbDoc(d.bpskip).update({bpSkip:Date.now()}).then(()=>{NBS[d.bpskip]={...NBS[d.bpskip],bpSkip:Date.now()};render()}).catch(()=>{});
@@ -7510,6 +7746,241 @@ function tutorClassBlock(code){
   const list=tutorChats(code).slice(0,4);if(!list.length)return '';
   return `<section class="block"><div class="row-head"><h2>Tutor chats</h2><button class="linkbtn" data-tuclass="${code}">New chat</button></div><div class="tuList">${list.map(([id,x])=>`<button class="pcard tuCard" data-tuchat="${esc(id)}"><b>${esc(x.title||'Chat')}</b><span class="sub">${esc(x.lecTitle||'Whole class')} · ${tutorAgo(x.updatedAt||x.createdAt)}</span></button>`).join('')}</div></section>`;
 }
+
+/* ---------- 🎧 Listen: flashcards read out loud (server/tts.go) ----------
+   Her ElevenLabs voice: the server makes one clip per question/answer (once, then nightly for new or edited cards)
+   and joins the chosen cards into ONE mp3 (question · pause · answer · gap), so it keeps playing on a locked iPhone
+   and the lock-screen / AirPods ⏭ jumps to the next card. Cards without a clip are read by the iPhone voice at the
+   end (screen must stay on for that part). Listening never changes the review schedule. */
+let TTS=null,ttsAt=0,ttsPollT=0,LS=null;
+const lsnAudio=new Audio();lsnAudio.preload='auto';lsnAudio.setAttribute('playsinline','');
+const lsnPrefs=()=>{try{return{pause:8,...JSON.parse(localStorage.getItem('cs-listen')||'{}')}}catch(e){return{pause:8}}};
+const lsnSetPref=p=>{try{localStorage.setItem('cs-listen',JSON.stringify({...lsnPrefs(),...p}))}catch(e){}};
+const lsnSpeakable=n=>n&&(!n.type||n.type==='basic'||n.type==='cloze');
+async function lsnPost(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});if(!r.ok)throw new Error('The server answered '+r.status);return r.json()}
+
+function ttsRefresh(sub){
+  ttsAt=Date.now();
+  return fetch('/api/tts/status'+(sub?'?sub=1':''),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+    if(j){TTS={...(TTS||{}),...j};if(j.making&&j.making.running)ttsPoll();if(route()==='cards'&&!RV)render()}return j},()=>null);
+}
+function ttsPoll(){clearTimeout(ttsPollT);ttsPollT=setTimeout(()=>ttsRefresh(),2000)}
+
+/* ---- Cards tab section ---- */
+function lsnSection(){
+  if(Date.now()-ttsAt>60000)ttsRefresh();
+  const st=TTS,m=st&&st.making,p=lsnPrefs();
+  let voice;
+  if(!st)voice='';
+  else if(!st.key)voice=`<span class="sub">Voice: iPhone (keep the screen on).</span> <button class="linkbtn" data-ttskey>Add your ElevenLabs voice</button>`;
+  else{
+    const name=st.voiceName?esc(st.voiceName):'<b style="color:var(--bad)">no voice picked</b>';
+    voice=`<span class="sub">Voice: ${name} · audio ready for <b class="num">${st.have}</b> of ${st.cards} card${st.cards===1?'':'s'}</span>`;
+    if(m&&m.running)voice+=`<div class="lsnmk"><i style="width:${m.total?Math.round(m.done/m.total*100):3}%"></i></div><span class="sub num">Making audio… ${m.done} of ${m.total} clips</span>`;
+    else if(st.voice&&st.need)voice+=` <button class="btn" data-ttsmake>Make audio for ${st.need} card${st.need===1?'':'s'}</button>`;
+    if(m&&!m.running&&m.err)voice+=`<div class="sub" style="color:var(--bad)">${esc(m.err)}</div>`;
+    voice+=`<div class="sub lsnlinks"><button class="linkbtn" data-ttsvoice>Change voice</button> · <label><input type="checkbox" data-ttsauto ${st.auto?'checked':''}> New cards get audio every night</label> · <button class="linkbtn" data-ttskeydel>Remove key</button></div>`;
+  }
+  return `<section class="block"><h2>🎧 Listen</h2><div class="pcard lsncard">
+    <div class="lsnrow"><div><b>Hands-free review</b><div class="sub">Hear the question, answer out loud, hear the answer. Keeps playing with the phone locked. Doesn’t change your review schedule.</div></div><button class="btn primary" data-lsn>Listen</button></div>
+    <div class="lsnvoice">${voice}</div>
+    <label class="sub lsnpause">Pause before the answer <select data-lsnpause>${[3,5,8,10,12,15].map(v=>`<option value="${v}" ${v===+p.pause?'selected':''}>${v} s</option>`).join('')}</select></label></div></section>`;
+}
+
+/* ---- ElevenLabs key + voice ---- */
+function ttsKeySheet(){
+  const inp=h('input',{type:'password',placeholder:'sk_…',autocomplete:'off',spellcheck:'false',style:{width:'100%'}});
+  const msg=h('p',{class:'small muted'},'On elevenlabs.io: your profile (bottom left) → API Keys → Create. Leave it unrestricted, or turn on Text to Speech, Voices (read) and User (read). It’s saved on your server only.');
+  const go=h('button',{class:'btn primary',onclick:async()=>{go.disabled=true;go.textContent='Checking…';
+    try{const j=await lsnPost('/api/tts/key',{key:inp.value});
+      if(j.ok){inp.value='';closeSheet();await ttsRefresh(true);if(j.voice)toast(`Key saved. Using your voice “${j.voiceName}”.`,3500);else ttsVoiceSheet(j.voices)}
+      else{msg.textContent=j.error;msg.style.color='var(--bad)'}}
+    catch(e){msg.textContent='Couldn’t reach the server.'}
+    go.disabled=false;go.textContent='Save key'}},'Save key');
+  openSheet(h('h3',{},'ElevenLabs API key'),msg,inp,h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Cancel'),go));
+}
+async function ttsVoiceSheet(voices){
+  if(!voices){openSheet(h('h3',{},'Your voices'),h('p',{class:'sub'},'Loading…'));
+    try{const j=await (await fetch('/api/tts/voices',{cache:'no-store'})).json();if(!j.ok){openSheet(h('h3',{},'Your voices'),h('p',{class:'sub'},j.error),h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'OK')));return}voices=j.voices}
+    catch(e){toast('Couldn’t reach the server.');closeSheet();return}}
+  const cat={cloned:'Your clone',professional:'Your voice',generated:'Your voice',premade:'ElevenLabs'};
+  const list=h('div',{class:'pickList'});
+  for(const v of voices)list.append(h('button',{class:'pickI'+(TTS&&TTS.voice===v.id?' on':''),onclick:async()=>{
+    if(TTS&&TTS.have&&TTS.voice&&TTS.voice!==v.id&&!confirm('A new voice means making the audio again (uses ElevenLabs credits). Switch?'))return;
+    await lsnPost('/api/tts/voice',{id:v.id,name:v.name}).catch(()=>{});closeSheet();toast(`Voice: ${v.name}`);ttsRefresh()}},
+    h('i',{style:{background:v.category==='cloned'?'var(--accent)':'#8b8a99'}}),h('span',{},h('b',{},v.name),h('small',{},cat[v.category]||v.category||''))));
+  openSheet(h('h3',{},'Which voice reads your cards?'),list,h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Cancel')));
+}
+async function ttsMakeAll(){
+  const st=await ttsRefresh(true);if(!st)return;
+  const s=st.sub,left=s&&s.limit?Math.max(0,s.limit-s.used):null;
+  if(!confirm(`Make audio for ${st.need} card${st.need===1?'':'s'}?\n\nUses about ${st.credits.toLocaleString()} ElevenLabs credits${left!=null?` (you have ${Math.round(left).toLocaleString()} left this month)`:''}. Done once: after that only new or edited cards use credits.`))return;
+  try{const j=await lsnPost('/api/tts/make',{});if(!j.ok){toast(j.error,4000);return}toast('Making audio… you can keep using the app.',3000);ttsRefresh()}catch(e){toast('Couldn’t reach the server.')}
+}
+
+/* ---- what to listen to ---- */
+const lsnShuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const lsnOk=c=>!c.sus&&lsnSpeakable(c.note);
+function lsnLecTitle(id){const n=typeof NBS!=='undefined'&&NBS[id];if(n&&n.title)return n.title;
+  try{const f=lecList().find(f=>'cv'+f.id===id);if(f)return lecName(f.name)}catch(e){}return 'Lecture'}
+function lsnPicker(){
+  const q=FC.queue({},fcNewPerDay()),today=[...q.learn,...q.review,...q.fresh].filter(lsnOk);
+  const all=FC.list({inbox:false}).filter(lsnOk),by={};for(const c of all)(by[c.note.code||'']||(by[c.note.code||'']=[])).push(c);
+  const list=h('div',{class:'pickList'});
+  if(today.length)list.append(h('button',{class:'pickI',onclick:()=>lsnStart(today,'Today’s cards')},h('i',{style:{background:'var(--accent)'}}),h('span',{},h('b',{},'Today’s cards'),h('small',{},`${today.length} card${today.length===1?'':'s'}: due + new, in study order`))));
+  for(const code of [...COURSES.map(c=>c.code),''].filter(c=>by[c]))
+    list.append(h('button',{class:'pickI',onclick:()=>lsnClassSheet(code,by[code])},h('i',{style:{background:C[code]?C[code].color:'#8b8a99'}}),h('span',{},h('b',{},fcClassName(code)),h('small',{},`${by[code].length} card${by[code].length===1?'':'s'}`))));
+  openSheet(h('h3',{},'🎧 What do you want to hear?'),all.length?list:h('p',{class:'sub'},'No cards to listen to yet (picture cards can’t be read out loud).'),
+    h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Cancel')));
+}
+function lsnClassSheet(code,cards){
+  const lec={};for(const c of cards){const s=c.note.src;if(s&&s.id&&(s.k==='slide'||s.k==='blank'))(lec[s.id]||(lec[s.id]=[])).push(c)}
+  const list=h('div',{class:'pickList'});
+  list.append(h('button',{class:'pickI',onclick:()=>lsnStart(lsnShuffle(cards.slice()),fcClassName(code))},h('i',{style:{background:C[code]?C[code].color:'#8b8a99'}}),h('span',{},h('b',{},`All ${cards.length} cards`),h('small',{},'Shuffled'))));
+  for(const [id,cs] of Object.entries(lec).sort((a,b)=>lsnLecTitle(a[0]).localeCompare(lsnLecTitle(b[0]),undefined,{numeric:true}))){
+    cs.sort((a,b)=>(a.note.src.p||0)-(b.note.src.p||0)||(a.note.ca||0)-(b.note.ca||0));
+    list.append(h('button',{class:'pickI',onclick:()=>lsnStart(cs,lsnLecTitle(id))},h('i',{}),h('span',{},h('b',{},lsnLecTitle(id)),h('small',{},`${cs.length} card${cs.length===1?'':'s'} · slide order`))));
+  }
+  openSheet(h('h3',{},fcClassName(code)),list,h('div',{class:'row end'},h('button',{class:'btn',onclick:lsnPicker},'Back'),h('button',{class:'btn',onclick:closeSheet},'Cancel')));
+}
+
+/* ---- the player ---- */
+const lsnEl=h('div',{id:'lsn',hidden:true});document.body.append(lsnEl);
+function lsnStart(cards,label){
+  closeSheet();
+  // unlock audio + speech inside the tap (the iPhone only lets a page start sound from a tap)
+  try{lsnAudio.src='/api/listen/silence.mp3';lsnAudio.play().catch(()=>{})}catch(e){}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}
+  LS={label,ids:cards.slice(0,200).map(c=>c.id),items:[],missing:[],i:-1,si:0,phase:'q',state:'prep',msg:'Getting your cards ready…',timers:[]};
+  lsnEl.hidden=false;document.body.classList.add('fcopen');lsnPaint();lsnPrepare();
+}
+async function lsnPrepare(){
+  const me=LS;const alive=()=>LS===me;
+  try{
+    const st=TTS&&Date.now()-ttsAt<30000?TTS:(await ttsRefresh())||{};
+    const pause=+lsnPrefs().pause||8;
+    let s=await lsnPost('/api/listen/session',{cards:me.ids,pause});if(!alive())return;
+    if(s.missing.length&&st.key&&st.voice){
+      me.msg=`Making audio for ${s.missing.length} card${s.missing.length===1?'':'s'}…`;lsnPaint();
+      const j=await lsnPost('/api/tts/make',{cards:s.missing.map(m=>m.id)});
+      if(j.ok){const t0=Date.now();let err='';
+        while(alive()&&Date.now()-t0<180000){await new Promise(r=>setTimeout(r,1500));
+          const x=await ttsRefresh();if(!x||!x.making)break;const mk=x.making;
+          if(mk.total){me.msg=`Making audio… ${mk.done} of ${mk.total} clips`;lsnPaint()}
+          if(!mk.running){err=mk.err||'';break}}
+        if(!alive())return;
+        if(err)toast('ElevenLabs: '+err+' Those cards use the iPhone voice.',5000);
+        s=await lsnPost('/api/listen/session',{cards:me.ids,pause});if(!alive())return}
+    }
+    me.items=s.items||[];me.missing=s.missing||[];me.dur=s.dur||0;
+    if(me.items.length){me.state='play';me.i=0;lsnAudio.src=s.url;lsnMedia();lsnAudio.play().catch(()=>{me.state='tap';lsnPaint()})}
+    else if(me.missing.length){me.state='speech';lsnSpeech()}
+    else{me.state='err';me.msg='Nothing to listen to here (picture cards can’t be read out loud).'}
+  }catch(e){if(alive()){me.state='err';me.msg='Couldn’t get the audio. Check your connection and try again.'}}
+  if(alive())lsnPaint();
+}
+const lsnCur=()=>{if(!LS||!LS.items.length)return -1;const t=lsnAudio.currentTime+0.05;let i=0;for(let k=0;k<LS.items.length;k++)if(LS.items[k].t0<=t)i=k;return i};
+lsnAudio.addEventListener('timeupdate',()=>{
+  if(!LS||LS.state!=='play'&&LS.state!=='paused')return;
+  const i=lsnCur(),ph=lsnAudio.currentTime>=LS.items[i].ta-0.05?'a':'q';
+  if(i!==LS.i||ph!==LS.phase){LS.i=i;LS.phase=ph;lsnPaint();lsnMeta()}
+  const b=lsnEl.querySelector('.lsnbar i');if(b&&LS.dur)b.style.width=(lsnAudio.currentTime/LS.dur*100).toFixed(1)+'%';
+});
+lsnAudio.addEventListener('play',()=>{if(LS&&(LS.state==='paused'||LS.state==='tap')){LS.state='play';lsnPaint()}});
+lsnAudio.addEventListener('pause',()=>{if(LS&&LS.state==='play'&&!lsnAudio.ended){LS.state='paused';lsnPaint()}});
+lsnAudio.addEventListener('ended',()=>{if(!LS||LS.state==='prep')return;if(LS.missing.length){LS.state='speech';LS.si=0;lsnSpeech()}else{LS.state='done';lsnPaint()}});
+
+function lsnMedia(){
+  if(!('mediaSession' in navigator))return;const ms=navigator.mediaSession;
+  const set=(a,f)=>{try{ms.setActionHandler(a,f)}catch(e){}};
+  set('play',()=>lsnToggle(true));set('pause',()=>lsnToggle(false));set('previoustrack',lsnPrev);set('nexttrack',lsnNext);
+  set('seekbackward',null);set('seekforward',null);   // so the lock screen shows ⏮ ⏭ (= previous / next card)
+  lsnMeta();
+}
+function lsnMeta(){
+  if(!('mediaSession' in navigator)||!LS)return;
+  const n=LS.state==='speech'?LS.missing.length:LS.items.length,i=LS.state==='speech'?LS.si:LS.i;
+  try{navigator.mediaSession.metadata=new MediaMetadata({title:`Card ${Math.min(i+1,n)} of ${n}`,artist:'Chairside Study · Listen',album:LS.label,artwork:[{src:'/icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}
+}
+function lsnToggle(on){
+  if(!LS)return;
+  if(LS.state==='speech'||LS.state==='speechPaused'){if(on===false||(on==null&&LS.state==='speech')){LS.state='speechPaused';lsnStopSpeech()}else{LS.state='speech';lsnSpeech()}lsnPaint();return}
+  if(on==null)on=lsnAudio.paused;
+  if(on){lsnAudio.play().catch(()=>{});LS.state='play'}else{lsnAudio.pause();LS.state='paused'}
+  lsnPaint();
+}
+function lsnPrev(){
+  if(!LS)return;
+  if(LS.state==='speech'||LS.state==='speechPaused'){lsnStopSpeech();LS.si=Math.max(0,LS.si-1);LS.state='speech';lsnSpeech();return}
+  const i=lsnCur();if(i<0)return;const it=LS.items[i];
+  lsnAudio.currentTime=lsnAudio.currentTime-it.t0>2||i===0?it.t0:LS.items[i-1].t0;
+}
+function lsnNext(){
+  if(!LS)return;
+  if(LS.state==='speech'||LS.state==='speechPaused'){lsnStopSpeech();LS.si++;LS.state='speech';lsnSpeech();return}
+  const i=lsnCur();if(i<0)return;
+  if(i+1<LS.items.length)lsnAudio.currentTime=LS.items[i+1].t0;else lsnAudio.currentTime=Math.max(0,(LS.dur||lsnAudio.duration)-0.1);
+}
+
+/* iPhone voice for cards without ElevenLabs audio (only while the screen is on) */
+let lsnWake=null;
+function lsnVoice(){const vs=(speechSynthesis.getVoices()||[]).filter(v=>/^en/i.test(v.lang));
+  const sc=v=>(/premium/i.test(v.name)?4:/enhanced/i.test(v.name)?2:0)+(/en-(US|CA)/i.test(v.lang)?1:0);return vs.sort((a,b)=>sc(b)-sc(a))[0]||null}
+function lsnSay(t,done){const u=new SpeechSynthesisUtterance(t);const v=lsnVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';u.onend=done;u.onerror=done;speechSynthesis.speak(u)}
+function lsnStopSpeech(){if(!LS)return;LS.timers.forEach(clearTimeout);LS.timers=[];LS.gen=(LS.gen||0)+1;try{speechSynthesis.cancel()}catch(e){}}
+async function lsnSpeech(){
+  if(!LS)return;const me=LS,gen=me.gen=(me.gen||0)+1,ok=()=>LS===me&&me.gen===gen&&me.state==='speech';
+  try{if(!lsnWake&&navigator.wakeLock)lsnWake=await navigator.wakeLock.request('screen')}catch(e){}
+  const m=me.missing[me.si];if(!m){me.state='done';lsnPaint();return}
+  me.phase='q';lsnPaint();lsnMeta();
+  lsnSay(m.q,()=>{if(!ok())return;me.timers.push(setTimeout(()=>{if(!ok())return;me.phase='a';lsnPaint();
+    lsnSay(m.a,()=>{if(!ok())return;me.timers.push(setTimeout(()=>{if(!ok())return;me.si++;lsnSpeech()},2000))})},(+lsnPrefs().pause||8)*1000))});
+}
+
+function lsnClose(){
+  if(LS)lsnStopSpeech();LS=null;
+  try{lsnAudio.pause();lsnAudio.removeAttribute('src');lsnAudio.load()}catch(e){}
+  if(lsnWake){lsnWake.release().catch(()=>{});lsnWake=null}
+  if('mediaSession' in navigator){for(const a of ['play','pause','previoustrack','nexttrack'])try{navigator.mediaSession.setActionHandler(a,null)}catch(e){}try{navigator.mediaSession.metadata=null}catch(e){}}
+  lsnEl.hidden=true;document.body.classList.remove('fcopen');render();
+}
+function lsnFaces(id,fb){const c=FC.card(id);if(!c)return fb?{front:fcPlain(fb.q),back:fcPlain(fb.a)}:{front:'',back:''};return fcFaces({...c,id,note:FC.note(c.n)})}
+function lsnPaint(){
+  if(!LS)return;const s=LS.state,sp=s==='speech'||s==='speechPaused';
+  const n=sp?LS.missing.length:LS.items.length,i=sp?LS.si:LS.i;
+  const top=`<div class="fctop"><button class="btn ghost" data-lsx="close" aria-label="Close">✕</button><div class="fcttl"><b>🎧 ${esc(LS.label)}</b><span class="num">${n&&i>=0&&s!=='done'?`Card ${Math.min(i+1,n)} of ${n}`:''}</span></div><span style="min-width:40px"></span></div>`;
+  let body;
+  if(s==='prep')body=`<div class="lsnmid"><i class="run"></i><p class="sub">${esc(LS.msg)}</p></div>`;
+  else if(s==='err')body=`<div class="lsnmid"><p>${esc(LS.msg)}</p><button class="btn primary" data-lsx="close">Close</button></div>`;
+  else if(s==='done')body=`<div class="lsnmid"><h2>Done</h2><p class="sub num">${LS.items.length+LS.missing.length} card${LS.items.length+LS.missing.length===1?'':'s'} heard.</p><div class="row"><button class="btn" data-lsx="again">Again</button><button class="btn primary" data-lsx="close">Close</button></div></div>`;
+  else{
+    const id=sp?(LS.missing[i]||{}).id:(LS.items[i]||{}).id,f=lsnFaces(id,sp?LS.missing[i]:null);
+    body=`<div class="lsnbody"><div class="lsnq">${f.front}</div>${LS.phase==='a'?`<div class="lsna">${f.back}</div>`:'<div class="lsnwait sub">Say your answer out loud…</div>'}</div>
+      ${s==='tap'?'<p class="sub" style="text-align:center">Tap ▶ to start.</p>':''}
+      ${sp?'':'<div class="lsnbar"><i></i></div>'}
+      <div class="lsnctl"><button class="btn" data-lsx="prev" aria-label="Previous card">⏮</button><button class="btn primary lsnplay" data-lsx="toggle" aria-label="Play or pause">${s==='play'||s==='speech'?'❚❚':'▶'}</button><button class="btn" data-lsx="next" aria-label="Next card">⏭</button></div>
+      <p class="sub lsnfoot">${sp?'These cards have no ElevenLabs audio yet: iPhone voice, keep the screen on.':'You can lock the phone: it keeps playing. ⏭ on the lock screen or AirPods = next card.'}${!sp&&LS.missing.length?` ${LS.missing.length} card${LS.missing.length===1?'':'s'} without audio come at the end (iPhone voice).`:''}</p>`;
+  }
+  lsnEl.innerHTML=top+body;
+}
+lsnEl.addEventListener('click',e=>{const t=e.target.closest('[data-lsx]');if(!t)return;const a=t.dataset.lsx;
+  if(a==='close')lsnClose();else if(a==='toggle')lsnToggle();else if(a==='prev')lsnPrev();else if(a==='next')lsnNext();
+  else if(a==='again'){if(LS.items.length){LS.state='play';LS.i=0;LS.si=0;lsnAudio.currentTime=0;lsnAudio.play().catch(()=>{});lsnPaint()}else{LS.si=0;LS.state='speech';lsnSpeech()}}});
+document.addEventListener('keydown',e=>{if(!LS||lsnEl.hidden||e.target.matches('input,textarea,select'))return;
+  if(e.key==='Escape')lsnClose();else if(e.key===' '){e.preventDefault();lsnToggle()}else if(e.key==='ArrowRight')lsnNext();else if(e.key==='ArrowLeft')lsnPrev()});
+
+pv.addEventListener('click',e=>{
+  const t=e.target.closest('[data-lsn],[data-ttskey],[data-ttskeydel],[data-ttsvoice],[data-ttsmake]');if(!t)return;
+  if(t.hasAttribute('data-lsn'))lsnPicker();
+  else if(t.hasAttribute('data-ttskey'))ttsKeySheet();
+  else if(t.hasAttribute('data-ttsvoice'))ttsVoiceSheet();
+  else if(t.hasAttribute('data-ttsmake'))ttsMakeAll();
+  else if(t.hasAttribute('data-ttskeydel')){if(confirm('Remove your ElevenLabs key from the server? Audio already made stays.'))fetch('/api/tts/key',{method:'DELETE'}).then(()=>{toast('Key removed');ttsRefresh()})}
+});
+pv.addEventListener('change',e=>{
+  const p=e.target.closest('[data-lsnpause]');if(p){lsnSetPref({pause:+p.value});return}
+  const a=e.target.closest('[data-ttsauto]');if(a)lsnPost('/api/tts/auto',{on:a.checked}).then(()=>ttsRefresh()).catch(()=>{});
+});
 
 loadLocal();rebuild();render();lastRoute=route();
 {const go=()=>{if(S.uid||S.offline){window.planStoreReady();return true}return false};if(!go()){const iv=setInterval(()=>{if(go())clearInterval(iv)},150)}}

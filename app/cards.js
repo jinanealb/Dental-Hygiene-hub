@@ -143,6 +143,8 @@ const FC = (() => {
     for (const [cid, c] of cards) if (c.n === id) { cards.delete(cid); delete out.put["c:" + cid]; out.del["c:" + cid] = 1; }
     later();
   }
+  /* Start a note's cards over as new (after changing what it means); the review history stays. */
+  function resetNote(id) { for (const [cid, c] of cards) if (c.n === id) putCard(cid, { n: c.n, o: c.o, ...(c.sus ? { sus: c.sus } : {}), ...F.blank(now()) }); later(); }
   function setSuspended(cid, on) { const c = cards.get(cid); if (!c) return; putCard(cid, { ...c, sus: on ? 1 : 0 }); later(); }
 
   /* One answer: g = 1 Again · 2 Hard · 3 Good · 4 Easy, ms = time she took. Returns an undo token. */
@@ -274,7 +276,7 @@ const FC = (() => {
     return report;
   }
 
-  const self = { F, start, oldId, pull, flush, saveNote, deleteNote, setSuspended, answer, undo, list, queue, counts, pending, migrate,
+  const self = { F, start, oldId, pull, flush, saveNote, deleteNote, resetNote, setSuspended, answer, undo, list, queue, counts, pending, migrate,
     codesForBook, codeForBook, ordsFor, note: id => notes.get(id), card: id => cards.get(id), get notes() { return notes; }, get cards() { return cards; },
     get today() { rollDay(); return today; }, onChange: fn => { subs.add(fn); return () => subs.delete(fn); } };
   return self;

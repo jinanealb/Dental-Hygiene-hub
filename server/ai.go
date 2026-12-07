@@ -184,7 +184,7 @@ func handleAIRun(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	kind := anyStr(p["kind"])
-	if kind != "cards" && kind != "blank" && kind != "mock" {
+	if kind != "cards" && kind != "blank" && kind != "mock" && kind != "pic" {
 		http.Error(w, "bad kind", 400)
 		return
 	}
@@ -238,6 +238,16 @@ func aiRun(id string) {
 	}
 	kind := anyStr(d["kind"])
 	step("Gathering your slides and notes…")
+	if kind == "pic" {
+		out, cost, err := aiPicRun(p, step)
+		if err != nil {
+			fail(err.Error())
+			return
+		}
+		docPatch(path, map[string]any{"status": "done", "result": out, "usd": math.Round(cost*1000) / 1000, "endedAt": time.Now().UnixMilli(), "step": ""})
+		log.Printf("AI job %s (pic) done, $%.3f", id, cost)
+		return
+	}
 	var (
 		blocks []anthropic.BetaContentBlockParamUnion
 		sys    string
