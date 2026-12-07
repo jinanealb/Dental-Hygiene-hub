@@ -322,3 +322,12 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   joined and decoded (pauses exactly 8 s / 2 s), Chromium phone run with a fake ElevenLabs (key → cloned voice picked,
   make audio, play, ⏭, answer reveal, edit, picture card front/back/editor). Not yet with the real APIs or on her iPhone.
 
+## Dec 7 2026 (evening): Cards tab grouped by class
+- She wanted: open Cards → all classes → tap one → everything for that class (flashcards, mocks), plus a way to study all at once.
+- Her answers: all 11 classes as tiles; tile shows due/new + next test countdown; a Cram button per class that doesn't touch
+  the schedule; "Study everything" = all due flashcards only; class page = cards, then mocks, then Claude tools; settings
+  behind ⚙; "To sort" inside each class with a badge on the tile.
+- Built in cards-ui.js (viewCards/viewCardsClass/viewCardsSet, cram), mock.js (filter by class), ai.js (aiSection(code),
+  aiSettings, aiNeedLec), listen.js (lsnSection(set), data-lsncls), pic.js (picSheet(code)), plan.js router (#cards-CODE).
+- Tested in Chromium (iPhone 13 size) on a test server: tiles, class page, cram (schedule unchanged), Listen per class, ⚙ page.
+

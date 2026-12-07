@@ -14,11 +14,11 @@ function aiInit(){
       if(was&&was.status!==j.status&&j.status==='done'&&!aiSeen.has(id)&&j.kind!=='pic')toast(j.kind==='mock'?'Your mock exam is ready':j.kind==='blank'?'Claude checked your blank page':'Your new cards are ready to review',3500);
       if(was&&was.status!==j.status&&j.status==='failed')toast('Claude: '+(j.error||'that didn’t work'),5000)}
     for(const [id,j] of Object.entries(AIJ))if(j.kind==='pic'&&j.status==='done'&&j.added==null)picAdd(id);
-    aiPaint();const r=route();if(r==='cards'||r==='today'||r.startsWith('notes'))render()},()=>{});
+    aiPaint();const r=route();if(r.startsWith('cards')||r==='today'||r.startsWith('notes'))render()},()=>{});
 }
 function aiStatus(force){
   if(!force&&Date.now()-aiStAt<60000)return AIST;aiStAt=Date.now();
-  fetch('/api/ai/key',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j){AIST=j;if(route()==='cards')render()}},()=>{});
+  fetch('/api/ai/key',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j){AIST=j;if(route().startsWith('cards'))render()}},()=>{});
   return AIST;
 }
 const aiReady=()=>!!(AIST&&AIST.key);
@@ -60,7 +60,7 @@ function aiPaint(){
 function aiOpen(id){const j=AIJ[id];if(!j)return;aiMarkSeen(id);
   if(j.status==='failed'){toast(j.error||'That didn’t work.',4000);return}
   if(j.status!=='done'){toast('Still working on it…');return}
-  if(j.kind==='mock'){closeSheet();if(route()!=='cards')location.hash='#cards';setTimeout(()=>mkStart('ai'+id),50);return}
+  if(j.kind==='mock'){closeSheet();if(!route().startsWith('cards'))location.hash='#cards'+(j.code?'-'+j.code:'');setTimeout(()=>mkStart('ai'+id),50);return}
   if(j.kind==='pic'){picAdd(id);fcListSheet(j.code||'');return}
   if(j.kind==='blank')aiBlankSheet(id);else aiCardsSheet(id)}
 
@@ -77,18 +77,28 @@ function aiKeySheet(){
 }
 
 /* ---- Cards tab section ---- */
-function aiSection(){
+function aiJobRows(jobs){return jobs.length?`<div class="list aijobs">${jobs.map(j=>`<button class="fcrow" data-aiopen="${esc(j.id)}">${fcChip(j.code||'')}<div class="fcrn"><b>${esc(aiLabel(j))}</b><span class="sub">${j.status==='done'?aiDoneText(j):j.status==='failed'?'<span style="color:var(--bad)">'+esc(j.error||'Failed')+'</span>':esc(j.step||'Working…')}</span></div><span class="sub num">${j.usd!=null?'$'+j.usd.toFixed(2):''}</span></button>`).join('')}</div>`:''}
+/* ✦ Claude tools inside one class's Cards page */
+function aiSection(code){
   const st=aiStatus();
   if(!st)return '';
   if(!st.key)return `<section class="block"><h2>✦ Claude</h2><div class="pcard aicard"><div><b>Make cards and mock exams from your own notes</b><div class="sub">Claude reads your slides, everything you wrote on them, your blank pages and your reading highlights.</div></div><button class="btn primary" data-aikey>Add API key</button></div></section>`;
-  const jobs=aiJobs().slice(0,6);
+  const jobs=aiJobs().filter(j=>(j.code||'')===code).slice(0,5);
+  return `<section class="block"><h2>✦ Claude for this class</h2>
+    <div class="aiacts"><button class="pcard aiact" data-aicards="${code}"><b>Cards from a lecture</b><span class="sub">Uses your notes and highlights · about $0.10</span></button>
+      <button class="pcard aiact" data-aipic="${code}"><b>🖼 Picture cards</b><span class="sub">Arrow on a diagram: “What is this?” From slides, book pages or photos · about $0.03–0.25</span></button>
+      <button class="pcard aiact" data-aiblank="${code}"><b>Blank-page session</b><span class="sub">Write what you remember, slides beside you · about $0.10</span></button>
+      <button class="pcard aiact" data-aimock="${code}"><b>New mock exam</b><span class="sub">Pick lectures, get exam-style questions · about $0.20–0.60</span></button></div>
+    ${aiJobRows(jobs)}</section>`;
+}
+/* key, spend and every recent job: on the ⚙ settings page */
+function aiSettings(){
+  const st=aiStatus();
+  if(!st)return '';
+  if(!st.key)return `<section class="block"><h2>✦ Claude</h2><div class="pcard aicard"><div><b>No Claude key yet</b><div class="sub">Needed for cards, mock exams, blank-page checks and picture cards made by Claude.</div></div><button class="btn primary" data-aikey>Add API key</button></div></section>`;
   return `<section class="block"><div class="row-head"><h2>✦ Claude</h2><span class="sub num">This month: $${(st.month.usd||0).toFixed(2)} · ${st.month.runs} run${st.month.runs===1?'':'s'}</span></div>
-    <div class="aiacts"><button class="pcard aiact" data-aicards><b>Cards from a lecture</b><span class="sub">Uses your notes and highlights · about $0.10</span></button>
-      <button class="pcard aiact" data-aimock><b>Mock exam</b><span class="sub">Pick lectures, get exam-style questions · about $0.20–0.60</span></button>
-      <button class="pcard aiact" data-aiblank><b>Blank-page session</b><span class="sub">Write what you remember, slides beside you · about $0.10</span></button>
-      <button class="pcard aiact" data-aipic><b>🖼 Picture cards</b><span class="sub">Arrow on a diagram: “What is this?” From slides, book pages or photos · about $0.03–0.25</span></button></div>
-    ${jobs.length?`<div class="list aijobs">${jobs.map(j=>`<button class="fcrow" data-aiopen="${esc(j.id)}">${fcChip(j.code||'')}<div class="fcrn"><b>${esc(aiLabel(j))}</b><span class="sub">${j.status==='done'?aiDoneText(j):j.status==='failed'?'<span style="color:var(--bad)">'+esc(j.error||'Failed')+'</span>':esc(j.step||'Working…')}</span></div><span class="sub num">${j.usd!=null?'$'+j.usd.toFixed(2):''}</span></button>`).join('')}</div>`:''}
-    <div class="sub" style="margin-top:6px">Model: Claude Opus 5.5 · <button class="linkbtn" data-aikey>Change key</button> · <button class="linkbtn" data-aikeydel>Remove key</button></div></section>`;
+    <div class="sub">Model: Claude Opus 5.5 · <button class="linkbtn" data-aikey>Change key</button> · <button class="linkbtn" data-aikeydel>Remove key</button></div>
+    ${aiJobs().length?`<h3 style="margin:12px 0 6px;font-size:13px">Recent jobs</h3>`:''}${aiJobRows(aiJobs().slice(0,8))}</section>`;
 }
 function aiDoneText(j){const r=j.result||{};
   if(j.kind==='pic')return j.added!=null?`${j.added} picture card${j.added===1?'':'s'} added · tap to see them`:'Adding…';
@@ -102,6 +112,8 @@ function aiLectures(code){
   for(const [id,n] of Object.entries(NBS))if(!id.startsWith('cv')&&n.kind==='pdf'&&n.code===code)L.push({id,name:n.title||'PDF',thumb:n.thumb,ink:!!INKLIST[id]});
   return L;
 }
+/* a class page's buttons skip the class picker; with no lecture file yet, say so instead of an empty list */
+function aiNeedLec(code,next){if(!aiReady()){aiKeySheet();return}if(!aiLectures(code).length){toast(`No lecture files for ${C[code]?C[code].short:'this class'} yet.`,3000);return}next(code)}
 function aiClassPicker(title,next){
   const list=h('div',{class:'pickList'});
   for(const c of COURSES){const n=aiLectures(c.code).length;if(!n)continue;
@@ -300,10 +312,10 @@ pv.addEventListener('click',e=>{
   const t=e.target.closest('[data-aikey],[data-aikeydel],[data-aicards],[data-aimock],[data-aiblank],[data-aiopen],[data-bpstart],[data-bpskip],[data-aipic]');if(!t)return;const d=t.dataset;
   if(t.hasAttribute('data-aikey'))aiKeySheet();
   else if(t.hasAttribute('data-aikeydel')){if(confirm('Remove your Claude API key from the server?'))fetch('/api/ai/key',{method:'DELETE'}).then(()=>{toast('Key removed');aiStatus(true)})}
-  else if(t.hasAttribute('data-aicards'))aiClassPicker('Cards from which class?',code=>aiLecturePicker(code,'Cards from which lecture?','Claude writes up to 20 cards; you pick which to keep.',x=>aiCardsFor(x.id)));
-  else if(t.hasAttribute('data-aimock'))aiClassPicker('Mock exam for which class?',code=>aiMockSheet(code));
-  else if(t.hasAttribute('data-aiblank'))aiClassPicker('Blank page for which class?',code=>aiLecturePicker(code,'Which lecture?','A blank page opens with the slides beside it.',x=>aiStartBlank(x.id)));
-  else if(t.hasAttribute('data-aipic'))picSheet();
+  else if(t.hasAttribute('data-aicards')){const go=code=>aiLecturePicker(code,'Cards from which lecture?','Claude writes up to 20 cards; you pick which to keep.',x=>aiCardsFor(x.id));d.aicards?aiNeedLec(d.aicards,go):aiClassPicker('Cards from which class?',go)}
+  else if(t.hasAttribute('data-aimock')){if(d.aimock)aiNeedLec(d.aimock,aiMockSheet);else aiClassPicker('Mock exam for which class?',code=>aiMockSheet(code))}
+  else if(t.hasAttribute('data-aiblank')){const go=code=>aiLecturePicker(code,'Which lecture?','A blank page opens with the slides beside it.',x=>aiStartBlank(x.id));d.aiblank?aiNeedLec(d.aiblank,go):aiClassPicker('Blank page for which class?',go)}
+  else if(t.hasAttribute('data-aipic'))picSheet(d.aipic||null);
   else if(d.aiopen)aiOpen(d.aiopen);
   else if(d.bpstart)aiStartBlank(d.bpstart);
   else if(d.bpskip)nbDoc(d.bpskip).update({bpSkip:Date.now()}).then(()=>{NBS[d.bpskip]={...NBS[d.bpskip],bpSkip:Date.now()};render()}).catch(()=>{});

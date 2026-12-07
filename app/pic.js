@@ -67,12 +67,12 @@ function picEditor(nid,after){
 function picStart(p){aiRun({kind:'pic',...p}).then(id=>{if(id){closeSheet();toast('Claude is looking at your pictures… they’ll go straight into your cards.',3500)}})}
 function picNeedKey(){if(!aiReady()){aiKeySheet();return true}return false}
 function picPages(s){const out=new Set();for(const part of String(s||'').split(/[,\s]+/)){const m=part.match(/^(\d+)(?:-(\d+))?$/);if(!m)continue;const a=+m[1],b=+(m[2]||m[1]);for(let k=Math.min(a,b);k<=Math.max(a,b)&&out.size<30;k++)out.add(k)}return [...out].slice(0,12)}
-function picSheet(){
+function picSheet(code){
   if(picNeedKey())return;
   openSheet(h('h3',{},'🖼 Picture cards'),h('p',{class:'small muted',style:{margin:0}},'Claude finds labelled diagrams, covers every label and points an arrow at each part: “What is this?”. They go straight into your cards; ✎ fixes a wrong arrow.'),
-    h('button',{class:'pcard aiact',onclick:()=>aiClassPicker('Which class?',code=>aiLecturePicker(code,'From which lecture?','Next: let Claude pick the diagram slides, or choose slides yourself.',x=>picLectureSheet(code,x)))},h('b',{},'From lecture slides'),h('span',{class:'sub'},'Claude picks the slides with labelled diagrams · about $0.10–0.25 a lecture')),
-    h('button',{class:'pcard aiact',onclick:picBookSheet},h('b',{},'From a textbook page'),h('span',{class:'sub'},'A figure in one of your books · about $0.03 a page')),
-    h('button',{class:'pcard aiact',onclick:picPhotoSheet},h('b',{},'From a photo'),h('span',{class:'sub'},'Typodont, skull, handout… · about $0.03')),
+    h('button',{class:'pcard aiact',onclick:()=>{const go=code=>aiLecturePicker(code,'From which lecture?','Next: let Claude pick the diagram slides, or choose slides yourself.',x=>picLectureSheet(code,x));code?aiNeedLec(code,go):aiClassPicker('Which class?',go)}},h('b',{},'From lecture slides'),h('span',{class:'sub'},'Claude picks the slides with labelled diagrams · about $0.10–0.25 a lecture')),
+    h('button',{class:'pcard aiact',onclick:()=>picBookSheet(code)},h('b',{},'From a textbook page'),h('span',{class:'sub'},'A figure in one of your books · about $0.03 a page')),
+    h('button',{class:'pcard aiact',onclick:()=>picPhotoSheet(code)},h('b',{},'From a photo'),h('span',{class:'sub'},'Typodont, skull, handout… · about $0.03')),
     h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Cancel')));
 }
 function picLectureSheet(code,x,page){
@@ -82,17 +82,17 @@ function picLectureSheet(code,x,page){
     h('div',{class:'pcard'},h('b',{},'Only these slides'),inp,h('div',{class:'row end'},h('button',{class:'btn primary',onclick:()=>{const p=picPages(inp.value);if(!p.length){toast('Type slide numbers, e.g. 12, 15-18');return}picStart({code,title:x.name,src:[{k:'slide',id:x.id,pages:p}]})}},'Make cards'))),
     h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Cancel')));
 }
-function picCodeSelect(){const s=h('select',{},...COURSES.map(c=>h('option',{value:c.code},c.name)));s.value=COURSES.some(c=>c.code==='DH133')?'DH133':COURSES[0].code;return s}
-function picBookSheet(){
+function picCodeSelect(pre){const s=h('select',{},...COURSES.map(c=>h('option',{value:c.code},c.name)));s.value=pre&&C[pre]?pre:COURSES.some(c=>c.code==='DH133')?'DH133':COURSES[0].code;return s}
+function picBookSheet(pre){
   const books=(S.books||[]).slice();
   const bs=h('select',{},...books.map(b=>h('option',{value:b.id},b.title||'Book')));
-  const pg=h('input',{placeholder:'Page numbers, e.g. 214 or 214-216',inputmode:'numeric',style:{width:'100%'}}),code=picCodeSelect();
+  const pg=h('input',{placeholder:'Page numbers, e.g. 214 or 214-216',inputmode:'numeric',style:{width:'100%'}}),code=picCodeSelect(pre);
   openSheet(h('h3',{},'🖼 From a textbook page'),h('label',{class:'fcedl'},h('span',{},'Book'),bs),h('label',{class:'fcedl'},h('span',{},'Page (as the reader shows it)'),pg),h('label',{class:'fcedl'},h('span',{},'Class'),code),
     h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Cancel'),h('button',{class:'btn primary',onclick:()=>{const p=picPages(pg.value);if(!p.length){toast('Type a page number.');return}
       const b=books.find(x=>x.id===bs.value);picStart({code:code.value,title:(b&&b.title||'Book')+' p. '+p.join(', '),src:[{k:'book',id:bs.value,pages:p}]})}},'Make cards')));
 }
-function picPhotoSheet(){
-  const file=h('input',{type:'file',accept:'image/*'}),code=picCodeSelect(),msg=h('p',{class:'small muted',style:{margin:0}},'Take a photo or pick one. It’s shrunk before upload.');
+function picPhotoSheet(pre){
+  const file=h('input',{type:'file',accept:'image/*'}),code=picCodeSelect(pre),msg=h('p',{class:'small muted',style:{margin:0}},'Take a photo or pick one. It’s shrunk before upload.');
   const go=h('button',{class:'btn primary',onclick:async()=>{const f=file.files&&file.files[0];if(!f){toast('Pick a photo first.');return}
     go.disabled=true;go.textContent='Uploading…';
     try{const blob=await picShrink(f,1600);const r=await fetch('/api/assets',{method:'POST',headers:{'Content-Type':'image/jpeg'},body:blob});const j=await r.json();

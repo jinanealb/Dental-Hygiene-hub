@@ -52,6 +52,11 @@ function fcLeft(){return RV.list.length+RV.later.length+(RV.cur?1:0)}
 function fcRevRender(){
   const el=$('#fcRev');if(!el||!RV)return;
   const top=`<div class="fctop"><button class="btn ghost" data-fcx="close" aria-label="Close">✕</button><div class="fcttl"><b>${esc(RV.label)}</b><span class="num">${fcLeft()} left</span></div><button class="btn ghost" data-fcx="edit" ${RV.cur?'':'disabled'} aria-label="Edit this card">✎</button><button class="btn ghost" data-fcx="undo" ${RV.undo.length?'':'disabled'} aria-label="Undo last answer">Undo</button></div>`;
+  if(!RV.cur&&RV.cram){
+    const mins=Math.max(1,Math.round((Date.now()-RV.t0)/6e4));
+    el.innerHTML=top+`<div class="fcdone"><h2>Cram done</h2><p class="num">${RV.first.size} of ${RV.total} right the first time · ${mins} min</p><p class="sub">${RV.miss.size?`${RV.miss.size} card${RV.miss.size===1?'':'s'} took more than one try.`:'Every card right the first time!'} Your review schedule didn’t change.</p><button class="btn primary" data-fcx="close">Close</button></div>`;
+    return;
+  }
   if(!RV.cur){
     const mins=Math.max(1,Math.round((Date.now()-RV.t0)/6e4)),ok=RV.n?Math.round((RV.n-RV.again)/RV.n*100):0;
     const tom=FC.list({inbox:false}).filter(c=>!c.sus&&c.st!==0&&c.due<FC.F.endOfDay(Date.now())+864e5).length;
@@ -60,10 +65,10 @@ function fcRevRender(){
   }
   const c={id:RV.cur,...FC.card(RV.cur)},n=FC.note(c.n)||{},f=fcFaces({...c,note:n});
   const p=FC.F.preview(c,Date.now()),now=Date.now();
-  const tag=c.st===0?'<span class="pill">New</span>':FC.F.isLearning(c)?'<span class="pill warn">Learning</span>':'';
+  const tag=RV.cram?(RV.miss.has(c.id)?'<span class="pill warn">Again</span>':''):c.st===0?'<span class="pill">New</span>':FC.F.isLearning(c)?'<span class="pill warn">Learning</span>':'';
   el.innerHTML=top+`<div class="fcbody"><div class="fcmeta">${fcChip(n.code)}${tag}${fcSource(n)}</div>
     <div class="fccard" data-fcx="flip">${RV.revealed?f.back:f.front}</div></div>
-    <div class="fcbar">${RV.revealed?[[1,'Again'],[2,'Hard'],[3,'Good'],[4,'Easy']].map(([g,l])=>`<button class="fcg g${g}" data-fcg="${g}"><b>${l}</b><span class="num">${fcIvl(p[g].due-now)}</span></button>`).join('')
+    <div class="fcbar">${RV.revealed&&RV.cram?`<button class="fcg g1" data-fccr="0"><b>Missed it</b><span class="num">again soon</span></button><button class="fcg g3" data-fccr="1"><b>Got it</b><span class="num">${fcLeft()-1} left</span></button>`:RV.revealed?[[1,'Again'],[2,'Hard'],[3,'Good'],[4,'Easy']].map(([g,l])=>`<button class="fcg g${g}" data-fcg="${g}"><b>${l}</b><span class="num">${fcIvl(p[g].due-now)}</span></button>`).join('')
       :`<button class="btn primary fcshow" data-fcx="flip">Show answer</button>`}</div>`;
 }
 function fcGrade(g){
@@ -76,13 +81,15 @@ function fcGrade(g){
 }
 function fcUndo(){
   const u=RV&&RV.undo.pop();if(!u)return;
+  if(RV.cram){Object.assign(RV,{list:u.list,n:u.n,again:u.again,miss:u.miss,first:u.first,cur:u.cid,revealed:true,shown:Date.now()});fcRevRender();return}
   FC.undo(u.tok);Object.assign(RV,{list:u.list,later:u.later,n:u.n,again:u.again,cur:u.tok.cid,revealed:true,shown:Date.now()});
   fcRevRender();
 }
 function fcClose(){const el=$('#fcRev');if(el)el.hidden=true;document.body.classList.remove('fcopen');RV=null;render()}
 function fcRevClick(e){
-  const t=e.target.closest('[data-fcx],[data-fcg],[data-fcsrc]');if(!t)return;const d=t.dataset;
-  if(d.fcg)fcGrade(+d.fcg);
+  const t=e.target.closest('[data-fcx],[data-fcg],[data-fccr],[data-fcsrc]');if(!t)return;const d=t.dataset;
+  if(d.fccr)fcCramAnswer(d.fccr==='1');
+  else if(d.fcg)fcGrade(+d.fcg);
   else if(d.fcx==='flip'){if(!RV.revealed){RV.revealed=true;fcRevRender()}}
   else if(d.fcx==='close')fcClose();
   else if(d.fcx==='undo')fcUndo();
@@ -93,7 +100,8 @@ document.addEventListener('keydown',e=>{
   if(!RV||$('#fcRev').hidden||e.target.matches('input,textarea,select'))return;
   if(e.key==='Escape'){fcClose();return}
   if(!RV.revealed&&(e.key===' '||e.key==='Enter')){e.preventDefault();RV.revealed=true;fcRevRender();return}
-  if(RV.revealed&&/^[1-4]$/.test(e.key)){e.preventDefault();fcGrade(+e.key)}
+  if(RV.revealed&&RV.cram&&/^[1-4]$/.test(e.key)){e.preventDefault();fcCramAnswer(e.key!=='1')}
+  else if(RV.revealed&&/^[1-4]$/.test(e.key)){e.preventDefault();fcGrade(+e.key)}
   else if(e.key==='z'||e.key==='Backspace'){e.preventDefault();fcUndo()}
   else if(e.key==='e'&&RV.cur){e.preventDefault();const c=FC.card(RV.cur);if(c)fcEditSheet(c.n,()=>{if(!RV)return;if(!FC.card(RV.cur))fcNext();else fcRevRender()})}
 });
@@ -132,29 +140,84 @@ function fcTodayCard(){
 function fcStudyCode(v){if(v==='*')fcStudy({},'All classes');else if(v==='+')fcStudy({},'All new cards',true);else{const code=v==='-'?'':v;fcStudy({code},fcClassName(code),true)}}
 const fcFreshAll=f=>FC.queue(f,1e9).fresh.length;
 
-/* ---------- Cards tab ---------- */
-function viewCards(){
+/* ---------- Cards tab: class tiles → one page per class (#cards-CODE), ⚙ settings page (#cards-set) ---------- */
+const fcCodeOf=r=>r==='-'?'':r;
+function fcNextTest(code){const t=iso(today0());return dated().find(i=>isTest(i)&&i.code===code&&i.d>=t&&!isDone(i))||null}
+function fcTestLine(it){if(!it)return '';const n=daysUntil(it.d),when=n===0?'today':n===1?'tomorrow':`in ${n} days`;
+  return `<span class="fctest ${n<=7?'soon':''}">${esc(shortT(it))} ${when}</span>`}
+function viewCards(arg){
+  if(arg==='set')return viewCardsSet();
+  if(arg!=null)return viewCardsClass(fcCodeOf(arg));
   const k=FC.counts(fcNewPerDay()),all=k._all,old=fcOldLeft();
-  const byCode={};for(const c of FC.list({inbox:false})){const x=byCode[c.note.code||'']||(byCode[c.note.code||'']={n:0,m:0});x.n++;if(FC.F.mastered(c))x.m++}
-  const codes=[...COURSES.map(c=>c.code),''].filter(c=>byCode[c]);
-  const inbox=FC.list({inbox:true});
-  return `<div class="row-head"><h1>Cards</h1><span class="sub num">${FC.cards.size} card${FC.cards.size===1?'':'s'}${FC.pending()?` · ${FC.pending()} waiting to send`:''}</span></div>
+  const by={};for(const c of FC.list({})){const x=by[c.note.code||'']||(by[c.note.code||'']={n:0,box:0});if(c.note.status==='inbox')x.box++;else x.n++}
+  const codes=[...COURSES.map(c=>c.code),...(by['']?['']:[])];
+  const tile=c=>{const x=by[c]||{n:0,box:0},q=k[c]||{due:0,fresh:0},col=C[c]?C[c].color:'#8b8a99',t=c?fcNextTest(c):null;
+    return `<a class="fctile" href="#cards-${c||'-'}" style="--c:${col}"><b>${esc(C[c]?C[c].short:'No class')}</b>
+      <span class="num fctc">${x.n?`<b class="${q.due?'on':''}">${q.due}</b> due · ${Math.min(q.fresh,all.fresh)} new`:'No cards yet'}</span>
+      ${fcTestLine(t)}${x.box?`<span class="pill warn fcbox">${x.box} to sort</span>`:''}</a>`};
+  return `<div class="row-head"><h1>Cards</h1><span class="sub num">${FC.cards.size} card${FC.cards.size===1?'':'s'}${FC.pending()?` · ${FC.pending()} waiting to send`:''}</span><a class="btn ghost fcgear" href="#cards-set" aria-label="Settings">⚙</a></div>
     ${old?`<button class="pcard fcmig" data-fcmig><b>${old} old card${old===1?'':'s'} to bring over</b><span class="sub">Same next-review dates. Your old cards stay saved too.</span></button>`:''}
-    <div class="fchero"><div><div class="eyebrow">Today</div><div class="big num">${all.total}<small> card${all.total===1?'':'s'}</small></div><div class="sub num">${all.due} due · ${all.fresh} new (of ${fcNewPerDay()} a day)</div></div>
+    <div class="fchero"><div><div class="eyebrow">Study everything</div><div class="big num">${all.total}<small> card${all.total===1?'':'s'}</small></div><div class="sub num">${all.due} due · ${all.fresh} new (of ${fcNewPerDay()} a day) · all classes</div></div>
       <button class="btn primary" data-fcstudy="*" ${all.total?'':'disabled'}>Study now</button></div>
     ${(()=>{const w=fcFreshAll({})-all.fresh;return w>0?`<div class="pcard fcmore"><span><b class="num">${w}</b> more new card${w===1?'':'s'} waiting after today’s ${fcNewPerDay()}.</span><button class="btn" data-fcstudy="+">Study them now</button></div>`:''})()}
-    ${typeof lsnSection==='function'?lsnSection():''}
-    ${typeof aiSection==='function'?aiSection():''}
-    ${typeof mkSection==='function'?mkSection():''}
-    ${codes.length?`<section class="block"><h2>By class</h2><div class="list">${codes.map(c=>{const x=byCode[c],q=k[c]||{due:0,fresh:0},fr=fcFreshAll({code:c}),n=q.due+fr;
-      return `<div class="fcrow">${fcChip(c)}<div class="fcrn"><b>${esc(fcClassName(c))}</b><span class="sub num">${x.n} card${x.n===1?'':'s'} · ${x.m} mastered</span></div><span class="num fcdue ${q.due?'on':''}">${q.due} due${fr?` · ${fr} new`:''}</span><button class="btn ghost" data-fclist="${c||'-'}">Cards</button><button class="btn" data-fcstudy="${c||'-'}" ${n?'':'disabled'}>Study</button></div>`}).join('')}</div></section>`
-      :`<div class="pcard"><h3>No cards yet</h3><div class="sub">Soon you’ll make cards from highlights and notes in your books and slides. ${old?'Bring your old cards over above to start.':''}</div></div>`}
-    ${inbox.length?`<section class="block"><h2>To sort <span class="pill warn">${inbox.length}</span></h2><div class="sub" style="margin-bottom:6px">Suggested cards waiting for your OK. Keep the good ones.</div><div class="list">${inbox.slice(0,50).map(c=>`<div class="fcrow">${fcChip(c.note.code)}<div class="fcrn"><b>${esc(c.note.f||'')}</b><span class="sub">${esc(c.note.b||'')}</span></div><button class="btn ghost" data-fcedit="${esc(c.nid)}">✎</button><button class="btn" data-fckeep="${esc(c.nid)}">Keep</button><button class="btn ghost" data-fcdel="${esc(c.nid)}">Delete</button></div>`).join('')}</div></section>`:''}
-    <section class="block"><h2>Settings</h2><div class="pcard fcset"><label>New cards a day <select data-fcnew>${[0,5,10,15,20,25,30,40,50,100,999].map(v=>`<option value="${v}" ${v===fcNewPerDay()?'selected':''}>${v===999?'All':v}</option>`).join('')}</select></label><span class="sub">Fewer new cards = fewer reviews later. 20 is a good pace for a semester. Tapping Study on one class always gives you all its new cards.</span></div></section>`;
+    <div class="fctiles">${codes.map(tile).join('')}</div>`;
+}
+function viewCardsClass(code){
+  const name=fcClassName(code),k=FC.counts(fcNewPerDay()),q=k[code]||{due:0,fresh:0};
+  const mine=FC.list({code}),cards=mine.filter(c=>c.note.status!=='inbox'),inbox=mine.filter(c=>c.note.status==='inbox');
+  const m=cards.filter(c=>FC.F.mastered(c)).length,fr=fcFreshAll({code}),n=q.due+fr,t=code?fcNextTest(code):null;
+  const notes=new Set(cards.map(c=>c.nid)).size,sus=cards.filter(c=>!c.sus).length;
+  return `<div><a class="linkbtn" href="#cards">‹ All classes</a></div>
+    <div class="row-head fcchead" style="--c:${C[code]?C[code].color:'#8b8a99'}"><h1>${esc(name)}</h1>${t?`<span class="sub">${fcTestLine(t)} · ${esc(fmtD(t.d))}</span>`:''}</div>
+    <section class="block"><h2>Flashcards</h2><div class="pcard fccls">
+      <div class="num">${cards.length?`<b>${q.due}</b> due · <b>${fr}</b> new · ${cards.length} card${cards.length===1?'':'s'} · ${m} mastered`:'No cards for this class yet. Make some with ✦ Claude below.'}</div>
+      <div class="fcbtns"><button class="btn primary" data-fcstudy="${code||'-'}" ${n?'':'disabled'}>Study${n?` ${n}`:''}</button>
+        <button class="btn" data-fccram="${code||'-'}" ${sus?'':'disabled'}>Cram</button>
+        <button class="btn" data-lsncls="${code||'-'}" ${sus?'':'disabled'}>🎧 Listen</button>
+        <button class="btn ghost" data-fclist="${code||'-'}" ${notes?'':'disabled'}>See / edit cards</button></div>
+      <div class="sub">Study = your review schedule. Cram = every card (or one lecture), shuffled, as many times as you like; it doesn’t change the schedule.</div></div></section>
+    ${inbox.length?`<section class="block"><h2>To sort <span class="pill warn">${inbox.length}</span></h2><div class="sub" style="margin-bottom:6px">Suggested cards waiting for your OK. Keep the good ones.</div><div class="list">${inbox.slice(0,50).map(c=>`<div class="fcrow"><div class="fcrn"><b>${esc(c.note.f||'')}</b><span class="sub">${esc(c.note.b||'')}</span></div><button class="btn ghost" data-fcedit="${esc(c.nid)}">✎</button><button class="btn" data-fckeep="${esc(c.nid)}">Keep</button><button class="btn ghost" data-fcdel="${esc(c.nid)}">Delete</button></div>`).join('')}</div></section>`:''}
+    ${typeof mkSection==='function'?mkSection(code):''}
+    ${code&&typeof aiSection==='function'?aiSection(code):''}`;
+}
+function viewCardsSet(){
+  return `<div><a class="linkbtn" href="#cards">‹ Cards</a></div><div class="row-head"><h1>Card settings</h1></div>
+    <section class="block"><h2>New cards</h2><div class="pcard fcset"><label>New cards a day <select data-fcnew>${[0,5,10,15,20,25,30,40,50,100,999].map(v=>`<option value="${v}" ${v===fcNewPerDay()?'selected':''}>${v===999?'All':v}</option>`).join('')}</select></label><span class="sub">Fewer new cards = fewer reviews later. 20 is a good pace for a semester. Tapping Study inside one class always gives you all its new cards.</span></div></section>
+    ${typeof lsnSection==='function'?lsnSection(true):''}
+    ${typeof aiSettings==='function'?aiSettings():''}`;
+}
+
+/* ---------- Cram: every card of a class (or one lecture), shuffled; Missed / Got it never touches the schedule ---------- */
+function fcCramSheet(code){
+  const cards=FC.list({code,inbox:false}).filter(c=>!c.sus);
+  if(!cards.length){toast('No cards in this class yet.');return}
+  const lec={};for(const c of cards){const s=c.note.src;if(s&&s.id&&(s.k==='slide'||s.k==='blank'))(lec[s.id]||(lec[s.id]=[])).push(c)}
+  const ttl=id=>typeof lsnLecTitle==='function'?lsnLecTitle(id):(NBS[id]&&NBS[id].title)||'Lecture';
+  const list=h('div',{class:'pickList'});
+  list.append(h('button',{class:'pickI',onclick:()=>{closeSheet();fcCram(cards,fcClassName(code))}},h('i',{style:{background:C[code]?C[code].color:'#8b8a99'}}),h('span',{},h('b',{},`All ${cards.length} cards`),h('small',{},'Shuffled'))));
+  for(const [id,cs] of Object.entries(lec).sort((a,b)=>ttl(a[0]).localeCompare(ttl(b[0]),undefined,{numeric:true})))
+    list.append(h('button',{class:'pickI',onclick:()=>{closeSheet();fcCram(cs,ttl(id))}},h('i',{}),h('span',{},h('b',{},ttl(id)),h('small',{},`${cs.length} card${cs.length===1?'':'s'} · shuffled`))));
+  openSheet(h('h3',{},'Cram · '+fcClassName(code)),h('p',{class:'small muted',style:{margin:0}},'Goes through every card, shuffled. Missed ones come back a few cards later. Your review schedule doesn’t change.'),list,h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Cancel')));
+}
+function fcCram(cards,label){
+  const ids=cards.map(c=>c.id);for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+  RV={cram:true,label:'Cram · '+label,list:ids,later:[],cur:null,revealed:false,undo:[],n:0,again:0,first:new Set(),miss:new Set(),total:ids.length,t0:Date.now(),shown:0};
+  let el=$('#fcRev');if(!el){el=document.createElement('section');el.id='fcRev';el.setAttribute('role','dialog');el.setAttribute('aria-label','Study cards');document.body.appendChild(el);el.addEventListener('click',fcRevClick)}
+  el.hidden=false;document.body.classList.add('fcopen');
+  fcNext();
+}
+function fcCramAnswer(ok){
+  if(!RV||!RV.cram||!RV.cur||!RV.revealed)return;
+  const id=RV.cur;RV.undo.push({cid:id,list:RV.list.slice(),n:RV.n,again:RV.again,miss:new Set(RV.miss),first:new Set(RV.first)});
+  RV.n++;
+  if(ok){if(!RV.miss.has(id))RV.first.add(id)}
+  else{RV.again++;RV.miss.add(id);RV.list.splice(Math.min(RV.list.length,4),0,id)}   // missed: back in ~4 cards
+  fcNext();
 }
 pv.addEventListener('click',e=>{
-  const t=e.target.closest('[data-fcstudy],[data-fcmig],[data-fckeep],[data-fcdel],[data-fclist],[data-fcedit]');if(!t)return;const d=t.dataset;
+  const t=e.target.closest('[data-fcstudy],[data-fcmig],[data-fckeep],[data-fcdel],[data-fclist],[data-fcedit],[data-fccram]');if(!t)return;const d=t.dataset;
   if(d.fcstudy)fcStudyCode(d.fcstudy);
+  else if(d.fccram)fcCramSheet(fcCodeOf(d.fccram));
   else if(d.fclist)fcListSheet(d.fclist==='-'?'':d.fclist);
   else if(d.fcedit)fcEditSheet(d.fcedit);
   else if(t.hasAttribute('data-fcmig'))fcMigrateSheet();
@@ -166,7 +229,7 @@ pv.addEventListener('change',e=>{
   S.settings.fcNew=+s.value;settingsDoc().set({...S.settings}).catch(()=>{});render();
 });
 function fcBadge(){const b=$('#fcBadge');if(!b)return;const k=FC.cards.size?FC.counts(fcNewPerDay())._all:{due:0};b.hidden=!k.due;b.textContent=k.due>99?'99+':k.due}
-FC.onChange(()=>{fcBadge();if(RV)return;const r=route();if(r==='cards'||r==='today')render()});
+FC.onChange(()=>{fcBadge();if(RV)return;const r=route();if(r.startsWith('cards')||r==='today')render()});
 FC.start();
 
 /* the library's old "Review" buttons and due box now use the new cards */
@@ -174,4 +237,4 @@ startReview=bookId=>{if(fcOldLeft()){fcMigrateSheet();return}const b=bookId&&S.b
 {const orig=renderLibrary;renderLibrary=function(...a){const r=orig.apply(this,a);try{if(FC.cards.size){const k=FC.counts(fcNewPerDay())._all;const big=$('#dueBig'),sub=$('#dueSub'),go=$('#dueGo');
   if(big)big.textContent=k.total;if(sub)sub.textContent=`${k.due} due · ${k.fresh} new today`;if(go){go.disabled=!k.total;go.onclick=()=>fcStudy({},'All classes')}
   const all=$('#btnReviewAll');if(all){all.disabled=false;all.onclick=()=>{location.hash='#cards'}}}
-  const rt=route();if(!RV&&(rt==='today'||rt==='cards'))render()}catch(e){}return r}}   // old cards just loaded: show the "bring over" prompt
+  const rt=route();if(!RV&&(rt==='today'||rt.startsWith('cards')))render()}catch(e){}return r}}   // old cards just loaded: show the "bring over" prompt

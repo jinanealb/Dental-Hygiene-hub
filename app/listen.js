@@ -13,12 +13,12 @@ async function lsnPost(url,body){const r=await fetch(url,{method:'POST',headers:
 function ttsRefresh(sub){
   ttsAt=Date.now();
   return fetch('/api/tts/status'+(sub?'?sub=1':''),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
-    if(j){TTS={...(TTS||{}),...j};if(j.making&&j.making.running)ttsPoll();if(route()==='cards'&&!RV)render()}return j},()=>null);
+    if(j){TTS={...(TTS||{}),...j};if(j.making&&j.making.running)ttsPoll();if(route().startsWith('cards')&&!RV)render()}return j},()=>null);
 }
 function ttsPoll(){clearTimeout(ttsPollT);ttsPollT=setTimeout(()=>ttsRefresh(),2000)}
 
 /* ---- Cards tab section ---- */
-function lsnSection(){
+function lsnSection(set){
   if(Date.now()-ttsAt>60000)ttsRefresh();
   const st=TTS,m=st&&st.making,p=lsnPrefs();
   let voice;
@@ -33,7 +33,7 @@ function lsnSection(){
     voice+=`<div class="sub lsnlinks"><button class="linkbtn" data-ttsvoice>Change voice</button> · <label><input type="checkbox" data-ttsauto ${st.auto?'checked':''}> New cards get audio every night</label> · <button class="linkbtn" data-ttskeydel>Remove key</button></div>`;
   }
   return `<section class="block"><h2>🎧 Listen</h2><div class="pcard lsncard">
-    <div class="lsnrow"><div><b>Hands-free review</b><div class="sub">Hear the question, answer out loud, hear the answer. Keeps playing with the phone locked. Doesn’t change your review schedule.</div></div><button class="btn primary" data-lsn>Listen</button></div>
+    ${set?`<div class="sub">Hear the question, answer out loud, hear the answer. Start it from a class with 🎧 Listen.</div>`:`<div class="lsnrow"><div><b>Hands-free review</b><div class="sub">Hear the question, answer out loud, hear the answer. Keeps playing with the phone locked. Doesn’t change your review schedule.</div></div><button class="btn primary" data-lsn>Listen</button></div>`}
     <div class="lsnvoice">${voice}</div>
     <label class="sub lsnpause">Pause before the answer <select data-lsnpause>${[3,5,8,10,12,15].map(v=>`<option value="${v}" ${v===+p.pause?'selected':''}>${v} s</option>`).join('')}</select></label></div></section>`;
 }
@@ -84,7 +84,7 @@ function lsnPicker(){
   openSheet(h('h3',{},'🎧 What do you want to hear?'),all.length?list:h('p',{class:'sub'},'No cards to listen to yet (picture cards can’t be read out loud).'),
     h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Cancel')));
 }
-function lsnClassSheet(code,cards){
+function lsnClassSheet(code,cards,solo){
   const lec={};for(const c of cards){const s=c.note.src;if(s&&s.id&&(s.k==='slide'||s.k==='blank'))(lec[s.id]||(lec[s.id]=[])).push(c)}
   const list=h('div',{class:'pickList'});
   list.append(h('button',{class:'pickI',onclick:()=>lsnStart(lsnShuffle(cards.slice()),fcClassName(code))},h('i',{style:{background:C[code]?C[code].color:'#8b8a99'}}),h('span',{},h('b',{},`All ${cards.length} cards`),h('small',{},'Shuffled'))));
@@ -92,7 +92,7 @@ function lsnClassSheet(code,cards){
     cs.sort((a,b)=>(a.note.src.p||0)-(b.note.src.p||0)||(a.note.ca||0)-(b.note.ca||0));
     list.append(h('button',{class:'pickI',onclick:()=>lsnStart(cs,lsnLecTitle(id))},h('i',{}),h('span',{},h('b',{},lsnLecTitle(id)),h('small',{},`${cs.length} card${cs.length===1?'':'s'} · slide order`))));
   }
-  openSheet(h('h3',{},fcClassName(code)),list,h('div',{class:'row end'},h('button',{class:'btn',onclick:lsnPicker},'Back'),h('button',{class:'btn',onclick:closeSheet},'Cancel')));
+  openSheet(h('h3',{},fcClassName(code)),list,h('div',{class:'row end'},solo?'':h('button',{class:'btn',onclick:lsnPicker},'Back'),h('button',{class:'btn',onclick:closeSheet},'Cancel')));
 }
 
 /* ---- the player ---- */
@@ -221,8 +221,9 @@ document.addEventListener('keydown',e=>{if(!LS||lsnEl.hidden||e.target.matches('
   if(e.key==='Escape')lsnClose();else if(e.key===' '){e.preventDefault();lsnToggle()}else if(e.key==='ArrowRight')lsnNext();else if(e.key==='ArrowLeft')lsnPrev()});
 
 pv.addEventListener('click',e=>{
-  const t=e.target.closest('[data-lsn],[data-ttskey],[data-ttskeydel],[data-ttsvoice],[data-ttsmake]');if(!t)return;
-  if(t.hasAttribute('data-lsn'))lsnPicker();
+  const t=e.target.closest('[data-lsn],[data-lsncls],[data-ttskey],[data-ttskeydel],[data-ttsvoice],[data-ttsmake]');if(!t)return;
+  if(t.hasAttribute('data-lsncls')){const code=t.dataset.lsncls==='-'?'':t.dataset.lsncls,cs=FC.list({code,inbox:false}).filter(lsnOk);if(!cs.length)toast('No cards to read out loud here (picture cards can’t be).');else lsnClassSheet(code,cs,true)}
+  else if(t.hasAttribute('data-lsn'))lsnPicker();
   else if(t.hasAttribute('data-ttskey'))ttsKeySheet();
   else if(t.hasAttribute('data-ttsvoice'))ttsVoiceSheet();
   else if(t.hasAttribute('data-ttsmake'))ttsMakeAll();

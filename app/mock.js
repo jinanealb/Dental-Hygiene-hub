@@ -9,15 +9,16 @@ const mkAll=()=>[...(typeof MOCKS!=='undefined'?MOCKS:[]),...(typeof aiMocks==='
 const mkExam=id=>mkAll().find(x=>x.id===id);
 const mkShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const mkRef=()=>S.db&&S.uid?S.db.doc(`data/users/${S.uid}/mock`):null;
-function mkFetch(){const r=mkRef();if(!r||mkF)return;mkF=true;r.get().then(s=>{if(s.exists){MKH=(s.data()||{}).hist||{};if(route()==='cards'&&!MK)render()}}).catch(()=>{})}
-function mkSection(){
-  const ALL=mkAll();if(!ALL.length)return '';
+function mkFetch(){const r=mkRef();if(!r||mkF)return;mkF=true;r.get().then(s=>{if(s.exists){MKH=(s.data()||{}).hist||{};if(route().startsWith('cards')&&!MK)render()}}).catch(()=>{})}
+function mkSection(code){
+  const ALL=mkAll().filter(x=>code==null||x.code===code);
+  if(!ALL.length)return code&&typeof aiSection==='function'?`<section class="block"><h2>Mock exams</h2><div class="pcard sub">No mock exams for this class yet. ${typeof aiReady==='function'&&aiReady()?`<button class="linkbtn" data-aimock="${code}">Make one with ✦ Claude</button>`:''}</div></section>`:'';
   mkFetch();const run=mkLoad();
   return `<section class="block"><h2>Mock exams</h2><div class="list">${ALL.map(x=>{
     const h=MKH[x.id]||[],last=h[h.length-1],best=h.length?Math.max(...h.filter(a=>a.full).map(a=>a.pct),0):null,r=run[x.id];
     const info=r?`In progress · question ${Math.min(r.i+1,r.order.length)} of ${r.order.length}`:last?`Last: ${last.pct}%${best!=null&&h.some(a=>a.full)?` · best: ${best}%`:''} · ${h.length} attempt${h.length===1?'':'s'}`:`${x.qs.length} questions · not done yet`;
     const miss=last&&last.miss&&last.miss.length;
-    return `<div class="fcrow mkrow">${fcChip(x.code)}<div class="fcrn"><b>${esc(x.title)}</b><span class="sub">${esc(x.sub)}</span><span class="sub num">${info}</span></div>
+    return `<div class="fcrow mkrow">${code==null?fcChip(x.code):""}<div class="fcrn"><b>${esc(x.title)}</b><span class="sub">${esc(x.sub)}</span><span class="sub num">${info}</span></div>
       ${miss&&!r?`<button class="btn ghost" data-mkgo="${x.id}" data-mkmiss>Retry ${last.miss.length} missed</button>`:''}
       <button class="btn primary" data-mkgo="${x.id}">${r?'Continue':last?'Start again':'Start'}</button></div>`}).join('')}</div></section>`;
 }

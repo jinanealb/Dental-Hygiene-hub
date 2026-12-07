@@ -152,6 +152,17 @@ notes/history.md          what was built and why, decisions, known issues
   Entry: Cards → ✦ Claude → 🖼 Picture cards, or ✦ Claude in a lecture notebook (current slide pre-filled).
   Not yet tried with the real ElevenLabs/Claude APIs or on her iPhone.
 
+## Cards tab by class (Dec 7 2026, her choices)
+- `#cards` = ⚙ (→ `#cards-set`: new cards/day, 🎧 voice/pause/nightly, ✦ Claude key + spend + recent jobs), "Study everything"
+  (all due + today's new, all classes), then one tile per class (all 11 + "No class" if any): due · new, next test with
+  countdown (red ≤ 7 days, `fcNextTest`), "N to sort" badge. Tile → `#cards-CODE` (`#cards--` = no class).
+- Class page (`viewCardsClass`): Flashcards (Study · **Cram** · 🎧 Listen · See/edit) → To sort for that class → that class's
+  mock exams (`mkSection(code)`) → ✦ Claude for this class (`aiSection(code)`: cards from a lecture, picture cards, blank page,
+  new mock; class picker skipped; its recent jobs).
+- **Cram** (`fcCramSheet`/`fcCram`, RV.cram): all the class's cards or one lecture's, shuffled; Missed it (back in ~4 cards) /
+  Got it (keys 1 / 2–4); never calls FC.answer, so the schedule doesn't change. Ends with "X of N right the first time".
+- Route checks use `route().startsWith('cards')`.
+
 ## Courses (codes used everywhere)
 DH150 Theory I · DH160 Clinic I (pass/fail, on campus) · DH133 Dental Anatomy · HS132 Histology & Embryology ·
 HS131 Anatomy & Physiology · HS120 Microbiology · HS121 Infection Control · SR134 Statistics & Research ·

@@ -755,7 +755,7 @@ const TABS=['today','exams','deadlines','cards','readings','classes','notes','li
 function route(){let r=(location.hash||'#today').slice(1);if(r==='todo')r='deadlines';return r||'today'}
 function render(){
   const r=route();
-  let tab=r.startsWith('class-')||r==='rules'||r==='news'?'classes':r.startsWith('notes')||r.startsWith('nb-')?'notes':r==='week'?'today':r;
+  let tab=r.startsWith('class-')||r==='rules'||r==='news'?'classes':r.startsWith('notes')||r.startsWith('nb-')?'notes':r.startsWith('cards-')?'cards':r==='week'?'today':r;
   if(r.startsWith('nb-')){if(!NBV||NBV.id!==r.slice(3)){const from=lastRoute&&!lastRoute.startsWith('nb-')?'#'+lastRoute:'#notes';openNotebook(r.slice(3)).then(()=>{if(NBV)NBV.from=from})}}
   else if(NBV)closeNotebook(true);
   if(!TABS.includes(tab))tab='today';
@@ -766,7 +766,7 @@ function render(){
   const lib=tab==='library';
   $('#libView').hidden=!lib;$('#planView').hidden=lib;
   if(lib)return;
-  const html=tab==='notes'?viewNotes(r.startsWith('notes-')?r.slice(6):null):r.startsWith('class-')?viewClass(r.slice(6)):r==='rules'?viewRules():r==='news'?viewNews():r==='week'?viewWeek():({cards:viewCards,today:viewToday,exams:viewExams,deadlines:viewDeadlines,week:viewWeek,readings:viewReadings,classes:viewClasses}[tab])();
+  const html=r.startsWith('cards-')?viewCards(r.slice(6)):tab==='notes'?viewNotes(r.startsWith('notes-')?r.slice(6):null):r.startsWith('class-')?viewClass(r.slice(6)):r==='rules'?viewRules():r==='news'?viewNews():r==='week'?viewWeek():({cards:()=>viewCards(),today:viewToday,exams:viewExams,deadlines:viewDeadlines,week:viewWeek,readings:viewReadings,classes:viewClasses}[tab])();
   const v=$('#pv');
   const active=document.activeElement,aid=active&&active.id,sel=active&&active.selectionStart;
   v.innerHTML=html;
