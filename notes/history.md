@@ -331,3 +331,12 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   aiSettings, aiNeedLec), listen.js (lsnSection(set), data-lsncls), pic.js (picSheet(code)), plan.js router (#cards-CODE).
 - Tested in Chromium (iPhone 13 size) on a test server: tiles, class page, cram (schedule unchanged), Listen per class, ⚙ page.
 
+## Dec 7 2026 (late): whole-app look cleanup
+- She asked to screenshot every tab and make the app feel like one thing again (features had been piling up).
+- Found: 3 different class tiles, Books looking like another app, 3 list styles for dated things, 8 crowded tabs, iPhone
+  sideways scroll in a Notes class folder, grey filler boxes in Readings, no links between a class's Info/Notes/Cards.
+- Her answers: merge Exams + Deadlines into "Due"; Cards-style tiles everywhere; Info · Notes · Cards switcher; Coming up =
+  next test, today, cards; Books restyled with picker + Review button removed; line icons instead of emojis; compact test rows.
+- Tested: screenshots of every tab on iPhone 13 + iPad 7 sizes, Due interactions (tick without opening, expand, change date,
+  filters, old links), Cards tests again. No page errors.
+

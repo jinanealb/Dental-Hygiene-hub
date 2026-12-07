@@ -32,8 +32,8 @@ function lsnSection(set){
     if(m&&!m.running&&m.err)voice+=`<div class="sub" style="color:var(--bad)">${esc(m.err)}</div>`;
     voice+=`<div class="sub lsnlinks"><button class="linkbtn" data-ttsvoice>Change voice</button> · <label><input type="checkbox" data-ttsauto ${st.auto?'checked':''}> New cards get audio every night</label> · <button class="linkbtn" data-ttskeydel>Remove key</button></div>`;
   }
-  return `<section class="block"><h2>🎧 Listen</h2><div class="pcard lsncard">
-    ${set?`<div class="sub">Hear the question, answer out loud, hear the answer. Start it from a class with 🎧 Listen.</div>`:`<div class="lsnrow"><div><b>Hands-free review</b><div class="sub">Hear the question, answer out loud, hear the answer. Keeps playing with the phone locked. Doesn’t change your review schedule.</div></div><button class="btn primary" data-lsn>Listen</button></div>`}
+  return `<section class="block"><h2><i class="ic ic-phones"></i> Listen</h2><div class="pcard lsncard">
+    ${set?`<div class="sub">Hear the question, answer out loud, hear the answer. Start it from a class page with Listen.</div>`:`<div class="lsnrow"><div><b>Hands-free review</b><div class="sub">Hear the question, answer out loud, hear the answer. Keeps playing with the phone locked. Doesn’t change your review schedule.</div></div><button class="btn primary" data-lsn>Listen</button></div>`}
     <div class="lsnvoice">${voice}</div>
     <label class="sub lsnpause">Pause before the answer <select data-lsnpause>${[3,5,8,10,12,15].map(v=>`<option value="${v}" ${v===+p.pause?'selected':''}>${v} s</option>`).join('')}</select></label></div></section>`;
 }
@@ -81,7 +81,7 @@ function lsnPicker(){
   if(today.length)list.append(h('button',{class:'pickI',onclick:()=>lsnStart(today,'Today’s cards')},h('i',{style:{background:'var(--accent)'}}),h('span',{},h('b',{},'Today’s cards'),h('small',{},`${today.length} card${today.length===1?'':'s'}: due + new, in study order`))));
   for(const code of [...COURSES.map(c=>c.code),''].filter(c=>by[c]))
     list.append(h('button',{class:'pickI',onclick:()=>lsnClassSheet(code,by[code])},h('i',{style:{background:C[code]?C[code].color:'#8b8a99'}}),h('span',{},h('b',{},fcClassName(code)),h('small',{},`${by[code].length} card${by[code].length===1?'':'s'}`))));
-  openSheet(h('h3',{},'🎧 What do you want to hear?'),all.length?list:h('p',{class:'sub'},'No cards to listen to yet (picture cards can’t be read out loud).'),
+  openSheet(h('h3',{},h('i',{class:'ic ic-phones'}),' What do you want to hear?'),all.length?list:h('p',{class:'sub'},'No cards to listen to yet (picture cards can’t be read out loud).'),
     h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Cancel')));
 }
 function lsnClassSheet(code,cards,solo){
@@ -199,7 +199,7 @@ function lsnFaces(id,fb){const c=FC.card(id);if(!c)return fb?{front:fcPlain(fb.q
 function lsnPaint(){
   if(!LS)return;const s=LS.state,sp=s==='speech'||s==='speechPaused';
   const n=sp?LS.missing.length:LS.items.length,i=sp?LS.si:LS.i;
-  const top=`<div class="fctop"><button class="btn ghost" data-lsx="close" aria-label="Close">✕</button><div class="fcttl"><b>🎧 ${esc(LS.label)}</b><span class="num">${n&&i>=0&&s!=='done'?`Card ${Math.min(i+1,n)} of ${n}`:''}</span></div><span style="min-width:40px"></span></div>`;
+  const top=`<div class="fctop"><button class="btn ghost" data-lsx="close" aria-label="Close">✕</button><div class="fcttl"><b>${esc(LS.label)}</b><span class="num">${n&&i>=0&&s!=='done'?`Card ${Math.min(i+1,n)} of ${n}`:''}</span></div><span style="min-width:40px"></span></div>`;
   let body;
   if(s==='prep')body=`<div class="lsnmid"><i class="run"></i><p class="sub">${esc(LS.msg)}</p></div>`;
   else if(s==='err')body=`<div class="lsnmid"><p>${esc(LS.msg)}</p><button class="btn primary" data-lsx="close">Close</button></div>`;

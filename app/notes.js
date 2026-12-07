@@ -77,9 +77,8 @@ function viewNotes(code){
     const c=code,fs=L.filter(f=>f.code===c).sort(lecSort),mine=own.filter(([,n])=>n.code===c);
     const mods=[];for(const f of fs){const m=f.module||'Files';let g=mods.find(x=>x.m===m);if(!g){g={m,fs:[]};mods.push(g)}g.fs.push(f)}
     const cn=fs.filter(lecNew).length;
-    return `<div><a class="linkbtn" href="#notes">‹ All classes</a></div>
-      <div class="nbHead" style="--c:${C[c].color}"><div>${chip(c)}<h1>${esc(C[c].name)}</h1><div class="sub">${fs.length} lecture${fs.length===1?'':'s'}${cn?` · <b>${cn} new</b>`:''}</div></div>
-        <span class="acts">${nbSyncBtn(true)}<button class="btn tuAsk" data-tuclass="${c}">✦ Ask the tutor</button><button class="btn" data-nbnew="${c}">+ Notebook</button><button class="btn" data-nbpdf="${c}">+ PDF</button></span></div>
+    return `${classHead(c,'notes',`${fs.length} lecture${fs.length===1?'':'s'}${cn?` · <b>${cn} new</b>`:''}`,
+        `${nbSyncBtn(true)}<button class="btn tuAsk" data-tuclass="${c}"><i class="ic ic-spark"></i> Ask the tutor</button><button class="btn" data-nbnew="${c}">+ Notebook</button><button class="btn" data-nbpdf="${c}">+ PDF</button>`)}
       ${notesSearchBox(c)}
       ${xplOf(c).length?`<section class="block"><h2>Explanations</h2><div class="xplList">${xplOf(c).map(x=>`<button class="xplChip big" data-xpl="${esc(x.file)}">${esc(x.title||x.file)}</button>`).join('')}</div></section>`:''}
       ${typeof tutorClassBlock==='function'?tutorClassBlock(c):''}
@@ -93,16 +92,11 @@ function viewNotes(code){
   const folders=COURSES.map(c=>{
     const fs=L.filter(f=>f.code===c.code).sort(lecSort),mine=own.filter(([,n])=>n.code===c.code),n=fs.length+mine.length,nn=fs.filter(lecNew).length;
     const pv=[...fs.filter(f=>f.thumb),...mine.map(([,n])=>n).filter(n=>n.thumb).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0))].slice(-3).reverse();
-    return `<a class="folder${n?'':' empty'}" href="#notes-${c.code}" style="--c:${c.color}">
-      <span class="ftab"></span>
-      <span class="fpv">${pv.map((f,i)=>`<img loading="lazy" src="${esc(blobUrl(f.thumb))}" alt="" style="--i:${i}">`).join('')}</span>
-      <span class="fname">${esc(c.name)}</span>
-      <span class="fmeta">${n?`${n} lecture${n===1?'':'s'}`:'Nothing yet'}${nn?` <span class="pill new">${nn} new</span>`:''}</span>
-    </a>`}).join('');
+    return ctile(c.code,'#notes-'+c.code,`<span class="ctl">${n?`${n} lecture${n===1?'':'s'}`:'Nothing yet'}</span>${pv.length?`<span class="cthumbs">${pv.map(f=>`<img loading="lazy" src="${esc(blobUrl(f.thumb))}" alt="">`).join('')}</span>`:''}`,nn?`<span class="pill new">${nn} new</span>`:'')}).join('');
   return `<h1>Notes</h1><div class="sub">${esc(sync)} ${nbSyncBtn()}${nNew?` · <b>${nNew} new</b> <button class="linkbtn" data-nbseenall>Mark all as seen</button>`:''}</div>
     ${notesSearchBox('')}
     ${recent.length?`<section class="block"><h2>Recently opened</h2><div class="lecs">${recent.map(([id,nb])=>id.startsWith('cv')&&LEC&&LEC.files[id.slice(2)]?lecCard(LEC.files[id.slice(2)]):ownCard(id,nb)).join('')}</div></section>`:''}
-    <section class="block"><h2>Classes</h2><div class="folders">${folders}</div></section>`;
+    <section class="block"><h2>Classes</h2><div class="ctiles">${folders}</div></section>`;
 }
 function classNotesBlock(code){
   const fs=lecList().filter(f=>f.code===code).sort(lecSort),own=Object.entries(NBS).filter(([id,nb])=>!id.startsWith('cv')&&nb.code===code);

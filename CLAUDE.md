@@ -18,7 +18,7 @@ This file is read automatically by Claude Code. Keep it up to date: when somethi
 One web app, two halves, in a single file (`app/app.html`):
 1. **Books ("Chairside Study")**: a PDF/EPUB textbook reader with highlights (4 colours: Key point / Definition /
    Exam likely / Clinical tip), notes, bookmarks, flashcards with spaced repetition, Apple Pencil ink (pen/marker/eraser).
-2. **Semester planner**: Coming up (3-week calendar), Exams, Assignments & deadlines, Week grid, Readings
+2. **Semester planner**: Coming up (3-week calendar), Due (tests + assignments), Week grid, Readings
    (per week, per-chapter checkboxes, page counts, links into the books), Classes (grade tracker, rules, contacts).
 
 Live at **https://137-184-175-96.sslip.io** (DigitalOcean droplet, Toronto, Ubuntu 24.04, password login).
@@ -162,6 +162,19 @@ notes/history.md          what was built and why, decisions, known issues
 - **Cram** (`fcCramSheet`/`fcCram`, RV.cram): all the class's cards or one lecture's, shuffled; Missed it (back in ~4 cards) /
   Got it (keys 1 / 2–4); never calls FC.answer, so the schedule doesn't change. Ends with "X of N right the first time".
 - Route checks use `route().startsWith('cards')`.
+
+## One look for the whole app (Dec 7 2026, after a screenshot review of every tab; her choices)
+- **7 tabs**: Coming up · **Due** · Cards · Readings · Classes · Notes · Books. Due (`viewDue`, plan.js) replaced Exams +
+  Deadlines: one row style `dueRow` for tests/assignments/clinic checks (date block, chip, red title for tests, checkbox only
+  for things you hand in; tap = expand: topics for tests, Change date, Class page). Filters: All / Tests / Assignments / Done
+  (`dueKind`) + class chips (`dlClass`). Old `#exams` / `#deadlines` / `#todo` links still work (→ `#due` with Tests/Assignments).
+- **Coming up order**: Next test → Today (today's classes + Canvas due/marks/news) → Blank pages to do → Flashcards → tiles →
+  calendar → "Still to find out" (TBA dates + missing info merged).
+- **One class tile** `ctile(code,href,body,side)` + `.ctiles` grid in Classes, Notes and Cards. **Class header** `classHead(code,
+  'class'|'notes'|'cards',sub,acts)` with the Info · Notes · Cards switcher on all three class pages.
+- **Line icons, no emojis in buttons**: `<i class="ic ic-spark|phones|pic|bm|gear">` (CSS masks in plan.css; inside an SVG
+  data URL never use "#", it breaks the image). In `h()` code: `h('i',{class:'ic ic-spark'})`.
+- **Books** restyled in plan.css (`#libView …`): colour picker and old "Review cards" hidden, theme always purple (build.py patch).
 
 ## Courses (codes used everywhere)
 DH150 Theory I · DH160 Clinic I (pass/fail, on campus) · DH133 Dental Anatomy · HS132 Histology & Embryology ·

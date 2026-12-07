@@ -37,7 +37,7 @@ body.noting #aiBar{bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
 .tbBtn.aiChk{background:#7c3aed;color:#fff;border-color:#7c3aed;font-weight:600}
 
 .tbBtn.bpStopB{white-space:nowrap}
-@media (max-width:899px){.tbBtn.bpStopB{font-size:0;padding-left:8px;padding-right:8px}.tbBtn.bpStopB::before{content:"🔖";font-size:15px}}
+@media (max-width:899px){.tbBtn.bpStopB .tbl{display:none}.tbBtn.bpStopB .ic{width:16px;height:16px}}
 .nbStop{position:absolute;right:10px;bottom:0;z-index:3;background:#7c3aed;color:#fff;border:0;border-radius:3px 3px 0 0;padding:4px 10px;font:600 12px/1.2 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 -1px 6px rgba(30,20,60,.18)}
 .aiact.on{background:color-mix(in srgb,#7c3aed 8%,var(--surface,#fff));outline:2px solid #7c3aed;outline-offset:-1px}
 .bpRange{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;font-size:13px}

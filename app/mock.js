@@ -12,7 +12,7 @@ const mkRef=()=>S.db&&S.uid?S.db.doc(`data/users/${S.uid}/mock`):null;
 function mkFetch(){const r=mkRef();if(!r||mkF)return;mkF=true;r.get().then(s=>{if(s.exists){MKH=(s.data()||{}).hist||{};if(route().startsWith('cards')&&!MK)render()}}).catch(()=>{})}
 function mkSection(code){
   const ALL=mkAll().filter(x=>code==null||x.code===code);
-  if(!ALL.length)return code&&typeof aiSection==='function'?`<section class="block"><h2>Mock exams</h2><div class="pcard sub">No mock exams for this class yet. ${typeof aiReady==='function'&&aiReady()?`<button class="linkbtn" data-aimock="${code}">Make one with ✦ Claude</button>`:''}</div></section>`:'';
+  if(!ALL.length)return code&&typeof aiSection==='function'?`<section class="block"><h2>Mock exams</h2><div class="pcard sub">No mock exams for this class yet. ${typeof aiReady==='function'&&aiReady()?`<button class="linkbtn" data-aimock="${code}">Make one with Claude</button>`:''}</div></section>`:'';
   mkFetch();const run=mkLoad();
   return `<section class="block"><h2>Mock exams</h2><div class="list">${ALL.map(x=>{
     const h=MKH[x.id]||[],last=h[h.length-1],best=h.length?Math.max(...h.filter(a=>a.full).map(a=>a.pct),0):null,r=run[x.id];

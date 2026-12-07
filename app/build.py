@@ -74,14 +74,13 @@ s = s[:st] + css + s[en:]
 
 # ---------- shell: header with tab bar, planner view, library as a tab ----------
 NAV = [('today', 'Coming up', '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
-       ('exams', 'Exams', '<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12.5h6M9.5 16h6"/>'),
-       ('deadlines', 'Deadlines', '<rect x="4" y="4" width="16" height="16" rx="1"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'),
+       ('due', 'Due', '<rect x="4" y="5" width="16" height="15.5" rx="1"/><path d="M8 3v4M16 3v4M4 9.5h16"/><path d="m8.8 14.6 2.2 2.2 4.2-4.4"/>'),
        ('cards', 'Cards', '<rect x="3.5" y="7" width="13" height="13" rx="1"/><path d="M7.5 4h13v13"/><path d="M7 13.5h6"/>'),
        ('readings', 'Readings', '<path d="M4 5.5c2.5-1 5-1 8 1v13c-3-2-5.5-2-8-1z"/><path d="M20 5.5c-2.5-1-5-1-8 1v13c3-2 5.5-2 8-1z"/>'),
        ('classes', 'Classes', '<path d="M4 6.5 12 3l8 3.5-8 3.5z"/><path d="M7 8.3v5.2c0 1.6 2.2 3 5 3s5-1.4 5-3V8.3"/>'),
        ('notes', 'Notes', '<path d="M6 3.5h10.5L19 6v14.5H6z"/><path d="M9 9h7M9 12.5h7M9 16h4"/><path d="m14.5 20.5 4.8-6.6 1.6 1.2-4.8 6.6-2 .8z"/>'),
        ('library', 'Books', '<path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="m15 5 3.6-.9 3 15-3.6.9z"/>')]
-nav = ''.join(f'<a href="#{k}" data-tab="{k}"><svg viewBox="0 0 24 24">{ic}</svg>{lab}{"<span class=badge id=dlBadge hidden></span>" if k=="deadlines" else "<span class='badge fcb' id=fcBadge hidden></span>" if k=="cards" else ""}</a>' for k, lab, ic in NAV)
+nav = ''.join(f'<a href="#{k}" data-tab="{k}"><svg viewBox="0 0 24 24">{ic}</svg>{lab}{"<span class=badge id=dlBadge hidden></span>" if k=="due" else "<span class='badge fcb' id=fcBadge hidden></span>" if k=="cards" else ""}</a>' for k, lab, ic in NAV)
 TOOTH = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4c-3 0-5 2.4-5 6 0 4 1.6 6.3 2.4 10.5C7.2 25 7.8 28 9.6 28c2 0 2-5.6 3.4-7.6.9-1.3 2.7-1.3 3.6 0C18 22.4 18 28 20.2 28c1.8 0 2.4-3 3.2-7.5C24.3 16.3 26 14 26 10c0-3.6-2-6-5-6-2.4 0-3.6 1.4-5 1.4S11.4 4 9 4z" fill="#fff"/></svg>'
 shell = f'''<header class="app"><div class="in">
   <div class="abrand"><span class="mk">{TOOTH}</span><span><b>Chairside Study</b><small>Dental Hygiene · Semester 1 · Oxford College</small></span></div>
@@ -92,6 +91,8 @@ shell = f'''<header class="app"><div class="in">
 <section id="planView"><div id="pv" aria-live="polite"></div></section>
 '''
 s = rep(s, '<section id="libView">', shell + '<section id="libView" hidden>')
+# Books tab matches the rest (Dec 7): no colour picker (always purple), no old "Review cards" button (Cards tab does that)
+s = rep(s, '  if (!PALS.some(p => p[0] === k)) k = "lavender";', '  k = "lavender";')
 # library header: drop the logo (it's in the app header now) and the old Readings button
 s = rx(s, r'<div class="brand">\s*<svg viewBox="0 0 32 32".*?</svg>\s*<h1>Chairside Study</h1>\s*</div>', '<div class="brand"><h1>Books</h1></div>', flags=re.S)
 s = rep(s, '      <button class="btn" id="btnReadings"><svg class="icon"><use href="#i-book"/></svg>Readings</button>\n', '')

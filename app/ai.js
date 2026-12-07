@@ -53,7 +53,7 @@ function aiPaint(){
   aiBar.hidden=!L.length;
   aiBar.replaceChildren(...L.slice(0,3).map(j=>{const sec=Math.max(0,Math.round((Date.now()-(j.createdAt||Date.now()))/1000));
     return h('div',{class:'imp ai'+(j.status==='done'?' ok':'')},
-      h('div',{class:'impT'},h('b',{},'✦ '+aiLabel(j)),h('span',{},j.status==='done'?'Ready':`${j.step||'Working…'} · ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`)),
+      h('div',{class:'impT'},h('b',{},h('i',{class:'ic ic-spark'}),' '+aiLabel(j)),h('span',{},j.status==='done'?'Ready':`${j.step||'Working…'} · ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`)),
       j.status==='done'?h('span',{class:'impA'},h('button',{class:'btn primary',onclick:()=>aiOpen(j.id)},'Open'),h('button',{class:'linkbtn',onclick:()=>aiMarkSeen(j.id)},'Later'))
         :h('div',{class:'impP'},h('i',{class:'run'})))}));
 }
@@ -82,11 +82,11 @@ function aiJobRows(jobs){return jobs.length?`<div class="list aijobs">${jobs.map
 function aiSection(code){
   const st=aiStatus();
   if(!st)return '';
-  if(!st.key)return `<section class="block"><h2>✦ Claude</h2><div class="pcard aicard"><div><b>Make cards and mock exams from your own notes</b><div class="sub">Claude reads your slides, everything you wrote on them, your blank pages and your reading highlights.</div></div><button class="btn primary" data-aikey>Add API key</button></div></section>`;
+  if(!st.key)return `<section class="block"><h2><i class="ic ic-spark"></i> Claude</h2><div class="pcard aicard"><div><b>Make cards and mock exams from your own notes</b><div class="sub">Claude reads your slides, everything you wrote on them, your blank pages and your reading highlights.</div></div><button class="btn primary" data-aikey>Add API key</button></div></section>`;
   const jobs=aiJobs().filter(j=>(j.code||'')===code).slice(0,5);
-  return `<section class="block"><h2>✦ Claude for this class</h2>
+  return `<section class="block"><h2><i class="ic ic-spark"></i> Claude for this class</h2>
     <div class="aiacts"><button class="pcard aiact" data-aicards="${code}"><b>Cards from a lecture</b><span class="sub">Uses your notes and highlights · about $0.10</span></button>
-      <button class="pcard aiact" data-aipic="${code}"><b>🖼 Picture cards</b><span class="sub">Arrow on a diagram: “What is this?” From slides, book pages or photos · about $0.03–0.25</span></button>
+      <button class="pcard aiact" data-aipic="${code}"><b><i class="ic ic-pic"></i> Picture cards</b><span class="sub">Arrow on a diagram: “What is this?” From slides, book pages or photos · about $0.03–0.25</span></button>
       <button class="pcard aiact" data-aiblank="${code}"><b>Blank-page session</b><span class="sub">Write what you remember, slides beside you · about $0.10</span></button>
       <button class="pcard aiact" data-aimock="${code}"><b>New mock exam</b><span class="sub">Pick lectures, get exam-style questions · about $0.20–0.60</span></button></div>
     ${aiJobRows(jobs)}</section>`;
@@ -95,8 +95,8 @@ function aiSection(code){
 function aiSettings(){
   const st=aiStatus();
   if(!st)return '';
-  if(!st.key)return `<section class="block"><h2>✦ Claude</h2><div class="pcard aicard"><div><b>No Claude key yet</b><div class="sub">Needed for cards, mock exams, blank-page checks and picture cards made by Claude.</div></div><button class="btn primary" data-aikey>Add API key</button></div></section>`;
-  return `<section class="block"><div class="row-head"><h2>✦ Claude</h2><span class="sub num">This month: $${(st.month.usd||0).toFixed(2)} · ${st.month.runs} run${st.month.runs===1?'':'s'}</span></div>
+  if(!st.key)return `<section class="block"><h2><i class="ic ic-spark"></i> Claude</h2><div class="pcard aicard"><div><b>No Claude key yet</b><div class="sub">Needed for cards, mock exams, blank-page checks and picture cards made by Claude.</div></div><button class="btn primary" data-aikey>Add API key</button></div></section>`;
+  return `<section class="block"><div class="row-head"><h2><i class="ic ic-spark"></i> Claude</h2><span class="sub num">This month: $${(st.month.usd||0).toFixed(2)} · ${st.month.runs} run${st.month.runs===1?'':'s'}</span></div>
     <div class="sub">Model: Claude Opus 5.5 · <button class="linkbtn" data-aikey>Change key</button> · <button class="linkbtn" data-aikeydel>Remove key</button></div>
     ${aiJobs().length?`<h3 style="margin:12px 0 6px;font-size:13px">Recent jobs</h3>`:''}${aiJobRows(aiJobs().slice(0,8))}</section>`;
 }
@@ -142,7 +142,7 @@ function aiMockSheet(code){
   const list=h('div',{class:'pickList'});
   const rng={};
   for(const x of L){const cb=h('input',{type:'checkbox',checked:true});chk.set(x.id,cb);const r=bpTaught(x.id);if(r)rng[x.id]=[r.from,r.to];
-    list.append(h('label',{class:'pickI aichk'},cb,h('span',{},h('b',{},x.name),h('small',{},[r?'🔖 '+bpLabel(r)+' (taught so far)':'',x.ink?'✎ You wrote on it':''].filter(Boolean).join(' · ')))))}
+    list.append(h('label',{class:'pickI aichk'},cb,h('span',{},h('b',{},x.name),h('small',{},[r?'Bookmarked: '+bpLabel(r)+' (taught so far)':'',x.ink?'✎ You wrote on it':''].filter(Boolean).join(' · ')))))}
   const n=h('select',{},...[15,20,30,40,50].map(v=>h('option',{value:v,selected:v===30},v+' questions')));
   const go=h('button',{class:'btn primary',onclick:async()=>{const lecs=[...chk].filter(([,cb])=>cb.checked).map(([id])=>id);
     if(!lecs.length){toast('Pick at least one lecture.');return}if(lecs.length>12){toast('Pick 12 lectures or fewer.');return}
@@ -169,7 +169,7 @@ function aiCardsSheet(id){
   const j=AIJ[id],r=j.result||{},code=j.code||'';
   const L=aiCardList(r.cards||[],code,j.nb);
   const all=h('button',{class:'linkbtn',onclick:()=>{const on=!L.rows.every(x=>x.cb.checked);for(const x of L.rows)x.cb.checked=on}},'All / none');
-  openSheet(h('h3',{},`✦ ${(r.cards||[]).length} cards · ${j.title||''}`),h('p',{class:'small muted',style:{margin:0}},j.added?`You already added ${j.added} of these.`:'Untick the ones you don’t want, then add.'),all,L.el,
+  openSheet(h('h3',{},h('i',{class:'ic ic-spark'}),` ${(r.cards||[]).length} cards · ${j.title||''}`),h('p',{class:'small muted',style:{margin:0}},j.added?`You already added ${j.added} of these.`:'Untick the ones you don’t want, then add.'),all,L.el,
     h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Close'),h('button',{class:'btn primary',onclick:async()=>{if(await L.add(id))closeSheet()}},'Add to my cards')));
 }
 
@@ -199,9 +199,9 @@ function bpPickPart(lecId,head,go,forCards){
   const upTo=h('input',{type:'number',min:1,max:N||999,inputmode:'numeric',placeholder:'slide',style:{width:'80px'}});
   const from=h('input',{type:'number',min:1,max:N||999,inputmode:'numeric',value:'1',style:{width:'70px'}});
   openSheet(h('h3',{},head),
-    h('p',{class:'small muted',style:{margin:0}},parts.length?'Claude only checks the slides you pick.':'No 🔖 bookmark in this lecture yet. If the class didn’t finish it, pick where you stopped so Claude doesn’t check the rest.'),
+    h('p',{class:'small muted',style:{margin:0}},parts.length?'Claude only checks the slides you pick.':'No “class ended” bookmark in this lecture yet. If the class didn’t finish it, pick where you stopped so Claude doesn’t check the rest.'),
     ...parts.map(x=>h('button',{class:'pcard aiact'+(x===def?' on':''),onclick:()=>pick({from:x.from,to:x.to})},
-      h('b',{},`${x.stop?'Class '+x.n:'The rest'} · ${bpLabel(x)}`),h('span',{class:'sub'},x.done&&!forCards?'✓ You already did a blank page for this part':x.stop?'Ends at your 🔖 bookmark':'Not taught yet, or taught after your last bookmark'))),
+      h('b',{},`${x.stop?'Class '+x.n:'The rest'} · ${bpLabel(x)}`),h('span',{class:'sub'},x.done&&!forCards?'✓ You already did a blank page for this part':x.stop?'Ends at your bookmark':'Not taught yet, or taught after your last bookmark'))),
     h('button',{class:'pcard aiact'+(!parts.length?' on':''),onclick:()=>pick(null)},h('b',{},'Whole lecture'+(N?` · ${N} slides`:'')),h('span',{class:'sub'},'Every slide counts')),
     h('div',{class:'bpRange'},h('span',{},'Slides'),from,h('span',{},'to'),upTo,h('button',{class:'btn',onclick:()=>{const a=Math.max(1,from.value|0),b=upTo.value|0;if(!b||b<a){toast('Type the last slide you covered.');upTo.focus();return}pick({from:a,to:N?Math.min(b,N):b})}},'Use these')),
     h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Cancel')));
@@ -217,16 +217,16 @@ function bpStopToggle(V){
   const had=(P.doc.stops||[]).some(s=>s.p===n);
   const stops=had?(P.doc.stops||[]).filter(s=>s.p!==n):[...(P.doc.stops||[]),{p:n,at:Date.now()}].sort((a,b)=>a.p-b.p);
   nbSave({stops},P);NBS[P.id]={...(NBS[P.id]||P.doc),stops};bpPaintStops(P);
-  toast(had?`Bookmark on slide ${n} removed`:`🔖 Class ended on slide ${n}. Your next blank page for this lecture will cover up to here.`,3500);
+  toast(had?`Bookmark on slide ${n} removed`:`Class ended on slide ${n}. Your next blank page for this lecture will cover up to here.`,3500);
 }
 function bpStopButton(V){
   const d=V.doc;if(d.kind!=='cv'&&d.kind!=='pdf')return null;
-  return h('button',{class:'tbBtn bpStopB',title:'Class ended on this slide (bookmark for blank pages)',onclick:e=>{e.stopPropagation();bpStopToggle(V)}},'🔖 Class ended');
+  return h('button',{class:'tbBtn bpStopB',title:'Class ended on this slide (bookmark for blank pages)',onclick:e=>{e.stopPropagation();bpStopToggle(V)}},h('i',{class:'ic ic-bm'}),h('span',{class:'tbl'},' Class ended'));
 }
 function bpPaintStops(V){
   if(!V||!V.els)return;const st=new Set(lecStops(V.doc));
   for(const [k,el] of V.els){const on=k[0]==='p'&&st.has(+k.slice(1)),r=el.querySelector('.nbStop');
-    if(on&&!r)el.append(h('button',{class:'nbStop',title:'Remove this bookmark',onclick:ev=>{ev.stopPropagation();if(confirm('Remove the “class ended here” bookmark?')){V.cur=k;bpStopToggle(V)}}},'🔖 Class ended here'));else if(!on&&r)r.remove()}
+    if(on&&!r)el.append(h('button',{class:'nbStop',title:'Remove this bookmark',onclick:ev=>{ev.stopPropagation();if(confirm('Remove the “class ended here” bookmark?')){V.cur=k;bpStopToggle(V)}}},h('i',{class:'ic ic-bm'}),' Class ended here'));else if(!on&&r)r.remove()}
 }
 
 /* ---- blank-page sessions ---- */
@@ -259,7 +259,7 @@ function aiBlankSheet(id){
   const jump=n=>{closeSheet();if(NBV&&NB2&&NB2.id===lec)nbJumpTo('p'+n,NB2);else if(NBV&&NBV.id===lec)nbJumpTo('p'+n,NBV);else{NBJUMP={id:lec,k:'p'+n};location.hash='#nb-'+lec}};
   const L=aiCardList(r.cards||[],code,lec);
   const sc=Math.max(0,Math.min(100,r.score|0));
-  openSheet(h('h3',{},'✦ Blank page · '+(j.title||'')),
+  openSheet(h('h3',{},h('i',{class:'ic ic-spark'}),' Blank page · '+(j.title||'')),
     h('div',{class:'aiscore'},h('b',{class:'num',style:{color:sc>=80?'var(--ok,#15803d)':sc>=60?'#b45309':'var(--bad)'}},sc+'%'),h('span',{},r.summary||'')),
     (r.missed||[]).length?h('div',{class:'aisec'},h('h4',{},`Missed (${r.missed.length})`),...r.missed.map(m=>h('div',{class:'aimiss'},h('span',{},m.point),m.slide?h('button',{class:'linkbtn',onclick:()=>jump(m.slide)},'Slide '+m.slide):''))):'',
     (r.wrong||[]).length?h('div',{class:'aisec'},h('h4',{},'Mixed up'),...r.wrong.map(w=>h('div',{class:'aiwrong'},h('s',{},w.wrote),h('span',{},'→ '+w.fix)))):'',
@@ -290,18 +290,18 @@ function bpTodayCard(){
 /* ---- the notebook's ✦ button ---- */
 function aiNbButton(V){
   const d=V.doc;
-  if(d.bp)return h('button',{class:'tbBtn primary aiChk',title:'Check this blank page with Claude',onclick:e=>{e.stopPropagation();aiCheckBlank(V.id)}},'✦ Check with Claude');
+  if(d.bp)return h('button',{class:'tbBtn primary aiChk',title:'Check this blank page with Claude',onclick:e=>{e.stopPropagation();aiCheckBlank(V.id)}},h('i',{class:'ic ic-spark'}),' Check with Claude');
   if(d.kind!=='cv'&&d.kind!=='pdf')return null;
-  return h('button',{class:'tbBtn aiB',title:'Claude',onclick:e=>{e.stopPropagation();aiNbSheet(V.id)}},'✦ Claude');
+  return h('button',{class:'tbBtn aiB',title:'Claude',onclick:e=>{e.stopPropagation();aiNbSheet(V.id)}},h('i',{class:'ic ic-spark'}),' Claude');
 }
 function aiNbSheet(id){
   const d=nbDocFor(id);if(!d)return;const past=bpFor(id);
   const st=lecStops(d);
-  openSheet(h('h3',{},'✦ '+(d.title||'Lecture')),
-    st.length?h('p',{class:'small muted',style:{margin:0}},`🔖 Classes ended on slide ${st.join(', ')}.`):'',
+  openSheet(h('h3',{},h('i',{class:'ic ic-spark'}),' '+(d.title||'Lecture')),
+    st.length?h('p',{class:'small muted',style:{margin:0}},`Classes ended on slide ${st.join(', ')}.`):'',
     h('button',{class:'pcard aiact',onclick:()=>aiStartBlank(id)},h('b',{},'Start a blank-page session'),h('span',{class:'sub'},'A blank page opens with these slides beside it. Write everything you remember, then tap “Check with Claude”.')),
     h('button',{class:'pcard aiact',onclick:()=>{if(!aiReady()){aiKeySheet();return}aiCardsFor(id)}},h('b',{},'Make cards from this lecture'),h('span',{class:'sub'},'Uses the slides, everything you wrote on them and your highlighted readings. You pick which to keep.')),
-    h('button',{class:'pcard aiact',onclick:()=>{if(picNeedKey())return;const V=[NBV,NB2].find(P=>P&&P.id===id),m=V&&/^p(\d+)$/.exec(V.cur||'');picLectureSheet(d.code||'',{id,name:d.title||'Lecture'},m?m[1]:'')}},h('b',{},'🖼 Picture cards'),h('span',{class:'sub'},'Claude covers the labels and points an arrow at each part: “What is this?”. Straight into your cards.')),
+    h('button',{class:'pcard aiact',onclick:()=>{if(picNeedKey())return;const V=[NBV,NB2].find(P=>P&&P.id===id),m=V&&/^p(\d+)$/.exec(V.cur||'');picLectureSheet(d.code||'',{id,name:d.title||'Lecture'},m?m[1]:'')}},h('b',{},h('i',{class:'ic ic-pic'}),' Picture cards'),h('span',{class:'sub'},'Claude covers the labels and points an arrow at each part: “What is this?”. Straight into your cards.')),
     past.length?h('div',{class:'aisec'},h('h4',{},'Your blank pages for this lecture'),...past.map(([bid,n])=>{const j=n.bpJob&&AIJ[n.bpJob];
       return h('div',{class:'aimiss'},h('a',{href:'#nb-'+bid,onclick:closeSheet},new Date(n.createdAt).toLocaleDateString(undefined,{month:'short',day:'numeric'})+(bpRange(n.bp)?' · '+bpLabel(bpRange(n.bp)):'')),h('span',{class:'sub'},j&&j.status==='done'?`Score ${j.result.score}%`:'Not checked yet'),j&&j.status==='done'?h('button',{class:'linkbtn',onclick:()=>aiBlankSheet(n.bpJob)},'See feedback'):'')})):'',
     h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Close')));

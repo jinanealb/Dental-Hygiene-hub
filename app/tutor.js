@@ -32,7 +32,7 @@ function tutorPaint(){
   const st=TST,c=TUT.id&&TCONV[TUT.id],msgs=c?(c.msgs||[]).slice():[];
   const sub=TUT.lecTitle?`${esc(tutorName(TUT.code))} · ${esc(TUT.lecTitle)}`:`${esc(tutorName(TUT.code))} · whole class`;
   const spend=st?`This month: $${(st.month||0).toFixed(2)} of $${st.cap}`:'';
-  const head=`<div class="tuHead" style="--c:${C[TUT.code]?C[TUT.code].color:'#7c3aed'}"><div class="tuT"><b>✦ Tutor</b><span>${sub}</span></div>
+  const head=`<div class="tuHead" style="--c:${C[TUT.code]?C[TUT.code].color:'#7c3aed'}"><div class="tuT"><b><i class="ic ic-spark"></i> Tutor</b><span>${sub}</span></div>
     <div class="tuA"><button class="btn" data-tu="hist">${TUT.view==='hist'?'Back':'History'}</button><button class="btn" data-tu="new">New</button><button class="btn" data-tu="close" aria-label="Close">✕</button></div></div>`;
   if(TUT.view==='hist'){
     const list=tutorChats(TUT.code);
@@ -51,7 +51,7 @@ function tutorPaint(){
   }
   const noKey=st&&!st.key,capped=st&&st.month>=st.cap;
   tutorEl.innerHTML=head+`<div class="tuBody" id="tuBody">${body}</div>
-    <form class="tuIn" data-tuform><textarea rows="2" placeholder="${noKey?'Add your Claude API key first (Cards → ✦ Claude)':capped?'Monthly limit reached: back on the 1st':'Ask a question…'}" ${noKey||capped?'disabled':''} maxlength="4000"></textarea>
+    <form class="tuIn" data-tuform><textarea rows="2" placeholder="${noKey?'Add your Claude API key first (Cards → ⚙ Settings)':capped?'Monthly limit reached: back on the 1st':'Ask a question…'}" ${noKey||capped?'disabled':''} maxlength="4000"></textarea>
     <button class="btn primary" type="submit" ${TUT.busy||noKey||capped?'disabled':''}>${TUT.busy?'…':'Send'}</button></form>
     <div class="tuFoot sub">${spend}${c&&c.usd?` · this chat $${c.usd.toFixed(2)}`:''}</div>`;
   const b=tutorEl.querySelector('#tuBody');if(b)b.scrollTop=b.scrollHeight;
@@ -98,7 +98,7 @@ function tutorNbButton(V){
   const d=V.doc||{};const lec=d.bp&&d.bp.lec?d.bp.lec:(d.kind==='cv'||d.kind==='pdf'?V.id:'');
   const code=d.code||(lec&&NBS[lec]&&NBS[lec].code)||'';if(!code)return null;
   const lt=lec&&lec!==V.id&&NBS[lec]?NBS[lec].title:d.title;
-  return h('button',{class:'tbBtn tuB',title:'Ask the tutor about this lecture',onclick:e=>{e.stopPropagation();tutorOpen({code,lec,lecTitle:lec?(lt||''):''})}},'✦ Ask');
+  return h('button',{class:'tbBtn tuB',title:'Ask the tutor about this lecture',onclick:e=>{e.stopPropagation();tutorOpen({code,lec,lecTitle:lec?(lt||''):''})}},h('i',{class:'ic ic-spark'}),' Ask');
 }
 function tutorClassBlock(code){
   const list=tutorChats(code).slice(0,4);if(!list.length)return '';

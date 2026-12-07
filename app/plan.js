@@ -178,16 +178,18 @@ function cvStatus(){
   return `<div class="cvstat sub">${bad?`<span style="color:var(--bad)">Canvas: last sync failed ${esc(cvAgo(CV.failedAt))} (${esc(CV.error||'')}).</span> Showing data from ${esc(cvAgo(CV.syncedAt))}.`:`Canvas: synced ${esc(cvAgo(CV.syncedAt))}. Updates every 30 min.`}
     <button class="linkbtn" data-cvsync>Sync now</button></div>`;
 }
+/* Coming up "Today": today's classes, then due today/tomorrow, new marks, moved dates, announcements */
 function cvTodayCard(){
-  if(!CV||!Array.isArray(CV.items))return '';
-  const t=iso(today0()),tm=iso(addDays(today0(),1));
+  const t=iso(today0()),tm=iso(addDays(today0(),1)),ses=sessionsOn(t);
+  const top=ses.length?`<div class="tdcls">${ses.map(sesRow).join('')}</div>`:`<div class="sub">${new Set(CAL.breaks).has(t)?'Break. No classes today.':'No classes today.'}</div>`;
+  if(!CV||!Array.isArray(CV.items))return `<section class="pcard cvtoday"><div class="row-head"><h3>Today</h3><span class="sub">${esc(fmtD(t))}</span></div>${top}</section>`;
   const due=ITEMS.filter(i=>(i.d===t||i.d===tm)&&(isTest(i)||isDeadline(i))&&!isDone(i)).sort(byDate);
   const grades=ITEMS.filter(i=>i.cv&&CVX.grade[i.id]!=null&&cvNew(`g:${i.cv.cid}/${i.cv.id}`,P.cv.seen));
   const anns=cvAnns().filter(a=>cvNew('n:'+a.id,P.cv.news));
   const ch=(CV.changes||[]).filter(c=>CVX.code[c.cid]&&!P.cv.dis[`${c.cid}/${c.id}/${c.at}`]&&(Date.now()-new Date(c.at))<30*864e5);
-  if(!due.length&&!grades.length&&!anns.length&&!ch.length)return '';
   const row=(code,html)=>`<div class="cvl">${chip(code)}<div>${html}</div></div>`;
-  return `<section class="pcard cvtoday"><div class="row-head"><h3>Today</h3>${grades.length||ch.length?'<button class="linkbtn" data-cvseen>Got it ✕</button>':''}</div>
+  return `<section class="pcard cvtoday"><div class="row-head"><h3>Today</h3><span class="sub">${esc(fmtD(t))}</span>${grades.length||ch.length?'<button class="linkbtn" data-cvseen style="margin-left:auto">Got it ✕</button>':''}</div>
+    ${top}
     ${due.map(i=>{const late=i.cv&&isDeadline(i)&&!cvDone(i.cv);return row(i.code,`<b>${esc(i.title.replace(/^Assignment: /,''))}</b> <span class="sub num">${i.d===t?'today':'tomorrow'}${i.s?' · '+esc(fmtT(i.e||i.s)):''}</span> ${late?'<span class="pill bad">Not submitted</span>':''}`)}).join('')}
     ${grades.map(i=>row(i.code,`New mark: <b>${esc(i.title.replace(/^Assignment: /,''))}</b> <span class="pill good num">${CVX.grade[i.id]}%</span>`)).join('')}
     ${ch.map(c=>row(CVX.code[c.cid],`<b>${esc(cvName(c.name))}</b> moved${c.from?` from ${esc(fmtD(tor(c.from).d))}`:''} to ${c.to?esc(fmtD(tor(c.to).d)):'no date'} <button class="linkbtn" data-cvdis="${esc(c.cid+'/'+c.id+'/'+c.at)}" aria-label="Dismiss">✕</button>`)).join('')}
@@ -379,11 +381,11 @@ function viewToday(){
     <a class="tile" href="#exams"><span class="k">Tests</span><span class="v num">${ex21.length}</span><span class="s">${ex21.length?esc(ex21.map(i=>C[i.code].ab).filter((v,i,a)=>a.indexOf(v)===i).join(', ')):'None'} · 3 wks</span></a></div>`;
   const tba=ITEMS.filter(i=>!i.d&&(isDeadline(i)||isTest(i)));
   const missingCount=GLOBAL_MISSING.length+COURSES.reduce((a,c)=>a+c.missing.length,0);
-  return `<div class="row-head"><h1>Coming up</h1><span class="sub">${esc(fmtD(t))}</span></div>
-    ${cvTodayCard()}${fcTodayCard()}${typeof bpTodayCard==='function'?bpTodayCard():''}${hero}${tiles}
+  return `<div class="row-head"><h1>Coming up</h1></div>
+    ${hero}${cvTodayCard()}${typeof bpTodayCard==='function'?bpTodayCard():''}${fcTodayCard()}${tiles}
     ${cal3()}
-    ${tba.length?`<a href="#deadlines" class="pcard" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><h3>${tba.length} tests and deadlines have no date yet</h3><div class="sub">Add each date as soon as your profs announce it.</div></div><span class="pill warn">TBA</span></a>`:''}
-    <details class="fold"><summary><span>What’s still missing <span class="pill warn">${missingCount}</span></span></summary><div class="inner">
+    <details class="fold"><summary><span>Still to find out <span class="pill warn">${missingCount+tba.length}</span></span></summary><div class="inner">
+      ${tba.length?`<a href="#due" class="note miss" style="text-decoration:none"><span class="ic">?</span><div><b>${tba.length} tests and deadlines have no date yet.</b> Add each date in Due as soon as your profs announce it ›</div></a>`:''}
       ${GLOBAL_MISSING.map(m=>`<div class="note miss"><span class="ic">?</span><div>${esc(m)}</div></div>`).join('')}
       ${COURSES.filter(c=>c.missing.length).map(c=>c.missing.map(m=>`<div class="note miss"><span class="ic">?</span><div>${chip(c.code)} ${esc(m)}</div></div>`).join('')).join('')}
     </div></details>`;
@@ -434,58 +436,63 @@ function cal3(){
     ${agenda}</section>`;
 }
 
-/* ---------- Exams ---------- */
-let examFilter='all';
+/* ---------- Due: tests + assignments + clinic checks in one list (Dec 7: replaced the Exams and Deadlines tabs) ---------- */
+let dueKind='all',dlClass='all';
 const topicsFor=it=>C[it.code].lessons.filter(l=>l.on&&l.on.includes(it.key));
-function viewExams(){
-  const t=iso(today0());
-  const inF=i=>examFilter==='all'||i.code===examFilter;
-  const list=dated().filter(i=>isTest(i)&&inF(i));
-  const upcoming=list.filter(i=>i.d>=t),past=list.filter(i=>i.d<t);
-  const tba=ITEMS.filter(i=>!i.d&&isTest(i)&&inF(i));
-  const group=arr=>{let out='',m=null;for(const it of arr){const mm=it.d.slice(0,7);if(mm!==m){m=mm;out+=`<div class="month">${MONL[+mm.slice(5)-1]} ${mm.slice(0,4)}</div>`}out+=exCard(it)}return out};
-  return `<div class="row-head"><h1>Exams</h1><button class="btn" data-add="exam">+ Add</button></div>
-    <div class="stick">${filterBar('ef',examFilter,COURSES.filter(c=>ITEMS.some(i=>i.code===c.code&&isTest(i))))}</div>
-    ${upcoming.length?`<div style="display:flex;flex-direction:column;gap:6px">${group(upcoming)}</div>`:'<div class="pcard sub">No upcoming tests with a date.</div>'}
-    ${tba.length?`<section class="block"><h2>No date yet</h2><div class="list">${tba.map(i=>itemRow(i,{check:false})).join('')}</div></section>`:''}
-    ${past.length?`<details class="fold"><summary>Past (${past.length})</summary><div class="inner">${past.map(evRow).join('')}</div></details>`:''}`;
+function dueMore(it){
+  let o='';
+  if(isTest(it)){const topics=topicsFor(it),c=C[it.code];
+    o+=`<div class="eyebrow">What’s on it</div>${it.fmt?`<div><span class="pill accent">${esc(it.fmt)}</span></div>`:''}`;
+    if(it.note)o+=`<div class="r">${esc(it.note)}</div>`;
+    if(topics.length)o+=`<ul>${topics.map(l=>`<li>${esc(l.t)}${l.r?`<div class="r">${esc(l.r)}</div>`:''}</li>`).join('')}</ul>`;
+    else if(c.lessons.length&&!c.passFail)o+=`<div class="r">${esc(c.lessonNote)}</div><ul>${c.lessons.map(l=>`<li>${esc(l.t)}</li>`).join('')}</ul>`;
+    else o+=`<div class="r">No topic list for this one.</div>`;
+  }else if(it.note)o+=`<div class="r">${esc(it.note)}</div>`;
+  o+=it.custom?`<div><button class="linkbtn" data-iedit="${it.id}">Edit</button> <span class="pill accent">Added by you</span></div>`
+    :editing===it.id?dateForm(it):`<div class="row"><button class="linkbtn" data-edit="${it.id}">${it.d?'Change date':'Add date'}</button><a class="linkbtn" href="#class-${it.code}">Class page ›</a></div>`;
+  return o;
 }
-function exCard(it){
-  const topics=topicsFor(it),c=C[it.code];
-  let body;
-  if(topics.length)body=`<ul>${topics.map(l=>`<li>${esc(l.t)}${l.r?`<div class="r">${esc(l.r)}</div>`:''}</li>`).join('')}</ul>`;
-  else if(c.lessons.length&&!c.passFail)body=`<div class="r">${esc(c.lessonNote)}</div><ul>${c.lessons.map(l=>`<li>${esc(l.t)}</li>`).join('')}</ul>`;
-  else body=`<div class="r">No topic list for this one.</div>`;
-  return `<details class="fold excard" style="--c:${c.color}" ${editing===it.id?'open':''}><summary>${evRow(it)}</summary><div class="topics">
-    <div class="eyebrow">What’s on it</div>${it.fmt?`<div><span class="pill accent">${esc(it.fmt)}</span></div>`:''}${it.note?`<div class="r">${esc(it.note)}</div>`:''}${body}
-    ${it.custom?`<div><button class="linkbtn" data-iedit="${it.id}">Edit</button> <span class="pill accent">Added by you</span></div>`:editing===it.id?dateForm(it):`<div><button class="linkbtn" data-edit="${it.id}">Change date</button></div>`}</div></details>`;
+function dueRow(it,sc=true){
+  const c=C[it.code],test=isTest(it),done=!!isDone(it),n=it.d?daysUntil(it.d):null,d=it.d?pd(it.d):null;
+  const day=d?`<div class="day"><span>${MON[d.getMonth()]}</span><b class="num">${d.getDate()}</b><span>${DOW[d.getDay()]}</span></div>`:`<div class="day tba"><b>TBA</b></div>`;
+  const meta=[it.d?fmtR(it.s,it.e):'',it.room,it.w?`${it.w}%`:''].filter(Boolean).join(' · ');
+  const when=done?'<span class="pill good">Done</span>':it.d?`<span class="pill ${n<0?'':n<=3?'bad':n<=10?'warn':''}">${esc(rel(it.d))}</span>`:'';
+  const cv=cvBits(it);
+  return `<details class="fold drow ${test?'test':''} ${done?'done':''}" style="--c:${c.color}" ${editing===it.id?'open':''}><summary>
+    ${day}<div class="what"><div class="l1">${sc?chip(it.code):''}<span class="kind ${kindClass(it.type)}">${KIND_LABEL[it.type]||''}</span>${it.tent?'<span class="pill warn">probably</span>':''}</div>
+      <div class="t">${esc(it.title.replace(/^Assignment: /,''))}</div>${meta?`<div class="m num">${esc(meta)}</div>`:''}${cv?`<div class="m cvm">${cv}</div>`:''}</div>
+    <div class="when">${when}</div>
+    ${test?'<span class="cb sp"></span>':`<button class="cb" role="checkbox" aria-checked="${done}" aria-label="Mark ${esc(c.short+' '+it.title)} done" data-done="${it.id}">${CHECK}</button>`}
+    </summary><div class="topics">${dueMore(it)}</div></details>`;
 }
-
-/* ---------- Assignments & deadlines ---------- */
-let dlTab='open',dlClass='all';
-function viewDeadlines(){
-  const items=ITEMS.filter(isDeadline);
+function viewDue(){
+  const t=iso(today0()),thisMon=iso(mondayOf(today0()));
+  const all=ITEMS.filter(i=>isTest(i)||isDeadline(i));
   const inC=i=>dlClass==='all'||i.code===dlClass;
-  const open=items.filter(i=>!isDone(i)&&inC(i)).sort(byDate),done=items.filter(i=>isDone(i)&&inC(i)).sort(byDate);
-  const cnt=code=>items.filter(i=>!isDone(i)&&(code==='all'||i.code===code)).length;
+  const inK=i=>dueKind==='tests'?isTest(i):dueKind==='work'?isDeadline(i):true;
+  const open=i=>isTest(i)?(!i.d||i.d>=t):!isDone(i);
+  const cnt=code=>all.filter(i=>open(i)&&inK(i)&&(code==='all'||i.code===code)).length;
   const sc=dlClass==='all';
   let body='';
-  if(dlTab==='open'){
-    const withDate=open.filter(i=>i.d),noDate=open.filter(i=>!i.d);
-    const thisMon=iso(mondayOf(today0()));
+  if(dueKind!=='done'){
+    const L=all.filter(i=>inC(i)&&inK(i)&&open(i)).sort(byDate),withDate=L.filter(i=>i.d),noDate=L.filter(i=>!i.d);
     const weeks=[];for(const it of withDate){const m=iso(mondayOf(pd(it.d)));let w=weeks.find(x=>x.m===m);if(!w){w={m,its:[]};weeks.push(w)}w.its.push(it)}
     const wLabel=m=>{const a=pd(m),b=addDays(a,6),r=`${MON[a.getMonth()]} ${a.getDate()} – ${MON[b.getMonth()]} ${b.getDate()}`;
-      const diff=Math.round((a-pd(thisMon))/(7*864e5));return [diff<0?'Overdue / past':diff===0?'This week':diff===1?'Next week':`Week of ${MON[a.getMonth()]} ${a.getDate()}`,r]};
-    if(weeks.length)body+=`<div class="list">${weeks.map(w=>{const[l,r]=wLabel(w.m);return `<div class="wkh ${w.m===thisMon?'now':''}"><span>${esc(l)}</span><span class="num" style="text-transform:none;letter-spacing:0;font-weight:600">${esc(r)}</span></div>${w.its.map(i=>itemRow(i,{showClass:sc})).join('')}`}).join('')}</div>`;
-    if(noDate.length)body+=`<section class="block"><div class="row-head"><h2>No date yet</h2><span class="pill warn">${noDate.length}</span></div><div class="list">${noDate.map(i=>itemRow(i,{showClass:sc})).join('')}</div></section>`;
-    if(!open.length)body+='<div class="pcard sub">Nothing left to hand in here.</div>';
-  }else body=done.length?`<div class="list">${done.map(i=>itemRow(i,{showClass:sc})).join('')}</div>`:'<div class="pcard sub">Nothing checked off yet.</div>';
-  return `<div><div class="row-head"><h1>Assignments &amp; deadlines</h1><button class="btn" data-add="deadline">+ Add</button></div><div class="sub" style="margin-top:2px">Everything you hand in or get checked off: assignments, essays, online modules, carving, clinic checks. Tests are in <a class="linkbtn" href="#exams">Exams</a>.</div></div>
-    <div class="stick">${filterBar('tc',dlClass,COURSES.filter(c=>items.some(i=>i.code===c.code)),cnt)}
-    <div class="seg" role="group"><button aria-pressed="${dlTab==='open'}" data-tt="open">To do (${open.length})</button><button aria-pressed="${dlTab==='done'}" data-tt="done">Done (${done.length})</button></div></div>
+      const diff=Math.round((a-pd(thisMon))/(7*864e5));return [diff<0?'Overdue':diff===0?'This week':diff===1?'Next week':`Week of ${MON[a.getMonth()]} ${a.getDate()}`,r]};
+    if(weeks.length)body+=`<div class="list dlist">${weeks.map(w=>{const[l,r]=wLabel(w.m);return `<div class="wkh ${w.m===thisMon?'now':''}"><span>${esc(l)}</span><span class="num">${esc(r)}</span></div>${w.its.map(i=>dueRow(i,sc)).join('')}`}).join('')}</div>`;
+    if(noDate.length)body+=`<section class="block"><div class="row-head"><h2>No date yet</h2><span class="pill warn">${noDate.length}</span></div><div class="list dlist">${noDate.map(i=>dueRow(i,sc)).join('')}</div></section>`;
+    if(!L.length)body+='<div class="pcard sub">Nothing here.</div>';
+  }else{
+    const D=all.filter(i=>inC(i)&&(isTest(i)?i.d&&i.d<t:isDone(i))).sort(byDate).reverse();
+    body=D.length?`<div class="list dlist">${D.map(i=>dueRow(i,sc)).join('')}</div>`:'<div class="pcard sub">Nothing done yet.</div>';
+  }
+  const kinds=[['all','All'],['tests','Tests'],['work','Assignments'],['done','Done']];
+  return `<div class="row-head"><h1>Due</h1><span class="sub">Tests, assignments, clinic checks</span><span class="rh-act"><button class="btn" data-add="exam">+ Test</button><button class="btn" data-add="deadline">+ Assignment</button></span></div>
+    <div class="stick"><div class="seg" role="group" aria-label="Show">${kinds.map(([k,l])=>`<button aria-pressed="${dueKind===k}" data-dk="${k}">${l}</button>`).join('')}</div>
+    ${filterBar('tc',dlClass,COURSES.filter(c=>all.some(i=>i.code===c.code)),dueKind==='done'?null:cnt)}</div>
     ${!sc?`<div class="row-head"><h2>${esc(C[dlClass].name)}</h2><a class="linkbtn" href="#class-${dlClass}">Class page ›</a></div>`:''}
     ${body}
-    <div class="sub">Late work loses 15% a day and isn’t accepted after 3 days. Dates you add are saved for you.</div>`;
+    <div class="sub">Tap a row for details and to change its date. Late work loses 15% a day and isn’t accepted after 3 days.</div>`;
 }
 
 /* ---------- Week grid ---------- */
@@ -632,17 +639,24 @@ function courseGrade(c){
   const sw=g.reduce((a,x)=>a+x.w,0),sg=g.reduce((a,x)=>a+x.w*markOf(`${c.code}-${x.k}`),0);
   return {avg:sg/sw,earned:sg/100,doneW:sw};
 }
+/* ---------- shared class tile + class header (Dec 7: same look in Classes, Notes, Cards) ---------- */
+function ctile(code,href,body,side=''){const c=C[code];
+  return `<a class="ctile" href="${href}" style="--c:${c?c.color:'#8b8a99'}"><span class="ctn"><b>${esc(c?c.name:'No class')}</b>${side}</span>${body}</a>`}
+const CSW=[['class','Info','#class-'],['notes','Notes','#notes-'],['cards','Cards','#cards-']];
+function classHead(code,cur,sub='',acts=''){
+  const c=C[code],back={class:['#classes','Classes'],notes:['#notes','Notes'],cards:['#cards','Cards']}[cur];
+  return `<div class="chead" style="--c:${c?c.color:'#8b8a99'}"><a class="linkbtn" href="${back[0]}">‹ ${back[1]}</a>
+    <div class="chtop"><h1>${esc(c?c.name:'No class')}</h1>${c?`<nav class="cswitch" aria-label="This class">${CSW.map(([k,l,h])=>`<a href="${h}${code}" ${k===cur?'aria-current="page"':''}>${l}</a>`).join('')}</nav>`:''}</div>
+    ${sub?`<div class="sub chsub">${sub}</div>`:''}${acts?`<div class="chacts">${acts}</div>`:''}</div>`;
+}
 function viewClasses(){
   return `<h1>Classes</h1>
     ${CV?`<a class="pcard" href="#news" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h3>Announcements</h3><div class="sub">All your classes, from Canvas</div></div>${(()=>{const n=cvAnns().filter(a=>cvNew('n:'+a.id,P.cv.news)).length;return n?`<span class="pill accent num">${n} new</span>`:'<span class="linkbtn">Open ›</span>'})()}</a>`:''}
     <a class="pcard" href="#rules" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h3>Program rules</h3><div class="sub">Passing grade, missed exams, late work, online exams, contacts, handbook checklist</div></div><span class="linkbtn">Open ›</span></a>
-    <div class="cgrid">${COURSES.map(c=>{const n=nextClassOf(c.code);const g=courseGrade(c);
+    <div class="ctiles">${COURSES.map(c=>{const n=nextClassOf(c.code);const g=courseGrade(c);
       const nx=ITEMS.filter(i=>i.code===c.code&&isTest(i)&&i.d&&i.d>=iso(today0())).sort(byDate)[0];
-      return `<a class="ccard" href="#class-${c.code}" style="--c:${c.color}">
-        <div class="row-head"><span class="eyebrow">${c.code}</span>${g?`<span class="grade num">${g.avg.toFixed(1)}%</span>`:c.passFail?'<span class="pill">Pass/fail</span>':''}</div>
-        <div class="nm">${esc(c.name)}</div><div class="ln">${esc(c.prof)}</div>
-        <div class="ln num">${n?`Next class: ${esc(fmtD(n.d))}, ${esc(fmtT(n.s))}`:'No more classes'}</div>
-        ${nx?`<div class="ln num" style="color:var(--exam)">${esc(shortT(nx))}: ${esc(fmtD(nx.d))}</div>`:''}</a>`}).join('')}</div>
+      return ctile(c.code,'#class-'+c.code,`<span class="ctl">${esc(c.prof)}</span><span class="ctl num">${n?`Next class ${esc(fmtD(n.d))}, ${esc(fmtT(n.s))}`:'No more classes'}</span>${nx?fcTestLine(nx):''}`,
+        g?`<span class="pill num ${g.avg>=70?'good':'bad'}">${g.avg.toFixed(1)}%</span>`:c.passFail?'<span class="pill">Pass/fail</span>':'')}).join('')}</div>
     ${cvStatus()}`;
 }
 function pattern(code){
@@ -667,8 +681,8 @@ function viewClass(code){
      ${need?`<div class="sub">${need}</div>`:''}
      <div class="sub">You need <b>70%</b> overall to pass every theory course. <a class="linkbtn" href="#rules">Grade scale</a></div></div>`;
   const its=ITEMS.filter(i=>i.code===code&&i.type!=='event').sort(byDate);
-  return `<div><a class="linkbtn" href="#classes">‹ All classes</a></div>
-    <div class="dhead" style="--c:${c.color}"><span class="cchip" style="--c:${c.color}">${c.code}</span><h1>${esc(c.name)}</h1>
+  return `${classHead(code,'class',`${c.code}${c.passFail?' · pass/fail':''}`)}
+    <div class="dhead" style="--c:${c.color}">
       <dl class="kv"><dt>Prof</dt><dd>${esc(c.prof)}</dd>
       ${c.email?`<dt>Email</dt><dd><span class="num">${esc(c.email)}</span><button class="copy" data-copy="${esc(c.email)}">Copy</button></dd>`:''}
       ${c.office?`<dt>Office</dt><dd class="num">${esc(c.office)}</dd>`:''}
@@ -710,7 +724,7 @@ function sheetForm(title,inner,onSave,onDelete){
   const first=el.querySelector('input[name=t]');if(first)setTimeout(()=>first.focus(),50);
 }
 function itemForm(kind,ex,code){
-  const x=ex||{type:kind==='exam'?'test':'assignment',code:code||(dlClass!=='all'?dlClass:examFilter!=='all'?examFilter:'')};
+  const x=ex||{type:kind==='exam'?'test':'assignment',code:code||(dlClass!=='all'?dlClass:'')};
   const types=kind==='exam'?[['test','Test or quiz'],['midterm','Midterm'],['final','Final exam']]:[['assignment','Assignment or deadline'],['skill','Clinic check']];
   sheetForm(ex?'Edit':(kind==='exam'?'Add a test or exam':'Add a deadline'),`
     <label>Class<select name="code" required>${classOpts(x.code)}</select></label>
@@ -751,9 +765,10 @@ async function openOwnBook(bid,ch,pg){
 }
 
 /* ---------- router ---------- */
-const TABS=['today','exams','deadlines','cards','readings','classes','notes','library'];
-function route(){let r=(location.hash||'#today').slice(1);if(r==='todo')r='deadlines';return r||'today'}
+const TABS=['today','due','cards','readings','classes','notes','library'];
+function route(){let r=(location.hash||'#today').slice(1);if(r==='todo'||r==='deadlines'||r==='exams')r='due';return r||'today'}
 function render(){
+  {const raw=(location.hash||'').slice(1);if(raw==='exams'||raw==='deadlines'||raw==='todo'){dueKind=raw==='exams'?'tests':'work';history.replaceState(null,'','#due')}}
   const r=route();
   let tab=r.startsWith('class-')||r==='rules'||r==='news'?'classes':r.startsWith('notes')||r.startsWith('nb-')?'notes':r.startsWith('cards-')?'cards':r==='week'?'today':r;
   if(r.startsWith('nb-')){if(!NBV||NBV.id!==r.slice(3)){const from=lastRoute&&!lastRoute.startsWith('nb-')?'#'+lastRoute:'#notes';openNotebook(r.slice(3)).then(()=>{if(NBV)NBV.from=from})}}
@@ -766,7 +781,7 @@ function render(){
   const lib=tab==='library';
   $('#libView').hidden=!lib;$('#planView').hidden=lib;
   if(lib)return;
-  const html=r.startsWith('cards-')?viewCards(r.slice(6)):tab==='notes'?viewNotes(r.startsWith('notes-')?r.slice(6):null):r.startsWith('class-')?viewClass(r.slice(6)):r==='rules'?viewRules():r==='news'?viewNews():r==='week'?viewWeek():({cards:()=>viewCards(),today:viewToday,exams:viewExams,deadlines:viewDeadlines,week:viewWeek,readings:viewReadings,classes:viewClasses}[tab])();
+  const html=r.startsWith('cards-')?viewCards(r.slice(6)):tab==='notes'?viewNotes(r.startsWith('notes-')?r.slice(6):null):r.startsWith('class-')?viewClass(r.slice(6)):r==='rules'?viewRules():r==='news'?viewNews():r==='week'?viewWeek():({cards:()=>viewCards(),today:viewToday,due:viewDue,week:viewWeek,readings:viewReadings,classes:viewClasses}[tab])();
   const v=$('#pv');
   const active=document.activeElement,aid=active&&active.id,sel=active&&active.selectionStart;
   v.innerHTML=html;
@@ -778,8 +793,9 @@ window.addEventListener('hashchange',()=>{editing=null;render();if(route()!==las
 
 const pv=$('#pv');
 pv.addEventListener('click',e=>{
-  const t=e.target.closest('[data-rl],[data-add],[data-iedit],[data-cedit],[data-cbo],[data-done],[data-rd],[data-rdo],[data-cday],[data-edit],[data-cancel],[data-clear],[data-tt],[data-tc],[data-rw],[data-ef],[data-wk],[data-copy],[data-cmode],[data-cnav],[data-cvsync],[data-cvseen],[data-cvdis],[data-nf]');
+  const t=e.target.closest('[data-rl],[data-add],[data-iedit],[data-cedit],[data-cbo],[data-done],[data-rd],[data-rdo],[data-cday],[data-edit],[data-cancel],[data-clear],[data-dk],[data-tc],[data-rw],[data-wk],[data-copy],[data-cmode],[data-cnav],[data-cvsync],[data-cvseen],[data-cvdis],[data-nf]');
   if(!t)return;
+  if(t.closest('summary')&&(t.hasAttribute('data-done')))e.preventDefault();   // ticking a Due row doesn't open it
   const d=t.dataset;
   if(d.rl){const id=d.rid,x=ROWS.get(id);if(!x)return;const st=rowState(x),l=st.L.find(y=>y.k===d.rl);if(!l)return;
     if(lineOn(id,l)){if(P.read[id]){st.req.forEach(y=>{if(y.k!==l.k)tickOn(y.k)});tickOff(id)}tickOff(l.k)}
@@ -800,10 +816,10 @@ pv.addEventListener('click',e=>{
   else if(d.edit){editing=d.edit;render();const el=document.getElementById('f-d-'+editing);if(el)el.focus()}
   else if(t.hasAttribute('data-cancel')){editing=null;render()}
   else if(d.clear){const id=d.clear;editing=null;delete P.dates[id];save();rebuild();render();toast('Date removed',1800)}
-  else if(d.tt){dlTab=d.tt;render()}
+  else if(d.dk){dueKind=d.dk;editing=null;render()}
   else if(d.tc){dlClass=d.tc;editing=null;render();window.scrollTo({top:0})}
   else if(d.rw){const n=+d.rw;readWeek=n===0?semMonday():addDays(readWeek,7*n);render();window.scrollTo({top:0})}
-  else if(d.ef){examFilter=d.ef;render();window.scrollTo({top:0})}
+  
   else if(d.wk){const n=+d.wk;weekStart=n===0?mondayOf(today0()):addDays(weekStart,7*n);render()}
   else if(t.hasAttribute('data-cvsync')){t.disabled=true;t.textContent='Syncing…';fetch('/api/canvas/sync',{method:'POST'}).then(r=>r.json()).then(j=>{toast(j.ok?'Canvas synced':'Canvas sync failed: '+(j.error||''),3000);render()},()=>{toast('Couldn’t reach the server');render()})}
   else if(t.hasAttribute('data-cvseen')){P.cv.seen=new Date().toISOString();for(const c of (CV&&CV.changes||[]))P.cv.dis[`${c.cid}/${c.id}/${c.at}`]=1;save();render()}

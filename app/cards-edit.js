@@ -18,7 +18,7 @@ function fcEditSheet(nid,after){
     FC.saveNote({...n,f:f.value.trim()||n.f,...(b?{b:b.value.trim()||n.b}:{}),x:x.value.trim(),code:code.value},nid);FC.resetNote(nid);toast('Saved · starts over as new',2000);done()}},'Start over');
   const lab=(t,el)=>h('label',{class:'fcedl'},h('span',{},t),el);
   openSheet(h('h3',{},'Edit card'),lab(cl?'Text (gaps in {{c1::…}})':'Question',f),b?lab('Answer',b):'',lab('Extra note',x),lab('Class',code),
-    h('p',{class:'small muted',style:{margin:0}},'Saving keeps its review schedule. The audio for 🎧 Listen is remade tonight.'),
+    h('p',{class:'small muted',style:{margin:0}},'Saving keeps its review schedule. The audio for Listen is remade tonight.'),
     h('div',{class:'row fcedrow'},del,reset,h('span',{style:{flex:1}}),h('button',{class:'btn',onclick:closeSheet},'Cancel'),save));
   setTimeout(()=>f.focus(),50);
 }
@@ -34,7 +34,7 @@ function fcListSheet(code,query=''){
       if(s&&!(t+' '+bk+' '+(n.x||'')).toLowerCase().includes(s))continue;if(++k>200)break;
       list.append(h('button',{class:'fcrow fcedit',onclick:()=>fcEditSheet(id,()=>fcListSheet(code,q.value))},
         n.type==='occl'&&n.img?h('img',{class:'fcthumb',src:blobUrl(n.img),alt:'',loading:'lazy'}):'',
-        h('div',{class:'fcrn'},h('b',{},n.type==='occl'?`🖼 ${(n.masks||[]).length} spot${(n.masks||[]).length===1?'':'s'}`:t),h('span',{class:'sub'},n.type==='occl'?t:bk)),h('span',{class:'sub'},'✎')))}
+        h('div',{class:'fcrn'},h('b',{},n.type==='occl'?h('i',{class:'ic ic-pic'}):'',n.type==='occl'?` ${(n.masks||[]).length} spot${(n.masks||[]).length===1?'':'s'}`:t),h('span',{class:'sub'},n.type==='occl'?t:bk)),h('span',{class:'sub'},'✎')))}
     if(!k)list.append(h('p',{class:'sub'},'No card matches.'))};
   q.oninput=paint;paint();
   openSheet(h('h3',{},`${fcClassName(code)} · cards`),q,list,h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Close')));

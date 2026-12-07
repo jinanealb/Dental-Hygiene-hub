@@ -151,29 +151,26 @@ function viewCards(arg){
   const k=FC.counts(fcNewPerDay()),all=k._all,old=fcOldLeft();
   const by={};for(const c of FC.list({})){const x=by[c.note.code||'']||(by[c.note.code||'']={n:0,box:0});if(c.note.status==='inbox')x.box++;else x.n++}
   const codes=[...COURSES.map(c=>c.code),...(by['']?['']:[])];
-  const tile=c=>{const x=by[c]||{n:0,box:0},q=k[c]||{due:0,fresh:0},col=C[c]?C[c].color:'#8b8a99',t=c?fcNextTest(c):null;
-    return `<a class="fctile" href="#cards-${c||'-'}" style="--c:${col}"><b>${esc(C[c]?C[c].short:'No class')}</b>
-      <span class="num fctc">${x.n?`<b class="${q.due?'on':''}">${q.due}</b> due · ${Math.min(q.fresh,all.fresh)} new`:'No cards yet'}</span>
-      ${fcTestLine(t)}${x.box?`<span class="pill warn fcbox">${x.box} to sort</span>`:''}</a>`};
-  return `<div class="row-head"><h1>Cards</h1><span class="sub num">${FC.cards.size} card${FC.cards.size===1?'':'s'}${FC.pending()?` · ${FC.pending()} waiting to send`:''}</span><a class="btn ghost fcgear" href="#cards-set" aria-label="Settings">⚙</a></div>
+  const tile=c=>{const x=by[c]||{n:0,box:0},q=k[c]||{due:0,fresh:0},t=c?fcNextTest(c):null;
+    return ctile(c,`#cards-${c||'-'}`,`<span class="ctl num">${x.n?`<b class="${q.due?'on':''}">${q.due}</b> due · ${Math.min(q.fresh,all.fresh)} new`:'No cards yet'}</span>${fcTestLine(t)}`,x.box?`<span class="pill warn">${x.box} to sort</span>`:'')};
+  return `<div class="row-head"><h1>Cards</h1><span class="sub num">${FC.cards.size} card${FC.cards.size===1?'':'s'}${FC.pending()?` · ${FC.pending()} waiting to send`:''}</span><a class="btn ghost fcgear" href="#cards-set" aria-label="Settings"><i class="ic ic-gear"></i></a></div>
     ${old?`<button class="pcard fcmig" data-fcmig><b>${old} old card${old===1?'':'s'} to bring over</b><span class="sub">Same next-review dates. Your old cards stay saved too.</span></button>`:''}
     <div class="fchero"><div><div class="eyebrow">Study everything</div><div class="big num">${all.total}<small> card${all.total===1?'':'s'}</small></div><div class="sub num">${all.due} due · ${all.fresh} new (of ${fcNewPerDay()} a day) · all classes</div></div>
       <button class="btn primary" data-fcstudy="*" ${all.total?'':'disabled'}>Study now</button></div>
     ${(()=>{const w=fcFreshAll({})-all.fresh;return w>0?`<div class="pcard fcmore"><span><b class="num">${w}</b> more new card${w===1?'':'s'} waiting after today’s ${fcNewPerDay()}.</span><button class="btn" data-fcstudy="+">Study them now</button></div>`:''})()}
-    <div class="fctiles">${codes.map(tile).join('')}</div>`;
+    <div class="ctiles">${codes.map(tile).join('')}</div>`;
 }
 function viewCardsClass(code){
   const name=fcClassName(code),k=FC.counts(fcNewPerDay()),q=k[code]||{due:0,fresh:0};
   const mine=FC.list({code}),cards=mine.filter(c=>c.note.status!=='inbox'),inbox=mine.filter(c=>c.note.status==='inbox');
   const m=cards.filter(c=>FC.F.mastered(c)).length,fr=fcFreshAll({code}),n=q.due+fr,t=code?fcNextTest(code):null;
   const notes=new Set(cards.map(c=>c.nid)).size,sus=cards.filter(c=>!c.sus).length;
-  return `<div><a class="linkbtn" href="#cards">‹ All classes</a></div>
-    <div class="row-head fcchead" style="--c:${C[code]?C[code].color:'#8b8a99'}"><h1>${esc(name)}</h1>${t?`<span class="sub">${fcTestLine(t)} · ${esc(fmtD(t.d))}</span>`:''}</div>
+  return `${classHead(code,'cards',t?`${fcTestLine(t)} · ${esc(fmtD(t.d))}`:'')}
     <section class="block"><h2>Flashcards</h2><div class="pcard fccls">
-      <div class="num">${cards.length?`<b>${q.due}</b> due · <b>${fr}</b> new · ${cards.length} card${cards.length===1?'':'s'} · ${m} mastered`:'No cards for this class yet. Make some with ✦ Claude below.'}</div>
+      <div class="num">${cards.length?`<b>${q.due}</b> due · <b>${fr}</b> new · ${cards.length} card${cards.length===1?'':'s'} · ${m} mastered`:'No cards for this class yet. Make some with Claude below.'}</div>
       <div class="fcbtns"><button class="btn primary" data-fcstudy="${code||'-'}" ${n?'':'disabled'}>Study${n?` ${n}`:''}</button>
         <button class="btn" data-fccram="${code||'-'}" ${sus?'':'disabled'}>Cram</button>
-        <button class="btn" data-lsncls="${code||'-'}" ${sus?'':'disabled'}>🎧 Listen</button>
+        <button class="btn" data-lsncls="${code||'-'}" ${sus?'':'disabled'}><i class="ic ic-phones"></i> Listen</button>
         <button class="btn ghost" data-fclist="${code||'-'}" ${notes?'':'disabled'}>See / edit cards</button></div>
       <div class="sub">Study = your review schedule. Cram = every card (or one lecture), shuffled, as many times as you like; it doesn’t change the schedule.</div></div></section>
     ${inbox.length?`<section class="block"><h2>To sort <span class="pill warn">${inbox.length}</span></h2><div class="sub" style="margin-bottom:6px">Suggested cards waiting for your OK. Keep the good ones.</div><div class="list">${inbox.slice(0,50).map(c=>`<div class="fcrow"><div class="fcrn"><b>${esc(c.note.f||'')}</b><span class="sub">${esc(c.note.b||'')}</span></div><button class="btn ghost" data-fcedit="${esc(c.nid)}">✎</button><button class="btn" data-fckeep="${esc(c.nid)}">Keep</button><button class="btn ghost" data-fcdel="${esc(c.nid)}">Delete</button></div>`).join('')}</div></section>`:''}
