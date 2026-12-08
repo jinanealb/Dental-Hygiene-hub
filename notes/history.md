@@ -2,6 +2,15 @@
 
 Newest first. Add a line whenever something meaningful changes.
 
+## 2026-12-08: Exam scope per class (HS120 first)
+- Her ask: the Micro prof uses the same slides for other programs and says in class "only this point, ignore the rest",
+  so cards from whole slides waste her time. Syllabus check: it lists sub-topics per lecture and which lectures each exam
+  covers, but not slide-level detail (and the outline's objectives are broad). So the scope = syllabus topics + what he says.
+- `scope/<CODE>.md` (deployed to /opt/chairside/vendor/scope/): read by the server for cards, mock exams, blank-page checks
+  and the tutor. `mode: strict` on line 1 (HS120 only) = Claude keeps to it and writes fewer cards if needed; no mode = guide.
+- Exam stickers on slides are now shown to Claude (red box in the slide picture + "EXAM STICKERS: slide …" line), and
+  those slides get pictures first.
+
 ## 2026-11-28: iPad page loading
 - CDHO Handbook pages showed "tap to retry" on iPad Safari (server version). Added `app/page_patch.py`: if pdf.js streaming
   a book part fails, the part is downloaded whole and opened from memory; failed pages now show the reason under "tap to retry".

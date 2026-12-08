@@ -213,6 +213,17 @@ notes/history.md          what was built and why, decisions, known issues
 - Tested: Go test with a fake STT; Chromium with a fake mic + fake ElevenLabs (record → text → saved doc, typed entry, bookmark,
   menu, `-ai-preview` shows the said text). Not yet tried with the real ElevenLabs STT or on her iPhone/iPad mic.
 
+## Exam scope per class (Dec 8 2026, her ask)
+- `scope/<CODE>.md` = what that class's exams cover (syllabus topics per lecture + exam dates + "What he said in class").
+  Server `classScope`/`addScope` (ai.go) adds it to Claude's material for cards, mock exams, blank-page checks, and the tutor.
+  Line 1 `mode: strict` = keep to it (out-of-scope slides get no cards, never count as missed); no mode line = a guide
+  (slides stay the main source). deploy.sh copies to `/opt/chairside/vendor/scope/`; auto-update watches `scope/`.
+- **HS120 is strict**: the prof uses the same slides for other programs and says "only this point" in class. When she
+  tells you what he said is (or isn't) on the exam, add it under "What he said in class" in `scope/HS120.md`.
+  Only HS120 has a file so far; other classes can get a guide-mode file from their syllabus.
+- Her **Exam sticker** on a slide now reaches Claude (red box in the slide picture + a text line), so she can mark
+  "he said this is on the exam" in class.
+
 ## Real past tests = style guide for mocks and cards
 - `course-docs/past-tests/`: her real test questions (copied from photos after she wrote them), no answer keys.
   First one: DH110 Test 1 (Dec 7 2026). **Before writing mock exams or flashcards for a class, read that class's file

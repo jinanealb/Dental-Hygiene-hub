@@ -206,6 +206,9 @@ func tutorMaterial(conv map[string]any) []anthropic.BetaContentBlockParamUnion {
 	} else {
 		m.text("No specific lecture is attached to this chat: answer from general knowledge at the level of her course.")
 	}
+	if t, _ := classScope(anyStr(conv["code"])); t != "" {
+		m.text("=== WHAT THE EXAMS COVER IN THIS CLASS, from the syllabus and what the teacher said in class (use it when she asks what's on the exam or what to focus on) ===\n" + clip(t, 20000))
+	}
 	return m.blocks
 }
 

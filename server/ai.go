@@ -532,6 +532,22 @@ func pageStrokes(nb string) map[string][]inkStroke {
 	return out
 }
 
+// pageExamStickers: her "Exam" stickers per page, as red box outlines in the same units as strokes.
+func pageExamStickers(nb string) map[string][]inkStroke {
+	pages, keys, _ := inkRead(nb)
+	out := map[string][]inkStroke{}
+	for _, k := range keys {
+		i := strings.IndexByte(k, 0)
+		p, id := k[:i], k[i+1:]
+		var s inkStroke
+		if json.Unmarshal(pages[p][id], &s) == nil && s.T == "stk" && s.C == "exam" && len(s.D) >= 12 {
+			d := append(append([]float64{}, s.D[:12]...), s.D[0], s.D[1], s.D[2])
+			out[p] = append(out[p], inkStroke{T: "pen", C: "#E11D48", W: 0.006, D: d})
+		}
+	}
+	return out
+}
+
 var hlLetter = map[string]string{"y": "#FFE45C", "g": "#86E0A2", "p": "#FF9EC4", "b": "#8CC8FF"}
 
 func parseHex(c string) color.RGBA {
@@ -749,6 +765,10 @@ func addLectureRange(m *aiMat, id string, maxImg, from, to int) (string, string,
 		keys = kept
 	}
 	ink := pageStrokes(id)
+	stk := pageExamStickers(id)
+	for k, boxes := range stk { // an Exam sticker shows in the picture as a red box around where she put it
+		ink[k] = append(ink[k], boxes...)
+	}
 	total := 0
 	for _, t := range txt {
 		total += len(t)
@@ -762,6 +782,9 @@ func addLectureRange(m *aiMat, id string, maxImg, from, to int) (string, string,
 	var inked []pg
 	for _, k := range keys {
 		if n := inkCount(ink[k]); n > 0 {
+			if len(stk[k]) > 0 {
+				n += 100000 // slides with an Exam sticker get a picture first
+			}
 			inked = append(inked, pg{k, n})
 		}
 	}
@@ -786,6 +809,15 @@ func addLectureRange(m *aiMat, id string, maxImg, from, to int) (string, string,
 		m.text(fmt.Sprintf("=== LECTURE: %s (%s) · ONLY %s (the part taught in this class) · %d pages · she wrote on %d of them ===", title, code, rangeText(from, to), len(keys), len(inked)))
 	} else {
 		m.text(fmt.Sprintf("=== LECTURE: %s (%s) · %d pages · she wrote on %d of them ===", title, code, len(keys), len(inked)))
+	}
+	var ex []string
+	for _, k := range keys {
+		if len(stk[k]) > 0 && k[0] == 'p' {
+			ex = append(ex, k[1:])
+		}
+	}
+	if len(ex) > 0 {
+		m.text("EXAM STICKERS: she put an \"Exam\" sticker on slide " + strings.Join(ex, ", ") + " (a red box in the picture shows where). It means her teacher said in class that this is on the exam: the point next to the sticker, or what she highlighted/circled on that slide, matters most.")
 	}
 	slide := 0
 	var buf strings.Builder
@@ -984,6 +1016,51 @@ Her exams are mostly multiple choice, where wrong options are close neighbours: 
 Stay within the material given. Use the terms and numbers exactly as her slides and books do. Plain, short English.
 Everything you write is shown to her: speak to her as "you" ("you wrote…", "you mixed up…"), never "she".`
 
+// classScope: scope/<CODE>.md (deploy.sh copies it to <app>/vendor/scope/): what a class's exams cover, from its
+// syllabus and what the teacher said in class. A first line "mode: strict" (HS120: the teacher uses the same slides for
+// other programs, so much of a deck is never examined) = Claude keeps to it; otherwise it's a guide and the slides stay
+// the main source.
+var scopeCodeRe = regexp.MustCompile(`^[A-Z]{2}[0-9]{3}$`)
+
+func classScope(code string) (string, bool) {
+	if !scopeCodeRe.MatchString(code) {
+		return "", false
+	}
+	b, err := os.ReadFile(filepath.Join(appDir, "vendor", "scope", code+".md"))
+	if err != nil {
+		return "", false
+	}
+	t := strings.TrimSpace(string(b))
+	strict := false
+	if first, rest, ok := strings.Cut(t, "\n"); ok && strings.HasPrefix(strings.TrimSpace(first), "mode:") {
+		strict = strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(first), "mode:")) == "strict"
+		t = strings.TrimSpace(rest)
+	}
+	return t, strict
+}
+
+// addScope adds the class's exam scope to the material and returns the rule to put before the task ("" if none).
+func addScope(m *aiMat, code, task string) string {
+	t, strict := classScope(code)
+	if t == "" {
+		return ""
+	}
+	m.text("=== WHAT THE EXAMS COVER IN THIS CLASS (" + code + "), from the syllabus and what the teacher said in class ===\n" + clip(t, 20000))
+	if !strict {
+		return "The exam scope above is a guide: the slides stay the main source, but use it to pick what's most testable and to leave out clear side material.\n"
+	}
+	r := "IMPORTANT for this class: the teacher uses the same slides for other programs, so a lot of each deck is NOT on her exams. First find this lecture in the exam scope above. Slides with an Exam sticker, and what she wrote about what's on the exam, come first. Leave out slides and points outside that scope, even if they look important, and anything she crossed out or marked \"skip\"/\"ignore\"/\"not on exam\".\n"
+	switch task {
+	case "cards":
+		r += "Cards only on in-scope points. If that leaves fewer cards than asked, write fewer.\n"
+	case "mock":
+		r += "Questions only on in-scope points.\n"
+	case "blank":
+		r += "Score her only on in-scope points: out-of-scope slides never count as missed and get no cards.\n"
+	}
+	return r
+}
+
 const cardSchema = `{"type":"object","properties":{"f":{"type":"string","description":"front: one clear question"},"b":{"type":"string","description":"back: short answer"},"x":{"type":"string","description":"optional extra: why / memory hook / where it came from; empty if none"},"slide":{"type":"integer","description":"slide number it comes from, 0 if from a reading"}},"required":["f","b","x","slide"],"additionalProperties":false}`
 
 func aiCardsInput(p map[string]any) ([]anthropic.BetaContentBlockParamUnion, string, string, error) {
@@ -997,7 +1074,8 @@ func aiCardsInput(p map[string]any) ([]anthropic.BetaContentBlockParamUnion, str
 	}
 	m := &aiMat{}
 	from, to := slideRange(p)
-	if _, _, err := addLectureRange(m, nb, 45, from, to); err != nil {
+	_, code, err := addLectureRange(m, nb, 45, from, to)
+	if err != nil {
 		return nil, "", "", err
 	}
 	addReadings(m, listOf(p["reads"]), 12)
@@ -1011,7 +1089,8 @@ func aiCardsInput(p map[string]any) ([]anthropic.BetaContentBlockParamUnion, str
 		}
 		m.text("=== CARDS SHE ALREADY HAS FOR THIS CLASS (don't repeat these) ===\n" + strings.Join(hs, "\n"))
 	}
-	m.text(fmt.Sprintf(`Write up to %d flashcards for this lecture (fewer if the lecture is light: only what's worth testing).
+	rule := addScope(m, code, "cards")
+	m.text(rule + fmt.Sprintf(`Write up to %d flashcards for this lecture (fewer if the lecture is light: only what's worth testing).
 - Cover what's most testable, starting with what she marked or wrote about. Her readings count only where they match this lecture.
 - One fact per card. Front: a direct question (no yes/no). Back: the answer in a few words or one short sentence.
 - Use "x" for a short why or memory hook when it helps; otherwise "".
@@ -1034,9 +1113,11 @@ func aiBlankInput(p map[string]any) ([]anthropic.BetaContentBlockParamUnion, str
 	m := &aiMat{}
 	bpd, _ := doc["bp"].(map[string]any)
 	from, to := slideRange(bpd)
-	if _, _, err := addLectureRange(m, lec, 30, from, to); err != nil {
+	_, code, err := addLectureRange(m, lec, 30, from, to)
+	if err != nil {
 		return nil, "", "", err
 	}
+	rule := addScope(m, code, "blank")
 	m.text("=== HER BLANK-PAGE SESSION: everything she wrote (and/or said) about this lecture ===")
 	wrote := 0
 	for i, k := range pageKeys(doc, 0) {
@@ -1067,7 +1148,7 @@ func aiBlankInput(p map[string]any) ([]anthropic.BetaContentBlockParamUnion, str
 	if from > 0 {
 		part = "This lecture is taught over several classes. This session covers ONLY " + rangeText(from, to) + ": the slides above. Score her only on those slides; nothing from other slides counts as missed.\n"
 	}
-	m.text(part + `Check her blank-page session against the lecture.
+	m.text(rule + part + `Check her blank-page session against the lecture.
 - "score": 0–100, how much of the lecture's important content she got down correctly (be fair, not harsh: wording doesn't matter, ideas do).
 - "summary": 1–2 encouraging, honest sentences.
 - "covered": the main ideas she got (short phrases).
@@ -1096,6 +1177,7 @@ func aiMockInput(p map[string]any) ([]anthropic.BetaContentBlockParamUnion, stri
 		per = 6
 	}
 	var names []string
+	code := ""
 	for _, v := range lecs {
 		id := anyStr(v)
 		if !nbIDRe.MatchString(id) {
@@ -1108,9 +1190,12 @@ func aiMockInput(p map[string]any) ([]anthropic.BetaContentBlockParamUnion, stri
 				from, to = slideRange(map[string]any{"from": a[0], "to": a[1]})
 			}
 		}
-		t, _, err := addLectureRange(m, id, per, from, to)
+		t, c, err := addLectureRange(m, id, per, from, to)
 		if err != nil {
 			continue
+		}
+		if code == "" {
+			code = c
 		}
 		names = append(names, t)
 	}
@@ -1118,7 +1203,8 @@ func aiMockInput(p map[string]any) ([]anthropic.BetaContentBlockParamUnion, stri
 		return nil, "", "", fmt.Errorf("Couldn’t find those lectures.")
 	}
 	addReadings(m, listOf(p["reads"]), 15)
-	m.text(fmt.Sprintf(`Write a %d-question multiple-choice mock exam on this material, like her real college exam.
+	rule := addScope(m, code, "mock")
+	m.text(rule + fmt.Sprintf(`Write a %d-question multiple-choice mock exam on this material, like her real college exam.
 - Mix recall, understanding and short clinical scenarios. Spread questions across all the lectures; weigh what she marked or wrote about, and readings she highlighted.
 - Each question: "q" the question; "o" exactly 4 options with the CORRECT answer FIRST (the app shuffles them); wrong options must be plausible, same length and style as the right one; no "all of the above"/"none of the above".
 - "w": why the right answer is right (1–2 sentences, quoting the slide or book idea).
