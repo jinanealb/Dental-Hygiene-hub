@@ -196,6 +196,12 @@ notes/history.md          what was built and why, decisions, known issues
 - Tested: Go test with a fake STT; Chromium with a fake mic + fake ElevenLabs (record → text → saved doc, typed entry, bookmark,
   menu, `-ai-preview` shows the said text). Not yet tried with the real ElevenLabs STT or on her iPhone/iPad mic.
 
+## Real past tests = style guide for mocks and cards
+- `course-docs/past-tests/`: her real test questions (copied from photos after she wrote them), no answer keys.
+  First one: DH110 Test 1 (Dec 7 2026). **Before writing mock exams or flashcards for a class, read that class's file
+  there** and match the prof's style (question types, lookalike distractors, wording). Add new tests there as she sends them.
+
+
 ## Courses (codes used everywhere)
 DH150 Theory I · DH160 Clinic I (pass/fail, on campus) · DH133 Dental Anatomy · HS132 Histology & Embryology ·
 HS131 Anatomy & Physiology · HS120 Microbiology · HS121 Infection Control · SR134 Statistics & Research ·
