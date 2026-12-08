@@ -220,7 +220,8 @@ notes/history.md          what was built and why, decisions, known issues
   (slides stay the main source). deploy.sh copies to `/opt/chairside/vendor/scope/`; auto-update watches `scope/`.
 - **HS120 is strict**: the prof uses the same slides for other programs and says "only this point" in class. When she
   tells you what he said is (or isn't) on the exam, add it under "What he said in class" in `scope/HS120.md`.
-  Only HS120 has a file so far; other classes can get a guide-mode file from their syllabus.
+  The other 10 classes have guide-mode files (from COURSES in semester.template.html, Dec 8). When a class's
+  exam dates/coverage change, update its scope file too.
 - Her **Exam sticker** on a slide now reaches Claude (red box in the slide picture + a text line), so she can mark
   "he said this is on the exam" in class.
 
