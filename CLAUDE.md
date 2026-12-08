@@ -152,6 +152,15 @@ notes/history.md          what was built and why, decisions, known issues
   Entry: Cards → ✦ Claude → 🖼 Picture cards, or ✦ Claude in a lecture notebook (current slide pre-filled).
   Not yet tried with the real ElevenLabs/Claude APIs or on her iPhone.
 
+## Card packs (Dec 8 2026): cards written in a cloud Claude session reach her deck without the server console
+- Put the notes in `packs/<id>.json` (`{id,title,notes:[{id,f,b,x,code,tags,ch,ca}]}`, FIXED note ids) and add
+  `{id,file}` to `FC_PACKS` in `app/cards-ui.js`; push to `main`. deploy.sh copies packs to `/opt/chairside/vendor/packs/`.
+- On load (`planStoreReady` → `fcPacks()`), each pack not in doc `data/users/<uid>/packs` is added with `FC.saveNote`
+  (ids already present are skipped), then recorded there, so a card she deletes never comes back. Toast "N new flashcards added".
+- `/vendor/` is cache-first in the service worker: never edit a published pack file; more cards = a new pack id/file.
+- First pack: `hs121-quiz1` = 101 HS121 cards for Quiz 1 (Fri Dec 11), Modules 1a–2b (CDHO IPAC pg 4–57, waste, WHMIS,
+  reprocessing, monitoring, environment), ids `d8hs121_001…101`, tags "Quiz 1" + module; none repeat her 20 Dec 2 HS121 cards.
+
 ## Cards tab by class (Dec 7 2026, her choices)
 - `#cards` = ⚙ (→ `#cards-set`: new cards/day, 🎧 voice/pause/nightly, ✦ Claude key + spend + recent jobs), "Study everything"
   (all due + today's new, all classes), then one tile per class (all 11 + "No class" if any): due · new, next test with

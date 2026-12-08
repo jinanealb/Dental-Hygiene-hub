@@ -50,7 +50,7 @@ fi
 
 app_live=$(cat "$APP_STATE")
 if [ "$app_live" != "$head" ]; then
-  if git diff --name-only "$app_live" "$head" -- app chairside.html semester.template.html sessions.json vendor explain deploy.sh | grep -q .; then
+  if git diff --name-only "$app_live" "$head" -- app chairside.html semester.template.html sessions.json vendor explain packs deploy.sh | grep -q .; then
     echo "App changed: deploying"
     if ! ./deploy.sh; then
       echo "Deploy FAILED (live app unchanged; will retry next run)"; git checkout -q -- app/app.html 2>/dev/null || true; exit 1

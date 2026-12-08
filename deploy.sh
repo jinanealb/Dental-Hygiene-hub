@@ -12,4 +12,6 @@ install -m 644 app/app.html $LIVE/app.html
 mkdir -p $LIVE/vendor && cp -r vendor/. $LIVE/vendor/ && chmod -R a+rX $LIVE/vendor
 # Explanations (plain-language lecture notes written in Claude chats) are served from /vendor/explain/
 if [ -d explain ]; then mkdir -p $LIVE/vendor/explain && cp explain/*.json explain/*.md $LIVE/vendor/explain/ && chmod -R a+rX $LIVE/vendor/explain; fi
+# Card packs (flashcards written in Claude chats), added once by the app (fcPacks in app/cards-ui.js)
+if [ -d packs ]; then mkdir -p $LIVE/vendor/packs && cp packs/*.json $LIVE/vendor/packs/ && chmod -R a+rX $LIVE/vendor/packs; fi
 echo "Live. Refresh the app to see it. (Undo: cp $LIVE/app.html.prev $LIVE/app.html)"

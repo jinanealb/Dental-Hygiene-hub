@@ -72,7 +72,7 @@ window.planStoreReady=function(){
   if(!S.db||!S.uid){setSync(S.offline?'Not signed in · saved in this browser':'Saved in this browser');return}
   semRef=S.db.doc(`data/users/${S.uid}/plan`);
   S.db.doc(`data/users/${S.uid}/canvas`).onSnapshot(s=>{CV=s.exists?s.data():null;rebuild();render()},()=>{});
-  notesInit();if(typeof tutorInit==='function')tutorInit();if(typeof aiInit==='function'){aiInit();aiStatus(true)}
+  notesInit();if(typeof tutorInit==='function')tutorInit();if(typeof aiInit==='function'){aiInit();aiStatus(true)};if(typeof fcPacks==='function')fcPacks()
   let first=true;
   semRef.onSnapshot(async s=>{
     if(!s.exists){

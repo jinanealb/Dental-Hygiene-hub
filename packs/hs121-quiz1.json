@@ -1,0 +1,1319 @@
+{
+"id": "hs121-quiz1",
+"title": "HS121 Quiz 1: missing cards (Modules 1a-2b)",
+"notes": [
+{
+"id": "d8hs121_001",
+"f": "The CDHO IPAC guidelines are consistent with guidance from which 4 agencies?",
+"b": "PHO (Public Health Ontario) · PHAC (Public Health Agency of Canada) · PIDAC (Provincial Infectious Diseases Advisory Committee) · CSA (Canadian Standards Association).",
+"x": "From: CDHO p.5",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861898
+},
+{
+"id": "d8hs121_002",
+"f": "Written IPAC policy & procedure manual: how often reviewed? How long are sterilizer maintenance records and BI/CI test results kept?",
+"b": "Reviewed at least ANNUALLY (or sooner when new info comes out).\nRecords and all test results: kept 10 YEARS (CDHO Records Regulation). Test results are logged, evaluated after each cycle and signed by the person responsible.",
+"x": "From: CDHO p.6",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861899
+},
+{
+"id": "d8hs121_003",
+"f": "Recall of improperly reprocessed equipment must include what?",
+"b": "Notifying the appropriate authorities · assessing client risk · deciding if clients, other facilities and/or regulatory bodies (public health unit, regulatory college) must also be notified.",
+"x": "From: CDHO p.6",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861900
+},
+{
+"id": "d8hs121_004",
+"f": "Which Ontario law makes employers protect workers, and which regulation under it is WHMIS?",
+"b": "Occupational Health and Safety Act (OHSA).\nWHMIS = Ontario Regulation 860 (Workplace Hazardous Materials Information System).",
+"x": "From: CDHO p.8",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861901
+},
+{
+"id": "d8hs121_005",
+"f": "OHSA: name 5 things the workplace health & safety policies must include.",
+"b": "Any 5 of: a health & safety rep/committee · workplace violence & harassment policy · don't come to work ill · training (new staff, equipment, procedures) · inspections & hazard analysis · accident investigations incl. needlestick post-exposure protocols · knowing staff immunization status · no eating/drinking/smoking/cosmetics/contact lenses in non-designated areas · H&S budget · emergency, first-aid and fire/evacuation procedures.",
+"x": "From: CDHO p.8",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861902
+},
+{
+"id": "d8hs121_006",
+"f": "Ontario Human Rights Code and infection control: what is NOT allowed?",
+"b": "Using extra or unnecessary infection-control measures for clients living with certain illnesses (e.g., HIV) that aren't used for other clients = discrimination (the Code counts these illnesses as disabilities).\nModifications are OK only if used for ALL clients having the same procedure.",
+"x": "From: CDHO p.10",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861903
+},
+{
+"id": "d8hs121_007",
+"f": "Chain of infection: give examples for the reservoir, portal of exit and portal of entry.",
+"b": "Infectious agent: bacteria, fungi, parasites, viruses, prions.\nReservoir: people, water, food.\nPortal of exit: blood, secretions, excretions, skin.\nMode: direct/indirect contact, droplet, airborne.\nPortal of entry: mucous membranes, respiratory tract, skin, GI tract.\nSusceptible host: any person at risk.",
+"x": "From: CDHO p.11",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861904
+},
+{
+"id": "d8hs121_008",
+"f": "The 3 MAIN modes of transmission in an oral health care setting (CDHO)?",
+"b": "Direct (from hands) · indirect (from an object, e.g., a scaler) · droplet (coughing, sneezing).",
+"x": "From: CDHO p.12",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861905
+},
+{
+"id": "d8hs121_009",
+"f": "Routine practices are based on which assumption? Their 5 principles?",
+"b": "That ALL clients are potentially infectious, even without symptoms.\n1) Risk assessment 2) Hand hygiene 3) PPE 4) Environmental controls 5) Administrative controls.",
+"x": "From: CDHO p.13",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861906
+},
+{
+"id": "d8hs121_010",
+"f": "Point-of-care risk assessment: the 3 moments it is done.",
+"b": "1) When booking/confirming the appointment (screen for illness).\n2) On arrival in reception (screen for flu, fever, cough, vomiting, diarrhea, cold → reschedule; a sign must be posted).\n3) In the operatory (communicable disease? risk of exposure to blood/fluids?).",
+"x": "From: CDHO p.13",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861907
+},
+{
+"id": "d8hs121_011",
+"f": "Hand hygiene: when must it be done BEFORE?",
+"b": "Before: first contact with a client · touching items in the client's environment · entering the treatment room (even without touching the client) · putting on PPE · eating or drinking.",
+"x": "From: CDHO p.14",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861908
+},
+{
+"id": "d8hs121_012",
+"f": "Hand hygiene: when must it be done AFTER?",
+"b": "After: contact with blood/body fluids/secretions (even if gloved) · removing PPE · moving between EXTRA-oral and INTRA-oral procedures · contact with the client or their surroundings · hands visibly soiled · personal bodily functions.",
+"x": "From: CDHO p.14",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861909
+},
+{
+"id": "d8hs121_013",
+"f": "Why use soap and water (not ABHR) when hands are visibly soiled? Which soap is not allowed?",
+"b": "Alcohol is inhibited by organic matter. Washing lifts and washes away microorganisms (mechanical action of washing, rinsing, drying).\nBar soaps are NOT allowed. ABHR and liquid soap come in disposable containers that are never \"topped up\".",
+"x": "From: CDHO p.15",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861910
+},
+{
+"id": "d8hs121_014",
+"f": "ABHR vs hand washing: 4 advantages of alcohol-based hand rub.",
+"b": "Takes less time · more effective than soap & water when hands aren't visibly soiled · less drying to hands · kills the intended microorganisms (needs rubbing action). Must contain 70–90% alcohol.",
+"x": "From: CDHO p.15",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861911
+},
+{
+"id": "d8hs121_015",
+"f": "Barriers to hand hygiene: nails, polish and rings rules.",
+"b": "Nails no more than 2 mm past the fingertip. Acrylic/artificial nails and enhancements (Shellac) are NOT worn with direct client contact (more microbes, more glove tears).\nChipped polish or polish worn > 4 days harbours microbes. Barrier creams can trap agents (harmful).\nRings: only a single smooth band (if worn); watches covered or pushed up.",
+"x": "From: CDHO p.17",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861912
+},
+{
+"id": "d8hs121_016",
+"f": "Gown rules (CDHO): when, and what must it look like?",
+"b": "Water-resistant gown whenever spatter/spray is expected (e.g., ultrasonic scaler) or arms/clothing may touch blood or fluids. A lab coat is NOT a substitute.\nLong-sleeved, cuffed, covers neck to mid-thigh or below. Disposable = discarded right after use, before leaving the room; reusable = laundered between clients.\nClinical attire is never worn home.",
+"x": "From: CDHO p.18",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861913
+},
+{
+"id": "d8hs121_017",
+"f": "Hair, footwear and PPE sharing rules (CDHO).",
+"b": "Hair secured away from the face (hair/beard covers changed at least daily). Reprocessing staff confine ALL hair.\nFootwear: closed toes and heels, easy to clean.\nPPE is NEVER shared, and contaminated PPE never touches clean surfaces (remove the gown before unloading the sterilizer).",
+"x": "From: CDHO p.18-19",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861914
+},
+{
+"id": "d8hs121_018",
+"f": "Masks: what do they protect, when are they changed, and 3 things you must never do?",
+"b": "Protect the respiratory mucosa from droplets/spatter; basis of protection for droplet diseases (influenza).\nChange between clients and when wet/soiled (Oxford: every hour or if moist).\nNever: re-use · touch while worn · hang around the neck/under the chin · fold or store in a pocket.",
+"x": "From: CDHO p.19 + clinic guidelines",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861915
+},
+{
+"id": "d8hs121_019",
+"f": "Are prescription glasses acceptable eye protection?",
+"b": "CDHO: NO, they don't protect against splashes at the top and sides.\nOxford clinic: only with affixed SIDE SHIELDS.\nClients also get protective eyewear. Reusable eyewear/loupes are cleaned and disinfected between clients.",
+"x": "From: CDHO p.20 + slide 17",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861916
+},
+{
+"id": "d8hs121_020",
+"f": "Gloves: 4 rules from the CDHO.",
+"b": "They don't replace hand hygiene (do it before donning and after removing) · put on right before the task, removed right after · NEVER washed and reused (soap/alcohol cause micro-perforations) · changed between clients · petroleum-based lotions weaken gloves.",
+"x": "From: CDHO p.20",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861917
+},
+{
+"id": "d8hs121_021",
+"f": "Latex allergy: which dental products may contain latex, and what do you do?",
+"b": "Gloves, rubber dams, prophy cups.\nAsk about latex allergy in the medical history, remove all latex items from the operatory, check labels. Latex gloves are NOT recommended; latex-free gloves if the client or clinician is allergic.",
+"x": "From: CDHO p.23",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861918
+},
+{
+"id": "d8hs121_022",
+"f": "Which Ontario regulation requires safety-engineered needles?",
+"b": "Needle Safety Regulation, O. Reg. 474/07: all health care settings shall use safety-engineered needles.",
+"x": "From: CDHO p.24",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861919
+},
+{
+"id": "d8hs121_023",
+"f": "Sharps injury prevention: 5 strategies (CDHO).",
+"b": "Keep skin intact (occlusive dressings on non-intact skin) · recap needles with the ONE-HANDED SCOOP or a recapping device · dispose of sharps in the sharps container right after use · remove burs from handpieces right after use · heavy-duty utility gloves when cleaning instruments.",
+"x": "From: CDHO p.23",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861920
+},
+{
+"id": "d8hs121_024",
+"f": "Risk reduction protocols for sharps (slides): name 5.",
+"b": "Never recap needles by hand · never disengage needles from a reusable syringe · use disposable needle systems · announce instrument transfers · create a neutral zone · avoid hand contact with sharps · dispose in proper containers.",
+"x": "From: Slide 44",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861921
+},
+{
+"id": "d8hs121_025",
+"f": "Which bloodborne pathogens can reach OHCWs through exposure?",
+"b": "Hepatitis B (HBV), Hepatitis C (HCV), HIV: via puncture/laceration or splashes onto non-intact skin or the mucosa of eyes, nose, mouth.",
+"x": "From: CDHO p.24",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861922
+},
+{
+"id": "d8hs121_026",
+"f": "Exposure incident: what must be DOCUMENTED?",
+"b": "Name and vaccination status of the exposed person · date, time, what they were doing (procedure) · preventive measures in use (e.g., utility gloves) · name/case number and health status of the source person if known (HBV, HCV, HIV).",
+"x": "From: CDHO p.24",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861923
+},
+{
+"id": "d8hs121_027",
+"f": "Post-exposure management steps, in order (slides).",
+"b": "1) Immediate first aid\n2) Report to the designated person → incident report\n3) Designated person discusses it with the source client\n4) Immediate referral to a QHCP (qualified health care provider)\n5) Medical evaluation and follow-up\n6) Follow USPHS guidelines.",
+"x": "From: Slide 48",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861924
+},
+{
+"id": "d8hs121_028",
+"f": "Infection risk after an exposure depends on which 4 factors?",
+"b": "Amount of blood · titer of virus in the patient · depth of injury · susceptibility of the exposed person.\nGoal of immediate treatment: prevent viral replication in the worker.",
+"x": "From: Slide 49",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861925
+},
+{
+"id": "d8hs121_029",
+"f": "IPAC education and training: when must it be given?",
+"b": "On hire, at least ANNUALLY, and whenever new equipment or processes are introduced. Plus regular documented internal audits of staff competency.",
+"x": "From: CDHO p.25",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861926
+},
+{
+"id": "d8hs121_030",
+"f": "When should an OHCW NOT treat clients?",
+"b": "Acute conjunctivitis · severe respiratory illness with fever · influenza or a common cold · acute viral gastroenteritis (vomiting, diarrhea). Non-intact skin lesions → adjust duties until healed.",
+"x": "From: CDHO p.26",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861927
+},
+{
+"id": "d8hs121_031",
+"f": "Additional precautions: what are they, and what is done for a client with a respiratory droplet infection?",
+"b": "Measures ADDED to routine practices for clients infected/colonized with certain microbes (e.g., MRSA, VRE, influenza), esp. in long-term care.\nReschedule until no longer contagious. Emergency: give a mask + hand hygiene on arrival, keep 2 metres away.\nPandemic influenza warning → N95 respirator required.",
+"x": "From: CDHO p.26",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861928
+},
+{
+"id": "d8hs121_032",
+"f": "How do you reduce spray and spatter from ultrasonic scalers, handpieces, air polishers?",
+"b": "High-volume suction (HVE) or a rubber dam. Also lowers the chance the client swallows or inhales contaminated debris.",
+"x": "From: CDHO p.26",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861929
+},
+{
+"id": "d8hs121_033",
+"f": "The 5 pathways of cross-contamination (course outline).",
+"b": "Client → dental team · dental team → client · client → client · dental office → community · community → client.",
+"x": "From: Course outline",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · CDHO guidelines",
+"ca": 1796752861930
+},
+{
+"id": "d8hs121_034",
+"f": "WHMIS: what is it, and the 3 things a workplace with controlled products must do?",
+"b": "Canada's national communication standard for hazardous materials at work.\n1) Cautionary LABELS (product identifier, safe handling precautions, reference to the SDS)\n2) Keep current SDS (safety data sheets), renewed every 3 YEARS\n3) Worker EDUCATION on use, handling, storage, disposal.",
+"x": "From: CDHO p.9",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · WHMIS",
+"ca": 1796752861931
+},
+{
+"id": "d8hs121_035",
+"f": "WHMIS symbols A–C: gas cylinder · flame · flame over a circle.",
+"b": "A Gas cylinder = Compressed gas: could explode if heated (helium, hydrogen).\nB Flame = Flammable & combustible: could cause a fire (gasoline, ether).\nC Flame over a circle = Oxidizing: could make flammable material burn (chlorine, bleach, peroxide).",
+"x": "From: WHMIS sheet",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · WHMIS",
+"ca": 1796752861932
+},
+{
+"id": "d8hs121_036",
+"f": "WHMIS D1 vs D2: skull & crossbones vs \"T\" with exclamation mark.",
+"b": "D1 Skull & crossbones = Poisonous & infectious, Division 1: IMMEDIATE serious/fatal toxic effects (potassium cyanide, carbon monoxide).\nD2 \"T\" with ! = Division 2: OTHER toxic effects, long-term (cancer, sterility: benzene, asbestos).",
+"x": "From: WHMIS sheet",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · WHMIS",
+"ca": 1796752861933
+},
+{
+"id": "d8hs121_037",
+"f": "WHMIS D3: biohazard symbol.",
+"b": "Poisonous & infectious material, Division 3 = BIOHAZARDOUS infectious materials: transmission of a disease (hepatitis B, AIDS, fungi, viruses).",
+"x": "From: WHMIS sheet",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · WHMIS",
+"ca": 1796752861934
+},
+{
+"id": "d8hs121_038",
+"f": "WHMIS E and F: hand & surface being eaten away · R with sparks.",
+"b": "E Corrosive: serious chemical burns, lung damage from fumes (sulfuric acid, chlorine gas).\nF Dangerously reactive (\"R\"): dangerous reaction to water (calcium carbide).",
+"x": "From: WHMIS sheet",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1a"
+],
+"ch": "1a · WHMIS",
+"ca": 1796752861935
+},
+{
+"id": "d8hs121_039",
+"f": "What is waste (CCOHS), and the 2 categories it must be separated into?",
+"b": "Any material the owner has no further use for and intends to discard. Hazardous waste = poses risks to human health/environment.\nSeparate into BIOMEDICAL (hazardous) waste and GENERAL OFFICE waste.",
+"x": "From: Waste slides",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1b"
+],
+"ch": "1b · Waste & sharps",
+"ca": 1796752861936
+},
+{
+"id": "d8hs121_040",
+"f": "Blood-soaked materials: definition, container, storage > 4 days, disposal.",
+"b": "Release liquid or semi-liquid blood if COMPRESSED.\nYELLOW liner bag with the universal biohazard symbol.\nOn site > 4 days → refrigerated area marked \"Biomedical Waste Storage Area\" with the biohazard symbol.\nReleased to an approved biomedical waste carrier.",
+"x": "From: Waste slides + CDHO p.47",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1b"
+],
+"ch": "1b · Waste & sharps",
+"ca": 1796752861937
+},
+{
+"id": "d8hs121_041",
+"f": "Gauze, cotton rolls, gloves with some blood that does NOT drip when squeezed: which waste?",
+"b": "General office waste (they don't release liquid/semi-liquid blood when compressed).",
+"x": "From: CDHO p.47",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1b"
+],
+"ch": "1b · Waste & sharps",
+"ca": 1796752861938
+},
+{
+"id": "d8hs121_042",
+"f": "Sharps: examples and the container rules.",
+"b": "Needles, syringes with needles, scalpel blades, clinical glass, scalers and cavitron tips, etching tips.\nYELLOW, puncture-resistant, leak-proof container with the biohazard symbol; never filled past its fill line; released only to an approved biomedical waste carrier.",
+"x": "From: Waste slides",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1b"
+],
+"ch": "1b · Waste & sharps",
+"ca": 1796752861939
+},
+{
+"id": "d8hs121_043",
+"f": "General office waste: bag and container rules.",
+"b": "No more infectious than household waste. Remove and tie bags when ¾ FULL (don't overfill); waterproof containers with tight-fitting lids.",
+"x": "From: Waste slides",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1b"
+],
+"ch": "1b · Waste & sharps",
+"ca": 1796752861940
+},
+{
+"id": "d8hs121_044",
+"f": "Extracted teeth: how are they disposed of?",
+"b": "Without amalgam → general office waste.\nWith amalgam → mercury-containing waste protocol (provincial regulations + municipal bylaws).",
+"x": "From: Waste slides",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1b"
+],
+"ch": "1b · Waste & sharps",
+"ca": 1796752861941
+},
+{
+"id": "d8hs121_045",
+"f": "Oxford clinic: where does biohazardous material go, and what goes in the regular garbage?",
+"b": "Items soaked with blood or saliva → the BROWN PAPER BAG taped to the counter/side of the unit (then into the biohazard garbage).\nNot heavily soiled (wrapping paper, dental napkins, masks, paper towels) → regular garbage.",
+"x": "From: Waste slides + clinic guidelines",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1b"
+],
+"ch": "1b · Waste & sharps",
+"ca": 1796752861942
+},
+{
+"id": "d8hs121_046",
+"f": "Oxford: how is the local anesthetic syringe handled after use?",
+"b": "Needle managed with the ONE-HANDED SCOOP and disposed of in the sharps container; syringe disassembled and returned to sterilization (nitrile gloves) in a labelled, sealed, puncture-resistant container, whose inside is then disinfected (moisten-wipe-moisten).",
+"x": "From: Clinic guidelines",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1b"
+],
+"ch": "1b · Waste & sharps",
+"ca": 1796752861943
+},
+{
+"id": "d8hs121_047",
+"f": "How must instruments/sharps be transported to the reprocessing area?",
+"b": "In a leak-proof, puncture-resistant, sealed/covered container (e.g., plastic tray with a hard plastic cover) or a locked cassette.",
+"x": "From: CDHO p.23, 29",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"1b"
+],
+"ch": "1b · Waste & sharps",
+"ca": 1796752861944
+},
+{
+"id": "d8hs121_048",
+"f": "Critical / semi-critical / non-critical: give examples of each.",
+"b": "Critical (enters sterile tissue or vascular system): perio scalers, ultrasonic scaler tips, surgical instruments.\nSemi-critical (mucous membranes, non-intact skin): handpieces incl. motors, impression trays.\nNon-critical (intact skin only): stethoscope, BP cuff, shade guide, bib chain/holder.",
+"x": "From: CDHO p.28",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Reprocessing",
+"ca": 1796752861945
+},
+{
+"id": "d8hs121_049",
+"f": "A semi-critical item can't take heat. What do you do? And new, non-sterile instruments?",
+"b": "Replace it with a SINGLE-USE item.\nNew non-sterile critical/semi-critical items must be inspected and reprocessed BEFORE first use.",
+"x": "From: CDHO p.28",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Reprocessing",
+"ca": 1796752861946
+},
+{
+"id": "d8hs121_050",
+"f": "Single-use items: examples, and why can't they be reprocessed?",
+"b": "Syringes, needles, prophy cups and brushes, saliva ejectors, gloves, bibs, some prophy angles, HVE tips, air/water syringe tips, some ortho brackets.\nUsually not heat-tolerant and can't be reliably cleaned or disinfected → discard after each client.",
+"x": "From: CDHO p.28-29",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Reprocessing",
+"ca": 1796752861947
+},
+{
+"id": "d8hs121_051",
+"f": "Reprocessing area: the work-flow rule and its 4 zones.",
+"b": "ONE-WAY flow from DIRTY to CLEAN: cleaning → rinsing/drying → packaging → sterilization/cooling. Clearly segregated from client care and from clean/sterile storage.",
+"x": "From: CDHO p.29",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Reprocessing",
+"ca": 1796752861948
+},
+{
+"id": "d8hs121_052",
+"f": "Eyewash station for the reprocessing area: distance and flushing capacity?",
+"b": "Within a 10-SECOND walk (16–17 m / 55 ft); flushes 15–20 MINUTES.",
+"x": "From: CDHO p.29",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Reprocessing",
+"ca": 1796752861949
+},
+{
+"id": "d8hs121_053",
+"f": "Cleaning: definition, and why it must come before sterilization.",
+"b": "Removal of gross debris, organic and inorganic matter (blood, saliva).\nLeft-over matter can prevent effective disinfection and sterilization.",
+"x": "From: CDHO p.30",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Reprocessing",
+"ca": 1796752861950
+},
+{
+"id": "d8hs121_054",
+"f": "Instruments can't be cleaned right away. What do you do?",
+"b": "Keep them MOIST: puncture-resistant holding container soaked with a detergent or enzymatic cleaner, so organic material doesn't dry on.",
+"x": "From: CDHO p.30",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Reprocessing",
+"ca": 1796752861951
+},
+{
+"id": "d8hs121_055",
+"f": "Manual cleaning rules.",
+"b": "Scrub with surfactant/detergent/enzymatic cleaner while IMMERSED (less splashing), with a LONG-HANDLED brush · brushes disposed of or sterilized daily · rinse · dry with lint-free cloth · inspect.\nSafety: puncture-resistant utility gloves, mask, eyewear, gown; never reach into a sink where you can't see sharps.",
+"x": "From: CDHO p.30",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Reprocessing",
+"ca": 1796752861952
+},
+{
+"id": "d8hs121_056",
+"f": "Ultrasonic cleaner rules.",
+"b": "Test efficacy at least WEEKLY · don't overload the basket · lid ON while running · rinse, dry (lint-free), inspect after · discard solution at the end of each day or when soiled/cloudy · keep a log.\nOxford: remove instruments with TONGS.",
+"x": "From: CDHO p.31 + clinic guidelines",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Reprocessing",
+"ca": 1796752861953
+},
+{
+"id": "d8hs121_057",
+"f": "Washer-disinfector: what is it? Oxford's model?",
+"b": "Computer-controlled unit that cleans, disinfects and dries instruments. Don't stack or overload; disassemble devices if needed; inspect after.\nOxford: the HYDRIM (must finish a full wash and dry cycle).",
+"x": "From: CDHO p.31 + clinic guidelines",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Reprocessing",
+"ca": 1796752861954
+},
+{
+"id": "d8hs121_058",
+"f": "A surface/instrument disinfectant must have which 4 qualities?",
+"b": "A DIN (Drug Identification Number) from Health Canada · efficacy for the intended use · compatible with the material (MIFU) · safe, minimal toxicity/irritation for staff.",
+"x": "From: CDHO p.31",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Reprocessing",
+"ca": 1796752861955
+},
+{
+"id": "d8hs121_059",
+"f": "Why is high-level disinfection (cold soak) highly discouraged?",
+"b": "Toxic vapours · needs special ventilation · can't destroy some microorganisms.",
+"x": "From: CDHO p.32",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Reprocessing",
+"ca": 1796752861956
+},
+{
+"id": "d8hs121_060",
+"f": "Packaging rules for sterilization.",
+"b": "Per MIFU · don't overfill (air and steam must circulate) · HINGED instruments OPEN and UNLOCKED · disassembled stays disassembled · peel pouches or wrap compatible with the sterilizer · BOTH internal and external chemical indicators.",
+"x": "From: CDHO p.32",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Reprocessing",
+"ca": 1796752861957
+},
+{
+"id": "d8hs121_061",
+"f": "Package label: what goes on it, and where?",
+"b": "Date processed · sterilizer used · cycle/load number · initials of who packaged (+ contents if not visible).\nOn the TRANSPARENT (plastic) side of the pouch or on the closure tape, never blocking the breathable area. Validated soft-tip marker.\nOxford: also storage unit number + instrument colours (E-exam, S-scaling, R-rigid); no writing on the bags.",
+"x": "From: CDHO p.32 + slide 38",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Reprocessing",
+"ca": 1796752861958
+},
+{
+"id": "d8hs121_062",
+"f": "Oxford: how are cassettes wrapped and sealed?",
+"b": "Blue wrap paper sealed with Type 1 process indicator tape, labelled. Utility gloves are wrapped the same way.",
+"x": "From: Clinic guidelines",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Reprocessing",
+"ca": 1796752861959
+},
+{
+"id": "d8hs121_063",
+"f": "Most common sterilization method in dental hygiene, and the recommended sterilizer?",
+"b": "Steam sterilization with DYNAMIC AIR REMOVAL sterilizers. PRE-VACUUM table-top recommended; steam-flush pressure-pulse also acceptable. Must have a Health Canada medical device licence.",
+"x": "From: CDHO p.34",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Reprocessing",
+"ca": 1796752861960
+},
+{
+"id": "d8hs121_064",
+"f": "The 6 UNACCEPTABLE methods of sterilization.",
+"b": "Dishwasher (even with sanitizing cycle) · boiling · UV irradiation · glass bead sterilizers · chemiclave · microwave ovens.",
+"x": "From: CDHO p.35",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Reprocessing",
+"ca": 1796752861961
+},
+{
+"id": "d8hs121_065",
+"f": "Flash sterilization (IUSS): what is it and when is it allowed?",
+"b": "Immediate-use steam sterilization of an UNWRAPPED item. Only in URGENT emergencies when the item is used right away and there is no other option. Scheduling or lack of instruments are NOT reasons.\nLog it (client, procedure, instrument) and note it in the chart with the rationale.",
+"x": "From: CDHO p.35",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Reprocessing",
+"ca": 1796752861962
+},
+{
+"id": "d8hs121_066",
+"f": "Unloading the sterilizer: 2 rules.",
+"b": "Items must be fully DRY in the chamber before unloading · use heat-resistant mitts (laundered at least weekly).",
+"x": "From: CDHO p.34",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Reprocessing",
+"ca": 1796752861963
+},
+{
+"id": "d8hs121_067",
+"f": "Storage of sterile packages: where, temperature, humidity?",
+"b": "Clean, dry, dust-free closed area, away from traffic, NOT under sinks.\n18–23 °C and 30–60% humidity.\nBefore use: check for discoloration, dampness, dust, soil, tears; validate CI; check instruments.",
+"x": "From: CDHO p.44",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Reprocessing",
+"ca": 1796752861964
+},
+{
+"id": "d8hs121_068",
+"f": "Who is ultimately responsible for verifying instruments are sterile?",
+"b": "The dental hygienist, as the END USER, even if other team members did the reprocessing.\nIf there is ANY doubt about sterility, don't use the instrument.",
+"x": "From: CDHO p.44 + clinic guidelines",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Reprocessing",
+"ca": 1796752861965
+},
+{
+"id": "d8hs121_069",
+"f": "Oxford: opening the instrument kit with the client.",
+"b": "Open it in front of the client with clean bare hands, without touching the contents; check the Type V (5) integrating CI strip and the packaging, and document it in the progress notes.",
+"x": "From: Clinic guidelines",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Reprocessing",
+"ca": 1796752861966
+},
+{
+"id": "d8hs121_070",
+"f": "The 3 ways to monitor a steam sterilizer.",
+"b": "PHYSICAL (gauges/printout: time, temperature, pressure) · CHEMICAL (CI) · BIOLOGICAL (BI, spore test).",
+"x": "From: CDHO p.36",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Monitoring",
+"ca": 1796752861967
+},
+{
+"id": "d8hs121_071",
+"f": "Physical indicators: what are they, how often, and do they prove sterility?",
+"b": "The sterilizer's gauges/displays/printout for time, temperature and pressure; checked and recorded for EVERY load.\nNo, good readings don't prove sterility (CIs and BIs are needed too); bad readings must be investigated.",
+"x": "From: CDHO p.36",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Monitoring",
+"ca": 1796752861968
+},
+{
+"id": "d8hs121_072",
+"f": "External vs internal chemical indicator: purpose and minimum type.",
+"b": "External: shows the package went through a cycle (processed vs unprocessed); every package has a TYPE 1 outside.\nInternal: placed where steam has the hardest time reaching; at minimum TYPE 4.\nA colour change alone does NOT prove sterility.",
+"x": "From: CDHO p.36",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Monitoring",
+"ca": 1796752861969
+},
+{
+"id": "d8hs121_073",
+"f": "Chemical indicator Types 1, 2, 3.",
+"b": "Type 1 Process indicator: processed vs not (pouch arrows, indicator tape).\nType 2 Specific test: Bowie-Dick, checks AIR REMOVAL in pre-vacuum sterilizers, each day used.\nType 3 Single-variable: reacts to ONE variable (time OR temperature).",
+"x": "From: CDHO p.36-37",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Monitoring",
+"ca": 1796752861970
+},
+{
+"id": "d8hs121_074",
+"f": "Chemical indicator Types 4, 5, 6.",
+"b": "Type 4 Multi-variable: 2 or more variables.\nType 5 Integrating: ALL critical variables (time, temperature, steam), responds like a BI.\nType 6 Emulating: all variables for ONE specific cycle (e.g., 10, 18, 40 min); a different one per cycle.",
+"x": "From: CDHO p.37",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Monitoring",
+"ca": 1796752861971
+},
+{
+"id": "d8hs121_075",
+"f": "Biological indicator: what is it, which organism, and how often?",
+"b": "Spore test with live, non-pathogenic spores (the hardest microbes to kill), so a pass = all other microbes killed too.\nSteam: GEOBACILLUS STEAROTHERMOPHILUS.\nEvery day the sterilizer is used AND with each type of cycle. Best practice: quarantine the load until the BI result.",
+"x": "From: CDHO p.37",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Monitoring",
+"ca": 1796752861972
+},
+{
+"id": "d8hs121_076",
+"f": "BI test vs control BI: what results mean the sterilization worked?",
+"b": "The control BI (same lot, NOT sterilized) shows GROWTH (positive) and the sterilized test BI shows NO growth (negative).",
+"x": "From: CDHO p.38",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Monitoring",
+"ca": 1796752861973
+},
+{
+"id": "d8hs121_077",
+"f": "Process challenge device (PCD): definition and the 3 types.",
+"b": "A test pack that challenges the sterilizer as much as or more than the hardest item routinely processed.\n1) Air removal / Bowie-Dick PCD 2) Biological indicator PCD 3) Chemical indicator PCD.",
+"x": "From: CDHO p.37-38",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Monitoring",
+"ca": 1796752861974
+},
+{
+"id": "d8hs121_078",
+"f": "Bowie-Dick test: what does it check, when, and how?",
+"b": "Checks AIR REMOVAL and air leaks (Type 2 CI). Only for PRE-VACUUM sterilizers, in an EMPTY chamber, at the START of each day used.",
+"x": "From: CDHO p.38",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Monitoring",
+"ca": 1796752861975
+},
+{
+"id": "d8hs121_079",
+"f": "How do you build a BI PCD test pack, and where is it placed?",
+"b": "Take the hardest pack to sterilize (e.g., most instruments), add a BI + a Type 5 CI where steam penetrates least, seal and label \"PCD\". Place it in the COOLEST area of a full load (per MIFU), once a day for each cycle type. After opening, everything inside is repackaged and re-sterilized.",
+"x": "From: CDHO p.38",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Monitoring",
+"ca": 1796752861976
+},
+{
+"id": "d8hs121_080",
+"f": "Failed BI (growth): the key steps.",
+"b": "Inform the supervisor → investigate (overloading, packaging) → take the sterilizer out of service and quarantine everything back to the last negative BI → retest with a 2nd BI PCD.\nPass → back in service, re-sterilize the failed load.\nFail again → repair, then 3 BI PCDs in 3 consecutive EMPTY cycles; RECALL items back to the last negative BI; contact public health about client notification; keep a recall log.",
+"x": "From: CDHO p.39-40",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Monitoring",
+"ca": 1796752861977
+},
+{
+"id": "d8hs121_081",
+"f": "Failed CI in ONE package vs in SEVERAL packages (or physical parameters not met)?",
+"b": "One package → reprocess that package's contents.\nSeveral packages or physical parameters not met → reprocess the ENTIRE load.\nCan't fix right away → recall back to the last successful load.",
+"x": "From: CDHO p.40-41",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Monitoring",
+"ca": 1796752861978
+},
+{
+"id": "d8hs121_082",
+"f": "Sterilization log book: what goes in it?",
+"b": "Date · load number · time the cycle started · cycle parameters (time, pressure, temperature) · load contents · internal & external CI results · BI and CI PCD results (pass/fail). Kept 10 years.",
+"x": "From: CDHO p.43",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Monitoring",
+"ca": 1796752861979
+},
+{
+"id": "d8hs121_083",
+"f": "When must a sterilizer be requalified, and how?",
+"b": "ANNUALLY and after: new/loaner sterilizer · construction or environmental changes · relocation · repair or modification · unexplained sterility failure.\nPass 3 consecutive cycles (Bowie-Dick if required + BI PCD) in an empty chamber.",
+"x": "From: CDHO p.43-44",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2a"
+],
+"ch": "2a · Monitoring",
+"ca": 1796752861980
+},
+{
+"id": "d8hs121_084",
+"f": "CDHO: the 2 categories of environmental surfaces? (vs the CDC terms on the slides)",
+"b": "PUBLIC contact surfaces (low-touch: reception chairs, toys, business office) vs CLINICAL contact surfaces (high-touch, in the treatment area).\nSlides (CDC): HOUSEKEEPING vs CLINICAL CONTACT surfaces.",
+"x": "From: CDHO p.45 + slide 25",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2b"
+],
+"ch": "2b · Environment & special",
+"ca": 1796752861981
+},
+{
+"id": "d8hs121_085",
+"f": "Public contact areas: cleaning schedule and rules.",
+"b": "Cleaned DAILY (more if soiled). Floors HEPA-vacuumed and/or wet-mopped daily; mop heads cleaned and dried between uses; clinical-area mops never used in public areas. Remove lab coats/PPE before entering public spaces. Carpets/upholstery discouraged.",
+"x": "From: CDHO p.45",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2b"
+],
+"ch": "2b · Environment & special",
+"ca": 1796752861982
+},
+{
+"id": "d8hs121_086",
+"f": "A client vomits in the reception area. What do you do?",
+"b": "With proper PPE: CLEAN first, THEN disinfect for the product's full contact time (MIFU).",
+"x": "From: CDHO p.45",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2b"
+],
+"ch": "2b · Environment & special",
+"ca": 1796752861983
+},
+{
+"id": "d8hs121_087",
+"f": "Clinical contact surfaces: examples and how often they are cleaned/disinfected.",
+"b": "Dental chair/switches, light handles, chairside keyboard/mouse, x-ray equipment, intraoral cameras, drawer/door handles, faucets, countertops, phones, pens.\nCleaned then LOW-LEVEL disinfected between EVERY client and at the end of the day. No carpet, upholstered or wood furniture in treatment or reprocessing rooms.",
+"x": "From: CDHO p.45-46",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2b"
+],
+"ch": "2b · Environment & special",
+"ca": 1796752861984
+},
+{
+"id": "d8hs121_088",
+"f": "Barriers: what kind, where, and what about the surface underneath?",
+"b": "Moisture-proof (plastic bags/sheets) on hard-to-clean high-touch surfaces: x-ray exposure button, suction switches, air/water syringe buttons, keyboard/mouse/monitor, headrest, light handle, digital sensors, intraoral cameras.\nChanged between clients; the surface is disinfected and DRY before the new barrier.",
+"x": "From: CDHO p.46",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2b"
+],
+"ch": "2b · Environment & special",
+"ca": 1796752861985
+},
+{
+"id": "d8hs121_089",
+"f": "Oxford: broad-spectrum disinfection of the curing light and Cavitron: contact time? Vinyl chairs?",
+"b": "Surface stays WET for 10 MINUTES.\nVinyl surfaces (dental chairs, stools): disinfectant wipes, plus warm soapy water WEEKLY.",
+"x": "From: Slide 29",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2b"
+],
+"ch": "2b · Environment & special",
+"ca": 1796752861986
+},
+{
+"id": "d8hs121_090",
+"f": "Dental unit waterlines: what grows in them, and who is at risk?",
+"b": "Waterborne bacteria, fungi, protozoa in a BIOFILM on the tubing (not usually oral bacteria).\nRisk mainly for IMMUNOCOMPROMISED hosts (HIV, cancer treatment, transplants, cystic fibrosis, chronic bronchitis).",
+"x": "From: CDHO p.49",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2b"
+],
+"ch": "2b · Environment & special",
+"ca": 1796752861987
+},
+{
+"id": "d8hs121_091",
+"f": "Waterline maintenance with city water (CDHO).",
+"b": "NO waterline heaters (heat grows microbes) · purge ALL lines 2 MIN at the start of the day (remove handpieces, A/W tips, ultrasonic tips first) · run water-cooled handpieces 20 SEC after each client · don't touch the tubing when changing the water bottle.\nOxford: 30 sec between clients, then disinfect the hoses.",
+"x": "From: CDHO p.49 + slide 34",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2b"
+],
+"ch": "2b · Environment & special",
+"ca": 1796752861988
+},
+{
+"id": "d8hs121_092",
+"f": "Devices with lumens: why harder to sterilize, and how are they cleaned?",
+"b": "Air gets trapped in the hollow centre and blocks the sterilizing agent.\nBrush (MIFU) → flush with detergent → final rinse with sterile pyrogen-free water → check for blockage/leaks → dry with filtered compressed air. Small lumens (A/W syringes) that can't be cleaned → single-use.",
+"x": "From: CDHO p.50",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2b"
+],
+"ch": "2b · Environment & special",
+"ca": 1796752861989
+},
+{
+"id": "d8hs121_093",
+"f": "Handpieces: why flush them, how long, and how are they reprocessed?",
+"b": "They can suck back oral fluids into internal parts (retraction).\nDischarge air & water at least 20 SEC after each use; disassemble; clean, lubricate and STERILIZE after each client.\nParts permanently attached to waterlines (motors, ultrasonic handles): barrier changed each client + low-level disinfection.",
+"x": "From: CDHO p.50",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2b"
+],
+"ch": "2b · Environment & special",
+"ca": 1796752861990
+},
+{
+"id": "d8hs121_094",
+"f": "Boil-water advisory: what changes?",
+"b": "Water is unsafe to drink or to use for ANY dental treatment, hand hygiene or reprocessing.",
+"x": "From: CDHO p.51",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2b"
+],
+"ch": "2b · Environment & special",
+"ca": 1796752861991
+},
+{
+"id": "d8hs121_095",
+"f": "Saliva ejector backflow: cause and prevention.",
+"b": "Client closes lips around the tip → partial vacuum → backflow of microbes from the suction line into the mouth. Don't let clients close on it.\nPurge suction lines between clients (water/cleaner + air); enzymatic cleaner at least WEEKLY. Oxford: Pure Vac, 30 ml (1 pump) per litre, 1 L per unit per clinic.",
+"x": "From: CDHO p.51 + slide 34",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2b"
+],
+"ch": "2b · Environment & special",
+"ca": 1796752861992
+},
+{
+"id": "d8hs121_096",
+"f": "Film radiography: infection control steps.",
+"b": "Clean the exposed packet of saliva/debris and disinfect (low-level) and dry before opening; OR remove the barrier pouch and drop the film on a clean surface. Remove gloves, hand hygiene, clean gloves to develop.",
+"x": "From: CDHO p.51-52",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2b"
+],
+"ch": "2b · Environment & special",
+"ca": 1796752861993
+},
+{
+"id": "d8hs121_097",
+"f": "Digital sensors and intraoral cameras.",
+"b": "Barrier on them (they touch mucous membranes); after removal clean off debris/saliva and LOW-LEVEL disinfect (or per MIFU); barrier on the keyboard/mouse too; new barriers each client.",
+"x": "From: CDHO p.52",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2b"
+],
+"ch": "2b · Environment & special",
+"ca": 1796752861994
+},
+{
+"id": "d8hs121_098",
+"f": "Lasers and sharpening stones: special precautions.",
+"b": "Lasers: ventilation for plume/odours, suction with in-line filters, follow MIFU.\nSharpening stones: STERILIZED per MIFU; instruments cleaned and sterilized after sharpening. Not a Health Canada-registered device → no sharpening chairside.",
+"x": "From: CDHO p.52",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2b"
+],
+"ch": "2b · Environment & special",
+"ca": 1796752861995
+},
+{
+"id": "d8hs121_099",
+"f": "Vials and injectables: 2 rules.",
+"b": "Single-dose meds are used once on one client and discarded.\nScrub the rubber stopper with a 70% ALCOHOL pad and let it DRY before inserting a new needle.",
+"x": "From: CDHO p.53",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2b"
+],
+"ch": "2b · Environment & special",
+"ca": 1796752861996
+},
+{
+"id": "d8hs121_100",
+"f": "Sending an alginate impression to a lab, and receiving items back.",
+"b": "Sending: clean off debris/saliva, seal in a leak-proof plastic bag, spray with a low-level disinfectant. Everything sent is considered contaminated.\nReceiving: disinfect before placing it in the client's mouth.",
+"x": "From: CDHO p.53",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2b"
+],
+"ch": "2b · Environment & special",
+"ca": 1796752861997
+},
+{
+"id": "d8hs121_101",
+"f": "Sending instruments out for repair.",
+"b": "Clean (sterilize if possible), new sealed plastic bag labelled \"CLEANED\", in a clean puncture-resistant container. Never reuse single-use shipping bags.",
+"x": "From: CDHO p.53-54",
+"code": "HS121",
+"tags": [
+"Quiz 1",
+"2b"
+],
+"ch": "2b · Environment & special",
+"ca": 1796752861998
+}
+]
+}

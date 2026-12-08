@@ -5580,7 +5580,7 @@ window.planStoreReady=function(){
   if(!S.db||!S.uid){setSync(S.offline?'Not signed in · saved in this browser':'Saved in this browser');return}
   semRef=S.db.doc(`data/users/${S.uid}/plan`);
   S.db.doc(`data/users/${S.uid}/canvas`).onSnapshot(s=>{CV=s.exists?s.data():null;rebuild();render()},()=>{});
-  notesInit();if(typeof tutorInit==='function')tutorInit();if(typeof aiInit==='function'){aiInit();aiStatus(true)}
+  notesInit();if(typeof tutorInit==='function')tutorInit();if(typeof aiInit==='function'){aiInit();aiStatus(true)};if(typeof fcPacks==='function')fcPacks()
   let first=true;
   semRef.onSnapshot(async s=>{
     if(!s.exists){
@@ -7152,6 +7152,28 @@ pv.addEventListener('change',e=>{
 function fcBadge(){const b=$('#fcBadge');if(!b)return;const k=FC.cards.size?FC.counts(fcNewPerDay())._all:{due:0};b.hidden=!k.due;b.textContent=k.due>99?'99+':k.due}
 FC.onChange(()=>{fcBadge();if(RV)return;const r=route();if(r.startsWith('cards')||r==='today')render()});
 FC.start();
+
+/* Card packs written in Claude chats: packs/<file>.json in the repo, served at /vendor/packs/ (deploy.sh).
+   The list lives here (the app page is always fetched fresh; /vendor/ is cached forever by the service worker,
+   so a pack file never changes: new cards = a new pack). Each pack is added once, recorded in data/users/<uid>/packs
+   (synced, so a card she deletes doesn't come back on another device); note ids are fixed, so nothing is doubled. */
+const FC_PACKS=[{id:'hs121-quiz1',file:'hs121-quiz1.json'}];
+async function fcPacks(){
+  if(!S.db||!S.uid||!FC_PACKS.length)return;
+  try{
+    const ref=S.db.doc(`data/users/${S.uid}/packs`);const s=await ref.get();const done=s.exists?{...(s.data()||{})}:{};
+    const todo=FC_PACKS.filter(p=>!done[p.id]);if(!todo.length)return;
+    await FC.start();let n=0;
+    for(const p of todo){
+      const j=await fetch('/vendor/packs/'+p.file).then(r=>r.ok?r.json():null).catch(()=>null);
+      if(!j||!Array.isArray(j.notes))continue;
+      for(const x of j.notes){if(!x.id||FC.note(x.id))continue;const{id,...v}=x;
+        FC.saveNote({type:'basic',wk:null,src:{k:'slide',id:'',p:null},status:'active',...v},id);n++}
+      done[p.id]=Date.now();await ref.set(done);
+    }
+    if(n){await FC.flush();toast(`${n} new flashcards added`,4000)}
+  }catch(e){console.warn('card packs',e)}
+}
 
 /* the library's old "Review" buttons and due box now use the new cards */
 startReview=bookId=>{if(fcOldLeft()){fcMigrateSheet();return}const b=bookId&&S.books.find(x=>x.id===bookId);fcStudy(bookId?{book:bookId}:{},b?b.title:'All classes')};
