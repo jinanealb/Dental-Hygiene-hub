@@ -293,8 +293,12 @@ async function openNotebook(id){
   V.tb=inkToolbar({nb:()=>InkStore.nb(ACT().id),input:inputProxy});
   V.panes=h('div',{class:'nbPanes'},V.wrap);
   V.topPg=h('span',{class:'nbPg num top'},'');
-  const aiB=typeof aiNbButton==='function'?aiNbButton(V):null,stopB=typeof bpStopButton==='function'?bpStopButton(V):null;
-  nbView.replaceChildren(h('div',{class:'nbTop'},back,title,h('span',{class:'grow'}),typeof tutorNbButton==='function'?tutorNbButton(V):null,stopB,aiB,V.topPg,findB,gridB,pdfB,splitB,addPg,zoomOut,zoomIn,save),h('div',{class:'nbTools'},V.tb),V.panes);
+  // Dec 8: one Claude menu for lectures (Ask the tutor is inside it), Talk + Check on blank pages, bookmark by the page number
+  const isLec=V.doc.kind==='cv'||V.doc.kind==='pdf';
+  const aiB=isLec||V.doc.bp?(typeof aiNbButton==='function'?aiNbButton(V):null):(typeof tutorNbButton==='function'?tutorNbButton(V):null);
+  const talkB=V.doc.bp&&typeof saidTalkButton==='function'?saidTalkButton(V):null;
+  const stopB=V.stopB=typeof bpStopButton==='function'?bpStopButton(V):null;
+  nbView.replaceChildren(h('div',{class:'nbTop'},back,title,h('span',{class:'grow'}),talkB,aiB,V.topPg,stopB,findB,gridB,pdfB,splitB,addPg,zoomOut,zoomIn,save),h('div',{class:'nbTools'},V.tb),V.panes);
   nbView.classList.remove('split');
   const jump=NBJUMP&&NBJUMP.id===id?NBJUMP.k:null;NBJUMP=null;
   await paneLoad(V,jump);
@@ -360,9 +364,10 @@ function nbLayout(V=ACT()){
   V.keys=nbKeys(V);V.els=new Map();
   const W=nbWidth(V),frag=[];let bi=0;
   V.keys.forEach((k,i)=>{
+    if(k[0]==='v'){const el=typeof saidPage==='function'?saidPage(V,k,W):h('div',{class:'nbp','data-k':k});V.els.set(k,el);frag.push(el);return}
     const blank=k[0]==='b',paper=blank?(((V.doc.blank||{})[k]||{}).paper||'lined'):'';
     const el=h('div',{class:'nbp'+(blank?' blank '+paper:''),'data-k':k,style:{width:W+'px',height:Math.round(W*nbPageAspect(k,V))+'px'}},
-      h('div',{class:'inkHost'}),h('span',{class:'pgNo'},blank?`+${++bi}`:String(i+1-bi)),
+      h('div',{class:'inkHost'}),h('span',{class:'pgNo'},blank?`+${++bi}`:k.slice(1)),
       blank?h('button',{class:'pgDel',title:'Remove this blank page','aria-label':'Remove this blank page',onclick:ev=>{ev.stopPropagation();nbDelPage(k,V)}},'×'):null);
     const oc=oldC.get(k);if(oc)el.prepend(oc);
     V.els.set(k,el);frag.push(el);
@@ -376,7 +381,7 @@ function nbLayout(V=ACT()){
 }
 function nbSurface(k,V=ACT()){
   let sf=V.surf.get(k);if(sf&&sf.cv.isConnected)return sf;
-  const el=V.els.get(k);if(!el)return null;
+  const el=V.els.get(k);if(!el||!el.querySelector('.inkHost'))return null;
   sf=new InkSurface(InkStore.nb(V.id),k,el.querySelector('.inkHost'),nbPageAspect(k,V));V.surf.set(k,sf);return sf;
 }
 /* Slides are drawn one at a time, always the one closest to the middle of the screen first
@@ -384,7 +389,7 @@ function nbSurface(k,V=ACT()){
 const NBQ={busy:0,list:[]};
 function nbShow(k,V){
   const el=V.els.get(k);if(!el)return;
-  el._vis=true;nbSurface(k,V);
+  el._vis=true;if(k[0]==='v')return;nbSurface(k,V);
   if(k[0]!=='p'||!V.pdf)return;
   if(!NBQ.list.some(x=>x.V===V&&x.k===k))NBQ.list.push({V,k});
   nbPump();
@@ -415,13 +420,13 @@ async function nbDraw(k,V){
 }
 function nbHide(k,V){const el=V.els.get(k);if(!el)return;el._vis=false;const c=el.querySelector('canvas.pdfC');if(c){c.width=c.height=0;c.remove()}const sf=V.surf.get(k);if(sf){sf.release();V.surf.delete(k)}}
 function nbOnScroll(V){if(!V||V.sraf)return;V.sraf=requestAnimationFrame(()=>{V.sraf=0;if(!alive(V))return;const mid=V.scroll.scrollTop+V.scroll.clientHeight/2;let cur=V.keys[0],i0=0;
-  V.keys.forEach((k,i)=>{const el=V.els.get(k);if(el&&el.offsetTop<=mid){cur=k;i0=i}});V.cur=cur;V.pgInfo.textContent=V.keys.length?`${i0+1} / ${V.keys.length}`:'';if(V.topPg)V.topPg.textContent=V.pgInfo.textContent;
+  V.keys.forEach((k,i)=>{const el=V.els.get(k);if(el&&el.offsetTop<=mid){cur=k;i0=i}});V.cur=cur;V.pgInfo.textContent=V.keys.length?`${i0+1} / ${V.keys.length}`:'';if(V.topPg)V.topPg.textContent=V.pgInfo.textContent;if(typeof bpStopSync==='function')bpStopSync(V);
   clearTimeout(V.lastT);V.lastT=setTimeout(()=>{if(alive(V)&&V.doc.lastKey!==cur)nbSave({lastKey:cur},V)},1500)})}
 function nbZoom(z,V=ACT()){
   if(!V)return;z=Math.max(0.5,Math.min(3,z));if(Math.abs(z-V.zoom)<0.01)return;
   const s=V.scroll,r=z/V.zoom,cx=s.scrollLeft+s.clientWidth/2,cy=s.scrollTop+s.clientHeight/2;
   V.zoom=z;V.gen=(V.gen||0)+1;
-  const W=nbWidth(V);for(const [k,el] of V.els){el.style.width=W+'px';el.style.height=Math.round(W*nbPageAspect(k,V))+'px'}
+  const W=nbWidth(V);for(const [k,el] of V.els){el.style.width=W+'px';if(k[0]==='v')el.style.minHeight=Math.round(W*0.6)+'px';else el.style.height=Math.round(W*nbPageAspect(k,V))+'px'}
   s.scrollLeft=cx*r-s.clientWidth/2;s.scrollTop=cy*r-s.clientHeight/2;
   for(const sf of V.surf.values())sf.resize();
   for(const [k,el] of V.els){const b=el.getBoundingClientRect(),sr=s.getBoundingClientRect();if(b.bottom>sr.top-sr.height&&b.top<sr.bottom+sr.height)nbShow(k,V)}
@@ -480,7 +485,7 @@ async function nbGrid(){
   const close=()=>{obs.disconnect();for(const c of grid.querySelectorAll('canvas'))c.width=c.height=0;grid.remove()};
   const grid=h('div',{class:'nbGrid'},h('div',{class:'gTop'},h('b',{},'Pages'),h('span',{class:'grow'}),h('button',{class:'tbBtn',onclick:close},'Done')));
   const tiles=h('div',{class:'gTiles'});grid.append(tiles);
-  me.keys.forEach((k,i)=>{const blank=k[0]==='b',paper=blank?(((me.doc.blank||{})[k]||{}).paper||'lined'):'';
+  me.keys.forEach((k,i)=>{if(k[0]==='v')return;const blank=k[0]==='b',paper=blank?(((me.doc.blank||{})[k]||{}).paper||'lined'):'';
     const t=h('button',{class:'gTile'+(k===me.cur?' on':''),'data-k':k,onclick:()=>{close();nbJumpTo(k,me)}},h('span',{class:'gPg'+(blank?' nbp blank '+paper:''),style:{aspectRatio:String(1/nbPageAspect(k,me))}},h('canvas',{})),h('small',{},blank?'+ page':String(i+1)));
     tiles.append(t)});
   nbView.append(grid);
@@ -521,6 +526,7 @@ async function nbExport(){
     // copy all slides in one go, so fonts and pictures they share are stored once
     const want=src?me.keys.filter(k=>k[0]==='p').map(k=>+k.slice(1)-1):[],copied=want.length?await out.copyPages(src,want):[],byIdx=new Map(want.map((n,i)=>[n,copied[i]]));
     for(const k of me.keys){
+      if(k[0]==='v'){if(typeof saidPdf==='function'&&(me.doc.said||[]).length)await saidPdf(out,me.doc,ref);continue}
       let page;
       if(k[0]==='p'&&src){page=out.addPage(byIdx.get(+k.slice(1)-1))}
       else{const W=ref?ref[0]:612,H=Math.round(W*nbPageAspect(k,me));page=out.addPage([W,H]);const paper=((me.doc.blank||{})[k]||{}).paper||'lined',line=rgb(0.875,0.906,0.953),step=H*0.036;

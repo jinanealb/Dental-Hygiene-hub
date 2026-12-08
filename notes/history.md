@@ -340,3 +340,13 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - Tested: screenshots of every tab on iPhone 13 + iPad 7 sizes, Due interactions (tick without opening, expand, change date,
   filters, old links), Cards tests again. No page errors.
 
+
+## Dec 8 2026: voice blank pages + cleaner notebook top bar
+- She asked if talking a blank page still helps memory (yes: it's recall; writing is better for diagrams). Her blank pages take
+  ~30 min, too long between classes.
+- Her answers: both recording (ElevenLabs) and typing/keyboard mic; mix talking and handwriting freely, then tap Check with
+  Claude herself; start from Coming up, the lecture notebook and the Cards class page; spoken text on its own "Said out loud"
+  page (editable, in the PDF).
+- Top bar: one Claude menu + bookmark icon by the page number (was Ask · Claude · Class ended). Stickers: only Exam.
+  Neon pen: glow around the tip so it doesn't look like the ballpoint.
+- Fixed while testing: pen input tried to make an ink layer on the said page (nbSurface now skips pages without .inkHost).

@@ -1037,7 +1037,7 @@ func aiBlankInput(p map[string]any) ([]anthropic.BetaContentBlockParamUnion, str
 	if _, _, err := addLectureRange(m, lec, 30, from, to); err != nil {
 		return nil, "", "", err
 	}
-	m.text("=== HER BLANK-PAGE SESSION: everything she wrote about this lecture ===")
+	m.text("=== HER BLANK-PAGE SESSION: everything she wrote (and/or said) about this lecture ===")
 	wrote := 0
 	for i, k := range pageKeys(doc, 0) {
 		if len(ink[k]) == 0 {
@@ -1048,8 +1048,20 @@ func aiBlankInput(p map[string]any) ([]anthropic.BetaContentBlockParamUnion, str
 		m.img(fmt.Sprintf("[Her blank page %d]", i+1), toJPEG(im))
 		wrote++
 	}
+	said := []string{}
+	for _, v := range listOf(doc["said"]) {
+		if x, ok := v.(map[string]any); ok {
+			if t := strings.TrimSpace(anyStr(x["t"])); t != "" {
+				said = append(said, t)
+			}
+		}
+	}
+	if len(said) > 0 {
+		m.text("[What she SAID out loud for this blank page (speech-to-text, so ignore transcription slips, spelling and filler words; judge the ideas). It may mix English and French.]\n" + clip(strings.Join(said, "\n\n"), 30000))
+		wrote++
+	}
 	if wrote == 0 {
-		return nil, "", "", fmt.Errorf("Your blank page is still empty. Write what you remember first.")
+		return nil, "", "", fmt.Errorf("Your blank page is still empty. Write or say what you remember first.")
 	}
 	part := ""
 	if from > 0 {
@@ -1060,7 +1072,7 @@ func aiBlankInput(p map[string]any) ([]anthropic.BetaContentBlockParamUnion, str
 - "summary": 1–2 encouraging, honest sentences.
 - "covered": the main ideas she got (short phrases).
 - "missed": the important points she left out, most important first, each with the slide number where it is.
-- "wrong": anything she wrote that is incorrect or mixed up: what she wrote, and the correct version.
+- "wrong": anything she wrote or said that is incorrect or mixed up: what she wrote/said, and the correct version.
 - "cards": flashcards only for what she forgot, got wrong or mixed up — none for what she recalled well. So the count follows her gaps (about 5 for an easy lecture, up to 15 for a hard one). One fact per card, direct question, short answer; for anything she mixed up, make an "X vs Y" card.`)
 	schema := `{"type":"object","properties":{"score":{"type":"integer"},"summary":{"type":"string"},"covered":{"type":"array","items":{"type":"string"}},"missed":{"type":"array","items":{"type":"object","properties":{"point":{"type":"string"},"slide":{"type":"integer"}},"required":["point","slide"],"additionalProperties":false}},"wrong":{"type":"array","items":{"type":"object","properties":{"wrote":{"type":"string"},"fix":{"type":"string"}},"required":["wrote","fix"],"additionalProperties":false}},"cards":{"type":"array","items":` + cardSchema + `}},"required":["score","summary","covered","missed","wrong","cards"],"additionalProperties":false}`
 	return m.blocks, aiAbout, schema, nil

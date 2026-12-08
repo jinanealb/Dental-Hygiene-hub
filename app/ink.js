@@ -234,7 +234,8 @@ Object.assign(STICKERS, {
 });
 // older stickers that may already be on pages: still drawn, just not offered in the tray any more
 const STK_HIDDEN = new Set(["brush", "bulb", "flower", "arrow"]);
-const STK_ORDER = ["tooth", "molar", "premolar", "incisor", "incisorSide", "molarTop", "quadrant", "archUpper", "archLower", "star", "heart", "check", "sparkle", "exam", "important", "review", "ask"];
+const STK_ORDER = ["exam"];
+if (!STK_ORDER.includes(INKP.sticker)) INKP.sticker = "exam"; // Dec 8: she only uses Exam; the other stickers stay in STICKERS so old ones still draw
 const STK_IMG = {};
 const stkSrc = k => { const [r, body, vw] = STICKERS[k]; const W = vw || 100, H = Math.round(W * r) || 100; return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W * 2}" height="${H * 2}">${body}</svg>`); };
 for (const k in STICKERS) { const im = new Image(); im.onload = () => { for (const nb of InkStore.nbs.values()) for (const sf of nb.surfaces) if ((nb.pages.get(sf.key) || []).some(s => s.t === "stk")) sf.redraw(); }; im.src = stkSrc(k); STK_IMG[k] = im; }
@@ -876,7 +877,9 @@ function inkUndoRedo(nb, redo) {
 }
 
 /* ---------- toolbar (shared) ---------- */
-const PEN_ICON = (tool0, col) => {
+// Neon = the ballpoint shape with a glow and light rays around the tip, so it doesn't look like the Ballpoint
+const PEN_ICON = (tool0, col) => tool0 === "neon" ? PEN_ICON0("neon", col).replace(/(<svg[^>]*>)/, `$1<circle cx="12" cy="19" r="5" fill="${col}" opacity=".28"/>`).replace("</svg>", `<path d="M4.6 19.2H3M21 19.2h-1.6M6.6 14.6l-1.2-1.1M17.4 14.6l1.2-1.1M7.4 23l-1 .8M16.6 23l1 .8" stroke="${col}" stroke-width="1.5" stroke-linecap="round"/></svg>`) : PEN_ICON0(tool0, col);
+const PEN_ICON0 = (tool0, col) => {
   const tool = tool0 === "glitter" ? "gel" : tool0, tip = tool === "rainbow" ? "url(#inkRainbow)" : col;
   if (tool0 === "glitter") return PEN_ICON("gel", col).replace("</svg>", '<path d="M18 3.5l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z" fill="#ffd84d" stroke="#3b3950" stroke-width=".6"/><circle cx="5.5" cy="7" r="1.2" fill="#ffb3c8"/></svg>');
   const body = { ball: "M9 3h6v12l-3 6-3-6z", gel: "M8.5 3h7v12l-3.5 6-3.5-6z", fountain: "M12 2c3 3 4 7 4 11l-4 8-4-8c0-4 1-8 4-11z", rainbow: "M9 3h6v12l-3 6-3-6z", neon: "M9 3h6v12l-3 6-3-6z", hl: "M7.5 3h9v10l-2 3v5h-5v-5l-2-3z" }[tool];

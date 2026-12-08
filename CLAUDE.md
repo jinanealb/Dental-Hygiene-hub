@@ -176,6 +176,26 @@ notes/history.md          what was built and why, decisions, known issues
   data URL never use "#", it breaks the image). In `h()` code: `h('i',{class:'ic ic-spark'})`.
 - **Books** restyled in plan.css (`#libView …`): colour picker and old "Review cards" hidden, theme always purple (build.py patch).
 
+## Voice blank pages + notebook top bar (Dec 8 2026, her choices)
+- Why: a written blank page takes ~30 min, too long for a break between classes. Saying it out loud is still retrieval practice.
+- **Talk** (`app/voice.js`): in a blank-page notebook, "Talk" records with MediaRecorder (mp4 on Safari, webm elsewhere; Wake Lock;
+  20 min max) → `POST /api/tts/stt` (`server/stt.go`) → ElevenLabs Speech to Text (`scribe_v1`, env `ELEVEN_STT_MODEL`), **same
+  ElevenLabs key as Listen**, which must have the *Speech to Text* permission. Text lands on its own **"Said out loud"** page
+  (page key `v1`, at the top; HTML page, no ink) as editable boxes; "Type instead (or use the keyboard mic)" adds typed text
+  (open by default when there's no key). Doc field `said:[{id,at,t,src:'rec'|'typed',sec}]`. A failed upload keeps the recording
+  ("Try sending again"). Leaving the notebook stops a recording. Included in Save as PDF (`saidPdf`, Helvetica text pages).
+- She can mix talking and handwriting; nothing is sent until she taps **Check with Claude**. `aiBlankInput` (ai.go) adds the
+  said text as its own block ("ignore transcription slips… may mix English and French"); it counts as having written something.
+- Start points: Coming up "Blank pages to do" (Talk / Write buttons; `aiStartBlank(lec,{voice:1})` → pages `['v1','b1']`),
+  ✦ Claude → "Blank page (write or talk)" in a lecture notebook, and the class page in Cards. Talk works on older blank pages too
+  (adds `v1`).
+- **Top bar** of a lecture notebook: one **✦ Claude** menu (Ask the tutor · Blank page (write or talk) · Cards from this lecture ·
+  Picture cards), and "Class ended" is now a bookmark icon next to the page number (filled purple on a bookmarked slide,
+  `bpStopSync`). Blank-page notebooks show Talk + Check with Claude (no tutor there).
+- **Stickers**: only Exam in the picker (`STK_ORDER=["exam"]`); old stickers still draw. **Neon pen** icon has a glow + rays at the tip.
+- Tested: Go test with a fake STT; Chromium with a fake mic + fake ElevenLabs (record → text → saved doc, typed entry, bookmark,
+  menu, `-ai-preview` shows the said text). Not yet tried with the real ElevenLabs STT or on her iPhone/iPad mic.
+
 ## Courses (codes used everywhere)
 DH150 Theory I · DH160 Clinic I (pass/fail, on campus) · DH133 Dental Anatomy · HS132 Histology & Embryology ·
 HS131 Anatomy & Physiology · HS120 Microbiology · HS121 Infection Control · SR134 Statistics & Research ·

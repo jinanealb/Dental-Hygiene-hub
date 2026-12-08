@@ -41,7 +41,7 @@ function lsnSection(set){
 /* ---- ElevenLabs key + voice ---- */
 function ttsKeySheet(){
   const inp=h('input',{type:'password',placeholder:'sk_…',autocomplete:'off',spellcheck:'false',style:{width:'100%'}});
-  const msg=h('p',{class:'small muted'},'On elevenlabs.io: your profile (bottom left) → API Keys → Create. Leave it unrestricted, or turn on Text to Speech, Voices (read) and User (read). It’s saved on your server only.');
+  const msg=h('p',{class:'small muted'},'On elevenlabs.io: your profile (bottom left) → API Keys → Create. Leave it unrestricted, or turn on Text to Speech, Speech to Text (for talking blank pages), Voices (read) and User (read). It’s saved on your server only.');
   const go=h('button',{class:'btn primary',onclick:async()=>{go.disabled=true;go.textContent='Checking…';
     try{const j=await lsnPost('/api/tts/key',{key:inp.value});
       if(j.ok){inp.value='';closeSheet();await ttsRefresh(true);if(j.voice)toast(`Key saved. Using your voice “${j.voiceName}”.`,3500);else ttsVoiceSheet(j.voices)}

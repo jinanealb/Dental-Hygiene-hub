@@ -126,6 +126,7 @@ func main() {
 	mux.Handle("/api/tts/voice", auth(http.HandlerFunc(handleTTSVoice)))
 	mux.Handle("/api/tts/auto", auth(http.HandlerFunc(handleTTSAuto)))
 	mux.Handle("/api/tts/make", auth(http.HandlerFunc(handleTTSMake)))
+	mux.Handle("/api/tts/stt", auth(http.HandlerFunc(handleTTSSTT)))
 	mux.Handle("/api/listen/session", auth(http.HandlerFunc(handleListenSession)))
 	mux.Handle("/api/listen/s/", auth(http.HandlerFunc(serveListen)))
 	mux.Handle("/api/listen/silence.mp3", auth(http.HandlerFunc(serveSilence)))

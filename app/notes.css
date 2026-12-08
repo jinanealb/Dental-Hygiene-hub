@@ -206,3 +206,23 @@ body.noting #impBar{bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
 .xplBody p{margin:6px 0}.xplBody ul,.xplBody ol{margin:4px 0;padding-left:22px}.xplBody li{margin:3px 0}.xplBody li.in{margin-left:18px;list-style:circle}
 .xplBody blockquote{margin:8px 0;padding:8px 12px;border-left:3px solid #7a5af5;background:var(--bg);border-radius:2px;max-height:none}
 .xplBody code{background:var(--bg);padding:0 4px;border-radius:2px}
+/* "Said out loud" page in a blank-page notebook (voice.js, Dec 8) */
+.nbp.said{height:auto;background:#fff;padding:18px 20px 22px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;font-size:14px;color:var(--ink)}
+.nbp.said .sdHead{display:flex;flex-direction:column;gap:2px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.nbp.said .sdHead b{font-family:var(--font-display);font-size:17px;color:#7c3aed}
+.nbp.said .sdItem{display:flex;flex-direction:column;gap:4px}
+.nbp.said .sdMeta{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);font-weight:600}
+.nbp.said textarea{font:inherit;font-size:15px;line-height:1.5;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:3px;padding:8px 10px;resize:vertical;background:#fcfcfe;color:var(--ink)}
+.nbp.said .sdRec{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px dashed #c9b8ff;border-radius:3px;background:#faf8ff}
+.nbp.said .sdRec.on{border-style:solid;border-color:#e11d48;background:#fff5f7}
+.nbp.said .sdRec .btn{font-size:14px;padding:8px 14px}
+.nbp.said .sdDot{width:12px;height:12px;border-radius:50%;background:#e11d48;animation:sdPulse 1s ease-in-out infinite}
+@keyframes sdPulse{50%{opacity:.3}}
+.nbp.said .sdClock{font-size:18px;min-width:52px}
+.nbp.said .sdRec i.run{width:18px;height:18px;border:2.5px solid var(--line);border-top-color:#7c3aed;border-radius:50%;animation:lsnSpin 1s linear infinite}
+.nbp.said .sdType summary{cursor:pointer;font-size:13px;color:var(--muted);font-weight:600}
+.nbp.said .sdType textarea{margin-top:6px}
+.nbp.said .sdType .row{display:flex;justify-content:flex-end;margin-top:6px}
+.nbp.said .sdErr{margin:0;color:var(--bad);font-size:13px}
+.nbp.said .sdEmpty{margin:0}
+.tbBtn.talkB .ic,.tbBtn .ic{width:16px;height:16px}

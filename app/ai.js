@@ -216,13 +216,15 @@ function bpStopToggle(V){
   if(!n){toast('Scroll to the last slide of today’s class first.');return}
   const had=(P.doc.stops||[]).some(s=>s.p===n);
   const stops=had?(P.doc.stops||[]).filter(s=>s.p!==n):[...(P.doc.stops||[]),{p:n,at:Date.now()}].sort((a,b)=>a.p-b.p);
-  nbSave({stops},P);NBS[P.id]={...(NBS[P.id]||P.doc),stops};bpPaintStops(P);
+  nbSave({stops},P);NBS[P.id]={...(NBS[P.id]||P.doc),stops};bpPaintStops(P);bpStopSync(P);
   toast(had?`Bookmark on slide ${n} removed`:`Class ended on slide ${n}. Your next blank page for this lecture will cover up to here.`,3500);
 }
 function bpStopButton(V){
   const d=V.doc;if(d.kind!=='cv'&&d.kind!=='pdf')return null;
-  return h('button',{class:'tbBtn bpStopB',title:'Class ended on this slide (bookmark for blank pages)',onclick:e=>{e.stopPropagation();bpStopToggle(V)}},h('i',{class:'ic ic-bm'}),h('span',{class:'tbl'},' Class ended'));
+  return h('button',{class:'tbBtn bpStopB',title:'Class ended on this slide (bookmark for blank pages)','aria-label':'Class ended on this slide',onclick:e=>{e.stopPropagation();bpStopToggle(V)}},h('i',{class:'ic ic-bm'}),h('span',{class:'tbl'},' Class ended'));
 }
+// the bookmark button by the page number is filled when the slide on screen is where a class ended
+function bpStopSync(V){if(!V||!V.stopB)return;let n=0;for(const k of V.keys||[]){if(k[0]==='p')n=+k.slice(1);if(k===V.cur)break}V.stopB.classList.toggle('on',!!n&&lecStops(V.doc).includes(n))}
 function bpPaintStops(V){
   if(!V||!V.els)return;const st=new Set(lecStops(V.doc));
   for(const [k,el] of V.els){const on=k[0]==='p'&&st.has(+k.slice(1)),r=el.querySelector('.nbStop');
@@ -230,14 +232,14 @@ function bpPaintStops(V){
 }
 
 /* ---- blank-page sessions ---- */
-function aiStartBlank(lecId){
+function aiStartBlank(lecId,o={}){
   const ld=nbDocFor(lecId);if(!ld){toast('Couldn’t find that lecture.');return}
-  bpPickPart(lecId,'Blank page · which part?',r=>aiMakeBlank(lecId,r));
+  bpPickPart(lecId,'Blank page · which part?',r=>aiMakeBlank(lecId,r,o));
 }
-async function aiMakeBlank(lecId,r){
+async function aiMakeBlank(lecId,r,o={}){
   const ld=nbDocFor(lecId);if(!ld)return;
   const id=uidc('nb').toLowerCase().replace(/[^a-z0-9]/g,'');
-  const doc={title:`Blank page · ${ld.title||'Lecture'}${r?' · '+bpLabel(r).toLowerCase():''}`,code:ld.code,kind:'blank',pages:['b1'],blank:{b1:{paper:'plain'}},aspect:1.294,createdAt:Date.now(),bp:r?{lec:lecId,from:r.from,to:r.to}:{lec:lecId,whole:1}};
+  const doc={title:`Blank page · ${ld.title||'Lecture'}${r?' · '+bpLabel(r).toLowerCase():''}`,code:ld.code,kind:'blank',pages:o.voice?['v1','b1']:['b1'],blank:{b1:{paper:'plain'}},aspect:1.294,createdAt:Date.now(),bp:r?{lec:lecId,from:r.from,to:r.to}:{lec:lecId,whole:1}};
   try{await nbDoc(id).set(doc)}catch(e){toast('Couldn’t save. Check your connection.');return}
   NBS[id]=doc;closeSheet();location.hash='#nb-'+id;
 }
@@ -282,8 +284,8 @@ function bpDue(){
 function bpTodayCard(){
   if(!aiReady())return '';
   const L=bpDue();if(!L.length)return '';
-  return `<div class="pcard bpday"><div class="fch"><div><h3>Blank pages to do</h3><div class="sub">Write what you remember from each lecture, slides beside you. Claude checks it.</div></div></div>
-    <div class="list">${L.slice(0,4).map(n=>`<div class="fcrow">${fcChip(n.code)}<div class="fcrn"><b>${esc(n.title||'Lecture')}</b><span class="sub">${n.part?esc(bpLabel(n.part))+' · ':''}Opened ${esc(cvAgo(new Date(n.openedAt).toISOString()))}</span></div><button class="btn primary" data-bpstart="${esc(n.id)}">Start</button><button class="linkbtn" data-bpskip="${esc(n.id)}">Skip</button></div>`).join('')}</div>
+  return `<div class="pcard bpday"><div class="fch"><div><h3>Blank pages to do</h3><div class="sub">Write or say what you remember from each lecture, slides beside you. Claude checks it.</div></div></div>
+    <div class="list">${L.slice(0,4).map(n=>`<div class="fcrow">${fcChip(n.code)}<div class="fcrn"><b>${esc(n.title||'Lecture')}</b><span class="sub">${n.part?esc(bpLabel(n.part))+' · ':''}Opened ${esc(cvAgo(new Date(n.openedAt).toISOString()))}</span></div><button class="btn" data-bptalk="${esc(n.id)}" title="Say it out loud"><i class="ic ic-mic"></i> Talk</button><button class="btn primary" data-bpstart="${esc(n.id)}">Write</button><button class="linkbtn" data-bpskip="${esc(n.id)}">Skip</button></div>`).join('')}</div>
     ${L.length>4?`<div class="sub">+ ${L.length-4} more</div>`:''}</div>`;
 }
 
@@ -299,7 +301,8 @@ function aiNbSheet(id){
   const st=lecStops(d);
   openSheet(h('h3',{},h('i',{class:'ic ic-spark'}),' '+(d.title||'Lecture')),
     st.length?h('p',{class:'small muted',style:{margin:0}},`Classes ended on slide ${st.join(', ')}.`):'',
-    h('button',{class:'pcard aiact',onclick:()=>aiStartBlank(id)},h('b',{},'Start a blank-page session'),h('span',{class:'sub'},'A blank page opens with these slides beside it. Write everything you remember, then tap “Check with Claude”.')),
+    typeof tutorOpen==='function'&&d.code?h('button',{class:'pcard aiact',onclick:()=>{closeSheet();tutorOpen({code:d.code,lec:id,lecTitle:d.title||''})}},h('b',{},'Ask the tutor'),h('span',{class:'sub'},'Chat about this lecture: explain a slide, quiz you, compare two things.')):'',
+    h('button',{class:'pcard aiact',onclick:()=>aiStartBlank(id)},h('b',{},'Blank page (write or talk)'),h('span',{class:'sub'},'A blank page opens with these slides beside it. Write, draw or say everything you remember, then tap “Check with Claude”.')),
     h('button',{class:'pcard aiact',onclick:()=>{if(!aiReady()){aiKeySheet();return}aiCardsFor(id)}},h('b',{},'Make cards from this lecture'),h('span',{class:'sub'},'Uses the slides, everything you wrote on them and your highlighted readings. You pick which to keep.')),
     h('button',{class:'pcard aiact',onclick:()=>{if(picNeedKey())return;const V=[NBV,NB2].find(P=>P&&P.id===id),m=V&&/^p(\d+)$/.exec(V.cur||'');picLectureSheet(d.code||'',{id,name:d.title||'Lecture'},m?m[1]:'')}},h('b',{},h('i',{class:'ic ic-pic'}),' Picture cards'),h('span',{class:'sub'},'Claude covers the labels and points an arrow at each part: “What is this?”. Straight into your cards.')),
     past.length?h('div',{class:'aisec'},h('h4',{},'Your blank pages for this lecture'),...past.map(([bid,n])=>{const j=n.bpJob&&AIJ[n.bpJob];
@@ -309,7 +312,7 @@ function aiNbSheet(id){
 
 /* ---- clicks on the planner/cards screens ---- */
 pv.addEventListener('click',e=>{
-  const t=e.target.closest('[data-aikey],[data-aikeydel],[data-aicards],[data-aimock],[data-aiblank],[data-aiopen],[data-bpstart],[data-bpskip],[data-aipic]');if(!t)return;const d=t.dataset;
+  const t=e.target.closest('[data-aikey],[data-aikeydel],[data-aicards],[data-aimock],[data-aiblank],[data-aiopen],[data-bpstart],[data-bptalk],[data-bpskip],[data-aipic]');if(!t)return;const d=t.dataset;
   if(t.hasAttribute('data-aikey'))aiKeySheet();
   else if(t.hasAttribute('data-aikeydel')){if(confirm('Remove your Claude API key from the server?'))fetch('/api/ai/key',{method:'DELETE'}).then(()=>{toast('Key removed');aiStatus(true)})}
   else if(t.hasAttribute('data-aicards')){const go=code=>aiLecturePicker(code,'Cards from which lecture?','Claude writes up to 20 cards; you pick which to keep.',x=>aiCardsFor(x.id));d.aicards?aiNeedLec(d.aicards,go):aiClassPicker('Cards from which class?',go)}
@@ -318,5 +321,6 @@ pv.addEventListener('click',e=>{
   else if(t.hasAttribute('data-aipic'))picSheet(d.aipic||null);
   else if(d.aiopen)aiOpen(d.aiopen);
   else if(d.bpstart)aiStartBlank(d.bpstart);
+  else if(d.bptalk)aiStartBlank(d.bptalk,{voice:1});
   else if(d.bpskip)nbDoc(d.bpskip).update({bpSkip:Date.now()}).then(()=>{NBS[d.bpskip]={...NBS[d.bpskip],bpSkip:Date.now()};render()}).catch(()=>{});
 });
