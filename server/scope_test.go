@@ -12,7 +12,7 @@ func TestClassScope(t *testing.T) {
 	defer func() { appDir, dataDir = oldApp, oldData }()
 	appDir, dataDir = t.TempDir(), t.TempDir()
 	os.MkdirAll(filepath.Join(appDir, "vendor", "scope"), 0o755)
-	os.WriteFile(filepath.Join(appDir, "vendor", "scope", "HS120.md"), []byte("mode: strict\n# Micro\nLecture 1: prokaryotes\n"), 0o644)
+	os.WriteFile(filepath.Join(appDir, "vendor", "scope", "HS120.md"), []byte("mode: focus\n# Micro\nLecture 1: prokaryotes\n"), 0o644)
 	os.WriteFile(filepath.Join(appDir, "vendor", "scope", "DH150.md"), []byte("# Theory\nLecture 1: ethics\n"), 0o644)
 
 	if txt, strict := classScope("HS120"); !strict || strings.Contains(txt, "mode:") || !strings.Contains(txt, "prokaryotes") {
@@ -27,7 +27,7 @@ func TestClassScope(t *testing.T) {
 		}
 	}
 	m := &aiMat{}
-	if r := addScope(m, "HS120", "cards"); !strings.Contains(r, "NOT on her exams") || !strings.Contains(r, "write fewer") || len(m.blocks) != 1 {
+	if r := addScope(m, "HS120", "cards"); !strings.Contains(r, "crossed out") || !strings.Contains(r, "Every slide still counts") || len(m.blocks) != 1 {
 		t.Errorf("strict cards rule = %q (%d blocks)", r, len(m.blocks))
 	}
 	if r := addScope(m, "DH150", "cards"); !strings.Contains(r, "guide") {

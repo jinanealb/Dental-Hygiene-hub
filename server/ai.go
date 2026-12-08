@@ -1017,9 +1017,9 @@ Stay within the material given. Use the terms and numbers exactly as her slides 
 Everything you write is shown to her: speak to her as "you" ("you wrote…", "you mixed up…"), never "she".`
 
 // classScope: scope/<CODE>.md (deploy.sh copies it to <app>/vendor/scope/): what a class's exams cover, from its
-// syllabus and what the teacher said in class. A first line "mode: strict" (HS120: the teacher uses the same slides for
-// other programs, so much of a deck is never examined) = Claude keeps to it; otherwise it's a guide and the slides stay
-// the main source.
+// syllabus and what the teacher said in class. A first line "mode: focus" (HS120: the teacher uses the same slides for
+// other programs and says in class what matters) = Exam stickers and syllabus topics first, crossed-out slides left out,
+// the rest still counts (her choice, Dec 8: not too strict); otherwise it's a guide and the slides stay the main source.
 var scopeCodeRe = regexp.MustCompile(`^[A-Z]{2}[0-9]{3}$`)
 
 func classScope(code string) (string, bool) {
@@ -1031,32 +1031,32 @@ func classScope(code string) (string, bool) {
 		return "", false
 	}
 	t := strings.TrimSpace(string(b))
-	strict := false
+	focus := false
 	if first, rest, ok := strings.Cut(t, "\n"); ok && strings.HasPrefix(strings.TrimSpace(first), "mode:") {
-		strict = strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(first), "mode:")) == "strict"
+		focus = strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(first), "mode:")) == "focus"
 		t = strings.TrimSpace(rest)
 	}
-	return t, strict
+	return t, focus
 }
 
 // addScope adds the class's exam scope to the material and returns the rule to put before the task ("" if none).
 func addScope(m *aiMat, code, task string) string {
-	t, strict := classScope(code)
+	t, focus := classScope(code)
 	if t == "" {
 		return ""
 	}
 	m.text("=== WHAT THE EXAMS COVER IN THIS CLASS (" + code + "), from the syllabus and what the teacher said in class ===\n" + clip(t, 20000))
-	if !strict {
+	if !focus {
 		return "The exam scope above is a guide: the slides stay the main source, but use it to pick what's most testable and to leave out clear side material.\n"
 	}
-	r := "IMPORTANT for this class: the teacher uses the same slides for other programs, so a lot of each deck is NOT on her exams. First find this lecture in the exam scope above. Slides with an Exam sticker, and what she wrote about what's on the exam, come first. Leave out slides and points outside that scope, even if they look important, and anything she crossed out or marked \"skip\"/\"ignore\"/\"not on exam\".\n"
+	r := "For this class: the teacher uses the same slides for other programs and says in class which points matter. Every slide still counts, EXCEPT slides or points she crossed out, scribbled over, or marked \"skip\"/\"ignore\"/\"not on exam\": leave those out completely. Priority: (1) slides with an Exam sticker and what she highlighted, circled or wrote; (2) slides that match this lecture's syllabus topics above; (3) the other slides: fewer, main ideas only.\n"
 	switch task {
 	case "cards":
-		r += "Cards only on in-scope points. If that leaves fewer cards than asked, write fewer.\n"
+		r += "Spread the cards in that order of priority; no cards from crossed-out slides.\n"
 	case "mock":
-		r += "Questions only on in-scope points.\n"
+		r += "Most questions on (1) and (2); none on crossed-out slides.\n"
 	case "blank":
-		r += "Score her only on in-scope points: out-of-scope slides never count as missed and get no cards.\n"
+		r += "Crossed-out slides never count as missed and get no cards. In \"missed\", list (1) and (2) points first.\n"
 	}
 	return r
 }

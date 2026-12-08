@@ -216,9 +216,10 @@ notes/history.md          what was built and why, decisions, known issues
 ## Exam scope per class (Dec 8 2026, her ask)
 - `scope/<CODE>.md` = what that class's exams cover (syllabus topics per lecture + exam dates + "What he said in class").
   Server `classScope`/`addScope` (ai.go) adds it to Claude's material for cards, mock exams, blank-page checks, and the tutor.
-  Line 1 `mode: strict` = keep to it (out-of-scope slides get no cards, never count as missed); no mode line = a guide
-  (slides stay the main source). deploy.sh copies to `/opt/chairside/vendor/scope/`; auto-update watches `scope/`.
-- **HS120 is strict**: the prof uses the same slides for other programs and says "only this point" in class. When she
+  Line 1 `mode: focus` = priority order (Exam stickers + her marks → syllabus topics → other slides, fewer cards) and
+  slides she **crossed out/scribbled over** are left out; unmarked slides still count (her choice Dec 8: "not too strict").
+  No mode line = a guide (slides stay the main source). deploy.sh copies to `/opt/chairside/vendor/scope/`; auto-update watches `scope/`.
+- **HS120 is focus mode**: the prof uses the same slides for other programs and says "only this point" in class. When she
   tells you what he said is (or isn't) on the exam, add it under "What he said in class" in `scope/HS120.md`.
   The other 10 classes have guide-mode files (from COURSES in semester.template.html, Dec 8). When a class's
   exam dates/coverage change, update its scope file too.

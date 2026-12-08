@@ -8,6 +8,8 @@ Newest first. Add a line whenever something meaningful changes.
   covers, but not slide-level detail (and the outline's objectives are broad). So the scope = syllabus topics + what he says.
 - `scope/<CODE>.md` (deployed to /opt/chairside/vendor/scope/): read by the server for cards, mock exams, blank-page checks
   and the tutor. `mode: strict` on line 1 (HS120 only) = Claude keeps to it and writes fewer cards if needed; no mode = guide.
+- Same day, her follow-up: not too strict. `strict` became `mode: focus`: unmarked slides still count (lower priority,
+  fewer cards); only slides she crossed out or scribbled over are left out.
 - Exam stickers on slides are now shown to Claude (red box in the slide picture + "EXAM STICKERS: slide …" line), and
   those slides get pictures first.
 
