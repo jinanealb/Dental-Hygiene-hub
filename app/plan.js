@@ -255,7 +255,7 @@ const isDeadline=it=>it.type==='assignment'||it.type==='skill';
 const byDate=(a,b)=>((a.d||'9')+(a.s||'')).localeCompare((b.d||'9')+(b.s||''));
 const dated=()=>ITEMS.filter(i=>i.d).sort(byDate);
 const sessionsOn=ds=>SESS.filter(s=>s.d===ds&&s.k==='class').sort((a,b)=>(a.s||'').localeCompare(b.s||''));
-const nextClassOf=code=>{const t=iso(today0());return SESS.find(s=>s.c===code&&s.k==='class'&&s.d>=t)};
+const nextClassOf=code=>{const t=iso(today0());return SESS.find(s=>s.c===code&&s.k==='class'&&!s.x&&s.d>=t)};
 const shortT=it=>it.type==='midterm'?'Midterm':it.type==='final'?'Final':it.type==='test'?it.title.replace(/\s*\(.*\)/,'').replace('Tooth ID bell-ringer','Bell ringer'):it.type==='skill'?'Clinic check':'Due';
 
 /* readings: ids that survive date changes */
@@ -333,6 +333,7 @@ function evRow(it){
 }
 function sesRow(s){
   const c=C[s.c];
+  if(s.x)return `<div class="ses cx" style="--c:${c.color}"><div class="tm num">${esc(fmtRc(s.s,s.e))}</div><div class="nm"><b>${esc(c.name)}</b><span>${esc(s.n||'Cancelled')}</span></div></div>`;
   return `<div class="ses" style="--c:${c.color}"><div class="tm num">${esc(fmtRc(s.s,s.e))}</div><div class="nm"><b>${esc(c.name)}</b>${s.r?`<span class="${onCampus(s.r)?'oc':''}">${esc(s.r.replace('📍 ',''))}</span>`:''}</div></div>`;
 }
 let editing=null;
@@ -395,7 +396,7 @@ function dayLines(ds){
   const tests=its.filter(isTest),other=its.filter(x=>!isTest(x));
   return [...tests.map(x=>({cls:'ex',c:x.code,txt:shortT(x)})),
     ...other.map(x=>({cls:'dl',c:x.code,txt:shortT(x)})),
-    ...ses.filter(s=>!tests.some(x=>x.code===s.c)).map(s=>({cls:onCampus(s.r)?'oc':'',c:s.c,txt:fmtShort(s.s,s.e)}))];
+    ...ses.filter(s=>!tests.some(x=>x.code===s.c)).map(s=>({cls:s.x?'cx':onCampus(s.r)?'oc':'',c:s.c,txt:s.x?'Cancelled':fmtShort(s.s,s.e)}))];
 }
 let calMode=(()=>{try{return localStorage.getItem('cs-calmode')||'3w'}catch(e){return '3w'}})(),calOff=0,calMonth=null;
 function calCells(start,n,month){
@@ -515,7 +516,7 @@ function weekBody(){
     const ses=sessionsOn(ds),its=ITEMS.filter(x=>x.d===ds);
     if(i>=5&&!ses.length&&!its.length)continue;
     const timed=its.filter(x=>x.s);
-    const bl=[...ses.filter(s=>!timed.some(x=>x.code===s.c&&toH(x.s)<toH(s.e)&&(x.e?toH(x.e):toH(x.s)+1)>toH(s.s))).map(s=>({a:toH(s.s),b:toH(s.e),code:s.c,lab:fmtShort(s.s,s.e),cls:'',room:s.r})),
+    const bl=[...ses.filter(s=>!timed.some(x=>x.code===s.c&&toH(x.s)<toH(s.e)&&(x.e?toH(x.e):toH(x.s)+1)>toH(s.s))).map(s=>({a:toH(s.s),b:toH(s.e),code:s.c,lab:s.x?'Cancelled':fmtShort(s.s,s.e),cls:s.x?'cx':'',room:s.x?null:s.r})),
       ...timed.map(x=>({a:toH(x.s),b:x.e?toH(x.e):toH(x.s)+1,code:x.code,lab:shortT(x)==='Due'?x.title.replace('Assignment: ',''):shortT(x).toUpperCase(),cls:isTest(x)?'exam':'due',tm:fmtShort(x.s,x.e)}))];
     days.push({d,ds,bl:lanes(bl),allday:its.filter(x=>!x.s),brk:breaks.has(ds)});
   }
@@ -533,7 +534,7 @@ function weekBody(){
   }
   html+=`</div>`;
   const end=addDays(weekStart,6);
-  let mins=0;for(const d of days)for(const s of sessionsOn(d.ds))mins+=(toH(s.e)-toH(s.s))*60;
+  let mins=0;for(const d of days)for(const s of sessionsOn(d.ds).filter(s=>!s.x))mins+=(toH(s.e)-toH(s.s))*60;
   weekMins=mins;
   return `<div class="weeknav"><button class="btn" data-wk="-1" aria-label="Previous week">‹</button><div style="text-align:center"><b class="num">${MON[weekStart.getMonth()]} ${weekStart.getDate()} – ${MON[end.getMonth()]} ${end.getDate()}</b><div><button class="linkbtn" data-wk="0">This week</button></div></div><button class="btn" data-wk="1" aria-label="Next week">›</button></div>
     ${html}
@@ -660,12 +661,12 @@ function viewClasses(){
     ${cvStatus()}`;
 }
 function pattern(code){
-  const m={};for(const s of SESS.filter(s=>s.c===code&&s.k==='class')){const k=pd(s.d).getDay()+'|'+s.s+'|'+s.e;m[k]=(m[k]||0)+1}
+  const m={};for(const s of SESS.filter(s=>s.c===code&&s.k==='class'&&!s.x)){const k=pd(s.d).getDay()+'|'+s.s+'|'+s.e;m[k]=(m[k]||0)+1}
   return Object.entries(m).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,4).map(([k,n])=>{const[d,s,e]=k.split('|');return `${DOW[d]} ${fmtR(s,e)} (${n}×)`});
 }
 function viewClass(code){
   const c=C[code];if(!c)return viewClasses();
-  const cls=SESS.filter(s=>s.c===code&&s.k==='class'),first=cls[0],last=cls[cls.length-1];
+  const cls=SESS.filter(s=>s.c===code&&s.k==='class'&&!s.x),first=cls[0],last=cls[cls.length-1];
   const g=courseGrade(c),totalW=c.grading.reduce((a,x)=>a+(x.w||0),0);
   let need='';
   if(g&&totalW){const remW=totalW-g.doneW;if(remW>0){const req=(PASS*totalW/100-g.earned)/remW*100;need=req<=0?`You’ve already secured ${PASS}%.`:req>100?`${PASS}% is out of reach. Talk to your prof.`:`To finish at ${PASS}%, average <b class="num">${req.toFixed(1)}%</b> on the remaining ${remW}%.`}else need=`Final mark: ${g.avg.toFixed(1)}%`}

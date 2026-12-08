@@ -352,3 +352,10 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - Fixed while testing: pen input tried to make an ink layer on the said page (nbSurface now skips pages without .inkHost).
 - Same day: her palm pinch-zoomed the whole website while writing. Her answers: block it on iPad + iPhone everywhere, keep
   pinch on notebook pages, add pinch zoom to book pages, leave the laptop alone. Done in extras.js + viewport meta.
+
+## Dec 8 2026: DH150 syllabus edited Dec 7
+- Prof posted a new syllabus (and a Dec 3 announcement: class cancelled, midterm moved to the new year).
+- Changes: Dec 3 cancelled (L7 on Dec 8), Dec 10 class (L8 + L9 + midterm review), midterm Fri Jan 8 1–3 pm.
+- Her answers: hub + Google Calendar; show Dec 3 as cancelled; move readings with the classes (checkmarks kept);
+  midterm = L1–L9 per syllabus with a "confirm" note; "Assignment #2" goes in Still to find out.
+- New: cancelled sessions (`x:1`) in sessions.json, struck through in Coming up / Week, skipped for class counts and "next class".

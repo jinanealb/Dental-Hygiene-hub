@@ -316,5 +316,9 @@ GE120 Psychology · DH110 Professionalism · EN101 College English & Computers. 
 - Test start times for Stats, Micro, Infection Control (set to class times for now).
 - Due dates: Stats Research Paper Critique, Micro pathogenic bacteria assignment, Histology & A&P assignments/tests, English items.
 - Clinic I skill-evaluation dates. Where each exam is held.
-- Updated Sem I schedule (Nov 30) beats older sources, but confirm with profs: DH150 Jan 8 = 9–12 (syllabus said 11–2);
+- DH150 syllabus edited Dec 7 (`course-docs/DH150-theory1-syllabus-edited-2026-12-07.txt`): Dec 3 class cancelled (L7 → Dec 8;
+  sessions.json `x:1` + `n` = cancelled, drawn struck through), Dec 10 = class (L8, L9, midterm review), **midterm Fri Jan 8 1–3 pm**
+  (after L12 9–12). Syllabus still says midterm = L1–L9: confirm. "Assignment #2" next to L13 but marks list one assignment: ask.
+  Hub + Google Calendar updated.
+- Updated Sem I schedule (Nov 30) beats older sources, but confirm with profs:
   DH133 final = Tue Mar 16 2:30–4:30 (prof's Important Dates said Mon Mar 8). Hub + Google Calendar both follow the schedule.

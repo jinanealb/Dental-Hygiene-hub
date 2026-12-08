@@ -400,3 +400,8 @@ html.server #btnPhone{display:none!important}
 .ic-bm{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 3.5h11v17l-5.5-4-5.5 4z'/%3E%3C/svg%3E")}
 .ic-gear{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7'/%3E%3Ccircle cx='12' cy='12' r='6.2'/%3E%3C/svg%3E")}
 .ic-mic{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7'/%3E%3C/svg%3E")}
+
+/* cancelled class (sessions.json x:1) */
+#pv .mc i.cx{background:transparent;border-left-style:dashed;color:#8a8496;text-decoration:line-through}
+#pv .ses.cx{opacity:.6}#pv .ses.cx .tm{text-decoration:line-through}
+#pv .blk.cx{background:repeating-linear-gradient(135deg,transparent 0 4px,color-mix(in srgb,var(--c) 10%,white) 4px 8px);color:#8a8496;text-decoration:line-through}
