@@ -350,3 +350,5 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - Top bar: one Claude menu + bookmark icon by the page number (was Ask · Claude · Class ended). Stickers: only Exam.
   Neon pen: glow around the tip so it doesn't look like the ballpoint.
 - Fixed while testing: pen input tried to make an ink layer on the said page (nbSurface now skips pages without .inkHost).
+- Same day: her palm pinch-zoomed the whole website while writing. Her answers: block it on iPad + iPhone everywhere, keep
+  pinch on notebook pages, add pinch zoom to book pages, leave the laptop alone. Done in extras.js + viewport meta.

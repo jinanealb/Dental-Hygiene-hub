@@ -192,6 +192,9 @@ notes/history.md          what was built and why, decisions, known issues
 - **Top bar** of a lecture notebook: one **✦ Claude** menu (Ask the tutor · Blank page (write or talk) · Cards from this lecture ·
   Picture cards), and "Class ended" is now a bookmark icon next to the page number (filled purple on a bookmarked slide,
   `bpStopSync`). Blank-page notebooks show Talk + Check with Claude (no tutor there).
+- **No whole-page zoom** (Dec 8, her palm pinched the website while writing): viewport `maximum-scale=1,user-scalable=no` +
+  document-level `gesturestart/change/end` preventDefault (extras.js; Safari-only events, so the laptop keeps Ctrl+zoom).
+  Pinch still zooms the notebook pages (notes.js) and now the **book pages** too (`#scroller` → CSS preview, then `setZoom`).
 - **Stickers**: only Exam in the picker (`STK_ORDER=["exam"]`); old stickers still draw. **Neon pen** icon has a glow + rays at the tip.
 - Tested: Go test with a fake STT; Chromium with a fake mic + fake ElevenLabs (record → text → saved doc, typed entry, bookmark,
   menu, `-ai-preview` shows the said text). Not yet tried with the real ElevenLabs STT or on her iPhone/iPad mic.

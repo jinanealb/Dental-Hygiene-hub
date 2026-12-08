@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Chairside Study</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3602,6 +3602,34 @@ if ("serviceWorker" in navigator && location.protocol === "https:" && window.__L
   }
   document.addEventListener("visibilitychange", () => { if (document.hidden) hiddenAt = Date.now(); else if (Date.now() - hiddenAt > 30000) check(); });
   setInterval(() => { if (!document.hidden) check(); }, 30 * 60 * 1000);
+})();
+
+/* No whole-page zoom on iPad/iPhone (Dec 8 2026: her palm pinched the whole website while writing).
+   Safari ignores user-scalable=no in a normal tab, but cancelling its "gesture" events stops the page zoom.
+   Only Safari fires these, so the laptop keeps Ctrl+scroll zoom. The notes pages and the book pages
+   still zoom by themselves with a pinch (their own handlers, below and in notes.js). */
+(function () {
+  const stop = e => e.preventDefault();
+  for (const t of ["gesturestart", "gesturechange", "gestureend"]) document.addEventListener(t, stop, { passive: false });
+  // Books: pinch zooms the book page (preview with a CSS scale, then a real re-layout at the end)
+  const sc = document.getElementById("scroller"), pg = document.getElementById("pages");
+  if (!sc || !pg) return;
+  let z0 = 1, on = false;
+  sc.addEventListener("gesturestart", e => {
+    e.preventDefault(); if (typeof S === "undefined" || (!S.idx && !isEpub())) return;
+    on = true; z0 = S.zoom || 1;
+    pg.style.transformOrigin = `${sc.scrollLeft + sc.clientWidth / 2}px ${sc.scrollTop + sc.clientHeight / 2}px`;
+  });
+  sc.addEventListener("gesturechange", e => {
+    e.preventDefault(); if (!on) return;
+    const lim = isEpub() ? [0.75, 1.8] : [0.5, 3], z = Math.max(lim[0], Math.min(lim[1], z0 * e.scale));
+    pg.style.transform = `scale(${z / z0})`;
+  });
+  sc.addEventListener("gestureend", e => {
+    e.preventDefault(); if (!on) return; on = false;
+    pg.style.transform = ""; const z = z0 * e.scale;
+    if (Math.abs(z - z0) > 0.03) setZoom(z);
+  });
 })();
 
 /* ================= Ink engine (notebooks + Books Pencil) =================
