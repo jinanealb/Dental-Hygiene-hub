@@ -192,6 +192,11 @@ notes/history.md          what was built and why, decisions, known issues
 - **Top bar** of a lecture notebook: one **✦ Claude** menu (Ask the tutor · Blank page (write or talk) · Cards from this lecture ·
   Picture cards), and "Class ended" is now a bookmark icon next to the page number (filled purple on a bookmarked slide,
   `bpStopSync`). Blank-page notebooks show Talk + Check with Claude (no tutor there).
+- **Change a blank page's slides after making it** (Dec 8, her ask): top-bar chip "Slides 5–12 ▾" (`bpChip`) → Show these slides
+  (opens/jumps the side pane) or Change slides (`bpChange` → `bpPickPart(...,cur)` with the current range marked/prefilled →
+  `bpSetRange`: saves `bp` + renames the title suffix, moves the side pane, never touches bookmarks). **Check with Claude now
+  always confirms first** ("Claude will compare your page with slides 5–12 of …" · Change slides · Check). An old Claude result
+  stays; she re-checks when she wants.
 - **No whole-page zoom** (Dec 8, her palm pinched the website while writing): viewport `maximum-scale=1,user-scalable=no` +
   document-level `gesturestart/change/end` preventDefault (extras.js; Safari-only events, so the laptop keeps Ctrl+zoom).
   Pinch still zooms the notebook pages (notes.js) and now the **book pages** too (`#scroller` → CSS preview, then `setZoom`).

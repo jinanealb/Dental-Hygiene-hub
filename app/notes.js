@@ -297,8 +297,9 @@ async function openNotebook(id){
   const isLec=V.doc.kind==='cv'||V.doc.kind==='pdf';
   const aiB=isLec||V.doc.bp?(typeof aiNbButton==='function'?aiNbButton(V):null):(typeof tutorNbButton==='function'?tutorNbButton(V):null);
   const talkB=V.doc.bp&&typeof saidTalkButton==='function'?saidTalkButton(V):null;
+  const bpB=V.doc.bp&&typeof bpChip==='function'?bpChip(V):null;
   const stopB=V.stopB=typeof bpStopButton==='function'?bpStopButton(V):null;
-  nbView.replaceChildren(h('div',{class:'nbTop'},back,title,h('span',{class:'grow'}),talkB,aiB,V.topPg,stopB,findB,gridB,pdfB,splitB,addPg,zoomOut,zoomIn,save),h('div',{class:'nbTools'},V.tb),V.panes);
+  nbView.replaceChildren(h('div',{class:'nbTop'},back,title,h('span',{class:'grow'}),bpB,talkB,aiB,V.topPg,stopB,findB,gridB,pdfB,splitB,addPg,zoomOut,zoomIn,save),h('div',{class:'nbTools'},V.tb),V.panes);
   nbView.classList.remove('split');
   const jump=NBJUMP&&NBJUMP.id===id?NBJUMP.k:null;NBJUMP=null;
   await paneLoad(V,jump);

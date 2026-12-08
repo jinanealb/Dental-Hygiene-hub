@@ -1070,6 +1070,9 @@ body.noting #aiBar{bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
 /* Dec 8: bookmark = icon next to the page number (filled when this slide is where a class ended) */
 .tbBtn.bpStopB .tbl{display:none}.tbBtn.bpStopB .ic{width:17px;height:17px}.tbBtn.bpStopB.on{color:#7c3aed;background:#f1ecff;border-color:#c9b8ff}
 
+/* blank page: which slides it's about (top bar chip) */
+.tbBtn.bpRangeB{white-space:nowrap;color:#5b21b6;border-color:#d9ccff;background:#f7f3ff}
+
 /* ---------- Tutor panel (tutor.js) ---------- */
 #tutor{position:fixed;top:0;right:0;bottom:0;z-index:85;width:min(440px,100vw);background:var(--surface,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-8px 0 24px rgba(30,20,60,.12);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #tutor[hidden]{display:none}
@@ -6655,8 +6658,9 @@ async function openNotebook(id){
   const isLec=V.doc.kind==='cv'||V.doc.kind==='pdf';
   const aiB=isLec||V.doc.bp?(typeof aiNbButton==='function'?aiNbButton(V):null):(typeof tutorNbButton==='function'?tutorNbButton(V):null);
   const talkB=V.doc.bp&&typeof saidTalkButton==='function'?saidTalkButton(V):null;
+  const bpB=V.doc.bp&&typeof bpChip==='function'?bpChip(V):null;
   const stopB=V.stopB=typeof bpStopButton==='function'?bpStopButton(V):null;
-  nbView.replaceChildren(h('div',{class:'nbTop'},back,title,h('span',{class:'grow'}),talkB,aiB,V.topPg,stopB,findB,gridB,pdfB,splitB,addPg,zoomOut,zoomIn,save),h('div',{class:'nbTools'},V.tb),V.panes);
+  nbView.replaceChildren(h('div',{class:'nbTop'},back,title,h('span',{class:'grow'}),bpB,talkB,aiB,V.topPg,stopB,findB,gridB,pdfB,splitB,addPg,zoomOut,zoomIn,save),h('div',{class:'nbTools'},V.tb),V.panes);
   nbView.classList.remove('split');
   const jump=NBJUMP&&NBJUMP.id===id?NBJUMP.k:null;NBJUMP=null;
   await paneLoad(V,jump);
@@ -7791,18 +7795,19 @@ function bpParts(lecId){
   return out;
 }
 // which slides this blank page covers: the class parts from the bookmarks, the whole lecture, or "up to slide N"
-function bpPickPart(lecId,head,go,forCards){
+function bpPickPart(lecId,head,go,forCards,cur){
   const d=nbDocFor(lecId);if(!d){toast('Couldn’t find that lecture.');return}
   const parts=bpParts(lecId),N=lecN(d);
-  const def=forCards?[...parts].reverse().find(x=>x.stop):parts.find(x=>x.stop&&!x.done)||parts.find(x=>!x.done);
+  const same=x=>cur&&!cur.whole&&cur.from===x.from&&cur.to===x.to;
+  const def=cur?parts.find(same):forCards?[...parts].reverse().find(x=>x.stop):parts.find(x=>x.stop&&!x.done)||parts.find(x=>!x.done);
   const pick=r=>{closeSheet();go(r)};
-  const upTo=h('input',{type:'number',min:1,max:N||999,inputmode:'numeric',placeholder:'slide',style:{width:'80px'}});
-  const from=h('input',{type:'number',min:1,max:N||999,inputmode:'numeric',value:'1',style:{width:'70px'}});
+  const upTo=h('input',{type:'number',min:1,max:N||999,inputmode:'numeric',placeholder:'slide',value:cur&&cur.from&&cur.to?String(cur.to):'',style:{width:'80px'}});
+  const from=h('input',{type:'number',min:1,max:N||999,inputmode:'numeric',value:cur&&cur.from?String(cur.from):'1',style:{width:'70px'}});
   openSheet(h('h3',{},head),
     h('p',{class:'small muted',style:{margin:0}},parts.length?'Claude only checks the slides you pick.':'No “class ended” bookmark in this lecture yet. If the class didn’t finish it, pick where you stopped so Claude doesn’t check the rest.'),
     ...parts.map(x=>h('button',{class:'pcard aiact'+(x===def?' on':''),onclick:()=>pick({from:x.from,to:x.to})},
-      h('b',{},`${x.stop?'Class '+x.n:'The rest'} · ${bpLabel(x)}`),h('span',{class:'sub'},x.done&&!forCards?'✓ You already did a blank page for this part':x.stop?'Ends at your bookmark':'Not taught yet, or taught after your last bookmark'))),
-    h('button',{class:'pcard aiact'+(!parts.length?' on':''),onclick:()=>pick(null)},h('b',{},'Whole lecture'+(N?` · ${N} slides`:'')),h('span',{class:'sub'},'Every slide counts')),
+      h('b',{},`${x.stop?'Class '+x.n:'The rest'} · ${bpLabel(x)}`),h('span',{class:'sub'},same(x)?'What this page covers now':x.done&&!forCards&&!cur?'✓ You already did a blank page for this part':x.stop?'Ends at your bookmark':'Not taught yet, or taught after your last bookmark'))),
+    h('button',{class:'pcard aiact'+((cur?cur.whole:!parts.length)?' on':''),onclick:()=>pick(null)},h('b',{},'Whole lecture'+(N?` · ${N} slides`:'')),h('span',{class:'sub'},cur&&cur.whole?'What this page covers now':'Every slide counts')),
     h('div',{class:'bpRange'},h('span',{},'Slides'),from,h('span',{},'to'),upTo,h('button',{class:'btn',onclick:()=>{const a=Math.max(1,from.value|0),b=upTo.value|0;if(!b||b<a){toast('Type the last slide you covered.');upTo.focus();return}pick({from:a,to:N?Math.min(b,N):b})}},'Use these')),
     h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Cancel')));
 }
@@ -7844,13 +7849,21 @@ async function aiMakeBlank(lecId,r,o={}){
   NBS[id]=doc;closeSheet();location.hash='#nb-'+id;
 }
 const bpFor=lecId=>Object.entries(NBS).filter(([,n])=>n.bp&&n.bp.lec===lecId).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
-async function aiCheckBlank(bpId){
+async function aiCheckBlank(bpId,o={}){
   const P=[NBV,NB2].find(x=>x&&x.id===bpId);
   const d=P?P.doc:NBS[bpId];if(!d||!d.bp)return;
   // older blank pages have no range: ask which part, so Claude doesn't mark it against the whole lecture
   if(!d.bp.from&&!d.bp.whole){bpPickPart(d.bp.lec,'Which slides does this page cover?',r=>{
     const bp=r?{lec:d.bp.lec,from:r.from,to:r.to}:{lec:d.bp.lec,whole:1};
-    if(P)nbSave({bp},P);nbDoc(bpId).update({bp}).then(()=>{NBS[bpId]={...(NBS[bpId]||d),bp};aiCheckBlank(bpId)}).catch(()=>toast('Couldn’t save. Check your connection.'))});return}
+    bpSetRange(bpId,r,{quiet:1}).then(ok=>{if(ok)aiCheckBlank(bpId,{go:1})})});return}
+  // Dec 8: say which slides Claude will use, with a way to change them, before anything is sent
+  if(!o.go){const lt=(nbDocFor(d.bp.lec)||{}).title||'the lecture';
+    openSheet(h('h3',{},h('i',{class:'ic ic-spark'}),' Check with Claude'),
+      h('p',{style:{margin:0}},'Claude will compare your page with ',h('b',{},bpChipText(d.bp).toLowerCase()),' of ',h('b',{},lt),'.'),
+      h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Cancel'),h('span',{class:'grow'}),
+        h('button',{class:'btn',onclick:()=>{closeSheet();bpChange(bpId,()=>aiCheckBlank(bpId,{go:1}))}},'Change slides'),
+        h('button',{class:'btn primary',onclick:()=>{closeSheet();aiCheckBlank(bpId,{go:1})}},'Check')));
+    return}
   try{await InkStore.flush&&InkStore.flush()}catch(e){}
   const rg=bpRange(d.bp);
   const jid=await aiRun({kind:'blank',bp:bpId,lec:d.bp.lec,code:d.code,title:(d.title||'').replace(/^Blank page · /,'')+(rg&&!/slide/i.test(d.title||'')?' · '+bpLabel(rg).toLowerCase():'')});
@@ -7887,6 +7900,48 @@ function bpTodayCard(){
   return `<div class="pcard bpday"><div class="fch"><div><h3>Blank pages to do</h3><div class="sub">Write or say what you remember from each lecture, slides beside you. Claude checks it.</div></div></div>
     <div class="list">${L.slice(0,4).map(n=>`<div class="fcrow">${fcChip(n.code)}<div class="fcrn"><b>${esc(n.title||'Lecture')}</b><span class="sub">${n.part?esc(bpLabel(n.part))+' · ':''}Opened ${esc(cvAgo(new Date(n.openedAt).toISOString()))}</span></div><button class="btn" data-bptalk="${esc(n.id)}" title="Say it out loud"><i class="ic ic-mic"></i> Talk</button><button class="btn primary" data-bpstart="${esc(n.id)}">Write</button><button class="linkbtn" data-bpskip="${esc(n.id)}">Skip</button></div>`).join('')}</div>
     ${L.length>4?`<div class="sub">+ ${L.length-4} more</div>`:''}</div>`;
+}
+
+/* ---- which slides a blank page covers: see and change them after it's made (Dec 8, her ask) ----
+   Top-bar chip "Slides 5–12" → Show these slides / Change slides. Changing renames the page, moves the slides
+   beside it, and never touches the class bookmarks. An old Claude result stays; she re-checks when she wants. */
+const bpChipText=bp=>bp.whole?'Whole lecture':bp.from?bpLabel(bpRange(bp)):'Which slides?';
+function bpChip(V){
+  const d=V.doc;if(!d.bp||!d.bp.lec)return null;
+  const b=V.bpB=h('button',{class:'tbBtn bpRangeB',title:'Slides this blank page is about',onclick:e=>{e.stopPropagation();bpChipSheet(V.id)}},h('span',{class:'num'},bpChipText(d.bp)),' ▾');
+  return b;
+}
+function bpChipSheet(bpId){
+  const P=[NBV,NB2].find(x=>x&&x.id===bpId),d=P?P.doc:NBS[bpId];if(!d||!d.bp)return;
+  const lt=(nbDocFor(d.bp.lec)||{}).title||'Lecture';
+  openSheet(h('h3',{},'This blank page is about'),h('p',{class:'small muted',style:{margin:0}},`${lt} · ${bpChipText(d.bp)}`),
+    h('button',{class:'pcard aiact',onclick:()=>{closeSheet();bpShowSlides(d.bp)}},h('b',{},'Show these slides'),h('span',{class:'sub'},'Opens them beside your page, at the first one')),
+    h('button',{class:'pcard aiact',onclick:()=>{closeSheet();bpChange(bpId)}},h('b',{},'Change slides'),h('span',{class:'sub'},'Picked the wrong ones? Claude will only check the new ones.')),
+    h('div',{class:'row end'},h('button',{class:'btn',onclick:closeSheet},'Close')));
+}
+function bpShowSlides(bp){
+  const k='p'+Math.max(1,bp.from|0);
+  if(NB2&&NB2.id===bp.lec){nbJumpTo(k,NB2);return}
+  if(NBV&&NBV.id===bp.lec){nbJumpTo(k,NBV);return}
+  if(NBV)openSecond(bp.lec,k);
+}
+function bpChange(bpId,then){
+  const P=[NBV,NB2].find(x=>x&&x.id===bpId),d=P?P.doc:NBS[bpId];if(!d||!d.bp)return;
+  bpPickPart(d.bp.lec,'Which slides is this page about?',r=>bpSetRange(bpId,r).then(ok=>{if(ok&&then)then()}),false,d.bp.whole?{whole:1}:bpRange(d.bp));
+}
+async function bpSetRange(bpId,r,o={}){
+  const P=[NBV,NB2].find(x=>x&&x.id===bpId),d=P?P.doc:NBS[bpId];if(!d||!d.bp)return false;
+  const lec=d.bp.lec,bp=r?{lec,from:r.from,to:r.to}:{lec,whole:1};
+  const base=(d.title||'Blank page').replace(/ · (slides? \d+.*|whole lecture)$/i,'');
+  const title=r?`${base} · ${bpLabel(r).toLowerCase()}`:base;
+  try{await nbDoc(bpId).update({bp,title})}catch(e){toast('Couldn’t save. Check your connection.');return false}
+  NBS[bpId]={...(NBS[bpId]||d),bp,title};
+  if(P){P.doc={...P.doc,bp,title};if(P.local&&('bp' in P.local||'title' in P.local))P.local={...P.local,bp,title};
+    if(P===NBV){const t=nbView.querySelector('.nbTitle b');if(t)t.textContent=title}
+    if(P.bpB)P.bpB.firstChild.textContent=bpChipText(bp);
+    const hb=P.head&&P.head.querySelector('b');if(hb)hb.textContent=title}
+  if(!o.quiet){bpShowSlides(bp);toast(`This page is now about ${bpChipText(bp).toLowerCase()}.${d.bpJob?' Tap Check with Claude to check it again.':''}`,3500)}
+  return true;
 }
 
 /* ---- the notebook's ✦ button ---- */

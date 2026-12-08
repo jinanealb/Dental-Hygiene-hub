@@ -45,3 +45,6 @@ body.noting #aiBar{bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
 
 /* Dec 8: bookmark = icon next to the page number (filled when this slide is where a class ended) */
 .tbBtn.bpStopB .tbl{display:none}.tbBtn.bpStopB .ic{width:17px;height:17px}.tbBtn.bpStopB.on{color:#7c3aed;background:#f1ecff;border-color:#c9b8ff}
+
+/* blank page: which slides it's about (top bar chip) */
+.tbBtn.bpRangeB{white-space:nowrap;color:#5b21b6;border-color:#d9ccff;background:#f7f3ff}

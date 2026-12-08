@@ -359,3 +359,6 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - Her answers: hub + Google Calendar; show Dec 3 as cancelled; move readings with the classes (checkmarks kept);
   midterm = L1–L9 per syllabus with a "confirm" note; "Assignment #2" goes in Still to find out.
 - New: cancelled sessions (`x:1`) in sessions.json, struck through in Coming up / Week, skipped for class counts and "next class".
+- Same day: she picked the wrong slides for a blank page and couldn't fix it. Her answers: chip in the top bar AND a confirm
+  on Check with Claude; changing jumps the slides beside the page; rename the page; keep old Claude result (re-check by hand);
+  bookmarks untouched.
