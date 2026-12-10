@@ -12,7 +12,8 @@ function fcFaces(c){
   const n=c.note||FC.note(c.n)||{};
   if(n.type==='occl')return picFaces(c,n);
   if(n.type==='cloze')return{front:fcCloze(n.f,c.o,false),back:fcCloze(n.f,c.o,true)+(n.x?`<div class="fcx">${fcPlain(n.x)}</div>`:'')};
-  return{front:fcPlain(n.f),back:fcPlain(n.f)+`<hr>`+fcPlain(n.b)+(n.x?`<div class="fcx">${fcPlain(n.x)}</div>`:'')};
+  const im=n.type==='image'&&n.img?`<img class="fcimg" src="${esc(/^\//.test(n.img)?n.img:blobUrl(n.img))}" alt="">`:'';
+  return{front:im+fcPlain(n.f),back:im+fcPlain(n.f)+`<hr>`+fcPlain(n.b)+(n.x?`<div class="fcx">${fcPlain(n.x)}</div>`:'')};
 }
 function fcSource(n){
   const s=n&&n.src;if(!s||!s.id)return '';
@@ -233,7 +234,8 @@ FC.start();
    The list lives here (the app page is always fetched fresh; /vendor/ is cached forever by the service worker,
    so a pack file never changes: new cards = a new pack). Each pack is added once, recorded in data/users/<uid>/packs
    (synced, so a card she deletes doesn't come back on another device); note ids are fixed, so nothing is doubled. */
-const FC_PACKS=[{id:'hs121-quiz1',file:'hs121-quiz1.json'}];
+/* A pack can also list "drop": ids of older pack cards it replaces (deleted once, when the pack is added). */
+const FC_PACKS=[{id:'hs121-quiz1',file:'hs121-quiz1.json'},{id:'hs121-whmis',file:'hs121-whmis.json'}];
 async function fcPacks(){
   if(!S.db||!S.uid||!FC_PACKS.length)return;
   try{
@@ -243,6 +245,7 @@ async function fcPacks(){
     for(const p of todo){
       const j=await fetch('/vendor/packs/'+p.file).then(r=>r.ok?r.json():null).catch(()=>null);
       if(!j||!Array.isArray(j.notes))continue;
+      for(const d of j.drop||[])if(FC.note(d))FC.deleteNote(d);
       for(const x of j.notes){if(!x.id||FC.note(x.id))continue;const{id,...v}=x;
         FC.saveNote({type:'basic',wk:null,src:{k:'slide',id:'',p:null},status:'active',...v},id);n++}
       done[p.id]=Date.now();await ref.set(done);

@@ -1022,6 +1022,9 @@ body.fcopen{overflow:hidden}
 #pv .fccls{display:flex;flex-direction:column;gap:9px}
 #pv .fcbtns{display:flex;flex-wrap:wrap;gap:6px}
 
+/* picture on the front (type 'image', e.g. WHMIS symbols) */
+#fcRev .fcimg{display:block;width:170px;height:170px;object-fit:contain;margin:0 auto 10px}
+
 /* ---------- Claude (ai.js) ---------- */
 #aiBar{position:fixed;right:12px;bottom:calc(var(--nav-h,0px) + env(safe-area-inset-bottom,0px) + 12px);z-index:80;width:min(92vw,360px);display:flex;flex-direction:column;gap:6px;--c:#7c3aed}
 body.noting #aiBar{bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
@@ -6936,7 +6939,8 @@ function fcFaces(c){
   const n=c.note||FC.note(c.n)||{};
   if(n.type==='occl')return picFaces(c,n);
   if(n.type==='cloze')return{front:fcCloze(n.f,c.o,false),back:fcCloze(n.f,c.o,true)+(n.x?`<div class="fcx">${fcPlain(n.x)}</div>`:'')};
-  return{front:fcPlain(n.f),back:fcPlain(n.f)+`<hr>`+fcPlain(n.b)+(n.x?`<div class="fcx">${fcPlain(n.x)}</div>`:'')};
+  const im=n.type==='image'&&n.img?`<img class="fcimg" src="${esc(/^\//.test(n.img)?n.img:blobUrl(n.img))}" alt="">`:'';
+  return{front:im+fcPlain(n.f),back:im+fcPlain(n.f)+`<hr>`+fcPlain(n.b)+(n.x?`<div class="fcx">${fcPlain(n.x)}</div>`:'')};
 }
 function fcSource(n){
   const s=n&&n.src;if(!s||!s.id)return '';
@@ -7157,7 +7161,8 @@ FC.start();
    The list lives here (the app page is always fetched fresh; /vendor/ is cached forever by the service worker,
    so a pack file never changes: new cards = a new pack). Each pack is added once, recorded in data/users/<uid>/packs
    (synced, so a card she deletes doesn't come back on another device); note ids are fixed, so nothing is doubled. */
-const FC_PACKS=[{id:'hs121-quiz1',file:'hs121-quiz1.json'}];
+/* A pack can also list "drop": ids of older pack cards it replaces (deleted once, when the pack is added). */
+const FC_PACKS=[{id:'hs121-quiz1',file:'hs121-quiz1.json'},{id:'hs121-whmis',file:'hs121-whmis.json'}];
 async function fcPacks(){
   if(!S.db||!S.uid||!FC_PACKS.length)return;
   try{
@@ -7167,6 +7172,7 @@ async function fcPacks(){
     for(const p of todo){
       const j=await fetch('/vendor/packs/'+p.file).then(r=>r.ok?r.json():null).catch(()=>null);
       if(!j||!Array.isArray(j.notes))continue;
+      for(const d of j.drop||[])if(FC.note(d))FC.deleteNote(d);
       for(const x of j.notes){if(!x.id||FC.note(x.id))continue;const{id,...v}=x;
         FC.saveNote({type:'basic',wk:null,src:{k:'slide',id:'',p:null},status:'active',...v},id);n++}
       done[p.id]=Date.now();await ref.set(done);
@@ -7217,7 +7223,7 @@ function fcListSheet(code,query=''){
     for(const [id,n] of notes){const t=txt(n),bk=n.type==='occl'?'':String(n.b||'');
       if(s&&!(t+' '+bk+' '+(n.x||'')).toLowerCase().includes(s))continue;if(++k>200)break;
       list.append(h('button',{class:'fcrow fcedit',onclick:()=>fcEditSheet(id,()=>fcListSheet(code,q.value))},
-        n.type==='occl'&&n.img?h('img',{class:'fcthumb',src:blobUrl(n.img),alt:'',loading:'lazy'}):'',
+        (n.type==='occl'||n.type==='image')&&n.img?h('img',{class:'fcthumb',src:/^\//.test(n.img)?n.img:blobUrl(n.img),alt:'',loading:'lazy'}):'',
         h('div',{class:'fcrn'},h('b',{},n.type==='occl'?h('i',{class:'ic ic-pic'}):'',n.type==='occl'?` ${(n.masks||[]).length} spot${(n.masks||[]).length===1?'':'s'}`:t),h('span',{class:'sub'},n.type==='occl'?t:bk)),h('span',{class:'sub'},'✎')))}
     if(!k)list.append(h('p',{class:'sub'},'No card matches.'))};
   q.oninput=paint;paint();

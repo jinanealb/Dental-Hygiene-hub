@@ -158,6 +158,10 @@ notes/history.md          what was built and why, decisions, known issues
 - On load (`planStoreReady` → `fcPacks()`), each pack not in doc `data/users/<uid>/packs` is added with `FC.saveNote`
   (ids already present are skipped), then recorded there, so a card she deletes never comes back. Toast "N new flashcards added".
 - `/vendor/` is cache-first in the service worker: never edit a published pack file; more cards = a new pack id/file.
+- Picture cards in a pack (Dec 10): note `type:'image'`, `img:'/vendor/packs/img/<file>.png'` (shown above the question;
+  Listen skips them). Images live in `packs/img/`, deploy.sh copies them. A pack's `drop:[ids]` deletes older cards it replaces, once.
+  `hs121-whmis` = 8 WHMIS 1988 symbols (A–F, D1–D3) cut from the prof's Canvas sheet "IPAC L1 WHMIS Symbols", ids `d10whmis_<class>`;
+  it dropped the 4 word-description symbol cards `d8hs121_035…038`.
 - First pack: `hs121-quiz1` = 101 HS121 cards for Quiz 1 (Fri Dec 11), Modules 1a–2b (CDHO IPAC pg 4–57, waste, WHMIS,
   reprocessing, monitoring, environment), ids `d8hs121_001…101`, tags "Quiz 1" + module; none repeat her 20 Dec 2 HS121 cards.
 

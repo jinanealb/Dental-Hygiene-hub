@@ -33,7 +33,7 @@ function fcListSheet(code,query=''){
     for(const [id,n] of notes){const t=txt(n),bk=n.type==='occl'?'':String(n.b||'');
       if(s&&!(t+' '+bk+' '+(n.x||'')).toLowerCase().includes(s))continue;if(++k>200)break;
       list.append(h('button',{class:'fcrow fcedit',onclick:()=>fcEditSheet(id,()=>fcListSheet(code,q.value))},
-        n.type==='occl'&&n.img?h('img',{class:'fcthumb',src:blobUrl(n.img),alt:'',loading:'lazy'}):'',
+        (n.type==='occl'||n.type==='image')&&n.img?h('img',{class:'fcthumb',src:/^\//.test(n.img)?n.img:blobUrl(n.img),alt:'',loading:'lazy'}):'',
         h('div',{class:'fcrn'},h('b',{},n.type==='occl'?h('i',{class:'ic ic-pic'}):'',n.type==='occl'?` ${(n.masks||[]).length} spot${(n.masks||[]).length===1?'':'s'}`:t),h('span',{class:'sub'},n.type==='occl'?t:bk)),h('span',{class:'sub'},'✎')))}
     if(!k)list.append(h('p',{class:'sub'},'No card matches.'))};
   q.oninput=paint;paint();

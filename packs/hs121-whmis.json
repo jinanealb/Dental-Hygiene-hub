@@ -1,0 +1,132 @@
+{
+ "id": "hs121-whmis",
+ "title": "HS121 WHMIS symbols (pictures from the prof's sheet)",
+ "drop": [
+  "d8hs121_035",
+  "d8hs121_036",
+  "d8hs121_037",
+  "d8hs121_038"
+ ],
+ "notes": [
+  {
+   "id": "d10whmis_A",
+   "type": "image",
+   "img": "/vendor/packs/img/whmis-A.png",
+   "f": "WHMIS: name this symbol, one hazard, and an example.",
+   "b": "A = Compressed gas\nHazard: Could explode if heated.\nExample: helium, hydrogen",
+   "x": "Look: Gas cylinder.\nFrom: IPAC L1 WHMIS Symbols (Canvas, Module 1a)",
+   "code": "HS121",
+   "tags": [
+    "Quiz 1",
+    "1a"
+   ],
+   "ch": "1a · WHMIS",
+   "ca": 1797000000000
+  },
+  {
+   "id": "d10whmis_B",
+   "type": "image",
+   "img": "/vendor/packs/img/whmis-B.png",
+   "f": "WHMIS: name this symbol, one hazard, and an example.",
+   "b": "B = Flammable and combustible material\nHazard: Could cause a fire.\nExample: gasoline, ether",
+   "x": "Look: Flame on a line.\nFrom: IPAC L1 WHMIS Symbols (Canvas, Module 1a)",
+   "code": "HS121",
+   "tags": [
+    "Quiz 1",
+    "1a"
+   ],
+   "ch": "1a · WHMIS",
+   "ca": 1797000000001
+  },
+  {
+   "id": "d10whmis_C",
+   "type": "image",
+   "img": "/vendor/packs/img/whmis-C.png",
+   "f": "WHMIS: name this symbol, one hazard, and an example.",
+   "b": "C = Oxidizing material\nHazard: Could cause flammable material to burn.\nExample: chlorine, bleach, peroxide",
+   "x": "Look: Flame over a circle (B has no circle).\nFrom: IPAC L1 WHMIS Symbols (Canvas, Module 1a)",
+   "code": "HS121",
+   "tags": [
+    "Quiz 1",
+    "1a"
+   ],
+   "ch": "1a · WHMIS",
+   "ca": 1797000000002
+  },
+  {
+   "id": "d10whmis_D1",
+   "type": "image",
+   "img": "/vendor/packs/img/whmis-D1.png",
+   "f": "WHMIS: name this symbol, one hazard, and an example.",
+   "b": "D1 = Poisonous and infectious material, Division 1\nHazard: Could cause IMMEDIATE serious or fatal toxic effects.\nExample: potassium cyanide, carbon monoxide",
+   "x": "Look: Skull & crossbones = immediate.\nFrom: IPAC L1 WHMIS Symbols (Canvas, Module 1a)",
+   "code": "HS121",
+   "tags": [
+    "Quiz 1",
+    "1a"
+   ],
+   "ch": "1a · WHMIS",
+   "ca": 1797000000003
+  },
+  {
+   "id": "d10whmis_D2",
+   "type": "image",
+   "img": "/vendor/packs/img/whmis-D2.png",
+   "f": "WHMIS: name this symbol, one hazard, and an example.",
+   "b": "D2 = Poisonous and infectious material, Division 2\nHazard: Other toxic effects (long-term: cancer, sterility).\nExample: benzene, asbestos",
+   "x": "Look: \"T\" with an exclamation mark = toxic, later.\nFrom: IPAC L1 WHMIS Symbols (Canvas, Module 1a)",
+   "code": "HS121",
+   "tags": [
+    "Quiz 1",
+    "1a"
+   ],
+   "ch": "1a · WHMIS",
+   "ca": 1797000000004
+  },
+  {
+   "id": "d10whmis_D3",
+   "type": "image",
+   "img": "/vendor/packs/img/whmis-D3.png",
+   "f": "WHMIS: name this symbol, one hazard, and an example.",
+   "b": "D3 = Poisonous and infectious material, Division 3\nHazard: BIOHAZARDOUS infectious materials: transmission of a disease.\nExample: hepatitis B, AIDS, fungi, viruses",
+   "x": "Look: Biohazard symbol.\nFrom: IPAC L1 WHMIS Symbols (Canvas, Module 1a)",
+   "code": "HS121",
+   "tags": [
+    "Quiz 1",
+    "1a"
+   ],
+   "ch": "1a · WHMIS",
+   "ca": 1797000000005
+  },
+  {
+   "id": "d10whmis_E",
+   "type": "image",
+   "img": "/vendor/packs/img/whmis-E.png",
+   "f": "WHMIS: name this symbol, one hazard, and an example.",
+   "b": "E = Corrosive material\nHazard: Serious chemical burns; lung damage from inhaling fumes.\nExample: sulfuric acid, chlorine gas",
+   "x": "Look: Liquid eating away a hand and a surface.\nFrom: IPAC L1 WHMIS Symbols (Canvas, Module 1a)",
+   "code": "HS121",
+   "tags": [
+    "Quiz 1",
+    "1a"
+   ],
+   "ch": "1a · WHMIS",
+   "ca": 1797000000006
+  },
+  {
+   "id": "d10whmis_F",
+   "type": "image",
+   "img": "/vendor/packs/img/whmis-F.png",
+   "f": "WHMIS: name this symbol, one hazard, and an example.",
+   "b": "F = Dangerously reactive material\nHazard: Could have a dangerous reaction to water.\nExample: calcium carbide",
+   "x": "Look: \"R\" with a test tube and sparks.\nFrom: IPAC L1 WHMIS Symbols (Canvas, Module 1a)",
+   "code": "HS121",
+   "tags": [
+    "Quiz 1",
+    "1a"
+   ],
+   "ch": "1a · WHMIS",
+   "ca": 1797000000007
+  }
+ ]
+}

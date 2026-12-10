@@ -373,3 +373,6 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - Same day: she picked the wrong slides for a blank page and couldn't fix it. Her answers: chip in the top bar AND a confirm
   on Check with Claude; changing jumps the slides beside the page; rename the page; keep old Claude result (re-check by hand);
   bookmarks untouched.
+
+## Dec 10 2026: WHMIS picture cards
+- Her ask: the WHMIS symbol cards described the pictures in words; she wanted the real symbols. New pack `hs121-whmis`: 8 cards, picture on the front (cut from the prof's Canvas sheet "IPAC L1 WHMIS Symbols"), answer = class, one hazard, example (same as the sheet). Replaces cards d8hs121_035–038 (deleted by the pack's `drop` list). Tested in Chromium on a test server (101 → 105 cards, old 4 gone, images show).
