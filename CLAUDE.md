@@ -303,6 +303,8 @@ GE120 Psychology · DH110 Professionalism · EN101 College English & Computers. 
   and Procedures 2026 slides, Hazardous Waste Management, Clinic Guidelines, CDHO IPAC pg 4–26, WHMIS sheet). Oxford rules
   win where they differ from the CDHO (e.g. prescription glasses OK with side shields), questions say which source.
   HS121 quiz is all multiple choice: 4 options, no true/false.
+  Mock D (`hs121q1d`, 36 q) = lookalike choices (her ask: on real tests the answer doesn't stand out): same length and
+  shape, close numbers, lists that differ by one item. Write all future mocks that way.
 - Coming up calendar: 3 weeks / Month / Week (`cs-calmode` in localStorage), ‹ › to move, "Back to today".
 - Old per-book cards (`.../cards/<bookId>/<cardId>`) are copied by `FC.migrate({dry})` (snapshot of db.json first,
   ids `L<bookId>_<cardId>`, class from the readings when one class uses the book, "suggested" → inbox). Old docs stay.
