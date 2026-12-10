@@ -302,6 +302,7 @@ GE120 Psychology · DH110 Professionalism · EN101 College English & Computers. 
   HS121 Quiz 1 mocks A–C (Dec 10, `hs121q1a|b|c`, 94 questions): Lessons 1a–1b only, from the prof's Canvas files (IPAC Policies
   and Procedures 2026 slides, Hazardous Waste Management, Clinic Guidelines, CDHO IPAC pg 4–26, WHMIS sheet). Oxford rules
   win where they differ from the CDHO (e.g. prescription glasses OK with side shields), questions say which source.
+  HS121 quiz is all multiple choice: 4 options, no true/false.
 - Coming up calendar: 3 weeks / Month / Week (`cs-calmode` in localStorage), ‹ › to move, "Back to today".
 - Old per-book cards (`.../cards/<bookId>/<cardId>`) are copied by `FC.migrate({dry})` (snapshot of db.json first,
   ids `L<bookId>_<cardId>`, class from the readings when one class uses the book, "suggested" → inbox). Old docs stay.
