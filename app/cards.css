@@ -119,6 +119,9 @@ body.fcopen{overflow:hidden}
 #pv .fcgear{margin-left:auto;font-size:18px;padding:4px 10px;text-decoration:none;color:var(--ink)}
 #pv .fccls{display:flex;flex-direction:column;gap:9px}
 #pv .fcbtns{display:flex;flex-wrap:wrap;gap:6px}
+#pv .fcskip{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;font-size:13px;font-weight:600;border-top:1px solid var(--line,#e6e4ee);padding-top:8px}
+#pv .fcskip input{transform:translateY(1px)}
+#pv .fcskip .sub{font-weight:400}
 
 /* picture on the front (type 'image', e.g. WHMIS symbols) */
 #fcRev .fcimg{display:block;width:170px;height:170px;object-fit:contain;margin:0 auto 10px}

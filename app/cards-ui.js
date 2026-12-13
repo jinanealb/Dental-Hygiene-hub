@@ -1,6 +1,11 @@
 /* ---------- Flashcards: Cards tab, review screen, "Flashcards" card on Coming up (data: app/cards.js FC) ---------- */
 FC.planDoc=()=>P;FC.chapterRange=(b,n)=>chapterRange(b,n);
 const fcNewPerDay=()=>Math.max(0,+(S.settings.fcNew??20));
+/* Classes left out of the daily cards (Study everything, Coming up, the badge, Listen "today"): their cards are only
+   studied from the class's own page. settings.fcSkip; never set = HS121 (Dec 13: the class ends Fri Dec 18 and its
+   101-card pack made the daily pile too big). */
+const fcSkip=()=>new Set(Array.isArray(S.settings.fcSkip)?S.settings.fcSkip:['HS121']);
+FC.skip=code=>!!code&&fcSkip().has(code);
 const fcClassName=code=>code&&C[code]?C[code].name:'No class';
 const fcChip=code=>code&&C[code]?chip(code):'<span class="cchip" style="--c:#8b8a99">Other</span>';
 const fcPlain=t=>esc(t||'').replace(/\n/g,'<br>');
@@ -133,7 +138,7 @@ async function fcMigrateSheet(){
 function fcTodayCard(){
   if(!FC.cards.size){const old=fcOldLeft();return old?`<button class="pcard fcday" data-fcmig style="text-align:left;width:100%"><h3>Flashcards</h3><div class="sub">${old} old card${old===1?'':'s'} to bring over to the new Cards. Tap to start.</div></button>`:''}
   const k=FC.counts(fcNewPerDay()),all=k._all;
-  const codes=Object.keys(k).filter(c=>!c.startsWith('_')&&(k[c].due||k[c].fresh)).sort((a,b)=>k[b].due-k[a].due);
+  const codes=Object.keys(k).filter(c=>!c.startsWith('_')&&!FC.skip(c)&&(k[c].due||k[c].fresh)).sort((a,b)=>k[b].due-k[a].due);
   if(!all.total)return `<a class="pcard fcday done" href="#cards"><h3>Flashcards</h3><div class="sub">Nothing due today. ${FC.cards.size} cards in your deck.</div></a>`;
   return `<div class="pcard fcday"><div class="fch"><div><h3>Flashcards</h3><div class="sub num">${all.due} due · ${all.fresh} new today</div></div><button class="btn primary" data-fcstudy="*">Study ${all.total}</button></div>
     <div class="fcchips">${codes.map(c=>`<button class="fcc" data-fcstudy="${c||'-'}" style="--c:${C[c]?C[c].color:'#8b8a99'}"><b>${esc(C[c]?C[c].ab:'No class')}</b><span class="num">${k[c].due}${k[c].fresh?`<small> +${Math.min(k[c].fresh,all.fresh)}</small>`:''}</span></button>`).join('')}</div></div>`;
@@ -153,10 +158,11 @@ function viewCards(arg){
   const by={};for(const c of FC.list({})){const x=by[c.note.code||'']||(by[c.note.code||'']={n:0,box:0});if(c.note.status==='inbox')x.box++;else x.n++}
   const codes=[...COURSES.map(c=>c.code),...(by['']?['']:[])];
   const tile=c=>{const x=by[c]||{n:0,box:0},q=k[c]||{due:0,fresh:0},t=c?fcNextTest(c):null;
-    return ctile(c,`#cards-${c||'-'}`,`<span class="ctl num">${x.n?`<b class="${q.due?'on':''}">${q.due}</b> due · ${Math.min(q.fresh,all.fresh)} new`:'No cards yet'}</span>${fcTestLine(t)}`,x.box?`<span class="pill warn">${x.box} to sort</span>`:'')};
+    const out=FC.skip(c);
+    return ctile(c,`#cards-${c||'-'}`,`<span class="ctl num">${x.n?`<b class="${q.due&&!out?'on':''}">${q.due}</b> due · ${out?fcFreshAll({code:c}):Math.min(q.fresh,all.fresh)} new`:'No cards yet'}</span>${fcTestLine(t)}`,(x.box?`<span class="pill warn">${x.box} to sort</span>`:'')+(out&&x.n?`<span class="pill">Not in daily</span>`:''))};
   return `<div class="row-head"><h1>Cards</h1><span class="sub num">${FC.cards.size} card${FC.cards.size===1?'':'s'}${FC.pending()?` · ${FC.pending()} waiting to send`:''}</span><a class="btn ghost fcgear" href="#cards-set" aria-label="Settings"><i class="ic ic-gear"></i></a></div>
     ${old?`<button class="pcard fcmig" data-fcmig><b>${old} old card${old===1?'':'s'} to bring over</b><span class="sub">Same next-review dates. Your old cards stay saved too.</span></button>`:''}
-    <div class="fchero"><div><div class="eyebrow">Study everything</div><div class="big num">${all.total}<small> card${all.total===1?'':'s'}</small></div><div class="sub num">${all.due} due · ${all.fresh} new (of ${fcNewPerDay()} a day) · all classes</div></div>
+    <div class="fchero"><div><div class="eyebrow">Study everything</div><div class="big num">${all.total}<small> card${all.total===1?'':'s'}</small></div><div class="sub num">${all.due} due · ${all.fresh} new (of ${fcNewPerDay()} a day) · ${(()=>{const o=[...fcSkip()].filter(c=>by[c]&&by[c].n);return o.length?'all classes except '+o.map(c=>esc(C[c]?C[c].ab:c)).join(', '):'all classes'})()}</div></div>
       <button class="btn primary" data-fcstudy="*" ${all.total?'':'disabled'}>Study now</button></div>
     ${(()=>{const w=fcFreshAll({})-all.fresh;return w>0?`<div class="pcard fcmore"><span><b class="num">${w}</b> more new card${w===1?'':'s'} waiting after today’s ${fcNewPerDay()}.</span><button class="btn" data-fcstudy="+">Study them now</button></div>`:''})()}
     <div class="ctiles">${codes.map(tile).join('')}</div>`;
@@ -173,7 +179,8 @@ function viewCardsClass(code){
         <button class="btn" data-fccram="${code||'-'}" ${sus?'':'disabled'}>Cram</button>
         <button class="btn" data-lsncls="${code||'-'}" ${sus?'':'disabled'}><i class="ic ic-phones"></i> Listen</button>
         <button class="btn ghost" data-fclist="${code||'-'}" ${notes?'':'disabled'}>See / edit cards</button></div>
-      <div class="sub">Study = your review schedule. Cram = every card (or one lecture), shuffled, as many times as you like; it doesn’t change the schedule.</div></div></section>
+      <div class="sub">Study = your review schedule. Cram = every card (or one lecture), shuffled, as many times as you like; it doesn’t change the schedule.</div>
+      ${code&&cards.length?`<label class="fcskip"><input type="checkbox" data-fcskip="${code}" ${FC.skip(code)?'':'checked'}> In my daily cards <span class="sub">${FC.skip(code)?'Off: these cards only come up when you study them here.':'On: they come up in Study everything and on Coming up.'}</span></label>`:''}</div></section>
     ${inbox.length?`<section class="block"><h2>To sort <span class="pill warn">${inbox.length}</span></h2><div class="sub" style="margin-bottom:6px">Suggested cards waiting for your OK. Keep the good ones.</div><div class="list">${inbox.slice(0,50).map(c=>`<div class="fcrow"><div class="fcrn"><b>${esc(c.note.f||'')}</b><span class="sub">${esc(c.note.b||'')}</span></div><button class="btn ghost" data-fcedit="${esc(c.nid)}">✎</button><button class="btn" data-fckeep="${esc(c.nid)}">Keep</button><button class="btn ghost" data-fcdel="${esc(c.nid)}">Delete</button></div>`).join('')}</div></section>`:''}
     ${typeof mkSection==='function'?mkSection(code):''}
     ${code&&typeof aiSection==='function'?aiSection(code):''}`;
@@ -223,6 +230,9 @@ pv.addEventListener('click',e=>{
   else if(d.fcdel){if(confirm('Delete this card?')){FC.deleteNote(d.fcdel);toast('Deleted',1400)}}
 });
 pv.addEventListener('change',e=>{
+  const k=e.target.closest('[data-fcskip]');
+  if(k){const set=fcSkip(),c=k.dataset.fcskip;if(k.checked)set.delete(c);else set.add(c);
+    S.settings.fcSkip=[...set];settingsDoc().set({...S.settings}).catch(()=>{});fcBadge();render();return}
   const s=e.target.closest('[data-fcnew]');if(!s)return;
   S.settings.fcNew=+s.value;settingsDoc().set({...S.settings}).catch(()=>{});render();
 });
@@ -235,7 +245,7 @@ FC.start();
    so a pack file never changes: new cards = a new pack). Each pack is added once, recorded in data/users/<uid>/packs
    (synced, so a card she deletes doesn't come back on another device); note ids are fixed, so nothing is doubled. */
 /* A pack can also list "drop": ids of older pack cards it replaces (deleted once, when the pack is added). */
-const FC_PACKS=[{id:'hs121-quiz1',file:'hs121-quiz1.json'},{id:'hs121-whmis',file:'hs121-whmis.json'}];
+const FC_PACKS=[{id:'hs121-quiz1',file:'hs121-quiz1.json'},{id:'hs121-whmis',file:'hs121-whmis.json'},{id:'ge120-test-l1',file:'ge120-test-l1.json'},{id:'dh133-test1',file:'dh133-test1.json'}];
 async function fcPacks(){
   if(!S.db||!S.uid||!FC_PACKS.length)return;
   try{

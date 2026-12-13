@@ -376,3 +376,13 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 
 ## Dec 10 2026: WHMIS picture cards
 - Her ask: the WHMIS symbol cards described the pictures in words; she wanted the real symbols. New pack `hs121-whmis`: 8 cards, picture on the front (cut from the prof's Canvas sheet "IPAC L1 WHMIS Symbols"), answer = class, one hazard, example (same as the sheet). Replaces cards d8hs121_035–038 (deleted by the pack's `drop` list). Tested in Chromium on a test server (101 → 105 cards, old 4 gone, images show).
+
+## Dec 13 2026: Psych + Dental Anatomy test cards, Infection Control out of daily cards
+- Her ask: cards for the rest of GE120 Lecture 1 (Test Mon Dec 14) and the same for DH133 (Test 1 Tue Dec 15); her HS121
+  cards (mass-made for Quiz 1) made the daily cards too many, and the class ends Fri Dec 18.
+- Packs `ge120-test-l1` (39) and `dh133-test1` (36: rest of Module 1 + Module 2 oral cavity). The cloud session couldn't
+  reach the droplet, so no slide text: written from the course objectives + assigned chapters, checked against her Dec 2
+  cards so nothing repeats. CARE principle skipped (acronym not confirmed).
+- `settings.fcSkip` (default HS121): left out of Study everything / Coming up / badge / Listen today; still on its class page,
+  checkbox "In my daily cards" there. Tested: node test of FC.queue, Chromium on a test server (packs added 39 + 36,
+  hero says "all classes except Inf. Ctrl", toggle saves both ways, no page errors).

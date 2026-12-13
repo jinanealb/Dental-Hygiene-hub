@@ -162,6 +162,11 @@ notes/history.md          what was built and why, decisions, known issues
   Listen skips them). Images live in `packs/img/`, deploy.sh copies them. A pack's `drop:[ids]` deletes older cards it replaces, once.
   `hs121-whmis` = 8 WHMIS 1988 symbols (A–F, D1–D3) cut from the prof's Canvas sheet "IPAC L1 WHMIS Symbols", ids `d10whmis_<class>`;
   it dropped the 4 word-description symbol cards `d8hs121_035…038`.
+- Dec 13 packs: `ge120-test-l1` = 39 GE120 cards for the Test (Mon Dec 14, L1, open book), ids `d13ge120_001…039`;
+  `dh133-test1` = 36 DH133 cards for Test 1 (Tue Dec 15): rest of Module 1 + Module 2 oral cavity, ids `d13dh133_001…036`.
+  Written in a cloud session WITHOUT her slides (server not reachable): from the course objectives + textbooks, card source
+  line says so; none repeat her Dec 2 cards (`notes/cards/cards_dec2.py`). The "CARE principle" (GE120 objective 2g) was
+  left out: couldn't confirm what her course's acronym stands for.
 - First pack: `hs121-quiz1` = 101 HS121 cards for Quiz 1 (Fri Dec 11), Modules 1a–2b (CDHO IPAC pg 4–57, waste, WHMIS,
   reprocessing, monitoring, environment), ids `d8hs121_001…101`, tags "Quiz 1" + module; none repeat her 20 Dec 2 HS121 cards.
 
@@ -175,6 +180,11 @@ notes/history.md          what was built and why, decisions, known issues
 - **Cram** (`fcCramSheet`/`fcCram`, RV.cram): all the class's cards or one lecture's, shuffled; Missed it (back in ~4 cards) /
   Got it (keys 1 / 2–4); never calls FC.answer, so the schedule doesn't change. Ends with "X of N right the first time".
 - Route checks use `route().startsWith('cards')`.
+- **Classes left out of the daily cards** (Dec 13, her ask: the 105 HS121 cards made the daily pile too big; HS121 ends with
+  the final Fri Dec 18): `S.settings.fcSkip` (never set = `['HS121']`), `FC.skip(code)`. `FC.queue({})` (no class filter)
+  leaves those classes out of learn/review/new and doesn't count their new cards toward the 20/day, so Study everything,
+  Coming up's Flashcards card (no chip), the tab badge and Listen "today" skip them. The class page still studies them and has
+  an "In my daily cards" checkbox; the Cards tile shows "Not in daily".
 
 ## One look for the whole app (Dec 7 2026, after a screenshot review of every tab; her choices)
 - **7 tabs**: Coming up · **Due** · Cards · Readings · Classes · Notes · Books. Due (`viewDue`, plan.js) replaced Exams +

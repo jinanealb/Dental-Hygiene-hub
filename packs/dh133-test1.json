@@ -1,0 +1,474 @@
+{
+ "id": "dh133-test1",
+ "title": "DH133 Test 1 (Dec 15): rest of Module 1 + Module 2 oral cavity",
+ "notes": [
+  {
+   "id": "d13dh133_001",
+   "f": "Primary vs mixed vs permanent dentition: what and when?",
+   "b": "Primary: only primary teeth, about 6 months → 6 years.\nMixed: primary + permanent teeth together, about 6 → 12 years (from the first permanent tooth erupting until the last primary tooth is lost).\nPermanent: only permanent teeth, from about 12 years.",
+   "x": "From: DH133 Module 1 objectives + Brand & Isselhard ch 2, 4 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797180000101
+  },
+  {
+   "id": "d13dh133_002",
+   "f": "First permanent tooth to erupt? When, and does it replace a primary tooth?",
+   "b": "The mandibular first molar, around 6 years (\"6-year molar\"). It erupts BEHIND the primary second molar, so it replaces nothing (nonsuccedaneous). It starts the mixed dentition.",
+   "x": "From: DH133 Module 1 objectives + Brand & Isselhard ch 2, 4 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797180000102
+  },
+  {
+   "id": "d13dh133_003",
+   "f": "Maxillary vs mandibular arch?",
+   "b": "Maxillary arch: upper teeth, in the maxilla, which is FIXED to the skull.\nMandibular arch: lower teeth, in the mandible, the only MOVABLE bone of the skull (chewing, speaking).",
+   "x": "From: DH133 Module 1 objectives + Brand & Isselhard ch 2, 4 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797180000103
+  },
+  {
+   "id": "d13dh133_004",
+   "f": "Anterior vs posterior teeth?",
+   "b": "Anterior: incisors + canines (6 per arch, canine to canine).\nPosterior: premolars + molars (permanent), molars only (primary).",
+   "x": "From: DH133 Module 1 objectives + Brand & Isselhard ch 2, 4 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797180000104
+  },
+  {
+   "id": "d13dh133_005",
+   "f": "Dental formula: permanent vs primary?",
+   "b": "Permanent: I 2/2 · C 1/1 · P 2/2 · M 3/3 = 16 per side × 2 = 32.\nPrimary: I 2/2 · C 1/1 · M 2/2 = 10 per side × 2 = 20.\n(Top number = maxillary, bottom = mandibular, one side only.)",
+   "x": "From: DH133 Module 1 objectives + Brand & Isselhard ch 2, 4 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797180000105
+  },
+  {
+   "id": "d13dh133_006",
+   "f": "In what order do you name a tooth in full? Example.",
+   "b": "Dentition → arch → side → tooth type.\n\"Permanent maxillary right first molar\" · \"Primary mandibular left canine\".",
+   "x": "From: DH133 Module 1 objectives + Brand & Isselhard ch 2, 4 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797180000106
+  },
+  {
+   "id": "d13dh133_007",
+   "f": "Why does tooth identification matter in clinical practice?",
+   "b": "Clear charting and records · same \"language\" between dental professionals and in referrals · insurance claims · legal records · forensic identification · avoids treating the wrong tooth.",
+   "x": "From: DH133 Module 1 objectives + Brand & Isselhard ch 2, 4 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797180000107
+  },
+  {
+   "id": "d13dh133_008",
+   "f": "Universal 6 and 11 in FDI? Which teeth?",
+   "b": "#6 = permanent maxillary right canine = FDI 13.\n#11 = permanent maxillary left canine = FDI 23.",
+   "x": "From: DH133 Module 1 objectives + Brand & Isselhard ch 2, 4 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797180000108
+  },
+  {
+   "id": "d13dh133_009",
+   "f": "Universal 24 and 25 in FDI? Which teeth?",
+   "b": "#24 = permanent mandibular LEFT central incisor = FDI 31.\n#25 = permanent mandibular RIGHT central incisor = FDI 41.",
+   "x": "From: DH133 Module 1 objectives + Brand & Isselhard ch 2, 4 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797180000109
+  },
+  {
+   "id": "d13dh133_010",
+   "f": "The four third molars in Universal and FDI?",
+   "b": "Max right: #1 = 18 · Max left: #16 = 28 · Mand left: #17 = 38 · Mand right: #32 = 48.",
+   "x": "From: DH133 Module 1 objectives + Brand & Isselhard ch 2, 4 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797180000110
+  },
+  {
+   "id": "d13dh133_011",
+   "f": "Universal 4, 5, 20, 21 in FDI?",
+   "b": "#4 = max right 2nd premolar = 15 · #5 = max right 1st premolar = 14.\n#20 = mand left 2nd premolar = 35 · #21 = mand left 1st premolar = 34.",
+   "x": "From: DH133 Module 1 objectives + Brand & Isselhard ch 2, 4 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797180000111
+  },
+  {
+   "id": "d13dh133_012",
+   "f": "Primary canines: Universal letters and FDI numbers?",
+   "b": "C = max right = 53 · H = max left = 63 · M = mand left = 73 · R = mand right = 83.",
+   "x": "From: DH133 Module 1 objectives + Brand & Isselhard ch 2, 4 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797180000112
+  },
+  {
+   "id": "d13dh133_013",
+   "f": "Primary first molars: Universal letters and FDI numbers?",
+   "b": "B = max right = 54 · I = max left = 64 · L = mand left = 74 · S = mand right = 84.",
+   "x": "From: DH133 Module 1 objectives + Brand & Isselhard ch 2, 4 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797180000113
+  },
+  {
+   "id": "d13dh133_014",
+   "f": "Vestibule vs oral cavity proper?",
+   "b": "Vestibule: the space between the lips/cheeks and the teeth and gingiva (labial vestibule + buccal vestibule).\nOral cavity proper: the space INSIDE the dental arches, back to the fauces; roof = palate, floor = tongue and floor of the mouth.",
+   "x": "From: DH133 Module 2 objectives + Brand & Isselhard ch 1 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797180000114
+  },
+  {
+   "id": "d13dh133_015",
+   "f": "Labial vs buccal mucosa?",
+   "b": "Labial mucosa: lines the inside of the LIPS.\nBuccal mucosa: lines the inside of the CHEEKS.",
+   "x": "From: DH133 Module 2 objectives + Brand & Isselhard ch 1 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797180000115
+  },
+  {
+   "id": "d13dh133_016",
+   "f": "Mucobuccal (mucolabial) fold?",
+   "b": "The deepest part of the vestibule, where the lip or cheek mucosa folds back onto the alveolar mucosa (also called the vestibular fornix).",
+   "x": "From: DH133 Module 2 objectives + Brand & Isselhard ch 1 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797180000116
+  },
+  {
+   "id": "d13dh133_017",
+   "f": "Frenum: what is it, which ones are there, and why do they matter clinically?",
+   "b": "A fold of mucosa attaching the lip, cheek or tongue to the alveolar mucosa/gingiva or floor of the mouth.\nMaxillary and mandibular labial frena · buccal frena (premolar area) · lingual frenum.\nA high frenum can pull the gingiva (recession) or keep a space between central incisors (diastema); a short lingual frenum = tongue-tie (ankyloglossia).",
+   "x": "From: DH133 Module 2 objectives + Brand & Isselhard ch 1 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797180000117
+  },
+  {
+   "id": "d13dh133_018",
+   "f": "Alveolar mucosa vs attached gingiva? What separates them?",
+   "b": "Alveolar mucosa: thin, movable, darker red, shiny, vessels visible.\nAttached gingiva: firm, coral pink (or pigmented), stippled like an orange peel, bound to the bone.\nBoundary: the mucogingival junction (scalloped line).",
+   "x": "From: DH133 Module 2 objectives + Brand & Isselhard ch 1 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797180000118
+  },
+  {
+   "id": "d13dh133_019",
+   "f": "Healthy gingiva: colour, contour, texture, consistency?",
+   "b": "Colour: coral pink (brown melanin pigment is normal in many people).\nContour: knife-edge margins; pointed papillae filling the spaces between teeth.\nTexture: stippled attached gingiva.\nConsistency: firm, resilient; no bleeding.",
+   "x": "From: DH133 Module 2 objectives + Brand & Isselhard ch 1 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797180000119
+  },
+  {
+   "id": "d13dh133_020",
+   "f": "Parotid papilla: where and what is it?",
+   "b": "A small bump on the buccal mucosa OPPOSITE THE MAXILLARY SECOND MOLAR. It is the opening of the parotid duct (Stensen's duct).",
+   "x": "From: DH133 Module 2 objectives + Brand & Isselhard ch 1 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797180000120
+  },
+  {
+   "id": "d13dh133_021",
+   "f": "Linea alba?",
+   "b": "A white line on the buccal mucosa at the level where the teeth meet (occlusal plane). Caused by cheek pressure/friction; normal, more obvious in people who clench or grind.",
+   "x": "From: DH133 Module 2 objectives + Brand & Isselhard ch 1 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797180000121
+  },
+  {
+   "id": "d13dh133_022",
+   "f": "Fordyce granules (spots)?",
+   "b": "Small yellowish spots on the buccal mucosa or lips = misplaced (ectopic) sebaceous glands. A normal variation; no treatment.",
+   "x": "From: DH133 Module 2 objectives + Brand & Isselhard ch 1 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797180000122
+  },
+  {
+   "id": "d13dh133_023",
+   "f": "Lip landmarks: vermilion zone, vermilion border, philtrum, tubercle, commissures?",
+   "b": "Vermilion zone: the red part of the lip.\nVermilion border (mucocutaneous junction): line where the lip meets the skin.\nPhiltrum: vertical groove from the nose to the upper lip.\nTubercle: the bump in the middle of the upper lip.\nLabial commissures: the corners of the mouth.",
+   "x": "From: DH133 Module 2 objectives + Brand & Isselhard ch 1 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797180000123
+  },
+  {
+   "id": "d13dh133_024",
+   "f": "Nasolabial sulcus vs labiomental groove?",
+   "b": "Nasolabial sulcus: groove from the side of the nose to the corner of the mouth.\nLabiomental groove: horizontal groove between the lower lip and the chin.",
+   "x": "From: DH133 Module 2 objectives + Brand & Isselhard ch 1 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797180000124
+  },
+  {
+   "id": "d13dh133_025",
+   "f": "Hard palate landmarks?",
+   "b": "Incisive papilla: bump just behind the maxillary central incisors (over the incisive foramen; nasopalatine nerve).\nPalatine rugae: irregular ridges behind the papilla.\nMedian palatine raphe: whitish midline line.",
+   "x": "From: DH133 Module 2 objectives + Brand & Isselhard ch 1 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797180000125
+  },
+  {
+   "id": "d13dh133_026",
+   "f": "Soft palate landmarks?",
+   "b": "Uvula: hangs from the back middle of the soft palate.\nFovea palatinae: 2 small pits where the hard and soft palate meet (landmark for the back edge of an upper denture).",
+   "x": "From: DH133 Module 2 objectives + Brand & Isselhard ch 1 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797180000126
+  },
+  {
+   "id": "d13dh133_027",
+   "f": "Fauces and the faucial pillars?",
+   "b": "Fauces: the opening from the mouth into the oropharynx.\nAnterior pillar = palatoglossal arch.\nPosterior pillar = palatopharyngeal arch.\nThe palatine tonsils sit between the two pillars.",
+   "x": "From: DH133 Module 2 objectives + Brand & Isselhard ch 1 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797180000127
+  },
+  {
+   "id": "d13dh133_028",
+   "f": "Pterygomandibular fold?",
+   "b": "A fold of tissue from the junction of the hard and soft palate down to the mandible behind the last molar (over the pterygomandibular raphe). Landmark for the inferior alveolar nerve block.",
+   "x": "From: DH133 Module 2 objectives + Brand & Isselhard ch 1 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797180000128
+  },
+  {
+   "id": "d13dh133_029",
+   "f": "Retromolar pad vs maxillary tuberosity?",
+   "b": "Retromolar pad: soft pad of tissue behind the last MANDIBULAR molar.\nMaxillary tuberosity: rounded bony bulge behind the last MAXILLARY molar.",
+   "x": "From: DH133 Module 2 objectives + Brand & Isselhard ch 1 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797180000129
+  },
+  {
+   "id": "d13dh133_030",
+   "f": "Parts of the tongue and the line between them?",
+   "b": "Apex (tip) · body (front 2/3, in the mouth) · base/root (back 1/3, toward the throat).\nDorsum = top, ventral = underside.\nSulcus terminalis: V-shaped groove separating body and base; at its point is the foramen cecum. Median lingual sulcus: groove down the midline.",
+   "x": "From: DH133 Module 2 objectives + Brand & Isselhard ch 1 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797180000130
+  },
+  {
+   "id": "d13dh133_031",
+   "f": "The 4 lingual papillae: where, and which have taste buds?",
+   "b": "Filiform: most numerous, hair-like, whitish, all over the dorsum, NO taste buds (texture).\nFungiform: red mushroom-shaped dots, mostly tip and sides, taste buds.\nCircumvallate: 8–12 large ones in a V just in front of the sulcus terminalis, taste buds (von Ebner glands).\nFoliate: vertical folds on the back sides of the tongue, taste buds.",
+   "x": "From: DH133 Module 2 objectives + Brand & Isselhard ch 1 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797180000131
+  },
+  {
+   "id": "d13dh133_032",
+   "f": "Underside (ventral) of the tongue: landmarks?",
+   "b": "Lingual frenum (midline) · lingual veins (bluish, one each side) · plica fimbriata (fringe-like folds beside the veins).",
+   "x": "From: DH133 Module 2 objectives + Brand & Isselhard ch 1 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797180000132
+  },
+  {
+   "id": "d13dh133_033",
+   "f": "Floor of the mouth: sublingual caruncle vs sublingual folds?",
+   "b": "Sublingual caruncle: small bump on each side of the base of the lingual frenum; opening of the submandibular duct (Wharton's duct).\nSublingual folds: ridges running back from the caruncles; small openings of the sublingual gland ducts.",
+   "x": "From: DH133 Module 2 objectives + Brand & Isselhard ch 1 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797180000133
+  },
+  {
+   "id": "d13dh133_034",
+   "f": "The 3 major salivary glands and where each duct opens?",
+   "b": "Parotid (largest) → Stensen's duct → parotid papilla, opposite the maxillary 2nd molar.\nSubmandibular → Wharton's duct → sublingual caruncle.\nSublingual (smallest) → many small ducts along the sublingual folds (some join Wharton's duct).",
+   "x": "From: DH133 Module 2 objectives + Brand & Isselhard ch 1 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797180000134
+  },
+  {
+   "id": "d13dh133_035",
+   "f": "Exostosis vs torus palatinus vs torus mandibularis?",
+   "b": "Exostosis: a benign bony growth (e.g. on the buccal of the maxilla or mandible).\nTorus palatinus: exostosis in the MIDLINE of the hard palate.\nTorus mandibularis: exostosis on the LINGUAL of the mandible near the premolars, usually on both sides.\nAll normal variations; may need removal for a denture.",
+   "x": "From: DH133 Module 2 objectives + Brand & Isselhard ch 1 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797180000135
+  },
+  {
+   "id": "d13dh133_036",
+   "f": "Normal variations you should NOT mistake for disease?",
+   "b": "Fordyce granules · linea alba · tori and exostoses · melanin pigmentation of the gingiva · lingual varicosities (dilated veins under the tongue, older adults).\nStill record them in the intraoral exam.",
+   "x": "From: DH133 Module 2 objectives + Brand & Isselhard ch 1 (written without your slides)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797180000136
+  }
+ ]
+}

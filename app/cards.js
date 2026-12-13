@@ -183,10 +183,11 @@ const FC = (() => {
   /* What's left to study today: learning cards due, review cards due, then new cards up to the daily limit. */
   function queue(filter = {}, newPerDay = 20) {
     rollDay();
-    const t = now(), all = list({ ...filter, inbox: false }).filter(c => !c.sus);
+    const skip = filter.code == null && self.skip ? self.skip : () => false;   // classes she left out of the daily cards (set by cards-ui.js); still studied from their own page
+    const t = now(), all = list({ ...filter, inbox: false }).filter(c => !c.sus && !skip(c.note.code || ""));
     const learn = all.filter(c => F.isLearning(c) && F.isDue(c, t)).sort((a, b) => a.due - b.due);
     const review = all.filter(c => c.st === FSRS.State.Review && F.isDue(c, t)).sort((a, b) => F.retrievability(a, t) - F.retrievability(b, t));
-    const introduced = today.filter(r => r.st === FSRS.State.New).length;   // the 20/day limit is for all classes together
+    const introduced = today.filter(r => r.st === FSRS.State.New && !skip(r.code || "")).length;   // the 20/day limit is for all classes together
     const held = self.held || (() => false);   // new cards from slides not taught yet (set by ai.js from the lecture's 🔖 bookmarks)
     const fresh = all.filter(c => c.st === FSRS.State.New && !held(c.note)).sort((a, b) => (a.note.ca || 0) - (b.note.ca || 0) || a.o - b.o)
       .slice(0, Math.max(0, newPerDay - introduced));
