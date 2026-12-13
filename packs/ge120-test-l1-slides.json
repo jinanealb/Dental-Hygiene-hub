@@ -1,0 +1,528 @@
+{
+ "id": "ge120-test-l1-slides",
+ "title": "GE120 Test (Dec 14): rest of Lecture 1, from the slides",
+ "drop": [
+  "d13ge120_001",
+  "d13ge120_002",
+  "d13ge120_003",
+  "d13ge120_004",
+  "d13ge120_005",
+  "d13ge120_006",
+  "d13ge120_007",
+  "d13ge120_008",
+  "d13ge120_009",
+  "d13ge120_010",
+  "d13ge120_011",
+  "d13ge120_012",
+  "d13ge120_013",
+  "d13ge120_014",
+  "d13ge120_015",
+  "d13ge120_016",
+  "d13ge120_017",
+  "d13ge120_018",
+  "d13ge120_019",
+  "d13ge120_020",
+  "d13ge120_021",
+  "d13ge120_022",
+  "d13ge120_023",
+  "d13ge120_024",
+  "d13ge120_025",
+  "d13ge120_026",
+  "d13ge120_027",
+  "d13ge120_028",
+  "d13ge120_029",
+  "d13ge120_030",
+  "d13ge120_031",
+  "d13ge120_032",
+  "d13ge120_033",
+  "d13ge120_034",
+  "d13ge120_035",
+  "d13ge120_036",
+  "d13ge120_037",
+  "d13ge120_038",
+  "d13ge120_039"
+ ],
+ "notes": [
+  {
+   "id": "d13s_ge120_001",
+   "f": "\"Communication is not universal\": what influences it? And what influences nonverbal communication?",
+   "b": "Communication: culture, personalities, education, cultural world views, past experiences, biases, environment, age.\nNonverbal: culture, gender, age, education, past experiences.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 7",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000001
+  },
+  {
+   "id": "d13s_ge120_002",
+   "f": "Posture and gait: what can they tell you about a client?",
+   "b": "How someone is feeling (e.g. embarrassment) · balance and coordination (physical health, energy level, pathological problems) · how they are processing information (hesitant when learning something new).",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 7",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000002
+  },
+  {
+   "id": "d13s_ge120_003",
+   "f": "Touch in communication: benefits and the caution?",
+   "b": "Benefits: shows acceptance, helps relaxation, deepens relationships.\nCaution: touch is culturally sensitive and can CROSS BOUNDARIES with clients.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 7",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000003
+  },
+  {
+   "id": "d13s_ge120_004",
+   "f": "Attentive listening (therapeutic technique): what does it involve?",
+   "b": "Letting the person speak without interruption · eye contact · gestures of acceptance · paying attention to details (history, problems, concerns, anxieties) · understanding their medical history.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 9",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000004
+  },
+  {
+   "id": "d13s_ge120_005",
+   "f": "Humour as a therapeutic technique: what does it do?",
+   "b": "Provides comfort · reduces anxiety and tension · lightens the atmosphere · builds rapport · creates a positive environment.\n(But never jokes about culture, religion, politics, race, appearance, age, education, or dark humour.)",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 9",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000005
+  },
+  {
+   "id": "d13s_ge120_006",
+   "f": "Conveying acceptance and related questions: what do they look like?",
+   "b": "Conveying acceptance: sharing your own experience (they are not alone), greeting the client and introducing yourself.\nRelated questions: follow-up questions that confirm understanding; medically/dentally related and specific.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 9",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000006
+  },
+  {
+   "id": "d13s_ge120_007",
+   "f": "Stating observations vs offering information?",
+   "b": "Stating observations: verbalizing what you see.\nOffering information: giving feedback, clearing up confusion, making recommendations.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 10",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000007
+  },
+  {
+   "id": "d13s_ge120_008",
+   "f": "Active listening: \"following cues\" and \"mirroring\"?",
+   "b": "Use verbal and nonverbal cues to show interest and attention; MATCH THE TONE of the client (mirroring).\n(Active listening chart adapted from Geboy, Communications and behavior management in dentistry.)",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 12",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000008
+  },
+  {
+   "id": "d13s_ge120_009",
+   "f": "Personal space: why does it matter so much in dental hygiene?",
+   "b": "Much of our work is in the \"intimate\" zone, which can cause anxiety.\nSo RESPECT PERSONAL SPACE when you are NOT intraoral (I/O), e.g. 3–4 feet when interviewing or taking a medical history.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 12",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000009
+  },
+  {
+   "id": "d13s_ge120_010",
+   "f": "Why does each of these inhibit communication: giving an opinion · false reassurance · being defensive · changing the subject?",
+   "b": "Giving an opinion: our personal opinions are not relevant (EMPATHY IS NEUTRAL); it clouds the client–provider boundary.\nFalse reassurance: VIOLATES trust.\nBeing defensive: ERODES trust.\nChanging the subject inappropriately: takes the focus away from the client.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 13",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000010
+  },
+  {
+   "id": "d13s_ge120_011",
+   "f": "\"Poor bedside manner\" video: what did the health care professional do wrong?",
+   "b": "Asked WHY · didn't introduce herself · rushed · interrupted · answered a personal call · insensitive, invalidated the client's experience · crossed boundaries · tone not empathetic · distracted, no silence · impatient · unrelated questions · stopped the client from opening up.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 14",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000011
+  },
+  {
+   "id": "d13s_ge120_012",
+   "f": "Motivational interviewing video: what did the health care professional do well?",
+   "b": "Encouraged the client to open up · eye contact · relevant, open-ended questions · did NOT ask why or judge her smoking · used silence to reflect · empathy and acceptance · didn't interrupt · summarized at the end · offered solutions · let the CLIENT identify that there is a problem · talked about observations and negative effects.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 15",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000012
+  },
+  {
+   "id": "d13s_ge120_013",
+   "f": "Communication across the lifespan: the general rules?",
+   "b": "Tailor communication to each client's age level · take the role of EDUCATOR when clients have learning needs · use terms suited to the client's age and education · be patient while the client processes information.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 16",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000013
+  },
+  {
+   "id": "d13s_ge120_014",
+   "f": "The roles (competencies) of the dental hygienist on the L1 slide?",
+   "b": "Professionalism · Communicator/Collaborator · Critical thinking · Advocate · Coordinator · Clinical therapist · Oral health educator · Health promoter.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 17",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000014
+  },
+  {
+   "id": "d13s_ge120_015",
+   "f": "Where does fear of the dentist usually start, and what helps young children?",
+   "b": "Fear of the dentist starts in CHILDHOOD (adults with dental anxiety often had it as children).\nUnderstand the learning needs of each age group; imaginary names (\"Mr. Thirsty\", \"Mr. Sun\") lighten the experience. Personify = giving life to inanimate objects.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 18",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000015
+  },
+  {
+   "id": "d13s_ge120_016",
+   "f": "The 3 adult stages and their ages?",
+   "b": "Early adulthood: 20–35.\nMiddle age: 35–65.\nLate maturity: mid-60s and up.\nYou don't need every task, but each stage HAS CHALLENGES that can affect the client's home care and overall wellness.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 21",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000016
+  },
+  {
+   "id": "d13s_ge120_017",
+   "f": "Havighurst adult tasks: examples for early adulthood, middle age, late maturity?",
+   "b": "Early: selecting a mate, starting a family, bringing up young children, getting started in an occupation.\nMiddle: helping children become adults, keeping a standard of living, accepting physical change, adjusting to aging parents.\nLate: adjusting to decreasing strength, retirement and reduced income, death of a partner; living arrangements suited to physical infirmities.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 22",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000017
+  },
+  {
+   "id": "d13s_ge120_018",
+   "f": "CDHO on professional boundaries: what is the RDH–client relationship centred on, and what shapes each client's boundaries?",
+   "b": "Centred on TRUST, RESPECT and CONFIDENCE. The RDH must avoid blurring or crossing boundaries (conduct that could look unprofessional, unethical or even sexual).\nBoundaries are unique to each client: shaped by personal experiences, cultural expectations, age and values. What one sees as welcome, another may not.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 23",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000018
+  },
+  {
+   "id": "d13s_ge120_019",
+   "f": "The slide's rule before any dental hygiene treatment?",
+   "b": "\"INFORM BEFORE WE PERFORM\": explain the treatment before doing it.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 24",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000019
+  },
+  {
+   "id": "d13s_ge120_020",
+   "f": "Canadian diversity numbers on the census slides?",
+   "b": "2020 General Social Survey: 92% of people 15+ agree ethnic/cultural diversity is a Canadian value.\n2021 Census: more than 450 ethnic/cultural origins, 200 places of birth, 100 religions, 450 languages.\nOrigins and religions measured by the census since 1871.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 26",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000020
+  },
+  {
+   "id": "d13s_ge120_021",
+   "f": "2021 Census: the most reported ethnic or cultural origin in Canada?",
+   "b": "\"Canadian\" (tops the 450+ origins). Others: English, Irish, Scottish, French, German, Chinese, Italian, Indian (India)…\nIncludes Indigenous peoples (First Nations, Métis, Inuit), first European settlers and later immigration waves.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 30",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000021
+  },
+  {
+   "id": "d13s_ge120_022",
+   "f": "Cross-cultural sensitivity: what does culture do, and what does every culture teach its members?",
+   "b": "Culture shapes our thoughts and actions and influences our needs.\nEvery culture teaches its members that its beliefs, morals and views of reality are the best/ideal (sometimes the ONLY acceptable way).",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 32",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000022
+  },
+  {
+   "id": "d13s_ge120_023",
+   "f": "Culturally effective dental hygiene care: what does it respect, and how is communication improved?",
+   "b": "It respects each client's health beliefs, practices, values, customs and traditions in the care plan.\nCommunication improves when the RDH learns about the culture and avoids STEREOTYPING and ETHNOCENTRISM.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 33",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000023
+  },
+  {
+   "id": "d13s_ge120_024",
+   "f": "Iceberg metaphor for culture: what is above vs below the surface?",
+   "b": "Above (visible): food, dress, music, paintings, literature, holiday customs, religious rituals, gestures, eating habits, facial expressions.\nBelow (hidden, bigger): values, religious beliefs, concept of self, world-view, importance of time, personal space, modesty, fairness, leadership, work ethic, child-raising beliefs, nature of friendship, concept of beauty, rules of social etiquette.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 34",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000024
+  },
+  {
+   "id": "d13s_ge120_025",
+   "f": "Effects of culture on health: what does culture influence?",
+   "b": "How people conceive, perceive, express and approach health; health-care seeking behaviour.\nHow people interpret PAIN, seek medical care, take medications and view PREVENTIVE care. → Show EMPATHY.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 36",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000025
+  },
+  {
+   "id": "d13s_ge120_026",
+   "f": "Health-related factors that vary by culture?",
+   "b": "Self-treatment strategies · body image · social networks and support · family rituals · crisis management · dietary patterns · habits · child-rearing practices · gender roles.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 37",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000026
+  },
+  {
+   "id": "d13s_ge120_027",
+   "f": "Effective intercultural communication: definition?",
+   "b": "Each person in the exchange is able to understand the other from his or her unique cultural perspective. It is needed for high-quality care to clients of different cultural backgrounds.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 38",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000027
+  },
+  {
+   "id": "d13s_ge120_028",
+   "f": "How do you decide whether an interpreter is needed?",
+   "b": "What is the client's primary language? Am I fluent in it? · Assess English proficiency with OPEN-ENDED questions · Assess health literacy · Does the client have a hearing impairment or need an interpreter for dental services?",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 40",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000028
+  },
+  {
+   "id": "d13s_ge120_029",
+   "f": "Language barrier video: what did the nurse do wrong?",
+   "b": "Neglected the client and gave no care because of the language barrier · didn't try to assess her · didn't use other ways to translate (e.g. a phone) · didn't use the interpreter service (didn't know how, \"took too long\", never asked) · didn't inform the doctor.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 41",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000029
+  },
+  {
+   "id": "d13s_ge120_030",
+   "f": "Access Alliance Language Services?",
+   "b": "Toronto interpretation/translation service (since 1990), a social enterprise of Access Alliance Multicultural Health and Community Services, a non-profit that improves health outcomes for vulnerable immigrants, refugees and their communities.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 42",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000030
+  },
+  {
+   "id": "d13s_ge120_031",
+   "f": "Cross-cultural nonverbal: facial expressions and gestures (Wilkins Table 3-3)?",
+   "b": "Facial expressions: smiling, winking, blinking may not mean the same everywhere; some point with their EYES or LIPS (pointing with a finger is rude); pain may be shown stoically or very openly.\nGestures: the \"OK\" circle and \"thumbs-up\" are vulgar in some cultures.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 44",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000031
+  },
+  {
+   "id": "d13s_ge120_032",
+   "f": "Cross-cultural nonverbal: eye contact (Wilkins Table 3-3)?",
+   "b": "In some cultures direct eye contact = respect; in others = DISRESPECT, especially from a child or toward an authority figure like a health care provider.\n\"Languid\" or half-closed eyes are not necessarily disrespect or inattention.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 44",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000032
+  },
+  {
+   "id": "d13s_ge120_033",
+   "f": "Cross-cultural nonverbal: head movements, posture, space and touch (Wilkins Table 3-3)?",
+   "b": "Nodding may mean \"I'm listening\", NOT \"yes\" or \"I understand\".\nHands on hips = a challenge to some; slouching = disrespect; showing the sole of your shoe = impolite.\nSome stand/sit very close and touch; others are alarmed. A light touch or cheek kiss is normal in some cultures, very inappropriate in others.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 45",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000033
+  },
+  {
+   "id": "d13s_ge120_034",
+   "f": "Cultural barriers to oral health care (slide list)?",
+   "b": "Socioeconomic status · health care literacy · wealth · development and access to care · health infrastructure · non-Western medical philosophy.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 49",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000034
+  },
+  {
+   "id": "d13s_ge120_035",
+   "f": "Where can clients find low-cost dental care?",
+   "b": "Health-line directories of low-cost dental services for Durham, Toronto (City of Toronto low-cost dental facilities) and Mississauga.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 50",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000035
+  },
+  {
+   "id": "d13s_ge120_036",
+   "f": "Checklist to enhance cultural awareness during care (Wilkins Box 3-3)?",
+   "b": "Examine your own bias · do all assessments with cultural sensitivity · find language barriers and the preferred way to communicate, double-check understanding · identify religious/health beliefs that may affect care · address cultural dietary needs · routinely check verbal and nonverbal signs of the client's TRUST in providers.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 51",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000036
+  },
+  {
+   "id": "d13s_ge120_037",
+   "f": "Is there a cultural component to eye contact?",
+   "b": "YES. Eye contact can be respectful in some cultures and disrespectful in others. (Last slide for the Dec 14 test.)",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (Nov 30), slide 52",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797190000037
+  }
+ ]
+}

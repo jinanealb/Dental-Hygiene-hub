@@ -386,3 +386,9 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - `settings.fcSkip` (default HS121): left out of Study everything / Coming up / badge / Listen today; still on its class page,
   checkbox "In my daily cards" there. Tested: node test of FC.queue, Chromium on a test server (packs added 39 + 36,
   hero says "all classes except Inf. Ctrl", toggle saves both ways, no page errors).
+- Same evening: she asked to read the real slides through Canvas. Set up a personal cloud environment with her Canvas token
+  (secure form, never in chat/repo) and downloaded GE120 L1 (Nov 30 version), DH133 Lec 1 + Lec 2, the numbering review
+  answers and the Test 1 Review. Rewrote both packs from the slides (`*-slides`, 37 + 87 cards) and dropped the no-slides ones.
+  Her ask: pictures in the Dental Anatomy cards → 26 picture cards from the slide images (labels covered by numbered boxes).
+  Corrections vs the first try: mixed dentition ends ~13 (slides), circumvallate papillae 10–14 (slides), naming order = DAQT.
+  Tested on a test server (Chromium, iPhone 13 + iPad sizes): old cards dropped, 37/87 added, pictures load, no errors.

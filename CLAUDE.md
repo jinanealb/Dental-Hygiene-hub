@@ -162,11 +162,16 @@ notes/history.md          what was built and why, decisions, known issues
   Listen skips them). Images live in `packs/img/`, deploy.sh copies them. A pack's `drop:[ids]` deletes older cards it replaces, once.
   `hs121-whmis` = 8 WHMIS 1988 symbols (A–F, D1–D3) cut from the prof's Canvas sheet "IPAC L1 WHMIS Symbols", ids `d10whmis_<class>`;
   it dropped the 4 word-description symbol cards `d8hs121_035…038`.
-- Dec 13 packs: `ge120-test-l1` = 39 GE120 cards for the Test (Mon Dec 14, L1, open book), ids `d13ge120_001…039`;
-  `dh133-test1` = 36 DH133 cards for Test 1 (Tue Dec 15): rest of Module 1 + Module 2 oral cavity, ids `d13dh133_001…036`.
-  Written in a cloud session WITHOUT her slides (server not reachable): from the course objectives + textbooks, card source
-  line says so; none repeat her Dec 2 cards (`notes/cards/cards_dec2.py`). The "CARE principle" (GE120 objective 2g) was
-  left out: couldn't confirm what her course's acronym stands for.
+- Dec 13 packs (from the real slides, read from Canvas in a cloud session): `ge120-test-l1-slides` = 37 GE120 cards (Test Mon Dec 14,
+  L1 slides 7–52 that her Dec 2 cards didn't cover), ids `d13s_ge120_*`; `dh133-test1-slides` = 87 DH133 cards for Test 1 (Tue Dec 15):
+  Lec 1 Dentition/Numbering + Lec 2 Oral Cavity + the numbering review answers + Test 1 Review ("which landmarks are more anterior"),
+  ids `d13s_dh133_*`, 26 of them PICTURE cards (`packs/img/dh133-*.jpg`: slide pictures with each printed label covered by a
+  numbered box, made with a PIL script; clinical photos for Fordyce, tori, exostoses, diastema…). Both packs `drop` the first
+  Dec 13 packs (`d13ge120_*`, `d13dh133_*`, written without slides; their files were deleted). Picture cards now show big
+  (`#fcRev .fcimg` up to 52vh; WHMIS symbols keep 170 px).
+- Cloud sessions can read her Canvas (GET only): personal environment "Dental-Hygiene-hub" has her Canvas token as a network
+  secret for oxfordedu.instructure.com; file downloads redirect to per-file hosts (`a22304-<fileId>.cluster263.canvas-user-content.com`)
+  and `inst-fs-yul-prod.inscloudgate.net` / `cdn.inst-fs-yul-prod.inscloudgate.net`, which must be on the allowlist (no wildcards).
 - First pack: `hs121-quiz1` = 101 HS121 cards for Quiz 1 (Fri Dec 11), Modules 1a–2b (CDHO IPAC pg 4–57, waste, WHMIS,
   reprocessing, monitoring, environment), ids `d8hs121_001…101`, tags "Quiz 1" + module; none repeat her 20 Dec 2 HS121 cards.
 

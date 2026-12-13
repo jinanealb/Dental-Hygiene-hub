@@ -1026,7 +1026,8 @@ body.fcopen{overflow:hidden}
 #pv .fcskip .sub{font-weight:400}
 
 /* picture on the front (type 'image', e.g. WHMIS symbols) */
-#fcRev .fcimg{display:block;width:170px;height:170px;object-fit:contain;margin:0 auto 10px}
+#fcRev .fcimg{display:block;width:auto;height:auto;max-width:100%;max-height:52vh;min-width:min(170px,100%);object-fit:contain;margin:0 auto 10px;border-radius:3px}
+#fcRev .fcimg[src*="whmis-"]{width:170px;height:170px;min-width:0}
 
 /* ---------- Claude (ai.js) ---------- */
 #aiBar{position:fixed;right:12px;bottom:calc(var(--nav-h,0px) + env(safe-area-inset-bottom,0px) + 12px);z-index:80;width:min(92vw,360px);display:flex;flex-direction:column;gap:6px;--c:#7c3aed}
@@ -7176,7 +7177,7 @@ FC.start();
    so a pack file never changes: new cards = a new pack). Each pack is added once, recorded in data/users/<uid>/packs
    (synced, so a card she deletes doesn't come back on another device); note ids are fixed, so nothing is doubled. */
 /* A pack can also list "drop": ids of older pack cards it replaces (deleted once, when the pack is added). */
-const FC_PACKS=[{id:'hs121-quiz1',file:'hs121-quiz1.json'},{id:'hs121-whmis',file:'hs121-whmis.json'},{id:'ge120-test-l1',file:'ge120-test-l1.json'},{id:'dh133-test1',file:'dh133-test1.json'}];
+const FC_PACKS=[{id:'hs121-quiz1',file:'hs121-quiz1.json'},{id:'hs121-whmis',file:'hs121-whmis.json'},{id:'ge120-test-l1-slides',file:'ge120-test-l1-slides.json'},{id:'dh133-test1-slides',file:'dh133-test1-slides.json'}];
 async function fcPacks(){
   if(!S.db||!S.uid||!FC_PACKS.length)return;
   try{

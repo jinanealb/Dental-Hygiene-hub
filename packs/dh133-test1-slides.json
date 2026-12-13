@@ -1,0 +1,1227 @@
+{
+ "id": "dh133-test1-slides",
+ "title": "DH133 Test 1 (Dec 15): Modules 1-2 from the slides, with pictures",
+ "drop": [
+  "d13dh133_001",
+  "d13dh133_002",
+  "d13dh133_003",
+  "d13dh133_004",
+  "d13dh133_005",
+  "d13dh133_006",
+  "d13dh133_007",
+  "d13dh133_008",
+  "d13dh133_009",
+  "d13dh133_010",
+  "d13dh133_011",
+  "d13dh133_012",
+  "d13dh133_013",
+  "d13dh133_014",
+  "d13dh133_015",
+  "d13dh133_016",
+  "d13dh133_017",
+  "d13dh133_018",
+  "d13dh133_019",
+  "d13dh133_020",
+  "d13dh133_021",
+  "d13dh133_022",
+  "d13dh133_023",
+  "d13dh133_024",
+  "d13dh133_025",
+  "d13dh133_026",
+  "d13dh133_027",
+  "d13dh133_028",
+  "d13dh133_029",
+  "d13dh133_030",
+  "d13dh133_031",
+  "d13dh133_032",
+  "d13dh133_033",
+  "d13dh133_034",
+  "d13dh133_035",
+  "d13dh133_036"
+ ],
+ "notes": [
+  {
+   "id": "d13s_dh133_001",
+   "f": "What is dental anatomy?",
+   "b": "The area of dental science dealing with the development, morphology, function and identity of the teeth; it also studies how teeth relate to each other in the same arch and to the opposing arch.",
+   "x": "From: DH133 Lec 1 (The Dentition / Numbering Systems), slide 4",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000201
+  },
+  {
+   "id": "d13s_dh133_002",
+   "f": "Dentition: definition, and how many does a person have?",
+   "b": "Dentition = the natural teeth in the jaws.\nTwo in a lifetime: primary dentition and permanent dentition.",
+   "x": "From: DH133 Lec 1 (The Dentition / Numbering Systems), slide 5",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000202
+  },
+  {
+   "id": "d13s_dh133_003",
+   "f": "Other names for the primary and the permanent dentition?",
+   "b": "Primary: baby teeth, \"milk teeth\", deciduous teeth.\nPermanent: secondary dentition, \"adult teeth\".",
+   "x": "From: DH133 Lec 1 (The Dentition / Numbering Systems), slide 8",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000203
+  },
+  {
+   "id": "d13s_dh133_004",
+   "f": "Mixed dentition: when does it start and end?",
+   "b": "Both primary and permanent teeth are present.\nStarts at about AGE 6, when the first permanent molar erupts; ends when the last primary tooth exfoliates, at about AGE 13.",
+   "x": "From: DH133 Lec 1 (The Dentition / Numbering Systems), slide 12",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000204
+  },
+  {
+   "id": "d13s_dh133_005",
+   "f": "Exfoliate vs succedaneous vs nonsuccedaneous?",
+   "b": "Exfoliate: shedding/loss of primary teeth.\nSuccedaneous: permanent teeth that succeed (take the place of) primary teeth.\nNonsuccedaneous: permanent teeth that do NOT replace primary teeth (the molars).",
+   "x": "From: DH133 Lec 1 (The Dentition / Numbering Systems), slide 12",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000205
+  },
+  {
+   "id": "d13s_dh133_006",
+   "f": "General functions of the teeth (4)?",
+   "b": "Eating: acquiring, chewing, digesting food.\nCommunication: speech, phonetics, whistling.\nProtection: hard physical barrier protecting oral structures.\nAesthetics: teeth and face.",
+   "x": "From: DH133 Lec 1 (The Dentition / Numbering Systems), slide 13",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000206
+  },
+  {
+   "id": "d13s_dh133_007",
+   "f": "Tooth form is related to function: in what 3 ways? Is it the same in both dentitions?",
+   "b": "During mastication · role in speech · esthetics.\nThe form and function of each tooth type are SIMILAR in the primary and permanent dentitions.",
+   "x": "From: DH133 Lec 1 (The Dentition / Numbering Systems), slide 15",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000207
+  },
+  {
+   "id": "d13s_dh133_008",
+   "f": "Which teeth are called the \"cornerstone\" teeth?",
+   "b": "The CANINES (pierce/tear food; tapered shape, prominent cusp).",
+   "x": "From: DH133 Lec 1 (The Dentition / Numbering Systems), slide 16",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000208
+  },
+  {
+   "id": "d13s_dh133_009",
+   "f": "Classes of teeth: primary vs permanent (with numbers)?",
+   "b": "Primary (20) = 3 classes: incisors 8 · canines 4 · molars 8.\nPermanent (32) = 4 classes: incisors 8 · canines 4 · premolars 8 · molars 12.\nFunctions: incisors biting/cutting/shearing · canines tearing/piercing/holding · premolars tearing/holding/grinding · molars grinding.",
+   "x": "From: DH133 Lec 1 (The Dentition / Numbering Systems), slide 18",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000209
+  },
+  {
+   "id": "d13s_dh133_010",
+   "f": "Alveolus vs alveolar process vs dental arch?",
+   "b": "Alveolus (pl. alveoli): the bony tooth socket around each tooth.\nAlveolar process: the tooth-bearing part of each jaw (contains the alveoli).\nEach alveolar process with its teeth = a dental arch: upper = maxillary arch, lower = mandibular arch.",
+   "x": "From: DH133 Lec 1 (The Dentition / Numbering Systems), slide 19",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000210
+  },
+  {
+   "id": "d13s_dh133_011",
+   "f": "Midline · anterior teeth · posterior teeth?",
+   "b": "Midline: imaginary vertical line dividing each arch into left and right.\nAnterior: CLOSER to the midline = incisors + canines.\nPosterior: FARTHER from the midline = premolars + molars.",
+   "x": "From: DH133 Lec 1 (The Dentition / Numbering Systems), slide 25",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000211
+  },
+  {
+   "id": "d13s_dh133_012",
+   "f": "Quadrant numbers (FDI) for permanent vs primary teeth? And the \"important\" warning?",
+   "b": "Permanent: Q1 max right · Q2 max left · Q3 mand left · Q4 mand right.\nPrimary: Q5 max right · Q6 max left · Q7 mand left · Q8 mand right.\nWhen looking into the mouth, RIGHT and LEFT are REVERSED (the client's right is on your left).",
+   "x": "From: DH133 Lec 1 (The Dentition / Numbering Systems), slide 23",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000212
+  },
+  {
+   "id": "d13s_dh133_013",
+   "f": "Sextants using FDI numbers?",
+   "b": "S1: 18–14 · S2: 13, 12, 11, 21, 22, 23 · S3: 24–28\nS4: 38–34 · S5: 33, 32, 31, 41, 42, 43 · S6: 44–48\n(3 per arch: posterior, anterior canine to canine, posterior.)",
+   "x": "From: DH133 Lec 1 (The Dentition / Numbering Systems), slide 26",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000213
+  },
+  {
+   "id": "d13s_dh133_014",
+   "f": "DAQT: what is it? Example?",
+   "b": "The correct order to describe a tooth: Dentition (permanent/primary) → Arch (maxillary/mandibular) → Quadrant (left/right) → Tooth (central/lateral incisor, canine, premolar, molar).\nExample: permanent maxillary right second molar.",
+   "x": "From: DH133 Lec 1 (The Dentition / Numbering Systems), slide 24",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000214
+  },
+  {
+   "id": "d13s_dh133_015",
+   "f": "How many surfaces does a tooth have, and what are they?",
+   "b": "FIVE: facial · lingual · masticatory · mesial · distal.",
+   "x": "From: DH133 Lec 1 (The Dentition / Numbering Systems), slide 30",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000215
+  },
+  {
+   "id": "d13s_dh133_016",
+   "f": "Mesial vs distal surface?",
+   "b": "Mesial: surface CLOSEST to the midline.\nDistal: surface FARTHEST from the midline.",
+   "x": "From: DH133 Lec 1 (The Dentition / Numbering Systems), slide 31",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000216
+  },
+  {
+   "id": "d13s_dh133_017",
+   "f": "Facial vs labial vs buccal vs lingual vs palatal surfaces?",
+   "b": "Facial: closest to the face → labial (closest to the LIPS, anteriors) or buccal (closest to the CHEEK, posteriors).\nLingual: closest to the tongue.\nPalatal: lingual surfaces of MAXILLARY teeth (facing the palate).",
+   "x": "From: DH133 Lec 1 (The Dentition / Numbering Systems), slide 32",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000217
+  },
+  {
+   "id": "d13s_dh133_018",
+   "f": "Masticatory surface: definition, anterior vs posterior name?",
+   "b": "The chewing surface on the most superior part of the crown.\nIncisal surface on ANTERIOR teeth; occlusal surface on POSTERIOR teeth.",
+   "x": "From: DH133 Lec 1 (The Dentition / Numbering Systems), slide 33",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000218
+  },
+  {
+   "id": "d13s_dh133_019",
+   "f": "Terms of direction: apical, coronal, cervical, gingival, proximal?",
+   "b": "Apical: toward the apex (tip of the root).\nCoronal: toward the crown.\nCervical: toward the neck, where crown meets root.\nGingival: toward the gingiva.\nProximal: any surface BETWEEN two teeth.",
+   "x": "From: DH133 Lec 1 (The Dentition / Numbering Systems), slide 47",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000219
+  },
+  {
+   "id": "d13s_dh133_020",
+   "f": "FDI: name in DAQT → 16, 73, 21, 55, 45, 38.",
+   "b": "16 permanent maxillary right first molar · 73 primary mandibular left canine · 21 permanent maxillary left central incisor · 55 primary maxillary right second molar · 45 permanent mandibular right second premolar · 38 permanent mandibular left third molar.",
+   "x": "From: DH133 Lec 1 (The Dentition / Numbering Systems), slide 34",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000220
+  },
+  {
+   "id": "d13s_dh133_021",
+   "f": "Palmer notation: how are quadrants shown? Slide examples?",
+   "b": "A right-angle symbol around the number; the symbol's corner points to the midline (Q1 ┘ · Q2 └ · Q4 ┐ · Q3 ┌).\nPermanent 1–8 from the central incisor back; primary A–E.\n4 with ┘ = permanent maxillary right first premolar.\nA with ┐ = primary mandibular right central incisor.",
+   "x": "From: DH133 Lec 1 (The Dentition / Numbering Systems), slide 42",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000221
+  },
+  {
+   "id": "d13s_dh133_022",
+   "f": "Name these (DAQT): Universal 2 · Universal 10 · Universal 31 · Universal 17.",
+   "b": "Universal 2 = permanent maxillary right second molar.\nUniversal 10 = permanent maxillary left lateral incisor.\nUniversal 31 = permanent mandibular right second molar.\nUniversal 17 = permanent mandibular left third molar.",
+   "x": "From: DH133 Teeth Designation Numbering Systems Review Answers",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000222
+  },
+  {
+   "id": "d13s_dh133_023",
+   "f": "Name these primary teeth: FDI 72 · FDI 84 · Universal O · Universal Q · Universal F · Universal L.",
+   "b": "FDI 72 = primary mandibular left lateral incisor.\nFDI 84 = primary mandibular right first molar.\nO = primary mandibular left central incisor.\nQ = primary mandibular right lateral incisor.\nF = primary maxillary left central incisor.\nL = primary mandibular left first molar.",
+   "x": "From: DH133 Teeth Designation Numbering Systems Review Answers",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000223
+  },
+  {
+   "id": "d13s_dh133_024",
+   "f": "Give Universal and FDI: perm. maxillary right lateral incisor · perm. maxillary left third molar · prim. mandibular left canine · perm. mandibular left first premolar.",
+   "b": "Max right lateral: Universal 7 · FDI 12.\nMax left third molar: 16 · 28.\nPrimary mand left canine: M · 73.\nMand left first premolar: 21 · 34.",
+   "x": "From: DH133 Teeth Designation Numbering Systems Review Answers",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000224
+  },
+  {
+   "id": "d13s_dh133_025",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-toothtypes.jpg",
+   "f": "Picture: name tooth types 1–4.",
+   "b": "1 incisor · 2 canine · 3 premolar · 4 molar.",
+   "x": "From: DH133 Lec 1 (The Dentition / Numbering Systems), slide 14",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 1"
+   ],
+   "ch": "Module 1 · Dentitions & numbering",
+   "ca": 1797190000225
+  },
+  {
+   "id": "d13s_dh133_026",
+   "f": "Normal vs abnormal in the oral cavity: what matters most clinically?",
+   "b": "Some variation between people is normal. What matters is a CHANGE in a particular individual: note it in the record and follow it up (not the variations among individuals).",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 4",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000226
+  },
+  {
+   "id": "d13s_dh133_027",
+   "f": "Oral cavity: where does it start and end, and what system is it part of?",
+   "b": "Upper end of the DIGESTIVE system; at its posterior end it forms a common pathway with the RESPIRATORY system.\nFrom the LIPS back to the area posterior to the palatine tonsils; from the floor of the mouth up to the hard and soft palate.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 6",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000227
+  },
+  {
+   "id": "d13s_dh133_028",
+   "f": "Boundaries of the oral cavity: anterior, posterior, lateral, superior, inferior?",
+   "b": "Anterior: lips · Posterior: throat (pharynx) · Lateral: cheeks · Superior: palate · Inferior: floor of the mouth.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 8",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000228
+  },
+  {
+   "id": "d13s_dh133_029",
+   "f": "The 2 divisions of the oral cavity?",
+   "b": "1) Vestibule: space between the lips or cheeks and the teeth.\n2) Oral cavity proper: area surrounded by the teeth/alveolar ridges back to the palatine tonsils, from the floor of the mouth up to the hard and soft palate.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 7",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000229
+  },
+  {
+   "id": "d13s_dh133_030",
+   "f": "Lips: vermilion zone and philtrum?",
+   "b": "Lips = junction between the skin of the face and the oral mucosa.\nVermilion zone: transitional zone of reddish tissue between the two.\nPhiltrum: midline indentation on the skin of the upper lip, from the embryonic medial nasal processes.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 9",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000230
+  },
+  {
+   "id": "d13s_dh133_031",
+   "f": "Vestibule borders: anterior, lateral, posterior? What forms the cheek?",
+   "b": "Anterior: lips (labial) · Lateral: cheeks (buccal) · Posterior: anterior border of the RAMUS of the mandible covered with soft tissue.\nCheek = mostly the BUCCINATOR muscle, skin outside, mucous membrane inside.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 10",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000231
+  },
+  {
+   "id": "d13s_dh133_032",
+   "f": "Zygomaticoalveolar crest?",
+   "b": "Ridge of bone at the upper posterior part of the vestibule; the beginning of the anterior part of the zygomatic arch (cheekbone).",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 11",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000232
+  },
+  {
+   "id": "d13s_dh133_033",
+   "f": "The oral vestibules: how many, what shape, what lines them?",
+   "b": "Two: maxillary and mandibular vestibules, horseshoe-shaped, between the lips/cheeks and the teeth.\nLined by oral mucosa: pinkish LABIAL mucosa (inner lips), continuous with pinkish BUCCAL mucosa (inner cheeks).",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 14",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000233
+  },
+  {
+   "id": "d13s_dh133_034",
+   "f": "Buccal fat pad?",
+   "b": "A dense pad of fat under the buccal mucosa at the posterior part of each vestibule; a protective cushion during mastication (chewing).",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 16",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000234
+  },
+  {
+   "id": "d13s_dh133_035",
+   "f": "Parotid papilla: where, and what does it protect?",
+   "b": "Small elevation on the buccal mucosa just OPPOSITE THE MAXILLARY SECOND MOLAR. Protects the opening of the parotid duct (STENSEN duct) of the parotid salivary gland.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 17",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000235
+  },
+  {
+   "id": "d13s_dh133_036",
+   "f": "Mucobuccal fold · alveolar mucosa · mucogingival junction?",
+   "b": "Mucobuccal/mucolabial fold: where the lip/cheek mucosa turns toward the gingiva.\nAlveolar mucosa: MOVABLE mucosa on the alveolar bone, reddish (vessels under thin mucosa).\nMucogingival junction: where alveolar mucosa becomes tightly attached to bone = beginning of the gingiva.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 18",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000236
+  },
+  {
+   "id": "d13s_dh133_037",
+   "f": "Labial frenum: where? Upper vs lower? Clinical problems?",
+   "b": "Midline fold between the labial mucosa and alveolar mucosa, upper and lower arches; the UPPER is usually more pronounced (may reach or pass the alveolar crest).\nMaxillary frenum attached too firmly → DIASTEMA (space between central incisors).\nMandibular frenum too close to the gingiva → GINGIVAL RECESSION (pulls tissue down).",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 19",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000237
+  },
+  {
+   "id": "d13s_dh133_038",
+   "f": "Fordyce spots (granules): where, what do they look like, what are they?",
+   "b": "On the labial and buccal mucosa (and labial skin); small YELLOWISH elevations; deposits of sebum from trapped/misplaced SEBACEOUS gland tissue. A common variation.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 21",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000238
+  },
+  {
+   "id": "d13s_dh133_039",
+   "f": "Linea alba?",
+   "b": "White ridge of calloused tissue (HYPERKERATINIZATION) on the buccal mucosa, running horizontally where the upper and lower teeth occlude (the occlusal plane).",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 22",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000239
+  },
+  {
+   "id": "d13s_dh133_040",
+   "f": "Maxilla vs mandible: how do they articulate?",
+   "b": "Maxilla: NONMOVABLE articulation with facial and skull bones; each has a body (contains the MAXILLARY SINUS, above the teeth) and 4 processes.\nMandible: single bone, MOVABLE articulation with the temporal bones at each TMJ; body of the mandible = heavy horizontal part below the teeth.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 24",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000240
+  },
+  {
+   "id": "d13s_dh133_041",
+   "f": "What attaches the teeth to the alveoli?",
+   "b": "The fibrous PERIODONTAL LIGAMENT (PDL): supports the tooth but allows slight movement in the alveolus.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 27",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000241
+  },
+  {
+   "id": "d13s_dh133_042",
+   "f": "Layers of the crown and the root?",
+   "b": "Crown: enamel (extremely hard, outer) → dentin (moderately hard) → pulp (soft, innermost).\nRoot: cementum (outermost) → dentin → pulp.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 28",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000242
+  },
+  {
+   "id": "d13s_dh133_043",
+   "f": "Maxillary tuberosity vs retromolar pad?",
+   "b": "Maxillary tuberosity: tissue-covered elevation of BONE just distal to the last MAXILLARY tooth.\nRetromolar pad: dense pad of TISSUE just distal to the last MANDIBULAR tooth.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 31",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000243
+  },
+  {
+   "id": "d13s_dh133_044",
+   "f": "Exostoses: what, where, cause, X-ray look?",
+   "b": "Extra growths of bone on the BUCCAL cortical plate of the maxilla/mandible, covered by mucosa; premolar–molar region; single or multiple, uni- or bilateral.\nPossibly hereditary, may be linked to occlusal trauma. RADIOPAQUE (light) on radiographs.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 34",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000244
+  },
+  {
+   "id": "d13s_dh133_045",
+   "f": "Mandibular torus vs palatal torus?",
+   "b": "Mandibular torus: bony growth on the LINGUAL of the mandibular arch; possibly hereditary, may be linked to BRUXISM (grinding).\nPalatal torus: on the MIDLINE of the hard palate; less common; same presentation and cause.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 36",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000245
+  },
+  {
+   "id": "d13s_dh133_046",
+   "f": "Attached gingiva vs marginal (free) gingiva?",
+   "b": "Attached: tightly adheres to the alveolar process around the roots; firmer and pinker.\nMarginal (free): at the gingival margin, forms a CUFF above the neck of the tooth.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 38",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000246
+  },
+  {
+   "id": "d13s_dh133_047",
+   "f": "Free gingival groove · free gingival crest · interdental papilla · gingival sulcus?",
+   "b": "Free gingival groove: separates marginal from attached gingiva.\nFree gingival crest: most coronal part of the marginal gingiva.\nInterdental gingiva/papilla: gingiva between adjacent teeth.\nGingival sulcus: the rounded space between the inner gingiva and the tooth.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 39",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000247
+  },
+  {
+   "id": "d13s_dh133_048",
+   "f": "Where is melanin pigmentation common in the gingiva?",
+   "b": "In the attached gingiva, especially at the BASE of each interdental papilla. Normal.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 41",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000248
+  },
+  {
+   "id": "d13s_dh133_049",
+   "f": "Fauces and the faucial pillars?",
+   "b": "Fauces: the opening from the oral cavity proper into the pharynx.\nFormed on each side by the ANTERIOR and POSTERIOR faucial pillars; the PALATINE TONSILS sit between them.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 43",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000249
+  },
+  {
+   "id": "d13s_dh133_050",
+   "f": "Palate: what does it separate? Hard vs soft palate?",
+   "b": "Separates the oral cavity from the nasal cavity.\nHard palate: bony, WHITER, anterior part.\nSoft palate: YELLOWER, looser, softer posterior part; the UVULA hangs from its posterior margin (midline, muscular).",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 46",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000250
+  },
+  {
+   "id": "d13s_dh133_051",
+   "f": "Incisive papilla and incisive foramen?",
+   "b": "Incisive papilla: small bulge at the most anterior hard palate, lingual to the anterior teeth.\nBeneath it, the incisive foramen carries the NASOPALATINE nerves and vessels; it is the injection site to anesthetize the anterior palate between the canines.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 47",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000251
+  },
+  {
+   "id": "d13s_dh133_052",
+   "f": "Palatine rugae vs median palatine raphe?",
+   "b": "Palatine rugae: firm irregular ridges directly posterior to the incisive papilla, radiating from the papilla and raphe.\nMedian palatine raphe: midline ridge from the incisive papilla to the uvula, over the bony fusion of the palate.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 48",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000252
+  },
+  {
+   "id": "d13s_dh133_053",
+   "f": "Pterygomandibular fold?",
+   "b": "Fold from the junction of the hard and soft palates down to the mandible, just posterior to the most distal mandibular tooth; STRETCHES when the mouth opens wider.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 52",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000253
+  },
+  {
+   "id": "d13s_dh133_054",
+   "f": "Tongue: base, body, apex?",
+   "b": "Base (pharyngeal part): posterior ONE-THIRD.\nBody (oral part): anterior TWO-THIRDS, in the oral cavity proper.\nApex: the tip.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 54",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000254
+  },
+  {
+   "id": "d13s_dh133_055",
+   "f": "Filiform vs fungiform vs circumvallate vs foliate papillae?",
+   "b": "Filiform: slender, threadlike, whitish; MOST abundant; velvety texture; NO taste buds.\nFungiform: reddish small mushroom-shaped dots on the dorsum.\nCircumvallate: 10–14 larger mushroom-shaped, WITH taste buds, lined up along the anterior side of the sulcus terminalis.\nFoliate: vertical ridges on the LATERAL surface.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 56",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000255
+  },
+  {
+   "id": "d13s_dh133_056",
+   "f": "Median lingual sulcus · sulcus terminalis · foramen cecum · lingual tonsil?",
+   "b": "Median lingual sulcus: midline depression on the dorsum.\nSulcus terminalis: inverted V-shaped groove separating base from body.\nForamen cecum: small pit where the sulcus terminalis points back toward the pharynx.\nLingual tonsil: irregular mass of tissue on the dorsum of the BASE.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 58",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000256
+  },
+  {
+   "id": "d13s_dh133_057",
+   "f": "Ventral surface of the tongue: what do you see?",
+   "b": "Deep lingual veins (large visible vessels close to the surface) and, LATERAL to each, the plica fimbriata (fringelike projections).",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 62",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000257
+  },
+  {
+   "id": "d13s_dh133_058",
+   "f": "Enlarged lingual tonsil: likely cause and possible symptoms?",
+   "b": "Likely a chronic, low-grade infection (lymphadenopathy of the lymphatic tissue at the base of the tongue).\nCan be asymptomatic, or: sore throat, dysphagia, snoring, globus sensation, obstructive sleep apnea, chronic dry cough.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 64",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000258
+  },
+  {
+   "id": "d13s_dh133_059",
+   "f": "Floor of the mouth: lingual frenum, sublingual fold, sublingual caruncle?",
+   "b": "Lingual frenum: anterior midline fold between the ventral tongue and the floor.\nSublingual folds: ridge on each side, V-shaped from the frenum to the base of the tongue; contain openings of the SUBLINGUAL duct.\nSublingual caruncle: small papilla at the front of each fold; openings of the submandibular duct (WHARTON) and sublingual duct (BARTHOLIN).",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 65",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000259
+  },
+  {
+   "id": "d13s_dh133_060",
+   "f": "The 3 divisions of the pharynx?",
+   "b": "Nasopharynx: above the soft palate, continuous with the nasal cavity.\nOropharynx: between the soft palate and the opening of the larynx (oral part).\nLaryngopharynx: lowest, near the laryngeal opening.\nThe pharynx is a muscular tube for both breathing and digestion.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 69",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000260
+  },
+  {
+   "id": "d13s_dh133_061",
+   "f": "Front to back: put these in order: soft palate · incisive papilla · uvula · hard palate · palatine rugae · palatine tonsils.",
+   "b": "Incisive papilla → palatine rugae → hard palate → soft palate → uvula → palatine tonsils (between the anterior and posterior pillars).\n(Test 1 review: \"which landmarks are more anterior/posterior?\")",
+   "x": "From: DH133 Lec 2 (Oral Cavity)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000261
+  },
+  {
+   "id": "d13s_dh133_062",
+   "f": "Front to back on the tongue: put these in order: sulcus terminalis · apex · lingual tonsil · circumvallate papillae · foramen cecum · body.",
+   "b": "Apex → body → circumvallate papillae → sulcus terminalis → foramen cecum → lingual tonsil (base).",
+   "x": "From: DH133 Lec 2 (Oral Cavity)",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000262
+  },
+  {
+   "id": "d13s_dh133_063",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-tongue-dorsal.jpg",
+   "f": "Picture (tongue, top): name 1, 2, 3, 4.",
+   "b": "1 epiglottis · 2 palatine tonsil · 3 lingual tonsil · 4 BASE of the tongue.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 57",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000263
+  },
+  {
+   "id": "d13s_dh133_064",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-tongue-dorsal.jpg",
+   "f": "Picture (tongue, top): name 5, 6, 7, 8.",
+   "b": "5 foramen cecum · 6 sulcus terminalis · 7 circumvallate lingual papillae · 8 BODY of the tongue.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 57",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000264
+  },
+  {
+   "id": "d13s_dh133_065",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-tongue-dorsal.jpg",
+   "f": "Picture (tongue, top): name 9, 10, 11, 12.",
+   "b": "9 median lingual sulcus · 10 filiform lingual papillae · 11 fungiform lingual papillae · 12 apex of the tongue.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 57",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000265
+  },
+  {
+   "id": "d13s_dh133_066",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-tongue-lateral.jpg",
+   "f": "Picture (tongue, side): name 1–5.",
+   "b": "1 upper lip · 2 dorsal surface · 3 lateral surface · 4 ventral surface · 5 apex of the tongue.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 61",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000266
+  },
+  {
+   "id": "d13s_dh133_067",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-tongue-lateral.jpg",
+   "f": "Picture (tongue, side): name 6, 7, 8.",
+   "b": "6 foliate lingual papillae · 7 body of the tongue · 8 base of the tongue.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 61",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000267
+  },
+  {
+   "id": "d13s_dh133_068",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-tongue-ventral.jpg",
+   "f": "Picture (tongue lifted): name 1–5.",
+   "b": "1 palate · 2 apex of the tongue · 3 deep lingual veins · 4 plicae fimbriatae · 5 lower lip.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 62",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000268
+  },
+  {
+   "id": "d13s_dh133_069",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-floor.jpg",
+   "f": "Picture (floor of the mouth): name 1, 2, 3.",
+   "b": "1 sublingual caruncle · 2 lingual frenum · 3 sublingual fold.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 65",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000269
+  },
+  {
+   "id": "d13s_dh133_070",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-palate.jpg",
+   "f": "Picture (palate): name 1, 2, 3.",
+   "b": "1 maxillary anterior tooth · 2 incisive papilla · 3 palatine rugae.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 47",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000270
+  },
+  {
+   "id": "d13s_dh133_071",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-palate.jpg",
+   "f": "Picture (palate): name 4, 5, 6.",
+   "b": "4 median palatine raphe · 5 hard palate · 6 soft palate.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 47",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000271
+  },
+  {
+   "id": "d13s_dh133_072",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-fauces.jpg",
+   "f": "Picture (back of the mouth): name 1, 2, 3.",
+   "b": "1 soft palate · 2 uvula · 3 POSTERIOR faucial pillar.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 45",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000272
+  },
+  {
+   "id": "d13s_dh133_073",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-fauces.jpg",
+   "f": "Picture (back of the mouth): name 4, 5, 6.",
+   "b": "4 posterior wall of the oropharynx · 5 ANTERIOR faucial pillar · 6 palatine tonsils.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 45",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000273
+  },
+  {
+   "id": "d13s_dh133_074",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-vestibule.jpg",
+   "f": "Picture (vestibule): name 1, 2, 3, 4.",
+   "b": "1 maxillary vestibule · 2 parotid papilla · 3 alveolar mucosa · 4 buccal mucosa.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 15",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000274
+  },
+  {
+   "id": "d13s_dh133_075",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-vestibule.jpg",
+   "f": "Picture (vestibule): name 5, 6, 7.",
+   "b": "5 mucobuccal fold · 6 mandibular vestibule · 7 labial mucosa.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 15",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000275
+  },
+  {
+   "id": "d13s_dh133_076",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-gingiva.jpg",
+   "f": "Picture (gingiva): name 1, 2, 3, 4.",
+   "b": "1 alveolar mucosa · 2 mucogingival junction · 3 attached gingiva · 4 free gingival groove.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 40",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000276
+  },
+  {
+   "id": "d13s_dh133_077",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-gingiva.jpg",
+   "f": "Picture (gingiva): name 5, 6, 7, 8.",
+   "b": "5 marginal gingiva · 6 free gingival crest · 7 interdental gingiva (papilla) · 8 sulcus (inside).",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 40",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000277
+  },
+  {
+   "id": "d13s_dh133_078",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-lineaalba.jpg",
+   "f": "Picture (cheek): name 1–4.",
+   "b": "1 linea alba · 2 buccal mucosa · 3 maxillary teeth · 4 lateral surface of the tongue.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 22",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000278
+  },
+  {
+   "id": "d13s_dh133_079",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-pharynx.jpg",
+   "f": "Picture: name the 3 parts of the pharynx (1, 2, 3).",
+   "b": "1 nasopharynx · 2 oropharynx · 3 laryngopharynx.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 70",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000279
+  },
+  {
+   "id": "d13s_dh133_080",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-diastema.jpg",
+   "f": "Picture: what is this space, and what usually causes it?",
+   "b": "DIASTEMA: space between the maxillary central incisors, from a maxillary labial frenum attached too firmly.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 20",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000280
+  },
+  {
+   "id": "d13s_dh133_081",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-frenum-recession.jpg",
+   "f": "Picture: what is happening to the gingiva of the lower front teeth, and why?",
+   "b": "GINGIVAL RECESSION caused by the mandibular labial frenum attached too close to the gingiva, pulling it down.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 20",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000281
+  },
+  {
+   "id": "d13s_dh133_082",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-fordyce.jpg",
+   "f": "Picture: what are the small yellowish spots in the box?",
+   "b": "FORDYCE SPOTS (granules): misplaced sebaceous glands (sebum). A normal variation.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 21",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000282
+  },
+  {
+   "id": "d13s_dh133_083",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-exostoses.jpg",
+   "f": "Picture: what are the bumps at the arrows?",
+   "b": "EXOSTOSES: extra bone growths on the buccal cortical plate (premolar–molar area).",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 35",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000283
+  },
+  {
+   "id": "d13s_dh133_084",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-mand-tori.jpg",
+   "f": "Picture: what are the bony bumps at the arrows (lingual of the lower arch)?",
+   "b": "MANDIBULAR TORI (possibly hereditary; linked to bruxism).",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 36",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000284
+  },
+  {
+   "id": "d13s_dh133_085",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-palatal-torus.jpg",
+   "f": "Picture: what is the bump at the arrow (midline of the hard palate)?",
+   "b": "PALATAL TORUS (torus palatinus).",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 53",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000285
+  },
+  {
+   "id": "d13s_dh133_086",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-melanin.jpg",
+   "f": "Picture: what is the brown colour in the attached gingiva? Normal?",
+   "b": "MELANIN PIGMENTATION, especially at the base of the interdental papillae. Normal.",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 41",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000286
+  },
+  {
+   "id": "d13s_dh133_087",
+   "type": "image",
+   "img": "/vendor/packs/img/dh133-lingual-tonsil.jpg",
+   "f": "Picture: what is the enlarged tissue at the base of the tongue?",
+   "b": "ENLARGED LINGUAL TONSIL (likely chronic low-grade infection).",
+   "x": "From: DH133 Lec 2 (Oral Cavity), slide 63",
+   "code": "DH133",
+   "tags": [
+    "Test 1",
+    "Module 2"
+   ],
+   "ch": "Module 2 · Oral cavity",
+   "ca": 1797190000287
+  }
+ ]
+}
