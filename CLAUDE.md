@@ -169,6 +169,10 @@ notes/history.md          what was built and why, decisions, known issues
   numbered box, made with a PIL script; clinical photos for Fordyce, tori, exostoses, diastema…). Both packs `drop` the first
   Dec 13 packs (`d13ge120_*`, `d13dh133_*`, written without slides; their files were deleted). Picture cards now show big
   (`#fcRev .fcimg` up to 52vh; WHMIS symbols keep 170 px).
+- GE120 Lecture 1 has 3 files on Canvas: the first upload (Nov 22, file 1495361, **68 slides**, the full deck) and the Nov 23/Nov 30
+  versions (Nov 30 = 53 slides, cut off at "Last slide Nov 30"). Pack `ge120-test-l1-barriers` (Dec 13, 20 cards, ids `d13b_ge120_*`)
+  covers full-deck slides 52–67 (communication model + Table 3-1 barriers, groupthink, moral silence, bias in language), with picture
+  card `packs/img/ge120-commmodel.jpg`. Check for an older/fuller file before saying a lecture is covered.
 - Cloud sessions can read her Canvas (GET only): personal environment "Dental-Hygiene-hub" has her Canvas token as a network
   secret for oxfordedu.instructure.com; file downloads redirect to per-file hosts (`a22304-<fileId>.cluster263.canvas-user-content.com`)
   and `inst-fs-yul-prod.inscloudgate.net` / `cdn.inst-fs-yul-prod.inscloudgate.net`, which must be on the allowlist (no wildcards).

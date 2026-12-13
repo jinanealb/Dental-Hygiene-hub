@@ -392,3 +392,8 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   Her ask: pictures in the Dental Anatomy cards → 26 picture cards from the slide images (labels covered by numbered boxes).
   Corrections vs the first try: mixed dentition ends ~13 (slides), circumvallate papillae 10–14 (slides), naming order = DAQT.
   Tested on a test server (Chromium, iPhone 13 + iPad sizes): old cards dropped, 37/87 added, pictures load, no errors.
+
+- Dec 13 2026 (3rd round): she asked if all 70 slides of GE120 L1 were used. The Nov 30 file I used had 53; the first Canvas upload
+  (file 1495361) has 68: slides 52–67 (basic communication model, communication process, Wilkins Table 3-1 barriers, physiologic/cultural/
+  social/ethical barriers, groupthink, moral silence/deafness/blindness, bias in language, overcoming barriers, summary) were missing.
+  New pack `ge120-test-l1-barriers` (20 cards incl. 1 picture card). Syllabus lists "barriers" under L1 and the test is L1 only.

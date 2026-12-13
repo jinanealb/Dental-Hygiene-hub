@@ -1,0 +1,288 @@
+{
+ "id": "ge120-test-l1-barriers",
+ "title": "GE120 Test (Dec 14): Lecture 1 slides 52–67 (communication model, barriers)",
+ "notes": [
+  {
+   "id": "d13b_ge120_001",
+   "f": "Basic communication model: the 4 parts, in order?",
+   "b": "Sender → Channel → Receiver → Feedback (back to the sender).",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (full deck, 68 slides), slide 52",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1",
+    "Barriers"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797200000001
+  },
+  {
+   "id": "d13b_ge120_002",
+   "type": "image",
+   "img": "/vendor/packs/img/ge120-commmodel.jpg",
+   "f": "Picture: name parts 1–4 of the basic communication model.",
+   "b": "1 Sender · 2 Channel · 3 Receiver · 4 Feedback.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (full deck, 68 slides), slide 52",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1",
+    "Barriers"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797200000002
+  },
+  {
+   "id": "d13b_ge120_003",
+   "f": "\"Communication is a constant process\": define message, encoding, decoding, interpretation.",
+   "b": "Message: information the sender wishes to transmit.\nEncoding: creating a message.\nDecoding: receiver takes the words, gestures or signs to create a thought.\nInterpretation: explaining or understanding information.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (full deck, 68 slides), slide 53",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1",
+    "Barriers"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797200000003
+  },
+  {
+   "id": "d13b_ge120_004",
+   "f": "Encoding vs decoding: which one is the sender, which is the receiver?",
+   "b": "Encoding = sender creates the message.\nDecoding = receiver turns the words, gestures or signs into a thought.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (full deck, 68 slides), slide 53",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1",
+    "Barriers"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797200000004
+  },
+  {
+   "id": "d13b_ge120_005",
+   "f": "Table 3-1 (Wilkins): name the 11 barriers to effective health communication.",
+   "b": "Cultural · Interpersonal · Attitudinal · Physical · Physiologic · Psychosociological · Insufficient knowledge · Lack of access to knowledge · Lack of interest · Information overload · Poor communication skills.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (full deck, 68 slides), slide 55",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1",
+    "Barriers"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797200000005
+  },
+  {
+   "id": "d13b_ge120_006",
+   "f": "Cultural barrier vs interpersonal barrier?",
+   "b": "Cultural: differences in social norms or perceptions (gender, age, language, economic or ethnic background).\nInterpersonal: discomfort about the person; their appearance distracts; they don't see \"eye to eye\" or relate well.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (full deck, 68 slides), slide 55",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1",
+    "Barriers"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797200000006
+  },
+  {
+   "id": "d13b_ge120_007",
+   "f": "Attitudinal barrier vs physical barrier?",
+   "b": "Attitudinal: lack of sensitivity or respect; over- or under-confidence (patient or clinician).\nPhysical: distractions in the physical environment, noise, not using face-to-face positioning.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (full deck, 68 slides), slide 56",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1",
+    "Barriers"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797200000007
+  },
+  {
+   "id": "d13b_ge120_008",
+   "f": "Physiologic barrier (Table 3-1 + slide 59 definition)?",
+   "b": "Can't hear, see, touch or speak as needed to communicate. Comes from the performance characteristics and limitations of the human body and the human mind.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (full deck, 68 slides), slide 56",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1",
+    "Barriers"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797200000008
+  },
+  {
+   "id": "d13b_ge120_009",
+   "f": "Psychosociological barrier? Example?",
+   "b": "Emotional factors cause distraction, e.g. fear or pain.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (full deck, 68 slides), slide 57",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1",
+    "Barriers"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797200000009
+  },
+  {
+   "id": "d13b_ge120_010",
+   "f": "Insufficient knowledge vs lack of access to knowledge?",
+   "b": "Insufficient knowledge: the clinician isn't well informed, OR the patient has low health literacy and can't understand.\nLack of access: can't access media or use technology to find information.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (full deck, 68 slides), slide 57",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1",
+    "Barriers"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797200000010
+  },
+  {
+   "id": "d13b_ge120_011",
+   "f": "Lack of interest · information overload · poor communication skills: describe each.",
+   "b": "Lack of interest: patient not ready for behaviour change, or clinician burned out / not interested in teaching.\nInformation overload: too much on too many topics at once; no written reinforcement.\nPoor communication skills: patient or clinician can't respond or give feedback; clinician uses jargon the patient doesn't understand.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (full deck, 68 slides), slide 58",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1",
+    "Barriers"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797200000011
+  },
+  {
+   "id": "d13b_ge120_012",
+   "f": "Patient example: you explain brushing, flossing, diet and mouthwash in one visit and give no handout. Which barrier?",
+   "b": "Information overload (too many topics at once, no written reinforcement).",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (full deck, 68 slides), slide 58",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1",
+    "Barriers"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797200000012
+  },
+  {
+   "id": "d13b_ge120_013",
+   "f": "Cultural barriers to communication: 3 points on the slide?",
+   "b": "Cultural differences can impede communication between the hygienist and patient.\nCulture and language influence beliefs, perceptions of illness and attitudes to health care.\nThe clinician should identify religious and health beliefs, views or misconceptions that may affect care, and educate.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (full deck, 68 slides), slide 60",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1",
+    "Barriers"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797200000013
+  },
+  {
+   "id": "d13b_ge120_014",
+   "f": "Social barrier vs ethical barrier to communication?",
+   "b": "Social: conformity, where a person's norms, values and behaviours start to follow the wider group.\nEthical: people in an organization find it hard to voice dissent, even when they think the organization is acting unethically.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (full deck, 68 slides), slide 61",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1",
+    "Barriers"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797200000014
+  },
+  {
+   "id": "d13b_ge120_015",
+   "f": "\"Groupthink\" (excessive conformity): what is it and what does it cause?",
+   "b": "Decisions driven by the wish to conform and not feel outcast; consensus without weighing consequences or alternatives; group harmony valued over individual expression, feedback or creativity.\nResult: poor problem solving, simple solutions missed, self-censorship.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (full deck, 68 slides), slide 62",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1",
+    "Barriers"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797200000015
+  },
+  {
+   "id": "d13b_ge120_016",
+   "f": "3 communication barriers to ethical behaviour: moral silence, moral deafness, moral blindness?",
+   "b": "Moral silence: failing to speak up about things known to be wrong.\nMoral deafness: failing to hear or attend to moral concerns raised by others.\nMoral blindness: failing to recognize the moral implications of actions.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (full deck, 68 slides), slide 63",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1",
+    "Barriers"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797200000016
+  },
+  {
+   "id": "d13b_ge120_017",
+   "f": "Overcoming bias in language: give the preferable wording for gender, ethnic and disability bias.",
+   "b": "Gender: \"salesman\" → salesperson / sales representative.\nEthnic: \"Jenny Lee is an unusually tall Asian\" → Jenny Lee is tall.\nDisability: \"crippled workers\" → workers with physical disabilities.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (full deck, 68 slides), slide 64",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1",
+    "Barriers"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797200000017
+  },
+  {
+   "id": "d13b_ge120_018",
+   "f": "How do you overcome communication barriers (slide list)?",
+   "b": "Take the receiver more seriously (don't dismiss) · use therapeutic communication techniques · think more clearly about the message · deliver messages skillfully: focus on the receiver, use as much information as you can to decode a message, secure appropriate feedback.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (full deck, 68 slides), slide 65",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1",
+    "Barriers"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797200000018
+  },
+  {
+   "id": "d13b_ge120_019",
+   "f": "Summary: what factors can cause communication failures?",
+   "b": "Physiological, psychological, cultural, technological and physical. Failures are common and often cause significant costs and harm to the organization.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (full deck, 68 slides), slide 66",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1",
+    "Barriers"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797200000019
+  },
+  {
+   "id": "d13b_ge120_020",
+   "f": "Summary: which physiological processes should communicators understand?",
+   "b": "Differences in alertness, selective attention, powers of perception and memory, and their impact on communication. Also social/cultural barriers: groupthink, moral silence, cultural diversity.",
+   "x": "From: GE120 L1 - Communication & Cross Cultural Practice (full deck, 68 slides), slide 67",
+   "code": "GE120",
+   "tags": [
+    "Test",
+    "L1",
+    "Barriers"
+   ],
+   "ch": "L1 · Communication & culture",
+   "ca": 1797200000020
+  }
+ ]
+}
