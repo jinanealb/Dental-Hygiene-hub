@@ -324,6 +324,8 @@ GE120 Psychology · DH110 Professionalism · EN101 College English & Computers. 
   HS121 quiz is all multiple choice: 4 options, no true/false.
   Mock D (`hs121q1d`, 36 q) = lookalike choices (her ask: on real tests the answer doesn't stand out): same length and
   shape, close numbers, lists that differ by one item. Write all future mocks that way.
+  GE120 Test mocks A–C (Dec 13, `ge120t1a|b|c`, 25/25/26 q): all of Lecture 1 from the full 68-slide deck + the prof's
+  typed class notes in the Nov 30 file; same lookalike style, many client scenarios ("which technique/barrier is this?").
 - Coming up calendar: 3 weeks / Month / Week (`cs-calmode` in localStorage), ‹ › to move, "Back to today".
 - Old per-book cards (`.../cards/<bookId>/<cardId>`) are copied by `FC.migrate({dry})` (snapshot of db.json first,
   ids `L<bookId>_<cardId>`, class from the readings when one class uses the book, "suggested" → inbox). Old docs stay.

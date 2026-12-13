@@ -397,3 +397,6 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   (file 1495361) has 68: slides 52–67 (basic communication model, communication process, Wilkins Table 3-1 barriers, physiologic/cultural/
   social/ethical barriers, groupthink, moral silence/deafness/blindness, bias in language, overcoming barriers, summary) were missing.
   New pack `ge120-test-l1-barriers` (20 cards incl. 1 picture card). Syllabus lists "barriers" under L1 and the test is L1 only.
+- Dec 13 2026: 3 GE120 mock exams for the Dec 14 test (`ge120t1a|b|c`, 76 questions, all different), her ask "multiple choice, hard-ish".
+  Followed the mock lessons: right option first, 4 lookalike choices (same shape, lists that differ by one item), scenarios.
+  No GE120 past test exists yet in course-docs/past-tests/ to copy the prof's style from.
