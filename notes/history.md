@@ -403,3 +403,5 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - Dec 14 2026: GE120 Test (open book, L1) postponed from Mon Dec 14 to Mon Jan 4 2027 (first class after the break), in person
   on campus, 14:30–16:30. Changed: COURSES grading def + a note, sessions.json (Dec 14 note, Jan 4 note + on campus), scope/GE120.md.
   Pack titles still say "Dec 14" (published pack files are never edited).
+  Same day, later: the prof said the Jan 4 test will be ONLINE (not in person). Grading def fmt 'Online' + notes, sessions.json
+  Jan 4 r "Virtual", scope/GE120.md updated.
