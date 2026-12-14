@@ -405,3 +405,5 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   Pack titles still say "Dec 14" (published pack files are never edited).
   Same day, later: the prof said the Jan 4 test will be ONLINE (not in person). Grading def fmt 'Online' + notes, sessions.json
   Jan 4 r "Virtual", scope/GE120.md updated.
+  Google Calendar: the TEST event (it was still on Dec 14) moved to Jan 4 14:30–16:30, location Online, "log on at 2:30 PM";
+  the Jan 4 Psych class event says the same.
