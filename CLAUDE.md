@@ -232,6 +232,9 @@ notes/history.md          what was built and why, decisions, known issues
 - **No whole-page zoom** (Dec 8, her palm pinched the website while writing): viewport `maximum-scale=1,user-scalable=no` +
   document-level `gesturestart/change/end` preventDefault (extras.js; Safari-only events, so the laptop keeps Ctrl+zoom).
   Pinch still zooms the notebook pages (notes.js) and now the **book pages** too (`#scroller` → CSS preview, then `setZoom`).
+- **No text selection on the UI** (Dec 14, her palm selected "Stabilize 40%"): end of plan.css sets `user-select:none` +
+  `-webkit-touch-callout:none` on html/body; still selectable: inputs/textareas/contenteditable, book text (`.textLayer`,
+  `#secBody`), flashcard text (`.fccard`), tutor answers + explanations (`.xplBody`). New copyable text needs `user-select:text`.
 - **Stickers**: only Exam in the picker (`STK_ORDER=["exam"]`); old stickers still draw. **Neon pen** icon has a glow + rays at the tip.
 - Tested: Go test with a fake STT; Chromium with a fake mic + fake ElevenLabs (record → text → saved doc, typed entry, bookmark,
   menu, `-ai-preview` shows the said text). Not yet tried with the real ElevenLabs STT or on her iPhone/iPad mic.

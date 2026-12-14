@@ -405,3 +405,9 @@ html.server #btnPhone{display:none!important}
 #pv .mc i.cx{background:transparent;border-left-style:dashed;color:#8a8496;text-decoration:line-through}
 #pv .ses.cx{opacity:.6}#pv .ses.cx .tm{text-decoration:line-through}
 #pv .blk.cx{background:repeating-linear-gradient(135deg,transparent 0 4px,color-mix(in srgb,var(--c) 10%,white) 4px 8px);color:#8a8496;text-decoration:line-through}
+
+/* No text selection on the app's own buttons/labels (Dec 14: her palm on the iPad selected "Stabilize 40%" etc.).
+   Still selectable: anything you type in, book text (highlights), flashcard text, tutor answers + explanations (copy). */
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable]:not([contenteditable="false"]),[contenteditable]:not([contenteditable="false"]) *,
+#secBody,#secBody *,.xplBody,.xplBody *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
