@@ -400,3 +400,6 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - Dec 13 2026: 3 GE120 mock exams for the Dec 14 test (`ge120t1a|b|c`, 76 questions, all different), her ask "multiple choice, hard-ish".
   Followed the mock lessons: right option first, 4 lookalike choices (same shape, lists that differ by one item), scenarios.
   No GE120 past test exists yet in course-docs/past-tests/ to copy the prof's style from.
+- Dec 14 2026: GE120 Test (open book, L1) postponed from Mon Dec 14 to Mon Jan 4 2027 (first class after the break), in person
+  on campus, 14:30–16:30. Changed: COURSES grading def + a note, sessions.json (Dec 14 note, Jan 4 note + on campus), scope/GE120.md.
+  Pack titles still say "Dec 14" (published pack files are never edited).
