@@ -195,6 +195,20 @@ notes/history.md          what was built and why, decisions, known issues
   Coming up's Flashcards card (no chip), the tab badge and Listen "today" skip them. The class page still studies them and has
   an "In my daily cards" checkbox; the Cards tile shows "Not in daily".
 
+## Cards by test (Dec 15 2026, her ask): Cards → class → "By test" → Study / Cram one test
+- `app/cards-tests.js` (inlined after cards-edit.js): class page section "By test" lists every test/midterm/final of the class
+  (upcoming first, past ones grey) with card counts; tap → sheet: **Study** (due + new of that test, keeps the schedule, via
+  `FC.list/queue({nids})`) and **Cram all** (no schedule change). Her choices: both buttons; midterm/final also hold the earlier
+  tests' cards when the syllabus says they cover those lessons.
+- How a card finds its test (no manual sorting): **tags** naming a test ("Test 1", "Quiz 1", "Midterm", "Final"; quiz = test) or a
+  lesson ("L1", "Module 2", "M5", "1a", "Day 3") → COURSES `lessons[].on`; its **lecture** (`src.id`): "Lec 2"/"L2" in the file name →
+  words of the name vs lesson titles → Canvas module number → that lesson's tests; a lecture named "Test 1 Review" → Test 1.
+  Sheet → "Which lectures are on this test?" lets her fix the lecture list: `S.settings.fcTestLecs {"CODE:key":[lecIds]}`.
+- **Every card pack written in Claude Code must tag each note with the test it's for AND its lesson**, e.g.
+  `tags:["Test 1","Module 2"]` (DH133), `["Quiz 2","L8"]` (DH150), `["Midterm","M3"]` (HS132). Use the grading label from COURSES.
+- HS131/HS132 Test 1/2 coverage isn't known (no lessons marked `on:['t1']`), so only tagged cards or lectures she ticks count there.
+  When she learns what a test covers, add the key to those lessons' `on` in semester.template.html.
+
 ## One look for the whole app (Dec 7 2026, after a screenshot review of every tab; her choices)
 - **7 tabs**: Coming up · **Due** · Cards · Readings · Classes · Notes · Books. Due (`viewDue`, plan.js) replaced Exams +
   Deadlines: one row style `dueRow` for tests/assignments/clinic checks (date block, chip, red title for tests, checkbox only

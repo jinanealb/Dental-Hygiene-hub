@@ -176,6 +176,7 @@ const FC = (() => {
       if (filter.code != null && (n.code || "") !== filter.code) continue;
       if (filter.inbox != null && (n.status === "inbox") !== filter.inbox) continue;
       if (filter.book && !(n.src && n.src.id === filter.book)) continue;
+      if (filter.nids && !filter.nids.has(c.n)) continue;   // one test's cards (cards-tests.js)
       res.push({ id, ...c, note: n, nid: c.n });
     }
     return res;

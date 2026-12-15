@@ -407,3 +407,12 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   Jan 4 r "Virtual", scope/GE120.md updated.
   Google Calendar: the TEST event (it was still on Dec 14) moved to Jan 4 14:30–16:30, location Online, "log on at 2:30 PM";
   the Jan 4 Psych class event says the same.
+
+## Dec 15 2026: cards by test
+- Her ask: in Cards, open a class, tap "Test 1", study only that test's cards. New "By test" section on each class's Cards page
+  (`app/cards-tests.js`): Study (schedule) + Cram all (no schedule change), her two choices; midterm/final include earlier tests'
+  cards per the syllabus (her choice). Cards are matched by tags and by lecture (see CLAUDE.md "Cards by test"); she can fix a
+  test's lecture list in its sheet. Checked with the real Canvas lecture names: DH133 Test 1 = Modules 1–2 + the 87-card pack,
+  DH150 Quiz 1 = L2–L6, Quiz 2 = L7–L11, GE120 Test = L1. Weak spots: a few DH110 handouts match by words (e.g. the "Professional
+  Image" article went to Test 2); HS131/HS132 tests have no known coverage yet.
+- Future packs: tag every note with its test + lesson.

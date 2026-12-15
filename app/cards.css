@@ -126,3 +126,11 @@ body.fcopen{overflow:hidden}
 /* picture on the front (type 'image', e.g. WHMIS symbols) */
 #fcRev .fcimg{display:block;width:auto;height:auto;max-width:100%;max-height:52vh;min-width:min(170px,100%);object-fit:contain;margin:0 auto 10px;border-radius:3px}
 #fcRev .fcimg[src*="whmis-"]{width:170px;height:170px;min-width:0}
+/* By test (cards-tests.js) */
+#pv .fctrow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--surface);min-width:0;width:100%}
+#pv .fctrow b{color:var(--bad,#c0392b)}
+#pv .fctrow .soon{color:var(--bad,#c0392b);font-weight:600}
+#pv .fctrow.past{opacity:.6}
+#pv .fctrow.past b{color:inherit}
+#pv .fctrow:focus-visible{outline:2px solid var(--accent)}
+.fctlecs summary{cursor:pointer;font-weight:600;font-size:13px}

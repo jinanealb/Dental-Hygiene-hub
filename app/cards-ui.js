@@ -181,6 +181,7 @@ function viewCardsClass(code){
         <button class="btn ghost" data-fclist="${code||'-'}" ${notes?'':'disabled'}>See / edit cards</button></div>
       <div class="sub">Study = your review schedule. Cram = every card (or one lecture), shuffled, as many times as you like; it doesn’t change the schedule.</div>
       ${code&&cards.length?`<label class="fcskip"><input type="checkbox" data-fcskip="${code}" ${FC.skip(code)?'':'checked'}> In my daily cards <span class="sub">${FC.skip(code)?'Off: these cards only come up when you study them here.':'On: they come up in Study everything and on Coming up.'}</span></label>`:''}</div></section>
+    ${typeof fcTestSection==='function'?fcTestSection(code):''}
     ${inbox.length?`<section class="block"><h2>To sort <span class="pill warn">${inbox.length}</span></h2><div class="sub" style="margin-bottom:6px">Suggested cards waiting for your OK. Keep the good ones.</div><div class="list">${inbox.slice(0,50).map(c=>`<div class="fcrow"><div class="fcrn"><b>${esc(c.note.f||'')}</b><span class="sub">${esc(c.note.b||'')}</span></div><button class="btn ghost" data-fcedit="${esc(c.nid)}">✎</button><button class="btn" data-fckeep="${esc(c.nid)}">Keep</button><button class="btn ghost" data-fcdel="${esc(c.nid)}">Delete</button></div>`).join('')}</div></section>`:''}
     ${typeof mkSection==='function'?mkSection(code):''}
     ${code&&typeof aiSection==='function'?aiSection(code):''}`;
