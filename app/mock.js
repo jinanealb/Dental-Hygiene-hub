@@ -48,7 +48,7 @@ function mkRender(){
   }
   const qi=MK.order[MK.i],q=x.qs[qi],a=MK.ans[qi],got=a!=null;
   el.innerHTML=top+`<div class="fcbody"><div class="fcmeta">${fcChip(x.code)}<span class="pill">${esc(q.l)}</span></div>
-    <div class="mkq big">${esc(q.q)}</div>
+    <div class="mkq big">${esc(q.q)}</div>${q.img?`<img class="mkimg" src="${esc(q.img)}" alt="">`:''}
     <div class="mkopts">${MK.opt[qi].map((k,j)=>`<button class="mko ${got?(k===0?'right':k===a?'wrong':'dim'):''}" data-mko="${k}" ${got?'disabled':''}><span class="mkl">${'ABCD'[j]}</span><span>${esc(q.o[k])}</span></button>`).join('')}</div>
     ${got?`<div class="mkwhy ${a===0?'ok':'no'}"><b>${a===0?'Right!':'Not quite.'}</b> ${esc(q.w)}</div>`:''}</div>
     <div class="fcbar mkbar">${MK.i?`<button class="btn" data-mkx="prev">Back</button>`:''}<button class="btn primary" data-mkx="next" ${got?'':'disabled'}>${MK.i+1<N?'Next':'See results'}</button></div>`;

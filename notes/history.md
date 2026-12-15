@@ -416,3 +416,5 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
   DH150 Quiz 1 = L2–L6, Quiz 2 = L7–L11, GE120 Test = L1. Weak spots: a few DH110 handouts match by words (e.g. the "Professional
   Image" article went to Test 2); HS131/HS132 tests have no known coverage yet.
 - Future packs: tag every note with its test + lesson.
+- Same day: 4 DH133 Test 1 mock exams (A–D, 28 q each) from the prof's Test 1 Review list; mock questions can now show a picture.
+  Both changes shipped to main at her request ("put it live").

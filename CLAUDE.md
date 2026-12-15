@@ -343,6 +343,10 @@ GE120 Psychology · DH110 Professionalism · EN101 College English & Computers. 
   shape, close numbers, lists that differ by one item. Write all future mocks that way.
   GE120 Test mocks A–C (Dec 13, `ge120t1a|b|c`, 25/25/26 q): all of Lecture 1 from the full 68-slide deck + the prof's
   typed class notes in the Nov 30 file; same lookalike style, many client scenarios ("which technique/barrier is this?").
+  DH133 Test 1 mocks A–D (Dec 15, `dh133t1a|b|c|d`, 28 q each like the real test: MCQ + 2 T/F): from the prof's "Test 1 Review"
+  (Canvas module "Reminder Test 1 Dec 15") + Lec 1/Lec 2 slides + numbering review answers; numbering answers checked by script;
+  D = lookalike choices. Mock questions can show a picture: `img:'/vendor/packs/img/<file>'` (mock.js `.mkimg`), used for
+  "identify from a picture" with the numbered slide pictures from the dh133 pack.
 - Coming up calendar: 3 weeks / Month / Week (`cs-calmode` in localStorage), ‹ › to move, "Back to today".
 - Old per-book cards (`.../cards/<bookId>/<cardId>`) are copied by `FC.migrate({dry})` (snapshot of db.json first,
   ids `L<bookId>_<cardId>`, class from the readings when one class uses the book, "suggested" → inbox). Old docs stay.
