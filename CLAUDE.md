@@ -176,6 +176,11 @@ notes/history.md          what was built and why, decisions, known issues
 - Cloud sessions can read her Canvas (GET only): personal environment "Dental-Hygiene-hub" has her Canvas token as a network
   secret for oxfordedu.instructure.com; file downloads redirect to per-file hosts (`a22304-<fileId>.cluster263.canvas-user-content.com`)
   and `inst-fs-yul-prod.inscloudgate.net` / `cdn.inst-fs-yul-prod.inscloudgate.net`, which must be on the allowlist (no wildcards).
+- Dec 16: **from a class video** (her 1h46 Zoom "Test 1 Review" for SR134, shared from Google Drive): transcript with faster-whisper
+  `small.en` (CPU, ~25 min; env needs huggingface.co + us.aws.cdn.hf.co, `HF_HUB_DISABLE_XET=1`), last frame of each slide = all his
+  yellow highlights. Pack `sr134-test1-review` = 68 cards (ids `d16v_sr134_*`, tags `["Test 1","Day N"]`), 4 table pictures
+  `packs/img/sr134-*.jpg` (2×2 cohort / case-control tables, stratified + blocked randomization). What he said is in `scope/SR134.md`;
+  his real question in `course-docs/past-tests/SR134-test1-sample-2026-12-16.md`. Ask her to share long videos shrunk to 1 fps first.
 - First pack: `hs121-quiz1` = 101 HS121 cards for Quiz 1 (Fri Dec 11), Modules 1a–2b (CDHO IPAC pg 4–57, waste, WHMIS,
   reprocessing, monitoring, environment), ids `d8hs121_001…101`, tags "Quiz 1" + module; none repeat her 20 Dec 2 HS121 cards.
 
@@ -345,6 +350,9 @@ GE120 Psychology · DH110 Professionalism · EN101 College English & Computers. 
   typed class notes in the Nov 30 file; same lookalike style, many client scenarios ("which technique/barrier is this?").
   DH133 Test 1 mocks A–D (Dec 15, `dh133t1a|b|c|d`, 28 q each like the real test: MCQ + 2 T/F): from the prof's "Test 1 Review"
   (Canvas module "Reminder Test 1 Dec 15") + Lec 1/Lec 2 slides + numbering review answers; numbering answers checked by script;
+  SR134 Test 1 mocks A–C (Dec 16, `sr134t1a|b|c`, 25 q each like the real test): from his Zoom review; A starts with his real question.
+  **"Pick all that apply"** (his tests have 2–4 per test, 5 options): question field `m:N` = the first N options are right; tap to tick →
+  Check; right only if exactly those (mock.js `mkM/mkCheck`, ticks in `MK.sel`, checked picks in `MK.pick`).
   D = lookalike choices. Mock questions can show a picture: `img:'/vendor/packs/img/<file>'` (mock.js `.mkimg`), used for
   "identify from a picture" with the numbered slide pictures from the dh133 pack.
 - Coming up calendar: 3 weeks / Month / Week (`cs-calmode` in localStorage), ‹ › to move, "Back to today".

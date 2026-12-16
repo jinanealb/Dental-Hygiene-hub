@@ -1,0 +1,906 @@
+{
+ "id": "sr134-test1-review",
+ "title": "SR134 Test 1 (Wed Jan 6): his Dec 16 Zoom review, L1–L3 highlights",
+ "notes": [
+  {
+   "id": "d16v_sr134_001",
+   "f": "The 9 components (headings) of a research article, in order?",
+   "b": "1 Title · 2 Abstract (may contain keywords) · 3 Introduction · 4 Materials and methods · 5 Results (Findings) · 6 Discussion · 7 Conclusion · 8 Acknowledgement (and/or Authors' contributions) · 9 References",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L1 'Components of a Research Article' (all highlighted)",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 1"
+   ],
+   "ch": "L1 · Research article + ethics",
+   "ca": 1797390000001
+  },
+  {
+   "id": "d16v_sr134_002",
+   "f": "Most journals expect the traditional ___ format. What does it stand for?",
+   "b": "IMRaD = Introduction, Methods, Results, and Discussion.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L1 'Components of a Research Article'. He asked in the review: \"IMRaD stands for what?\"",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 1"
+   ],
+   "ch": "L1 · Research article + ethics",
+   "ca": 1797390000002
+  },
+  {
+   "id": "d16v_sr134_003",
+   "f": "Which part of a research paper is the MOST attractive? And the second most?",
+   "b": "Most attractive = the TITLE. Second = the ABSTRACT.\n(The Results are NOT the most attractive part: that was a wrong option in his real test question.)",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): Said in the review: \"If I ask you which part is the most attractive, for sure it is the title.\"",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 1"
+   ],
+   "ch": "L1 · Research article + ethics",
+   "ca": 1797390000003
+  },
+  {
+   "id": "d16v_sr134_004",
+   "f": "The 3 basic tips for writing a title?",
+   "b": "I. Keep it simple, attractive and brief\nII. Use appropriate and descriptive words (contain the key words used in the manuscript, define the nature of the study)\nIII. Avoid abbreviations and jargon",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L1 'Title' slides 1–3. He said: on the test he may give 4 titles (A–D) and you pick the best one.",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 1"
+   ],
+   "ch": "L1 · Research article + ethics",
+   "ca": 1797390000004
+  },
+  {
+   "id": "d16v_sr134_005",
+   "f": "Title length: a good title is about how many words, and is it a rule?",
+   "b": "About 10–12 words, but it is NOT a fixed number. He said: nothing from the bracket is asked.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L1 'Title'. Said in the review.",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 1"
+   ],
+   "ch": "L1 · Research article + ethics",
+   "ca": 1797390000005
+  },
+  {
+   "id": "d16v_sr134_006",
+   "f": "Which title is better, and why?\nA) \"HAART is more functional on different stages of HIV life-cycle\"\nB) \"Highly active antiretroviral therapy is more functional on different stages of HIV life-cycle\"",
+   "b": "B: titles must avoid abbreviations and jargon (HAART).",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L1 'Title (contd.)', tip III",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 1"
+   ],
+   "ch": "L1 · Research article + ethics",
+   "ca": 1797390000006
+  },
+  {
+   "id": "d16v_sr134_007",
+   "f": "Which title is better, and why?\nA) \"Imipenem has an effect of inhibiting cell wall synthesis in gram-positive and gram-negative bacteria\"\nB) \"Imipenem inhibits cell wall synthesis in gram-positive and gram-negative bacteria\"",
+   "b": "B: simple, attractive and BRIEF (tip I).",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L1 'Title', tip I",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 1"
+   ],
+   "ch": "L1 · Research article + ethics",
+   "ca": 1797390000007
+  },
+  {
+   "id": "d16v_sr134_008",
+   "f": "Which title is better, and why?\nA) \"Psychosocial effects of trilafon on schizophrenia patients: a multicenter randomized controlled trial\"\nB) \"Effects of trilafon on schizophrenia patients: study of a multicenter mixed group\"",
+   "b": "A: it uses appropriate and DESCRIPTIVE words and the key words (says what kind of study it is).",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L1 'Title (contd.)', tip II",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 1"
+   ],
+   "ch": "L1 · Research article + ethics",
+   "ca": 1797390000008
+  },
+  {
+   "id": "d16v_sr134_009",
+   "f": "What does the abstract do, and what happens if it is not attractive?",
+   "b": "It briefly explains what the researchers DID and CONCLUDED.\nIf it is not attractive and doesn't make a good first impression → a chance of REJECTION at the outset (it's often the only part readers find in electronic searches).",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L1 'Abstract' (highlighted)",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 1"
+   ],
+   "ch": "L1 · Research article + ethics",
+   "ca": 1797390000009
+  },
+  {
+   "id": "d16v_sr134_010",
+   "f": "In scientific writing, an abstract is usually structured into which 4 parts? Are subheadings required?",
+   "b": "Background, Methods, Results, Conclusions, WITH OR WITHOUT subheadings (depends on the journal's policy). So an abstract USUALLY contains subheadings, not always.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L1 'Abstract (contd.)'. Part of his real test question (option 1 = true).",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 1"
+   ],
+   "ch": "L1 · Research article + ethics",
+   "ca": 1797390000010
+  },
+  {
+   "id": "d16v_sr134_011",
+   "f": "When should the abstract be written?",
+   "b": "AFTER you have finished writing the paper.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L1 'Abstract (contd.)' hint 1. Part of his real test question (option 5 = true). He said hints 2–5 are NOT on the test; only 1, 6 and 7.",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 1"
+   ],
+   "ch": "L1 · Research article + ethics",
+   "ca": 1797390000011
+  },
+  {
+   "id": "d16v_sr134_012",
+   "f": "An abstract must NOT contain which 4 things?",
+   "b": "1 New information that is not in the paper\n2 Undefined abbreviations (or group names)\n3 A discussion of previous literature / reference citations\n4 Unnecessary details about the methods",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L1 'Abstract (contd.)' hint 6 (highlighted). He stressed hints 1, 6, 7.",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 1"
+   ],
+   "ch": "L1 · Research article + ethics",
+   "ca": 1797390000012
+  },
+  {
+   "id": "d16v_sr134_013",
+   "f": "Last step after writing the abstract (hint 7)?",
+   "b": "Check that it meets the GUIDELINES of the target journal (word limit, type of abstract, subheadings, keywords…).",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L1 'Abstract (contd.)' hint 7",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 1"
+   ],
+   "ch": "L1 · Research article + ethics",
+   "ca": 1797390000013
+  },
+  {
+   "id": "d16v_sr134_014",
+   "f": "What does the Introduction of a research paper contain?",
+   "b": "It describes the BACKGROUND of the problem, summarizes the EXISTING research papers on the subject, and gives the research questions, OBJECTIVES and probably the HYPOTHESES.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L1 'Introduction' (highlighted). The next slide (Introduction contd.) is NOT on the test.",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 1"
+   ],
+   "ch": "L1 · Research article + ethics",
+   "ca": 1797390000014
+  },
+  {
+   "id": "d16v_sr134_015",
+   "f": "What does the hypothesis clarify?",
+   "b": "The potential RELATIONSHIP between TWO OR MORE VARIABLES related to the main research theme.\n(He said: know the difference between a hypothesis and an objective.)",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L1 'Introduction' (highlighted)",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 1"
+   ],
+   "ch": "L1 · Research article + ethics",
+   "ca": 1797390000015
+  },
+  {
+   "id": "d16v_sr134_016",
+   "f": "What does the Materials and Methods section describe, and what does \"replicable\" mean?",
+   "b": "It describes the TECHNIQUES and MATERIALS used.\nReplicable = other researchers can repeat the same experiment (same procedure) and reproduce the same results.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L1 'Materials and Methods' (highlighted)",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 1"
+   ],
+   "ch": "L1 · Research article + ethics",
+   "ca": 1797390000016
+  },
+  {
+   "id": "d16v_sr134_017",
+   "f": "The 3 main approaches to research, and what each is based on?",
+   "b": "Qualitative: comprehensive approach based on OBSERVATION analyses.\nQuantitative: objective approach based on NUMBER analyses.\nMixed: a combination of the two; more practical.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L1 'Materials and Methods (contd.)'",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 1"
+   ],
+   "ch": "L1 · Research article + ethics",
+   "ca": 1797390000017
+  },
+  {
+   "id": "d16v_sr134_018",
+   "f": "Data falsification vs data fabrication?",
+   "b": "Falsification = CHANGING the results obtained from experiments so the research question is answered favorably.\nFabrication = MAKING UP data without any basis or facts (no experiments done).",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L1 'Research Ethics' A–B (highlighted)",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 2"
+   ],
+   "ch": "L1 · Research article + ethics",
+   "ca": 1797390000018
+  },
+  {
+   "id": "d16v_sr134_019",
+   "f": "Unintentional vs intentional plagiarism?",
+   "b": "Unintentional: referencing facts and ideas a lot and using too much of the ORIGINAL TEXT (the source IS cited).\nIntentional: MORE SERIOUS; presenting others' results or ideas as your own, WITHOUT citing the real authors.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L1 'Research Ethics (contd.)' C–D (highlighted)",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 2"
+   ],
+   "ch": "L1 · Research article + ethics",
+   "ca": 1797390000019
+  },
+  {
+   "id": "d16v_sr134_020",
+   "f": "Conflict of interest (slide example)? What should the team do?",
+   "b": "A pharmaceutical company funds a study of its drug and pushes the team not to report NEGATIVE outcomes. It is not reasonable for manufacturers to expect the team to suppress negative results; the team should NOT accept.\nHe said: expect a short case scenario (like the class examples) asking if it is a conflict of interest.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L1 'Research Ethics (contd.)' E",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 2"
+   ],
+   "ch": "L1 · Research article + ethics",
+   "ca": 1797390000020
+  },
+  {
+   "id": "d16v_sr134_021",
+   "f": "How many unethical practices in research are on the slides? Name them.",
+   "b": "5: data falsification, data fabrication, unintentional plagiarism, intentional plagiarism, conflict of interest.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L1 'Research Ethics'. (The slide after these, with human dignity/informed consent, is NOT on the test.)",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 2"
+   ],
+   "ch": "L1 · Research article + ethics",
+   "ca": 1797390000021
+  },
+  {
+   "id": "d16v_sr134_022",
+   "f": "Qualitative research: definition key words? (slide 3, first paragraph)",
+   "b": "A COMPREHENSIVE approach based on OBSERVATION analyses; the goal is to study people's PERCEPTIONS and EXPERIENCES.\nIt is EXPLORATORY research, used to gain an understanding of UNDERLYING REASONS.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L2 slide 3 'Qualitative Design Methods'. He said to focus on these key words.",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 3"
+   ],
+   "ch": "L2 · Qualitative research",
+   "ca": 1797390000022
+  },
+  {
+   "id": "d16v_sr134_023",
+   "f": "The 5 characteristics of qualitative research? (whole slide is on the test)",
+   "b": "1 Design based on a CONSTRUCTIVISM perspective\n2 Research problems become research questions based on PRIOR research experience\n3 Sample sizes can be as small as ONE\n4 Data collection: INTERVIEW, OBSERVATION and/or ARCHIVAL (content) data\n5 Interpretation = combination of RESEARCHER perspective and DATA collected",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L2 slide 4 (he said: the entire slide)",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 3"
+   ],
+   "ch": "L2 · Qualitative research",
+   "ca": 1797390000023
+  },
+  {
+   "id": "d16v_sr134_024",
+   "f": "Phenomenology: what is it, and its 2 approaches (key word for each)?",
+   "b": "Focuses on the experiences concerning a PHENOMENON.\nDescriptive: explains the experience as alleged by the PARTICIPANTS.\nInterpretive: an interpretation of the experience by the RESEARCHERS.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L2 slide 5 (he added green highlights: participants vs researchers)",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 3"
+   ],
+   "ch": "L2 · Qualitative research",
+   "ca": 1797390000024
+  },
+  {
+   "id": "d16v_sr134_025",
+   "f": "Grounded theory?",
+   "b": "THEORIZES what is in the data; data are analyzed by CONSTANT COMPARISON of new and old data. He said: the most TIME-CONSUMING type of qualitative analysis.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L2 slide 5 + said in the review",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 3"
+   ],
+   "ch": "L2 · Qualitative research",
+   "ca": 1797390000025
+  },
+  {
+   "id": "d16v_sr134_026",
+   "f": "Ethnography research?",
+   "b": "Tries to understand the WORLD VIEW of a CULTURAL GROUP (ethnicity, culture).",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L2 slide 6",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 3"
+   ],
+   "ch": "L2 · Qualitative research",
+   "ca": 1797390000026
+  },
+  {
+   "id": "d16v_sr134_027",
+   "f": "Narrative research?",
+   "b": "Assumes individuals organize their experience into STORIES.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L2 slide 6",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 3"
+   ],
+   "ch": "L2 · Qualitative research",
+   "ca": 1797390000027
+  },
+  {
+   "id": "d16v_sr134_028",
+   "f": "Participatory action research?",
+   "b": "Requires FULL COLLABORATION between researchers and participants. In the review he called it the most common type of qualitative research.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L2 slide 6 + said in the review",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 3"
+   ],
+   "ch": "L2 · Qualitative research",
+   "ca": 1797390000028
+  },
+  {
+   "id": "d16v_sr134_029",
+   "f": "Case study vs historical research?",
+   "b": "Case study: a profound study of a SPECIFIC SITUATION OR EVENT; the case can be one person, a group or a bigger community.\nHistorical: investigates patterns and trends of PAST happenings and compares them to the PRESENT.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L2 slide 7",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 3"
+   ],
+   "ch": "L2 · Qualitative research",
+   "ca": 1797390000029
+  },
+  {
+   "id": "d16v_sr134_030",
+   "f": "Name the 7 common qualitative designs.",
+   "b": "1 Phenomenology · 2 Grounded theory · 3 Ethnography · 4 Narrative · 5 Participatory action research · 6 Case study · 7 Historical",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L2 slides 5–7",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 3"
+   ],
+   "ch": "L2 · Qualitative research",
+   "ca": 1797390000030
+  },
+  {
+   "id": "d16v_sr134_031",
+   "f": "The 4 aspects of trustworthiness in QUALITATIVE research (with meanings)?",
+   "b": "1 CREDIBILITY = the reality of the findings\n2 DEPENDABILITY = consistency of data over time\n3 CONFIRMABILITY = establishment of the certainty\n4 TRANSFERABILITY = applicability to a similar group\nHe said: \"extremely important; 100% you have one question from slide 8.\"",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L2 slide 8",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 3"
+   ],
+   "ch": "L2 · Qualitative research",
+   "ca": 1797390000031
+  },
+  {
+   "id": "d16v_sr134_032",
+   "f": "Trustworthiness: \"applicability to a similar group\" = ? \"consistency of data over time\" = ?",
+   "b": "Applicability to a similar group = TRANSFERABILITY.\nConsistency of data over time = DEPENDABILITY.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L2 slide 8 (100% one question)",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 3"
+   ],
+   "ch": "L2 · Qualitative research",
+   "ca": 1797390000032
+  },
+  {
+   "id": "d16v_sr134_033",
+   "f": "Trustworthiness: \"the reality of the findings\" = ? \"establishment of the certainty\" = ?",
+   "b": "Reality of the findings = CREDIBILITY.\nEstablishment of the certainty = CONFIRMABILITY.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L2 slide 8 (100% one question)",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 3"
+   ],
+   "ch": "L2 · Qualitative research",
+   "ca": 1797390000033
+  },
+  {
+   "id": "d16v_sr134_034",
+   "f": "Sample and setting: the 5 key concepts a qualitative design must explain?",
+   "b": "A Characteristics of the participants\nB Procedures for participant selection (inclusion/exclusion criteria)\nC Basis of the sample size\nD Location (place setting) of the data; usually a natural setting called the FIELD\nE Similarity to previous experiments",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L2 'Sample and Setting' (highlighted)",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 3"
+   ],
+   "ch": "L2 · Qualitative research",
+   "ca": 1797390000034
+  },
+  {
+   "id": "d16v_sr134_035",
+   "f": "Why can a qualitative sample be as small as one? What kind of samples are they?",
+   "b": "Because numerical and STATISTICAL ANALYSES ARE NOT NECESSARY (so a case study may involve a single person, group or organization). Qualitative samples are PURPOSIVE.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L2 'Sample and Setting (contd.)'",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 3"
+   ],
+   "ch": "L2 · Qualitative research",
+   "ca": 1797390000035
+  },
+  {
+   "id": "d16v_sr134_036",
+   "f": "Data collection: the 2 important concepts?",
+   "b": "1 WHAT data were collected?\n2 HOW were those data collected?\n(In qualitative research the researcher has a central role in both collection and analysis.)",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L2 'Data Collection'",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 3"
+   ],
+   "ch": "L2 · Qualitative research",
+   "ca": 1797390000036
+  },
+  {
+   "id": "d16v_sr134_037",
+   "f": "Data analysis and results: what it describes + the 3 key issues?",
+   "b": "Describes the analysis procedures and significant findings. Key issues: a) procedures for data analysis, b) main research findings, c) complete explanation of the results (charts, figures, tables).",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L2 'Data Analysis and Results' (he showed slide 10 twice)",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 3"
+   ],
+   "ch": "L2 · Qualitative research",
+   "ca": 1797390000037
+  },
+  {
+   "id": "d16v_sr134_038",
+   "f": "Quantitative research: final goal, and what are quantitative variables?",
+   "b": "Goal: DESCRIBE and COMPARE different variables and characteristics → statistical and mathematical techniques matter.\nQuantitative variables are NUMERICAL and represent a MEASURABLE quantity (e.g. infection rate, age, population size). Colour is NOT quantitative.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Quantitative Design Methods'. He said: know the examples in the bracket; he may give other examples.",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 4"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000038
+  },
+  {
+   "id": "d16v_sr134_039",
+   "f": "Deductive vs exploratory approach (quantitative)?",
+   "b": "Deductive: the researcher KNOWS the facts and ideas from PREVIOUS experiments → comparative.\nExploratory: LITTLE information because of a lack of previous experiments → more exploratory research and surveys needed.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Quantitative Design Methods (contd.)'",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 4"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000039
+  },
+  {
+   "id": "d16v_sr134_040",
+   "f": "The 3 types of quantitative designs and what goes under each?",
+   "b": "A Experimental: stratified, blocked and cluster randomization\nB Quasi-experimental: pretest-posttest and time series designs\nC Non-experimental: cohort, case-control, correlation designs, surveys\nHe said: 100% one question from this slide (\"which is experimental / quasi / non-experimental?\").",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 slide 5 'Common Quantitative Designs'",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 4"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000040
+  },
+  {
+   "id": "d16v_sr134_041",
+   "f": "The 3 special features of experimental designs?",
+   "b": "RANDOMIZATION, CONTROL GROUPS and INTERVENTION (a special treatment or procedure).",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Experimental Designs'",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 4"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000041
+  },
+  {
+   "id": "d16v_sr134_042",
+   "f": "What is random allocation (randomization) and what does it avoid?",
+   "b": "Patients entering a clinical trial are allocated to a treatment group by CHANCE (usually by a computer program). It avoids ALLOCATION BIAS.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Experimental Designs'",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 4"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000042
+  },
+  {
+   "id": "d16v_sr134_043",
+   "f": "Stratified randomization?",
+   "b": "STRATA are classified based on the values of PREDICTIVE VARIABLES (e.g. sex, age), and randomization is done SEPARATELY and EQUALLY within each stratum.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Randomization' I",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 4"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000043
+  },
+  {
+   "id": "d16v_sr134_044",
+   "type": "image",
+   "img": "/vendor/packs/img/sr134-stratified.jpg",
+   "f": "Which type of randomization does this table show?",
+   "b": "STRATIFIED randomization: patients are split into strata by predictive variables (sex, age) and randomized equally within each stratum.\nHe said a table like this may be on the test.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Randomization' I",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 4"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000044
+  },
+  {
+   "id": "d16v_sr134_045",
+   "f": "Constrained (blocked) randomization?",
+   "b": "Makes roughly EQUAL-SIZED treatment groups: SMALL BLOCK SIZES including multiple treatments, with EQUAL NUMBERS of patients allocated to each treatment in each block.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Randomization (contd.)' II",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 4"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000045
+  },
+  {
+   "id": "d16v_sr134_046",
+   "type": "image",
+   "img": "/vendor/packs/img/sr134-blocked.jpg",
+   "f": "Which type of randomization does this table show?",
+   "b": "BLOCKED (constrained) randomization: small blocks, each with equal numbers of A and B.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Randomization (contd.)' II",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 4"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000046
+  },
+  {
+   "id": "d16v_sr134_047",
+   "f": "Cluster randomization? Example?",
+   "b": "A GROUP or CLUSTER of individuals is selected for a treatment, when it is NOT RATIONAL to randomize participants individually (big population). Example: fluoride in drinking water.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Randomization (contd.)' III",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 4"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000047
+  },
+  {
+   "id": "d16v_sr134_048",
+   "f": "Quasi-experimental designs: what are they?",
+   "b": "Designs that LACK ONE OR MORE of the essential characteristics of an experiment (randomization, control group, intervention). Two types: pretest-posttest and time series.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Quasi-Experimental Designs'",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 5"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000048
+  },
+  {
+   "id": "d16v_sr134_049",
+   "f": "Pretest-posttest vs time series design (+ examples)?",
+   "b": "Pretest-posttest: ONE group studied BEFORE and AFTER the experiment, not randomly assigned (e.g. Botox injection).\nTime series: studied before and after but at MULTIPLE POINTS IN TIME (e.g. weight loss).\nHe said a question on these definitions is likely.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Quasi-Experimental Designs'",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 5"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000049
+  },
+  {
+   "id": "d16v_sr134_050",
+   "f": "The 4 non-experimental designs for quantitative research?",
+   "b": "a Cohort study · b Case-control study · c Correlation design · d Surveys",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Non-Experimental Designs'",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 5"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000050
+  },
+  {
+   "id": "d16v_sr134_051",
+   "f": "Cohort study: definition. Prospective or retrospective?",
+   "b": "A GROUP of individuals is FOLLOWED (usually prospectively) and the relationship between an AETIOLOGICAL FACTOR and the INCIDENCE of a disease is investigated.\nUsually prospective, but HISTORICAL cohort studies follow individuals RETROSPECTIVELY, so it can be either.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Cohort Studies'",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 5"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000051
+  },
+  {
+   "id": "d16v_sr134_052",
+   "f": "Cohort study: what is a risk factor?",
+   "b": "If the incidence of the disease is affected (increased) by the factor, the factor is called a RISK FACTOR.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Cohort Studies'",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 5"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000052
+  },
+  {
+   "id": "d16v_sr134_053",
+   "f": "Cohort diagram: who is the sample taken from?",
+   "b": "Only from the DISEASE-FREE part of the population (not the whole population). He said this part of the diagram is the most important thing on that slide.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 cohort diagram slide (said in the review)",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 5"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000053
+  },
+  {
+   "id": "d16v_sr134_054",
+   "type": "image",
+   "img": "/vendor/packs/img/sr134-cohort-table.jpg",
+   "f": "In this table, what are a, b, c and d?",
+   "b": "a = exposed + disease\nb = NOT exposed + disease\nc = exposed + no disease\nd = NOT exposed + no disease\n(Exposure = COLUMNS, disease = ROWS.)",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 cohort table",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 5"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000054
+  },
+  {
+   "id": "d16v_sr134_055",
+   "type": "image",
+   "img": "/vendor/packs/img/sr134-cohort-table.jpg",
+   "f": "Cohort study: estimated risk of the disease (formula)?",
+   "b": "Number developing the disease over the study period ÷ total number in the cohort = (a + b) / n",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Cohort Studies (contd.)'. He showed this slide 3 times: question 1 of 4.",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 5"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000055
+  },
+  {
+   "id": "d16v_sr134_056",
+   "type": "image",
+   "img": "/vendor/packs/img/sr134-cohort-table.jpg",
+   "f": "Cohort study: risk of disease in the EXPOSED group and in the UNEXPOSED group?",
+   "b": "risk(exposed) = a / (a + c)\nrisk(unexposed) = b / (b + d)",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Cohort Studies (contd.)'. Questions 2 and 3 of his 4.",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 5"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000056
+  },
+  {
+   "id": "d16v_sr134_057",
+   "type": "image",
+   "img": "/vendor/packs/img/sr134-cohort-table.jpg",
+   "f": "Estimated relative risk (RR): formula?",
+   "b": "RR = risk(exposed) / risk(unexposed) = [a/(a+c)] / [b/(b+d)]\nIt shows the altered risk of disease in relation to exposure to the factor.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Cohort Studies (contd.)'. Question 4 of his 4.",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 5"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000057
+  },
+  {
+   "id": "d16v_sr134_058",
+   "f": "What does RR = 1, RR > 1 and RR < 1 mean?",
+   "b": "RR = 1: no association (same risk exposed and unexposed).\nRR > 1: higher risk in the exposed → RISK factor.\nRR < 1: lower risk in the exposed → PROTECTIVE (preventive) factor.\nHe said: may be asked in general (interpretation), not as a case scenario.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Cohort Studies (contd.)' + student question at the end of the review",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 5"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000058
+  },
+  {
+   "id": "d16v_sr134_059",
+   "f": "Case-control study: definition?",
+   "b": "A RETROSPECTIVE study comparing CASES (patients WITH the disease) with CONTROLS (individuals WITHOUT the disease) based on EXPOSURE to an aetiological factor.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Case-Control Studies' (whole slide highlighted)",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 6"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000059
+  },
+  {
+   "id": "d16v_sr134_060",
+   "f": "Prevalent vs incident cases? Which is more useful in case-control studies (per his slide)?",
+   "b": "Prevalent = diagnosed BEFORE recruitment.\nIncident = enter the study as soon as they are diagnosed.\nHis slide: PREVALENT cases seem more useful in case-control studies.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Case-Control Studies' (he said: know the difference and which is more useful)",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 6"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000060
+  },
+  {
+   "id": "d16v_sr134_061",
+   "f": "Why do case-control studies use the odds ratio instead of risk?",
+   "b": "Because in a case-control study it is usually IMPOSSIBLE to calculate the precise risk of disease, so the ODDS RATIO is estimated instead.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Case-Control Studies (contd.)'",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 6"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000061
+  },
+  {
+   "id": "d16v_sr134_062",
+   "type": "image",
+   "img": "/vendor/packs/img/sr134-cc-table.jpg",
+   "f": "Case-control: odds of being a case in the exposed group and in the unexposed group?",
+   "b": "odds(exposed) = a / c\nodds(unexposed) = b / d",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Case-Control Studies (contd.)'. 2 of his 3 questions.",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 6"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000062
+  },
+  {
+   "id": "d16v_sr134_063",
+   "type": "image",
+   "img": "/vendor/packs/img/sr134-cc-table.jpg",
+   "f": "Estimated odds ratio (OR): formula?",
+   "b": "OR = odds(exposed) / odds(unexposed) = (a/c) / (b/d) = (a × d) / (b × c)",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Case-Control Studies (contd.)'. 3rd of his 3 questions.",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 6"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000063
+  },
+  {
+   "id": "d16v_sr134_064",
+   "f": "What does an odds ratio = 1, > 1 and < 1 mean?",
+   "b": "OR = 1: no association between exposure and disease.\nOR > 1: exposure linked with MORE disease (risk factor).\nOR < 1: exposure linked with LESS disease (protective).",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Case-Control Studies (contd.)' (\"Discuss…\", highlighted)",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 6"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000064
+  },
+  {
+   "id": "d16v_sr134_065",
+   "f": "Correlation designs: what do they determine, and the 3 types?",
+   "b": "Whether TWO VARIABLES are CORRELATED (an increase/decrease in one corresponds to an increase/decrease in the other).\nTypes: POSITIVE, NEGATIVE, NO correlation. He said the class examples may be on the test.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Correlation Designs'",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 6"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000065
+  },
+  {
+   "id": "d16v_sr134_066",
+   "f": "Surveys: what are they used for, and what is a longitudinal survey?",
+   "b": "To GATHER INFORMATION from a group or population about a specific topic or trait, using a standardized QUESTIONNAIRE (written, ONLINE, or an INTERVIEW).\nLongitudinal survey = research over a FAIRLY LONG PERIOD of time.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Surveys'",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 6"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000066
+  },
+  {
+   "id": "d16v_sr134_067",
+   "f": "Trustworthiness in QUANTITATIVE studies: the 2 aspects?",
+   "b": "1 INTERNAL validity = the extent to which researchers can say that NO OTHER VARIABLES, except the one studied, caused the result.\n2 EXTERNAL validity = the extent to which results can be GENERALIZED to a very large population.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L3 'Aspects of Trustworthiness' (quantitative)",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 6"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000067
+  },
+  {
+   "id": "d16v_sr134_068",
+   "f": "Trustworthiness: which 4 aspects are for qualitative and which 2 for quantitative?",
+   "b": "Qualitative: credibility, dependability, confirmability, transferability.\nQuantitative: internal validity, external validity.",
+   "x": "From: SR134 Test 1 review (Zoom, Dec 16): L2 slide 8 vs L3 last slide",
+   "code": "SR134",
+   "tags": [
+    "Test 1",
+    "Day 6"
+   ],
+   "ch": "L3 · Quantitative research 1",
+   "ca": 1797390000068
+  }
+ ]
+}

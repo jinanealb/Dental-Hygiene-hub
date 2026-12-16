@@ -1,5 +1,6 @@
 /* ---------- Mock exams in the Cards tab (data: mock-data.js) ----------
    One question at a time: tap an answer → right/wrong + why → Next. End: score, missed questions, "Retry missed".
+   "Pick all that apply": a question with m:N has its N right options FIRST; tap to tick, then Check (all and only those = right).
    In-progress run: localStorage `cs-mock-v1` (per device). Finished scores: doc data/users/<uid>/mock {hist:{examId:[…]}} (all devices). */
 const MKL='cs-mock-v1';
 let MK=null,MKH={},mkF=false;   // MK = the run on screen; MKH = finished attempts per exam
@@ -35,6 +36,8 @@ function mkStart(id,onlyMissed){
   let el=$('#mkx');if(!el){el=document.createElement('section');el.id='mkx';el.setAttribute('role','dialog');el.setAttribute('aria-label','Mock exam');document.body.appendChild(el);el.addEventListener('click',mkClick)}
   el.hidden=false;document.body.classList.add('fcopen');mkSave();mkRender();
 }
+const mkM=q=>q.m>1?q.m:0;   // multi-answer count (0 = one answer)
+const mkRight=(q,k)=>k<(mkM(q)||1);
 function mkScore(){let ok=0;const miss=[];for(const i of MK.order){if(MK.ans[i]===0)ok++;else miss.push(i)}return{ok,miss,pct:Math.round(ok/MK.order.length*100)}}
 function mkRender(){
   const el=$('#mkx');if(!el||!MK)return;const x=mkExam(MK.id),N=MK.order.length;
@@ -42,19 +45,25 @@ function mkRender(){
   if(MK.done){
     const s=mkScore(),pass=s.pct>=70,mins=Math.max(1,Math.round((Date.now()-MK.t0)/6e4));
     el.innerHTML=top+`<div class="fcbody"><div class="mkres ${pass?'ok':'no'}"><div class="big num">${s.pct}%</div><div class="num">${s.ok} of ${N} right · ${mins} min</div><div class="sub">${pass?'Above the 70% pass mark.':'Below the 70% pass mark: go over the ones below, then retry them.'}</div></div>
-      ${s.miss.length?`<h3 class="mkh">To review (${s.miss.length})</h3>${s.miss.map(i=>{const q=x.qs[i],mine=MK.ans[i];return `<div class="mkrev"><div class="mkq"><span class="pill">${esc(q.l)}</span> ${esc(q.q)}</div>${mine!=null&&mine!==0?`<div class="mkbad">✗ You: ${esc(q.o[mine])}</div>`:''}<div class="mkgood">✓ ${esc(q.o[0])}</div><div class="mkwhy">${esc(q.w)}</div></div>`}).join('')}`:'<p class="sub">Perfect score. Nothing to review.</p>'}</div>
+      ${s.miss.length?`<h3 class="mkh">To review (${s.miss.length})</h3>${s.miss.map(i=>{const q=x.qs[i],mine=MK.ans[i];return `<div class="mkrev"><div class="mkq"><span class="pill">${esc(q.l)}</span> ${esc(q.q)}</div>${mkM(q)?`${MK.pick&&MK.pick[i]?`<div class="mkbad">✗ You: ${MK.pick[i].map(k=>esc(q.o[k])).join(' · ')||'nothing'}</div>`:''}<div class="mkgood">✓ ${q.o.slice(0,mkM(q)).map(esc).join(' · ')}</div>`:`${mine!=null&&mine!==0?`<div class="mkbad">✗ You: ${esc(q.o[mine])}</div>`:''}<div class="mkgood">✓ ${esc(q.o[0])}</div>`}<div class="mkwhy">${esc(q.w)}</div></div>`}).join('')}`:'<p class="sub">Perfect score. Nothing to review.</p>'}</div>
       <div class="fcbar mkbar">${s.miss.length?`<button class="btn primary" data-mkx="missed">Retry ${s.miss.length} missed</button>`:''}<button class="btn" data-mkx="again">Start again</button><button class="btn ghost" data-mkx="close">Close</button></div>`;
     return;
   }
-  const qi=MK.order[MK.i],q=x.qs[qi],a=MK.ans[qi],got=a!=null;
+  const qi=MK.order[MK.i],q=x.qs[qi],a=MK.ans[qi],got=a!=null,mm=mkM(q),sel=(MK.sel&&MK.sel[qi])||[],pk=(MK.pick&&MK.pick[qi])||[];
+  const cls=k=>!got?(mm&&sel.includes(k)?'on':''):mm?(mkRight(q,k)?(pk.includes(k)?'right':'right miss'):pk.includes(k)?'wrong':'dim'):(k===0?'right':k===a?'wrong':'dim');
   el.innerHTML=top+`<div class="fcbody"><div class="fcmeta">${fcChip(x.code)}<span class="pill">${esc(q.l)}</span></div>
-    <div class="mkq big">${esc(q.q)}</div>${q.img?`<img class="mkimg" src="${esc(q.img)}" alt="">`:''}
-    <div class="mkopts">${MK.opt[qi].map((k,j)=>`<button class="mko ${got?(k===0?'right':k===a?'wrong':'dim'):''}" data-mko="${k}" ${got?'disabled':''}><span class="mkl">${'ABCD'[j]}</span><span>${esc(q.o[k])}</span></button>`).join('')}</div>
+    <div class="mkq big">${esc(q.q)}</div>${mm&&!got?'<div class="sub mkall">Pick all that apply, then Check.</div>':''}${q.img?`<img class="mkimg" src="${esc(q.img)}" alt="">`:''}
+    <div class="mkopts">${MK.opt[qi].map((k,j)=>`<button class="mko ${cls(k)}" data-mko="${k}" ${got?'disabled':''}><span class="mkl">${mm?(got?(mkRight(q,k)?'✓':'·'):(sel.includes(k)?'✓':j+1)):'ABCDE'[j]}</span><span>${esc(q.o[k])}</span></button>`).join('')}</div>
     ${got?`<div class="mkwhy ${a===0?'ok':'no'}"><b>${a===0?'Right!':'Not quite.'}</b> ${esc(q.w)}</div>`:''}</div>
-    <div class="fcbar mkbar">${MK.i?`<button class="btn" data-mkx="prev">Back</button>`:''}<button class="btn primary" data-mkx="next" ${got?'':'disabled'}>${MK.i+1<N?'Next':'See results'}</button></div>`;
+    <div class="fcbar mkbar">${MK.i?`<button class="btn" data-mkx="prev">Back</button>`:''}${mm&&!got?`<button class="btn primary" data-mkx="check" ${sel.length?'':'disabled'}>Check</button>`:''}<button class="btn primary" data-mkx="next" ${got?'':'disabled'} ${mm&&!got?'hidden':''}>${MK.i+1<N?'Next':'See results'}</button></div>`;
   el.querySelector('.fcbody').scrollTop=0;
 }
-function mkPick(k){const qi=MK.order[MK.i];if(MK.done||MK.ans[qi]!=null)return;MK.ans[qi]=k;mkSave();mkRender()}
+function mkPick(k){const qi=MK.order[MK.i];if(MK.done||MK.ans[qi]!=null)return;
+  const q=mkExam(MK.id).qs[qi];
+  if(mkM(q)){MK.sel=MK.sel||{};const s=MK.sel[qi]=MK.sel[qi]||[];const i=s.indexOf(k);if(i<0)s.push(k);else s.splice(i,1);mkSave();mkRender();return}
+  MK.ans[qi]=k;mkSave();mkRender()}
+function mkCheck(){const qi=MK.order[MK.i];if(MK.done||MK.ans[qi]!=null)return;const q=mkExam(MK.id).qs[qi],s=((MK.sel||{})[qi]||[]).slice().sort((a,b)=>a-b);if(!s.length)return;
+  MK.pick=MK.pick||{};MK.pick[qi]=s;const m=mkM(q);MK.ans[qi]=s.length===m&&s.every((k,i)=>k===i)?0:1;mkSave();mkRender()}
 function mkNext(){
   if(MK.ans[MK.order[MK.i]]==null)return;
   if(MK.i+1<MK.order.length){MK.i++;mkSave();mkRender();return}
@@ -69,6 +78,7 @@ function mkClick(e){
   const t=e.target.closest('[data-mko],[data-mkx]');if(!t||!MK)return;const d=t.dataset;
   if(d.mko!=null)mkPick(+d.mko);
   else if(d.mkx==='next')mkNext();
+  else if(d.mkx==='check')mkCheck();
   else if(d.mkx==='prev'){if(MK.i){MK.i--;mkSave();mkRender()}}
   else if(d.mkx==='close')mkClose();
   else if(d.mkx==='missed'){const id=MK.id;MK=null;mkStart(id,true)}
@@ -78,9 +88,9 @@ document.addEventListener('keydown',e=>{
   if(!MK||$('#mkx').hidden||e.target.matches('input,textarea,select'))return;
   if(e.key==='Escape'){mkClose();return}
   if(MK.done)return;
-  const k=e.key.toLowerCase(),j='1234'.indexOf(k)>=0?'1234'.indexOf(k):'abcd'.indexOf(k);
+  const k=e.key.toLowerCase(),j='12345'.indexOf(k)>=0?'12345'.indexOf(k):'abcde'.indexOf(k);
   if(j>=0&&k.length===1){const qi=MK.order[MK.i];const o=MK.opt[qi];if(j<o.length){e.preventDefault();mkPick(o[j])}}
-  else if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();mkNext()}
+  else if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();const qi=MK.order[MK.i];if(MK.ans[qi]==null&&mkM(mkExam(MK.id).qs[qi]))mkCheck();else mkNext()}
   else if(e.key==='ArrowLeft'&&MK.i){MK.i--;mkSave();mkRender()}
 });
 pv.addEventListener('click',e=>{const t=e.target.closest('[data-mkgo]');if(!t)return;mkStart(t.dataset.mkgo,t.hasAttribute('data-mkmiss'))});

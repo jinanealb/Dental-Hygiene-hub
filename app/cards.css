@@ -97,6 +97,9 @@ body.fcopen{overflow:hidden}
 #mkx .mko.right{border-color:var(--good);background:var(--good-soft)}#mkx .mko.right .mkl{background:var(--good);color:#fff}
 #mkx .mko.wrong{border-color:var(--bad);background:var(--bad-soft)}#mkx .mko.wrong .mkl{background:var(--bad);color:#fff}
 #mkx .mko.dim{opacity:.55}
+#mkx .mko.on{border-color:var(--accent);background:var(--accent-soft,#f3effe)}#mkx .mko.on .mkl{background:var(--accent);color:#fff}
+#mkx .mko.right.miss{border-style:dashed;background:var(--surface)}#mkx .mko.right.miss .mkl{background:var(--good-soft);color:var(--good)}
+#mkx .mkall{margin:-2px 0 8px}
 #mkx .mko[disabled]{cursor:default}
 #mkx .mkwhy{font-size:14px;line-height:1.45;padding:10px 12px;border-radius:var(--pr);background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--muted)}
 #mkx .mkwhy.ok{border-left-color:var(--good)}#mkx .mkwhy.no{border-left-color:var(--bad)}
