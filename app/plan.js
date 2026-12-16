@@ -527,7 +527,7 @@ function weekBody(){
   if(days.some(d=>d.allday.length)){html+=`<div class="axis" style="font-size:9px;padding-top:3px">due</div>`;for(const d of days)html+=`<div class="allday">${d.allday.map(x=>`<a class="adl" href="#${isTest(x)?'exams':'deadlines'}" style="--c:${C[x.code].color}">${esc(C[x.code].ab)}: ${esc(x.title.replace('Assignment: ',''))}</a>`).join('')}</div>`}
   html+=`<div class="axis" style="height:${hgt}px">${Array.from({length:H1-H0},(_,i)=>`<span style="top:${i*PH+(i?0:7)}px">${((H0+i)%12)||12}${H0+i<12?'a':'p'}</span>`).join('')}</div>`;
   for(const d of days){
-    html+=`<div class="col ${d.ds===t?'today':''} ${d.brk?'brk':''}" style="height:${hgt}px">${d.brk&&!d.bl.length?'<div class="brklabel">Break</div>':''}`;
+    html+=`<div class="col ${d.ds===t?'today':''} ${d.brk?'brk':''}" style="height:${hgt}px">${d.brk&&!d.bl.length?'<div class="brklabel">Break</div>':''}${d.ds===t?`<div class="nowline" data-h0="${H0}" data-h1="${H1}" data-ph="${PH}" data-day="${t}" hidden></div>`:''}`;
     for(const x of d.bl){const c=C[x.code];const top=(x.a-H0)*PH,h=Math.max((x.b-x.a)*PH-2,16),w=100/x.n;
       html+=`<a class="blk ${x.cls}" href="#class-${x.code}" style="--c:${c.color};top:${top+1}px;height:${h}px;left:calc(${x.lane*w}% + 2px);width:calc(${w}% - 4px)" title="${esc(c.name)}"><b>${esc(x.cls?x.lab:c.ab)}</b>${x.cls?esc(c.ab)+' ':''}<span class="num">${esc(x.cls?(x.tm||''):x.lab)}</span>${x.room?`<br>${esc(x.room)}`:''}</a>`}
     html+=`</div>`;
@@ -540,6 +540,12 @@ function weekBody(){
     ${html}
     <div class="legend"><span><i style="background:#e6ecfb;border-left:3px solid #2563eb"></i>Class</span><span><i style="background:var(--exam)"></i>Test or exam</span><span><i style="border:1.5px dashed #2563eb"></i>Deadline</span><span>Tap a block to open the class</span></div>`;
 }
+
+/* red "now" line in today's column of the week grid; moves every 30 s without redrawing the page */
+function nowLines(){const n=new Date(),h=n.getHours()+n.getMinutes()/60,t=iso(today0());
+  for(const el of document.querySelectorAll('.wgrid .nowline')){const h0=+el.dataset.h0,h1=+el.dataset.h1;
+    if(el.dataset.day!==t||h<h0||h>h1){el.hidden=true;continue}el.hidden=false;el.style.top=((h-h0)*+el.dataset.ph)+'px'}}
+setInterval(nowLines,30000);
 
 /* ---------- Readings (per week, with checkmarks) ---------- */
 let readWeek=null;
@@ -785,7 +791,7 @@ function render(){
   const html=r.startsWith('cards-')?viewCards(r.slice(6)):tab==='notes'?viewNotes(r.startsWith('notes-')?r.slice(6):null):r.startsWith('class-')?viewClass(r.slice(6)):r==='rules'?viewRules():r==='news'?viewNews():r==='week'?viewWeek():({cards:()=>viewCards(),today:viewToday,due:viewDue,week:viewWeek,readings:viewReadings,classes:viewClasses}[tab])();
   const v=$('#pv');
   const active=document.activeElement,aid=active&&active.id,sel=active&&active.selectionStart;
-  v.innerHTML=html;
+  v.innerHTML=html;nowLines();
   if(aid&&v.contains(document.getElementById(aid))){const el=document.getElementById(aid);el.focus();try{if(sel!=null)el.setSelectionRange(sel,sel)}catch(e){}}
 }
 window.planRender=render;

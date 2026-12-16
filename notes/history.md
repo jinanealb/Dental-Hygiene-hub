@@ -418,3 +418,8 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - Future packs: tag every note with its test + lesson.
 - Same day: 4 DH133 Test 1 mock exams (A–D, 28 q each) from the prof's Test 1 Review list; mock questions can now show a picture.
   Both changes shipped to main at her request ("put it live").
+
+## Dec 16 2026: red "now" line in the Week grid
+- Her ask: a red bar showing the current time in the schedule. Week grid (`weekBody`, also the Week view of Coming up's
+  calendar) puts a `.nowline` in today's column; `nowLines()` places it after every render and every 30 s (hidden outside
+  the grid's hours or on another week). Red line + dot, CSS in plan.css.
