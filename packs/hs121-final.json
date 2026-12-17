@@ -1,0 +1,191 @@
+{
+ "id": "hs121-final",
+ "title": "HS121 Final exam (Fri Dec 18): Oxford clinic-guideline rules the deck was missing",
+ "drop": [
+  "d2hs121_17"
+ ],
+ "notes": [
+  {
+   "id": "d17hs121_001",
+   "f": "Oxford clinic: when must you use OVER GLOVES?",
+   "b": "When handling items that do NOT enter the client's mouth, and when touching items that do NOT have barriers on them.\nKeep them where you can grab them without breaking the chain of asepsis.",
+   "x": "From: Clinic Guidelines (IPAC Policies and Procedures, Canvas Module 1a), \"During Client Care\"",
+   "code": "HS121",
+   "tags": [
+    "Final exam",
+    "1a"
+   ],
+   "ch": "1a · Clinic guidelines",
+   "ca": 1797523200001
+  },
+  {
+   "id": "d17hs121_002",
+   "f": "Oxford clinic: which PPE for the medical history and vital signs? For everything else?",
+   "b": "Medical history + vital signs: ONLY protective eyewear.\nAll other procedures: FULL PPE.\nClient wears protective eyewear once intraoral work starts.",
+   "x": "From: Clinic Guidelines (IPAC Policies and Procedures, Canvas Module 1a), \"During Client Care\"",
+   "code": "HS121",
+   "tags": [
+    "Final exam",
+    "1a"
+   ],
+   "ch": "1a · Clinic guidelines",
+   "ca": 1797523200002
+  },
+  {
+   "id": "d17hs121_003",
+   "f": "Oxford clinic: you have to leave your unit during a procedure. The rules?",
+   "b": "No PPE at the dispensary, at the sign-up sheets or outside the operatories.\nRadiography: over gloves to carry supplies to the prepared area.\nRemove gloves, eyewear, gown and lab coat BEFORE leaving the clinic; follow the opening procedure when you come back.\nWrite where you went and the time on the sign-up sheet (faculty must always know where you are).",
+   "x": "From: Clinic Guidelines (IPAC Policies and Procedures, Canvas Module 1a), \"During Client Care\"",
+   "code": "HS121",
+   "tags": [
+    "Final exam",
+    "1a"
+   ],
+   "ch": "1a · Clinic guidelines",
+   "ca": 1797523200003
+  },
+  {
+   "id": "d17hs121_004",
+   "f": "Oxford: preparing your unit, in order (first 6 steps).",
+   "b": "1) Inspect the unit for visible contaminants (report a dirty unit to the Dispensary Technician)\n2) Hand hygiene\n3) Put on PPE\n4) Wipe all surfaces (moisten-wipe-moisten)\n5) Purge all waterlines\n6) Turn on all switches to check the unit works\nThen remove PPE + hand hygiene → set-up bag → barriers → instruments.",
+   "x": "From: Clinic Guidelines (IPAC Policies and Procedures, Canvas Module 1a), \"Prepare the unit\"",
+   "code": "HS121",
+   "tags": [
+    "Final exam",
+    "1a"
+   ],
+   "ch": "1a · Clinic guidelines",
+   "ca": 1797523200004
+  },
+  {
+   "id": "d17hs121_005",
+   "f": "Oxford: unit clean-up after the client leaves. 5 things that are easy to forget.",
+   "b": "Separate mirror heads from handles (secure in the cassette) · remove the HVE and cuspidor FILTERS, rinse, disinfect, replace · brown paper bag → biohazard garbage · run at least 1 LITRE of Pure Vac solution through the high and low volume tubing and cuspidor · raise the chair 4–6 INCHES above normal.",
+   "x": "From: Clinic Guidelines (IPAC Policies and Procedures, Canvas Module 1a), \"At the End of the Appointment\"",
+   "code": "HS121",
+   "tags": [
+    "Final exam",
+    "1a"
+   ],
+   "ch": "1a · Clinic guidelines",
+   "ca": 1797523200005
+  },
+  {
+   "id": "d17hs121_006",
+   "f": "Oxford sterilizer monitoring: which steps does the Dispensary Technician do, and which do STUDENTS do?",
+   "b": "Technician: Step 1 BI PCD test pack (daily, FIRST load, COOLEST section, labelled \"PCD\") and Step 3 sterilizer challenging.\nStudents: Step 2 chemical indicator test pack: Type I indicator OUTSIDE every package, Type V integrating strip INSIDE every cassette/package; result documented in the progress notes.",
+   "x": "From: Clinic Guidelines (IPAC Policies and Procedures, Canvas Module 1a), Appendix B \"Sterilizer Monitoring\"",
+   "code": "HS121",
+   "tags": [
+    "Final exam",
+    "2a"
+   ],
+   "ch": "2a · Oxford sterilization",
+   "ca": 1797523200006
+  },
+  {
+   "id": "d17hs121_007",
+   "f": "Oxford: when is the sterilizer \"challenged\", and how?",
+   "b": "ANNUALLY and after: purchase/installation of a new sterilizer · relocation · repair · a loaner sterilizer · unexplained sterility failures.\nHow: 3 consecutive cycles with a BI PCD.",
+   "x": "From: Clinic Guidelines (IPAC Policies and Procedures, Canvas Module 1a), Appendix B \"Sterilizer Challenging\"",
+   "code": "HS121",
+   "tags": [
+    "Final exam",
+    "2a"
+   ],
+   "ch": "2a · Oxford sterilization",
+   "ca": 1797523200007
+  },
+  {
+   "id": "d17hs121_008",
+   "f": "Oxford: sterilizer failure, the 8 steps.",
+   "b": "1) Inform the Dispensary Technician\n2) Take the sterilizer out of service immediately\n3) Investigate the cause\n4) Failure in ONE load → correct and re-test with a 2nd BI PCD\n5) Can't fix it right away → recall and reprocess everything back to the last PASSED CI test and BI PCD\n6) Ask the local public health department whether clients must be told\n7) Requalify the sterilizer\n8) Review and keep the documentation",
+   "x": "From: Clinic Guidelines (IPAC Policies and Procedures, Canvas Module 1a), Appendix B \"Sterilizer Failure\"",
+   "code": "HS121",
+   "tags": [
+    "Final exam",
+    "2a"
+   ],
+   "ch": "2a · Oxford sterilization",
+   "ca": 1797523200008
+  },
+  {
+   "id": "d17hs121_009",
+   "f": "What goes in a RECALL log?",
+   "b": "Circumstances (failed tests) that led to the recall · devices/sterilizers/loads in the recall · who was notified (supervisor, owner, public health) · items ordered back but NOT collected (already used on clients) · corrective actions · client notification procedure.",
+   "x": "From: Clinic Guidelines (IPAC Policies and Procedures, Canvas Module 1a), Appendix B \"Recall Log\" + CDHO p.43",
+   "code": "HS121",
+   "tags": [
+    "Final exam",
+    "2a"
+   ],
+   "ch": "2a · Oxford sterilization",
+   "ca": 1797523200009
+  },
+  {
+   "id": "d17hs121_010",
+   "f": "Oxford Appendix A: which items are NOT put in the ultrasonic? How are utility gloves processed?",
+   "b": "Ultrasonic scaler TIPS: do NOT ultrasonic; wipe off debris, 2 ¾\" × 9\" bag, label.\nUltrasonic handle/Cavitron, client glasses, vitals kit: moisten-wipe-moisten (no ultrasonic).\nNitrile utility gloves: wash with soap and water, dry completely (lint-free), DON'T fold, large blue wrap, label.",
+   "x": "From: Clinic Guidelines (IPAC Policies and Procedures, Canvas Module 1a), Appendix A",
+   "code": "HS121",
+   "tags": [
+    "Final exam",
+    "2a"
+   ],
+   "ch": "2a · Oxford sterilization",
+   "ca": 1797523200010
+  },
+  {
+   "id": "d17hs121_011",
+   "f": "Oxford sterilization duty: PPE, and what happens after the ultrasonic vs the Hydrim?",
+   "b": "Hand hygiene before entering; FULL PPE incl. a GOWN and HEAVY-DUTY nitrile utility gloves.\nUltrasonic: remove with TONGS, rinse (removes detergent residue), inspect, dry with a lint-free cloth.\nHydrim: must finish a FULL wash and dry cycle, then inspect.\nSterilizers never overpacked; cassettes properly vented.",
+   "x": "From: Clinic Guidelines (IPAC Policies and Procedures, Canvas Module 1a), \"Sterilization Duties\"",
+   "code": "HS121",
+   "tags": [
+    "Final exam",
+    "2a"
+   ],
+   "ch": "2a · Oxford sterilization",
+   "ca": 1797523200011
+  },
+  {
+   "id": "d17hs121_012",
+   "f": "Oxford: disinfecting an alginate impression at the unit.",
+   "b": "Client rinses with an antibacterial rinse first.\nJug of 1 part BLEACH : 3 parts WATER → drop the impression in, close the lid, swish 10–20 SECONDS.\nInto a labelled zip bag, spray with CAVICIDE, leave 1 MINUTE.\nRinse well, wrap in damp paper towel. Over gloves on top of exam gloves to carry it to the lab.",
+   "x": "From: Clinic Guidelines (IPAC Policies and Procedures, Canvas Module 1a), \"Asepsis protocol for impressions and models\"",
+   "code": "HS121",
+   "tags": [
+    "Final exam",
+    "2b"
+   ],
+   "ch": "2b · Lab asepsis",
+   "ca": 1797523200012
+  },
+  {
+   "id": "d17hs121_013",
+   "f": "Primary prevention of injuries (slides): the risk-reduction steps. What must a post-exposure program include?",
+   "b": "Primary: know the written IPAC policies · use ENGINEERING controls · assess risks as environmental, administrative/procedural and personal · decide what is done, by whom, how, with which devices · choose engineering or WORK-PRACTICE controls.\nPost-exposure program: post-exposure steps · training and education · prompt reporting and evaluation · counselling, testing and follow-up. Document ALL bloodborne exposures.",
+   "x": "From: IPAC Policies and Procedures 2026 slides 43 + 47",
+   "code": "HS121",
+   "tags": [
+    "Final exam",
+    "1b"
+   ],
+   "ch": "1b · Exposure prevention",
+   "ca": 1797523200013
+  },
+  {
+   "id": "d17hs121_014",
+   "f": "PPE: what does it include? Which mask for aerosol-generating procedures?",
+   "b": "Eye and face protection · masks · protective clothing · gowns · gloves · face shields · caps.\nCDHO also counts techniques/equipment like HIGH-VOLUME SUCTION.\nAerosol-generating procedures: N95, custom (fit-tested).\nPPE comes off BEFORE leaving the operatory.",
+   "x": "From: IPAC Policies and Procedures 2026 slides 19, 21 + CDHO p.18",
+   "code": "HS121",
+   "tags": [
+    "Final exam",
+    "1a"
+   ],
+   "ch": "1a · Clinic guidelines",
+   "ca": 1797523200014
+  }
+ ]
+}

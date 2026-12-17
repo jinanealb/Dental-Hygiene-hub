@@ -423,3 +423,13 @@ The file chooser now looks inside the file (%PDF- / zip with application/epub+zi
 - Her ask: a red bar showing the current time in the schedule. Week grid (`weekBody`, also the Week view of Coming up's
   calendar) puts a `.nowline` in today's column; `nowLines()` places it after every render and every 30 s (hidden outside
   the grid's hours or on another week). Red line + dot, CSS in plan.css.
+
+## Dec 17 2026: Infection Control final (Fri Dec 18)
+- Her ask: check what the HS121 cards cover, remove irrelevant ones, 4 mock exams. The class ends with the final.
+- Read the prof's Canvas files (IPAC Policies and Procedures 2026 slides, Hazardous Waste Management, Clinic Guidelines with
+  Appendices A/B, CDHO IPAC Guidelines 2022). The final covers all lessons 1a–2b, and every card in the repo matched that material,
+  so only a duplicate was removed (`d2hs121_17` waterlines = `d8hs121_091`). Cards she made in the app with ✦ Claude can't be seen
+  from a cloud session (droplet not reachable), so they weren't checked.
+- Pack `hs121-final`: 14 cards for the clinic-guideline rules the deck lacked. Mocks Final A–D (`hs121fa…fd`, 120 questions, lookalike
+  choices, ~2/3 on 2a/2b since Quiz 1 mocks A–D already cover 1a–1b), shown first on the HS121 page.
+- Tested on a local test server (Chromium): duplicate dropped, 14 added, all HS121 cards under "By test → Final", mock A opens, no errors.

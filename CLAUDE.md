@@ -181,6 +181,12 @@ notes/history.md          what was built and why, decisions, known issues
   yellow highlights. Pack `sr134-test1-review` = 68 cards (ids `d16v_sr134_*`, tags `["Test 1","Day N"]`), 4 table pictures
   `packs/img/sr134-*.jpg` (2×2 cohort / case-control tables, stratified + blocked randomization). What he said is in `scope/SR134.md`;
   his real question in `course-docs/past-tests/SR134-test1-sample-2026-12-16.md`. Ask her to share long videos shrunk to 1 fps first.
+- Dec 17: HS121 **final** (Fri Dec 18, 45%, all lessons 1a–2b). Checked every HS121 card against the prof's Canvas files (IPAC slides,
+  waste slides, Clinic Guidelines + Appendices A/B, CDHO IPAC 2022): none off-topic (the final covers everything), so nothing was cut but
+  one duplicate. Pack `hs121-final` = 14 cards (ids `d17hs121_*`, tags `["Final exam",lesson]`) for Oxford clinic-guideline rules the deck
+  lacked (over gloves, leaving the unit, unit set-up/clean-up, Appendix B sterilizer monitoring/failure/recall, Appendix A, impressions),
+  `drop:["d2hs121_17"]` (waterline card repeated by d8hs121_091). Mocks `hs121fa|fb|fc|fd` (30 q each, lookalike, heavy on 2a/2b), listed
+  before the Quiz 1 mocks. Note: CDHO printed page N = PDF page N+2; Canvas file 1485267 is the full 63-page CDHO doc.
 - Dec 17: `dh150-quiz2-slides` = 123 DH150 cards for Quiz 2 (Fri Dec 18, L7–L11), from the Canvas slides (Lec 7 strokes, Lec 8 sickles,
   Lec 9 universal curets, Lec 10 Graceys incl. picture-only slides: traditional pairing G11/G14 facial, G12/G13 lingual; L11 vital signs incl.
   Korotkoff phase chart), ids `d17_dh150_*`, tags `["Quiz 2","L7".."L11"]`. Mocks `dh150q2a|b|c` (30/30/29 q, lookalike, 1 pick-all each).
