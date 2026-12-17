@@ -176,6 +176,11 @@ notes/history.md          what was built and why, decisions, known issues
 - Cloud sessions can read her Canvas (GET only): personal environment "Dental-Hygiene-hub" has her Canvas token as a network
   secret for oxfordedu.instructure.com; file downloads redirect to per-file hosts (`a22304-<fileId>.cluster263.canvas-user-content.com`)
   and `inst-fs-yul-prod.inscloudgate.net` / `cdn.inst-fs-yul-prod.inscloudgate.net`, which must be on the allowlist (no wildcards).
+- **Her notes on slides from a cloud session** (Dec 17, her choice): `server/keyauth.go`. Header `X-Chairside-Key: <app password>`
+  signs in **GET requests only** (no changes possible; same 8-wrong-tries lockout; a new password ends it). The cloud environment
+  keeps the password as a network secret for 137-184-175-96.sslip.io (host must be allowed). `GET /api/notes/preview?nb=cv<fileId>`
+  → zip: `material.txt` (all slide text) + `imgNN.jpg` = every page she wrote on, her ink drawn in (same as the Claude features).
+  Lecture notebook id = `cv` + Canvas file id. Her own notebooks: `GET /api/col?p=data/users/local/nb`.
 - Dec 16: **from a class video** (her 1h46 Zoom "Test 1 Review" for SR134, shared from Google Drive): transcript with faster-whisper
   `small.en` (CPU, ~25 min; env needs huggingface.co + us.aws.cdn.hf.co, `HF_HUB_DISABLE_XET=1`), last frame of each slide = all his
   yellow highlights. Pack `sr134-test1-review` = 68 cards (ids `d16v_sr134_*`, tags `["Test 1","Day N"]`), 4 table pictures

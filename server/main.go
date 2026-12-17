@@ -112,6 +112,7 @@ func main() {
 	mux.Handle("/api/appver", auth(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { writeJSON(w, map[string]any{"build": appBuild()}) })))
 	mux.HandleFunc("/sw.js", serveSW)
 	mux.Handle("/api/ink/list", auth(http.HandlerFunc(handleInkList)))
+	mux.Handle("/api/notes/preview", auth(http.HandlerFunc(handleNotesPreview)))
 	mux.Handle("/api/fc/", auth(http.HandlerFunc(handleFC)))
 	mux.Handle("/api/lectures/search", auth(http.HandlerFunc(handleLectureSearch)))
 	mux.Handle("/api/readstat", auth(http.HandlerFunc(handleReadStat)))
@@ -207,7 +208,7 @@ func validSession(r *http.Request) bool {
 }
 func auth(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if validSession(r) {
+		if validSession(r) || validKey(r) {
 			next.ServeHTTP(w, r)
 			return
 		}
