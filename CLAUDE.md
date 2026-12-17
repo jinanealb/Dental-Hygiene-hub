@@ -181,6 +181,12 @@ notes/history.md          what was built and why, decisions, known issues
   yellow highlights. Pack `sr134-test1-review` = 68 cards (ids `d16v_sr134_*`, tags `["Test 1","Day N"]`), 4 table pictures
   `packs/img/sr134-*.jpg` (2×2 cohort / case-control tables, stratified + blocked randomization). What he said is in `scope/SR134.md`;
   his real question in `course-docs/past-tests/SR134-test1-sample-2026-12-16.md`. Ask her to share long videos shrunk to 1 fps first.
+- Dec 17: HS121 **final** (Fri Dec 18, 45%, all lessons 1a–2b). Checked every HS121 card against the prof's Canvas files (IPAC slides,
+  waste slides, Clinic Guidelines + Appendices A/B, CDHO IPAC 2022): none off-topic (the final covers everything), so nothing was cut but
+  one duplicate. Pack `hs121-final` = 14 cards (ids `d17hs121_*`, tags `["Final exam",lesson]`) for Oxford clinic-guideline rules the deck
+  lacked (over gloves, leaving the unit, unit set-up/clean-up, Appendix B sterilizer monitoring/failure/recall, Appendix A, impressions),
+  `drop:["d2hs121_17"]` (waterline card repeated by d8hs121_091). Mocks `hs121fa|fb|fc|fd` (30 q each, lookalike, heavy on 2a/2b), listed
+  before the Quiz 1 mocks. Note: CDHO printed page N = PDF page N+2; Canvas file 1485267 is the full 63-page CDHO doc.
 - First pack: `hs121-quiz1` = 101 HS121 cards for Quiz 1 (Fri Dec 11), Modules 1a–2b (CDHO IPAC pg 4–57, waste, WHMIS,
   reprocessing, monitoring, environment), ids `d8hs121_001…101`, tags "Quiz 1" + module; none repeat her 20 Dec 2 HS121 cards.
 
