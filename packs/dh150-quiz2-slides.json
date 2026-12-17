@@ -1,0 +1,1605 @@
+{
+ "id": "dh150-quiz2-slides",
+ "title": "DH150 Quiz 2 (Fri Dec 18): L7–L11 slides",
+ "notes": [
+  {
+   "id": "d17_dh150_001",
+   "f": "Define ADAPTATION.",
+   "b": "Positioning the first 1–2 mm of the working-end’s lateral surface in contact with the tooth.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818684
+  },
+  {
+   "id": "d17_dh150_002",
+   "f": "The working-end has 3 imaginary sections. Name them.",
+   "b": "Leading-third · middle-third · heel-third.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818685
+  },
+  {
+   "id": "d17_dh150_003",
+   "f": "Leading-third of a CURET = ? Leading-third of a SICKLE = ?",
+   "b": "Curet: the toe-third. Sickle: the tip-third.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818686
+  },
+  {
+   "id": "d17_dh150_004",
+   "f": "Which third of the working-end is NEVER adapted to the tooth?",
+   "b": "The heel-third. Correct adaptation = toe-third (curet) or tip-third (sickle) always touching the tooth.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818687
+  },
+  {
+   "id": "d17_dh150_005",
+   "f": "What happens if the tip-third is NOT adapted?",
+   "b": "The tip sticks out and can cut the soft tissue (gingiva).",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818688
+  },
+  {
+   "id": "d17_dh150_006",
+   "f": "Correct adaptation of the toe- or tip-third is essential for which 2 things?",
+   "b": "1) Effective instrumentation  2) Preventing injury to the gingival tissue.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818689
+  },
+  {
+   "id": "d17_dh150_007",
+   "f": "Define ANGULATION.",
+   "b": "The relation between the FACE of the working-end and the tooth surface.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818690
+  },
+  {
+   "id": "d17_dh150_008",
+   "f": "Define INSERTION.",
+   "b": "Moving the working-end beneath the gingival margin into the sulcus or periodontal pocket. Must be non-traumatic and as accurate as possible.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818691
+  },
+  {
+   "id": "d17_dh150_009",
+   "f": "Face-to-tooth angulation for INSERTION?",
+   "b": "Between 0 and 40 degrees: face as close to the tooth as possible (insert at 0°, face “hugging” the tooth).",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818692
+  },
+  {
+   "id": "d17_dh150_010",
+   "f": "Angulation for CALCULUS REMOVAL? (range and ideal)",
+   "b": "Greater than 45° and less than 90°. Ideal = 60–80°: the cutting edge bites into the deposit and snaps it off.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818693
+  },
+  {
+   "id": "d17_dh150_011",
+   "f": "Posterior teeth: how do you know you picked the correct working-end?",
+   "b": "The LOWER shank is PARALLEL to the distal surface and the FUNCTIONAL shank goes UP and OVER the tooth. (Wrong end: not parallel, functional shank goes down and around.)",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818694
+  },
+  {
+   "id": "d17_dh150_012",
+   "f": "Technique for insertion: the 3 steps.",
+   "b": "1) Get Ready: place the working-end in the Get Ready Zone. 2) Lower the hand and handle until the face hugs the tooth at 0°. 3) Insert: gently slide it beneath the gingival margin.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818695
+  },
+  {
+   "id": "d17_dh150_013",
+   "f": "Define MOTION ACTIVATION. What supports the hand while you move?",
+   "b": "Moving the instrument to produce a stroke against the tooth. The fulcrum finger supports the weight of the hand. Strokes are TINY movements.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818696
+  },
+  {
+   "id": "d17_dh150_014",
+   "f": "The 2 types of motion activation?",
+   "b": "Wrist motion activation and digital motion activation.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818697
+  },
+  {
+   "id": "d17_dh150_015",
+   "f": "WRIST activation: what is it, and when is it used?",
+   "b": "Rotating the hand and wrist as a UNIT. Used for ALL calculus removal with hand-activated instruments: more power, least fatigue to hand and finger muscles.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818698
+  },
+  {
+   "id": "d17_dh150_016",
+   "f": "DIGITAL activation: what is it, and when is it used?",
+   "b": "Flexing the thumb, index and middle fingers. Used mainly with ULTRASONIC instruments. NOT recommended for calculus removal with hand instruments.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818699
+  },
+  {
+   "id": "d17_dh150_017",
+   "f": "What is a HAND PIVOT, and when is it used?",
+   "b": "A swinging motion of the hand and arm, balancing on the fulcrum finger. Keeps adaptation as you move around the tooth, mainly around a LINE ANGLE. Always used together with a handle roll.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818700
+  },
+  {
+   "id": "d17_dh150_018",
+   "f": "What is a HANDLE ROLL?",
+   "b": "Turning the handle slightly between thumb and index finger to re-adapt the working-end to the next part of the tooth. The finger that rolls (thumb or index = the drive finger) decides which way the working-end turns.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818701
+  },
+  {
+   "id": "d17_dh150_019",
+   "f": "What is LATERAL PRESSURE?",
+   "b": "Pressure of the tip and anterior third of the working-end against the tooth. Light to firm depending on root roughness; it grows from exploratory → scaling → root planing strokes.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818702
+  },
+  {
+   "id": "d17_dh150_020",
+   "f": "Large calculus deposits: remove them in ___, not in ___. Why?",
+   "b": "In SECTIONS (one section at a time), not in LAYERS. Removing the outer layer leaves a smooth, BURNISHED deposit: the cutting edge slips over it, so it is hard to remove.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818703
+  },
+  {
+   "id": "d17_dh150_021",
+   "f": "Which direction are instrumentation strokes made?",
+   "b": "In a CORONAL direction, away from the soft-tissue base of the sulcus or pocket.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818704
+  },
+  {
+   "id": "d17_dh150_022",
+   "f": "Where are VERTICAL strokes used?",
+   "b": "Anterior teeth: facial, lingual, mesial and distal. Posterior teeth: mesial and distal.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818705
+  },
+  {
+   "id": "d17_dh150_023",
+   "f": "Where are OBLIQUE strokes used?",
+   "b": "Facial and lingual surfaces of anterior AND posterior teeth.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818706
+  },
+  {
+   "id": "d17_dh150_024",
+   "f": "Where are HORIZONTAL strokes used? Who should not use them?",
+   "b": "Line angles of posterior teeth, furcation areas, narrow root surfaces of anterior teeth. Should NOT be done by inexperienced clinicians.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818707
+  },
+  {
+   "id": "d17_dh150_025",
+   "f": "The 3 types of instrumentation strokes?",
+   "b": "Assessment stroke · calculus removal stroke · root debridement stroke.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818708
+  },
+  {
+   "id": "d17_dh150_026",
+   "f": "ASSESSMENT stroke: used with? feel? pressure?",
+   "b": "Used to evaluate the tooth surface; with EXPLORERS to find calculus. Flowing, feather-light stroke of moderate length. Contacts the tooth but NO pressure.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818709
+  },
+  {
+   "id": "d17_dh150_027",
+   "f": "CALCULUS REMOVAL stroke: used with? feel? pressure?",
+   "b": "Lifts calculus off the tooth; with curets, sickle scalers and periodontal files. Brief, tiny, BITING stroke that snaps the deposit off. MODERATE pressure.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818710
+  },
+  {
+   "id": "d17_dh150_028",
+   "f": "ROOT DEBRIDEMENT stroke: used with? feel? pressure?",
+   "b": "Removes residual calculus, plaque and byproducts from roots exposed by recession and roots in deep pockets. Lighter, SHAVING stroke of moderate length. CURETS only. LIGHT pressure.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818711
+  },
+  {
+   "id": "d17_dh150_029",
+   "f": "Root debridement stroke vs calculus removal stroke: which is lighter and longer?",
+   "b": "Root debridement: lighter and longer (shaving). Calculus removal: brief, tiny, biting, moderate pressure.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818712
+  },
+  {
+   "id": "d17_dh150_030",
+   "f": "Calculus removal stroke: the 7 steps in order.",
+   "b": "1) Get Ready Zone + insert at 0° 2) Position beneath the deposit 3) Tilt the lower shank toward the tooth → 80° 4) Lock the toe-third 5) Tiny biting stroke UP to snap the deposit off 6) Stop the stroke 7) Relax your fingers.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818713
+  },
+  {
+   "id": "d17_dh150_031",
+   "f": "How do you STOP a calculus removal stroke?",
+   "b": "By pressing down with your fulcrum finger. Make ONE upward stroke, then pause. Never a series of back-and-forth (up and down) strokes.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818714
+  },
+  {
+   "id": "d17_dh150_032",
+   "f": "Why relax/pause after each calculus removal stroke?",
+   "b": "To prevent strain to the muscles of the fingers and hand. Then make a second, deliberate stroke.",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818715
+  },
+  {
+   "id": "d17_dh150_033",
+   "f": "Root debridement stroke: the 3 steps.",
+   "b": "1) Insert at 0° 2) Tilt the lower shank toward the tooth → 60–80° 3) Light, shaving stroke (lighter and longer than a calculus removal stroke).",
+   "x": "From: DH150 Lec 7 slides \"Working Ends, Adaptation, Angulation, Instrument Stroke\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L7"
+   ],
+   "ch": "L7 · Adaptation, angulation, strokes",
+   "ca": 1797520818716
+  },
+  {
+   "id": "d17_dh150_034",
+   "f": "What is a SICKLE SCALER used for? Where can it NOT be used?",
+   "b": "Removing medium- to large-sized calculus from the CROWNS of teeth (supragingival only). NOT on root surfaces.",
+   "x": "From: DH150 Lec 8 slides \"Sickle Scalers\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L8"
+   ],
+   "ch": "L8 · Sickle scalers",
+   "ca": 1797520818717
+  },
+  {
+   "id": "d17_dh150_035",
+   "f": "The unique design features of a sickle scaler (4).",
+   "b": "Pointed tip · pointed back · TRIANGULAR cross section · TWO cutting edges per working-end.",
+   "x": "From: DH150 Lec 8 slides \"Sickle Scalers\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L8"
+   ],
+   "ch": "L8 · Sickle scalers",
+   "ca": 1797520818718
+  },
+  {
+   "id": "d17_dh150_036",
+   "f": "Sickle scaler: angle between the FACE and the LOWER SHANK?",
+   "b": "90° (perpendicular).",
+   "x": "From: DH150 Lec 8 slides \"Sickle Scalers\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L8"
+   ],
+   "ch": "L8 · Sickle scalers",
+   "ca": 1797520818719
+  },
+  {
+   "id": "d17_dh150_037",
+   "f": "Anterior vs posterior sickle designs?",
+   "b": "Anterior: often single-ended (or two different sickles on one double-ended instrument). Posterior: usually two sickles paired on a double-ended instrument, working-ends are MIRROR IMAGES.",
+   "x": "From: DH150 Lec 8 slides \"Sickle Scalers\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L8"
+   ],
+   "ch": "L8 · Sickle scalers",
+   "ca": 1797520818720
+  },
+  {
+   "id": "d17_dh150_038",
+   "f": "Sickle: if you hold the lower shank PARALLEL to the tooth, what angulation do you get? How do you fix it?",
+   "b": "90° (incorrect), because the face is perpendicular to the lower shank. Fix: TILT the lower shank TOWARD the tooth → 70–80°.",
+   "x": "From: DH150 Lec 8 slides \"Sickle Scalers\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L8"
+   ],
+   "ch": "L8 · Sickle scalers",
+   "ca": 1797520818721
+  },
+  {
+   "id": "d17_dh150_039",
+   "f": "Sickle calculus removal stroke: adaptation, angulation, pressure, stroke.",
+   "b": "Tip-third adapted · 70–80° (lower shank tilted slightly toward the tooth) · moderate to FIRM pressure through the PULL stroke · powerful, controlled, SHORT strokes, only where calculus is (minimum number).",
+   "x": "From: DH150 Lec 8 slides \"Sickle Scalers\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L8"
+   ],
+   "ch": "L8 · Sickle scalers",
+   "ca": 1797520818722
+  },
+  {
+   "id": "d17_dh150_040",
+   "f": "Sickle stroke: how is the instrument STABILIZED?",
+   "b": "Index finger and thumb press INWARD against the handle, and the tip of the fulcrum finger presses against the tooth.",
+   "x": "From: DH150 Lec 8 slides \"Sickle Scalers\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L8"
+   ],
+   "ch": "L8 · Sickle scalers",
+   "ca": 1797520818723
+  },
+  {
+   "id": "d17_dh150_041",
+   "f": "Sickle scaler rule about the TIP?",
+   "b": "The tip ALWAYS points in the direction you are working.",
+   "x": "From: DH150 Lec 8 slides \"Sickle Scalers\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L8"
+   ],
+   "ch": "L8 · Sickle scalers",
+   "ca": 1797520818724
+  },
+  {
+   "id": "d17_dh150_042",
+   "f": "The “one step at a time” sequence before every stroke?",
+   "b": "Me · My client · My light · My mirror · My grasp · My finger rest · My adaptation.",
+   "x": "From: DH150 Lec 8 slides \"Sickle Scalers\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L8"
+   ],
+   "ch": "L8 · Sickle scalers",
+   "ca": 1797520818725
+  },
+  {
+   "id": "d17_dh150_043",
+   "f": "Anterior sickle: where do you start, and how far onto the proximal surface?",
+   "b": "Start at the MIDLINE and work toward the proximal surface. Roll the handle at the line angle. Strokes at least HALFWAY across the mesial (and distal) surface.",
+   "x": "From: DH150 Lec 8 slides \"Sickle Scalers\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L8"
+   ],
+   "ch": "L8 · Sickle scalers",
+   "ca": 1797520818726
+  },
+  {
+   "id": "d17_dh150_044",
+   "f": "Proximal surfaces next to the papilla: common beginner mistake?",
+   "b": "“Tracing” the pointed contours of the papilla with the working-end (incorrect). Correct: keep the cutting edge against the proximal TOOTH surface.",
+   "x": "From: DH150 Lec 8 slides \"Sickle Scalers\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L8"
+   ],
+   "ch": "L8 · Sickle scalers",
+   "ca": 1797520818727
+  },
+  {
+   "id": "d17_dh150_045",
+   "f": "2 methods to pick the correct working-end of a double-ended posterior instrument?",
+   "b": "Method 1: lower shank as a visual clue (Posterior = Parallel, functional shank up and over). Method 2: inner and outer cutting edges. Either is fine.",
+   "x": "From: DH150 Lec 8 slides \"Sickle Scalers\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L8"
+   ],
+   "ch": "L8 · Sickle scalers",
+   "ca": 1797520818728
+  },
+  {
+   "id": "d17_dh150_046",
+   "f": "INNER vs OUTER cutting edge: which is which?",
+   "b": "Look down at the face. INNER = closer to the handle. OUTER = farther from the handle.",
+   "x": "From: DH150 Lec 8 slides \"Sickle Scalers\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L8"
+   ],
+   "ch": "L8 · Sickle scalers",
+   "ca": 1797520818729
+  },
+  {
+   "id": "d17_dh150_047",
+   "f": "Posterior teeth: which surfaces get the INNER cutting edge? the OUTER?",
+   "b": "Inner → DISTAL surfaces. Outer → facial, lingual and MESIAL surfaces.",
+   "x": "From: DH150 Lec 8 slides \"Sickle Scalers\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L8"
+   ],
+   "ch": "L8 · Sickle scalers",
+   "ca": 1797520818730
+  },
+  {
+   "id": "d17_dh150_048",
+   "f": "Posterior sickle: which surface first, and from where?",
+   "b": "Distal first: tip-third at the DISTOFACIAL line angle, work back toward the distal. Then the facial and mesial: roll at the mesiofacial line angle, vertical strokes interproximal, at least halfway across the mesial.",
+   "x": "From: DH150 Lec 8 slides \"Sickle Scalers\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L8"
+   ],
+   "ch": "L8 · Sickle scalers",
+   "ca": 1797520818731
+  },
+  {
+   "id": "d17_dh150_049",
+   "f": "Recap: sickle strokes = what angulation, on which deposits/surfaces?",
+   "b": "Short, controlled strokes at 70–80°, only for medium- to large-sized deposits on ENAMEL.",
+   "x": "From: DH150 Lec 8 slides \"Sickle Scalers\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L8"
+   ],
+   "ch": "L8 · Sickle scalers",
+   "ca": 1797520818732
+  },
+  {
+   "id": "d17_dh150_050",
+   "f": "What is a UNIVERSAL CURET used for, and why is it called “universal”?",
+   "b": "Removing SMALL- to MEDIUM-sized calculus from crowns AND roots (supra- and subgingival). “Universal” = used on both ANTERIOR and POSTERIOR teeth.",
+   "x": "From: DH150 Lec 9 slides \"Universal Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L9"
+   ],
+   "ch": "L9 · Universal curets",
+   "ca": 1797520818733
+  },
+  {
+   "id": "d17_dh150_051",
+   "f": "Universal curet: 4 design features.",
+   "b": "Rounded back · rounded toe · TWO cutting edges per working-end · SEMICIRCULAR cross section.",
+   "x": "From: DH150 Lec 9 slides \"Universal Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L9"
+   ],
+   "ch": "L9 · Universal curets",
+   "ca": 1797520818734
+  },
+  {
+   "id": "d17_dh150_052",
+   "f": "Universal curet: angle of the face to the lower shank, and what that means for the cutting edges?",
+   "b": "90° (perpendicular), so the two cutting edges are LEVEL with each other.",
+   "x": "From: DH150 Lec 9 slides \"Universal Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L9"
+   ],
+   "ch": "L9 · Universal curets",
+   "ca": 1797520818735
+  },
+  {
+   "id": "d17_dh150_053",
+   "f": "Universal curet: correct angulation and how you get it?",
+   "b": "70–80°: tilt the lower shank TOWARD the tooth (lower shank parallel = incorrect 90°).",
+   "x": "From: DH150 Lec 9 slides \"Universal Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L9"
+   ],
+   "ch": "L9 · Universal curets",
+   "ca": 1797520818736
+  },
+  {
+   "id": "d17_dh150_054",
+   "f": "Short lower shank vs long lower shank: where is each used?",
+   "b": "Short: normal sulci or shallow pockets. Long: root surfaces in DEEP pockets.",
+   "x": "From: DH150 Lec 9 slides \"Universal Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L9"
+   ],
+   "ch": "L9 · Universal curets",
+   "ca": 1797520818737
+  },
+  {
+   "id": "d17_dh150_055",
+   "f": "Why is a SHORT working-end a problem on molars?",
+   "b": "It doesn’t reach the MIDLINE of the mesial and distal surfaces of posterior molars → missed calculus. A long working-end is better for molar proximal surfaces.",
+   "x": "From: DH150 Lec 9 slides \"Universal Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L9"
+   ],
+   "ch": "L9 · Universal curets",
+   "ca": 1797520818738
+  },
+  {
+   "id": "d17_dh150_056",
+   "f": "Recap: which curets are best in pockets and on posterior proximal surfaces?",
+   "b": "Curets with a LONGER lower shank and LONGER working-end.",
+   "x": "From: DH150 Lec 9 slides \"Universal Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L9"
+   ],
+   "ch": "L9 · Universal curets",
+   "ca": 1797520818739
+  },
+  {
+   "id": "d17_dh150_057",
+   "f": "Universal curet, posterior: the 2 areas of the sequence.",
+   "b": "Area 1: from the DISTOFACIAL line angle back and halfway across the DISTAL (toe points to the distal). Area 2: from the distofacial line angle FORWARD across the facial and the mesial (toe points forward), past the midline of the mesial.",
+   "x": "From: DH150 Lec 9 slides \"Universal Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L9"
+   ],
+   "ch": "L9 · Universal curets",
+   "ca": 1797520818740
+  },
+  {
+   "id": "d17_dh150_058",
+   "f": "Mandibular posterior LINGUAL: what mistake do beginners make, and why is it wrong?",
+   "b": "They lower/tilt the handle toward themselves to see the lingual. Then the working-end can’t adapt to the root, because the root is SMALLER in diameter than the crown: at best only the toe touches.",
+   "x": "From: DH150 Lec 9 slides \"Universal Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L9"
+   ],
+   "ch": "L9 · Universal curets",
+   "ca": 1797520818741
+  },
+  {
+   "id": "d17_dh150_059",
+   "f": "Mandibular posterior lingual: correct handle position?",
+   "b": "Handle in the normal position, as UPRIGHT as possible: the lower shank won’t hit the crown and you can stroke up the root.",
+   "x": "From: DH150 Lec 9 slides \"Universal Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L9"
+   ],
+   "ch": "L9 · Universal curets",
+   "ca": 1797520818742
+  },
+  {
+   "id": "d17_dh150_060",
+   "f": "Why are the facial and lingual ROOTS of mandibular posteriors hard to reach? (2 reasons)",
+   "b": "1) Your hand may block your view of the lingual. 2) The rounded posterior crowns (height of contour) make it hard to place the working-end on the root.",
+   "x": "From: DH150 Lec 9 slides \"Universal Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L9"
+   ],
+   "ch": "L9 · Universal curets",
+   "ca": 1797520818743
+  },
+  {
+   "id": "d17_dh150_061",
+   "f": "Universal curet on ANTERIOR teeth: lower-shank visual clue?",
+   "b": "The lower shank goes ACROSS the facial or lingual surface. Think: “Universal curet = Anterior ACROSS.”",
+   "x": "From: DH150 Lec 9 slides \"Universal Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L9"
+   ],
+   "ch": "L9 · Universal curets",
+   "ca": 1797520818744
+  },
+  {
+   "id": "d17_dh150_062",
+   "f": "Universal curet on ANTERIOR teeth: which cutting edge?",
+   "b": "Only the OUTER cutting edges. Think: “Anterior = Outer cutting edge.”",
+   "x": "From: DH150 Lec 9 slides \"Universal Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L9"
+   ],
+   "ch": "L9 · Universal curets",
+   "ca": 1797520818745
+  },
+  {
+   "id": "d17_dh150_063",
+   "f": "Anterior teeth: face visual clue for the CORRECT working-end?",
+   "b": "Face TILTS TOWARD the tooth and is PARTIALLY HIDDEN. Wrong end: face tilts away and the WHOLE face is visible. (Same clue for universal and Gracey on anteriors.)",
+   "x": "From: DH150 Lec 9 slides \"Universal Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L9"
+   ],
+   "ch": "L9 · Universal curets",
+   "ca": 1797520818746
+  },
+  {
+   "id": "d17_dh150_064",
+   "f": "Universal curet: is adapting it to anterior teeth the same as other instruments?",
+   "b": "No: it needs a technique very different from any other instrument (lower shank across the tooth, outer edge only).",
+   "x": "From: DH150 Lec 9 slides \"Universal Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L9"
+   ],
+   "ch": "L9 · Universal curets",
+   "ca": 1797520818747
+  },
+  {
+   "id": "d17_dh150_065",
+   "f": "What is an AREA-SPECIFIC CURET used for?",
+   "b": "Removing LIGHT calculus from crowns and roots; especially suited for ROOT surfaces. Long, complex and/or simple functional shanks.",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818748
+  },
+  {
+   "id": "d17_dh150_066",
+   "f": "Area-specific curet: which 3 features are the SAME as a universal curet?",
+   "b": "Rounded back · rounded toe · semicircular cross section.",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818749
+  },
+  {
+   "id": "d17_dh150_067",
+   "f": "Area-specific curet cutting edges: shape, compared with a universal curet?",
+   "b": "CURVED cutting edges (universal = parallel/straight). Curved edges + rounded toe adapt to rounded roots and concavities.",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818750
+  },
+  {
+   "id": "d17_dh150_068",
+   "f": "What makes an area-specific curet “VERY special”? (face to lower shank)",
+   "b": "The face is TILTED (about 70°) to the lower shank, so one cutting edge is LOWER than the other on each working-end.",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818751
+  },
+  {
+   "id": "d17_dh150_069",
+   "f": "Area-specific curet: which cutting edge is used? Name both edges.",
+   "b": "Only the LOWER cutting edge = the WORKING cutting edge. The other one = the NONWORKING cutting edge. So ONE cutting edge per working-end.",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818752
+  },
+  {
+   "id": "d17_dh150_070",
+   "f": "Why is the nonworking cutting edge a great design feature?",
+   "b": "It is angled AWAY from the soft-tissue wall of the pocket, which protects the tissue.",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818753
+  },
+  {
+   "id": "d17_dh150_071",
+   "f": "Area-specific curet: what happens to angulation when the lower shank is PARALLEL to the tooth?",
+   "b": "The lower cutting edge is AUTOMATICALLY at 70° to the tooth. (Opposite of sickle/universal, where parallel = 90° and you must tilt.)",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818754
+  },
+  {
+   "id": "d17_dh150_072",
+   "f": "How do you find the LOWER cutting edge? (steps)",
+   "b": "1) Look directly at the TOE. 2) Raise/lower the handle until the lower shank is PERPENDICULAR to the floor. 3) The cutting edge closer to the floor = lower edge. It is the one used, and the only one that needs sharpening.",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818755
+  },
+  {
+   "id": "d17_dh150_073",
+   "f": "Original Gracey series: how many curets? How many do you need?",
+   "b": "14 (Gracey 1 to 14). A set of 3 or 4 may be enough for a whole dentition.",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818756
+  },
+  {
+   "id": "d17_dh150_074",
+   "f": "3 modifications made to standard Gracey designs?",
+   "b": "Rigid shanks · extended lower shanks · miniature working-ends.",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818757
+  },
+  {
+   "id": "d17_dh150_075",
+   "f": "Gracey for ANTERIOR teeth? Visual clue?",
+   "b": "G1/2: anterior teeth, all surfaces. Clue: “the face tilts slightly TOWARD the anterior tooth” (partially hidden).",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818758
+  },
+  {
+   "id": "d17_dh150_076",
+   "f": "Graceys for POSTERIOR sextants (slides)?",
+   "b": "G7/8, G11/12, G13/14. Pick the end with the lower shank PARALLEL to the proximal surface, functional shank up and over.",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818759
+  },
+  {
+   "id": "d17_dh150_077",
+   "f": "Gracey 11/12 vs 13/14: which surfaces?",
+   "b": "11/12: posterior buccal, lingual and MESIAL. 13/14: posterior buccal, lingual and DISTAL. (Mesial = 11/12, Distal = 13/14.)",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818760
+  },
+  {
+   "id": "d17_dh150_078",
+   "f": "Possible Gracey combinations (slide): which can replace 11, 12, 13, 14?",
+   "b": "11 or 15 · 12 or 16 · 13 or 17 · 14 or 18. (15/16 do the mesials like 11/12; 17/18 do the distals like 13/14.)",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818761
+  },
+  {
+   "id": "d17_dh150_079",
+   "f": "How many double-ended Graceys to finish the FACIAL aspect of a posterior sextant?",
+   "b": "At least TWO (traditional pairing: 11/12 + 13/14).",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818762
+  },
+  {
+   "id": "d17_dh150_080",
+   "f": "Traditional pairing, right posterior FACIAL aspect: which Gracey does what?",
+   "b": "G11 = facial + mesial surfaces. G14 = distal surfaces.",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818763
+  },
+  {
+   "id": "d17_dh150_081",
+   "f": "Traditional pairing, right posterior LINGUAL aspect: which Gracey does what?",
+   "b": "G12 = lingual + mesial surfaces. G13 = distal surfaces.",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818764
+  },
+  {
+   "id": "d17_dh150_082",
+   "f": "Posterior Gracey sequence: which surface first, and with what?",
+   "b": "DISTAL surfaces first: Gracey 13/14 (or 17/18). Get Ready Zone near the distofacial line angle, toe aiming toward the BACK of the mouth.",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818765
+  },
+  {
+   "id": "d17_dh150_083",
+   "f": "Why start with the most POSTERIOR tooth and move forward?",
+   "b": "It’s easier because of the pressure of the client’s CHEEK against your hand.",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818766
+  },
+  {
+   "id": "d17_dh150_084",
+   "f": "Gracey 11/12 on the facial and mesial: what kind of strokes?",
+   "b": "A series of short, precise OBLIQUE strokes across the broad surface; roll at the mesiofacial line angle; at least halfway across the mesial (other half from the lingual aspect).",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818767
+  },
+  {
+   "id": "d17_dh150_085",
+   "f": "Gracey on anterior teeth: how far across the proximal surface?",
+   "b": "At least HALFWAY across; the other half is done from the lingual aspect.",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818768
+  },
+  {
+   "id": "d17_dh150_086",
+   "f": "EXTENDED lower shank: how is it different, and what can it reach? Nickname?",
+   "b": "3 mm LONGER lower shank and a working-end 10% THINNER. Reaches the MIDDLE and APICAL third of the root. Also called “After Five”.",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818769
+  },
+  {
+   "id": "d17_dh150_087",
+   "f": "Area-specific curet primary functions?",
+   "b": "Debridement of crown and root surfaces. Standard curets: light calculus and deplaquing.",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818770
+  },
+  {
+   "id": "d17_dh150_088",
+   "f": "Universal vs area-specific curet: 4 differences.",
+   "b": "Face to lower shank: 90° vs ~70° (tilted). Cutting edges used: 2 vs 1 (lower). Edges: straight/parallel vs curved. Use: all teeth vs specific teeth/surfaces. (Angulation: tilt the lower shank vs keep it parallel.)",
+   "x": "From: DH150 Lec 10 slides \"Area Specific Curets\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L10"
+   ],
+   "ch": "L10 · Area-specific (Gracey) curets",
+   "ca": 1797520818771
+  },
+  {
+   "id": "d17_dh150_089",
+   "f": "The 4 vital signs?",
+   "b": "Temperature · pulse rate · respiration rate · blood pressure. Out of the acceptable range may mean dental hygiene care must be stopped (terminated).",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818772
+  },
+  {
+   "id": "d17_dh150_090",
+   "f": "2 pulse sites on the slides? 3 quality statements?",
+   "b": "Radial artery and brachial artery. Normal? Bradycardia (too slow)? Tachycardia (too fast)?",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818773
+  },
+  {
+   "id": "d17_dh150_091",
+   "f": "Normal ADULT pulse rate?",
+   "b": "60–100 beats per minute. Below 60 = bradycardia; above 100 = tachycardia.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818774
+  },
+  {
+   "id": "d17_dh150_092",
+   "f": "Pulse rates: infant, toddler, preschooler?",
+   "b": "Infant 120–160 · toddler 90–140 · preschooler 80–110 (beats/min).",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818775
+  },
+  {
+   "id": "d17_dh150_093",
+   "f": "Pulse rates: school age, adolescent, adult?",
+   "b": "School age 75–100 · adolescent 60–90 · adult 60–100 (beats/min).",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818776
+  },
+  {
+   "id": "d17_dh150_094",
+   "f": "What is respiration, and how much air in a normal breath?",
+   "b": "The process that brings OXYGEN into the body and removes CARBON DIOXIDE. A normal breath = about 500 mL of air in and out.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818777
+  },
+  {
+   "id": "d17_dh150_095",
+   "f": "How is respiration rate measured?",
+   "b": "Count how many times the chest RISES AND FALLS in 1 minute.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818778
+  },
+  {
+   "id": "d17_dh150_096",
+   "f": "Respiration procedure (when, how long, math)?",
+   "b": "Right after the pulse, fingers STILL on the wrist; watch the chest with your peripheral vision; count for 30 seconds and MULTIPLY BY 2.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818779
+  },
+  {
+   "id": "d17_dh150_097",
+   "f": "Why keep your fingers on the wrist while counting respirations?",
+   "b": "Breathing can be brought under VOLUNTARY control; if the client knows you’re counting, their breathing may change.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818780
+  },
+  {
+   "id": "d17_dh150_098",
+   "f": "Children’s respiration: where do you watch?",
+   "b": "The ABDOMEN (children breathe with their diaphragm), not the chest.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818781
+  },
+  {
+   "id": "d17_dh150_099",
+   "f": "What increases the respiratory rate?",
+   "b": "Excitement, exercise, pain, fever. Rapid rate may also mean disease: emphysema, heart disease.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818782
+  },
+  {
+   "id": "d17_dh150_100",
+   "f": "CDA recommendations for blood pressure?",
+   "b": "Routine at the INITIAL appointment for ALL new clients, adults AND children; a screening tool for undiagnosed high BP; monitor at continuing care: 3, 4, 6 and 12 months.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818783
+  },
+  {
+   "id": "d17_dh150_101",
+   "f": "SYSTOLIC vs DIASTOLIC pressure?",
+   "b": "Systolic: pressure on vessel walls when the heart CONTRACTS (most important in managing high BP). Diastolic: lower pressure when the heart RELAXES before the next contraction.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818784
+  },
+  {
+   "id": "d17_dh150_102",
+   "f": "Hypertension = above ___ . Why do readings go up?",
+   "b": "Above 140/90. Large blood vessels lose elasticity and smaller vessels constrict. (Hypotension = abnormally low BP.)",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818785
+  },
+  {
+   "id": "d17_dh150_103",
+   "f": "Dangers of UNCONTROLLED high blood pressure (and in pregnancy)?",
+   "b": "Stroke, heart attack, heart failure, kidney failure. Pregnancy: seizures and death, premature birth and stillbirths.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818786
+  },
+  {
+   "id": "d17_dh150_104",
+   "f": "Treatment of high BP, and the problem with medications?",
+   "b": "Lose weight, lifestyle changes, stress reduction, exercise, prescribed medications. 50% stop taking their medications within a year.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818787
+  },
+  {
+   "id": "d17_dh150_105",
+   "f": "Blood pressure equipment?",
+   "b": "Sphygmomanometer (gauges: ANEROID or MERCURY column) + stethoscope, or an electronic/digital device.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818788
+  },
+  {
+   "id": "d17_dh150_106",
+   "f": "What are KOROTKOFF sounds? What is AUSCULTATION?",
+   "b": "Korotkoff: vibrations in the artery walls heard through a stethoscope. Auscultation: listening for body sounds with a stethoscope.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818789
+  },
+  {
+   "id": "d17_dh150_107",
+   "f": "Which sound = SYSTOLIC? Which = DIASTOLIC?",
+   "b": "Systolic = the FIRST tapping sound. Diastolic = the COMPLETE DISAPPEARANCE of sounds.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818790
+  },
+  {
+   "id": "d17_dh150_108",
+   "f": "The 5 phases of Korotkoff sounds, in order?",
+   "b": "1 Tapping (systolic) · 2 Swishing · 3 Crisp · 4 Blowing (muffling) · 5 Silence (diastolic).",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818791
+  },
+  {
+   "id": "d17_dh150_109",
+   "f": "What is the silent AUSCULTATORY GAP, and why does it matter?",
+   "b": "A gap of silence between phases (after crisp, before blowing). If you don’t pump high enough, the sound returning after the gap gives a FALSE (too low) systolic. That’s why you estimate first by palpation.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818792
+  },
+  {
+   "id": "d17_dh150_110",
+   "f": "How is BP recorded? Units?",
+   "b": "As a fraction: systolic on TOP, diastolic on the BOTTOM, in mmHg (millimetres of mercury) whatever gauge you use.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818793
+  },
+  {
+   "id": "d17_dh150_111",
+   "f": "Name influences on blood pressure (slide lists 12).",
+   "b": "Age, race, body position, respiration, emotion, temperature, anxiety, exercise, meals, tobacco, alcohol, pain.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818794
+  },
+  {
+   "id": "d17_dh150_112",
+   "f": "How do you get an accurate reading before starting?",
+   "b": "Have the client RELAX in a quiet room for a short period first.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818795
+  },
+  {
+   "id": "d17_dh150_113",
+   "f": "What is WHITE-COAT hypertension?",
+   "b": "BP rises above its usual rate when measured in a health care setting. More common in clients who already have high BP; subsides once the client relaxes.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818796
+  },
+  {
+   "id": "d17_dh150_114",
+   "f": "5 cuff sizes?",
+   "b": "Child · adult small · adult standard · adult large · adult thigh. Not one size fits all: length and width affect the reading.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818797
+  },
+  {
+   "id": "d17_dh150_115",
+   "f": "Bladder LENGTH errors?",
+   "b": "Too SHORT → falsely HIGH. Too LONG → falsely LOW.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818798
+  },
+  {
+   "id": "d17_dh150_116",
+   "f": "Bladder WIDTH: correct size and errors?",
+   "b": "20% wider than the DIAMETER of the arm. Too NARROW → falsely HIGH. Too WIDE → falsely LOW.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818799
+  },
+  {
+   "id": "d17_dh150_117",
+   "f": "Cuff placement: landmark and distance?",
+   "b": "ANTECUBITAL FOSSA: lower edge of the cuff 1 INCH above it; the fossa at the client’s HEART level (mid-sternum), on a BARE arm, palm up.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818800
+  },
+  {
+   "id": "d17_dh150_118",
+   "f": "Correct arm position for BP?",
+   "b": "Client seated, back supported. Clinician supports the arm by holding under the ELBOW (so the client doesn’t tense). Arm horizontal, antecubital fossa at heart level. Above or below heart level = false readings.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818801
+  },
+  {
+   "id": "d17_dh150_119",
+   "f": "How do you ESTIMATE the systolic, and why?",
+   "b": "Palpate the BRACHIAL pulse while inflating; where the pulse disappears = estimated systolic. Avoids a falsely LOW systolic (auscultatory gap).",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818802
+  },
+  {
+   "id": "d17_dh150_120",
+   "f": "After estimating: wait how long, and inflate to what?",
+   "b": "Deflate rapidly and wait 15 SECONDS, then inflate 30 mmHg ABOVE the estimated systolic.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818803
+  },
+  {
+   "id": "d17_dh150_121",
+   "f": "How fast should the gauge drop when you release the valve?",
+   "b": "About 2 mmHg per SECOND (open the valve slowly).",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818804
+  },
+  {
+   "id": "d17_dh150_122",
+   "f": "Stethoscope: earpieces and amplifying device placement?",
+   "b": "Earpieces in the ear canals angled FORWARD. Amplifying device (diaphragm) just above the antecubital fossa toward the INNER arm (over the brachial artery).",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818805
+  },
+  {
+   "id": "d17_dh150_123",
+   "f": "After the BP reading, what must you do?",
+   "b": "Record it as a fraction and INFORM the client and explain what it means.",
+   "x": "From: DH150 L11 slides \"Vital Signs\"",
+   "code": "DH150",
+   "tags": [
+    "Quiz 2",
+    "L11"
+   ],
+   "ch": "L11 · Vital signs",
+   "ca": 1797520818806
+  }
+ ]
+}

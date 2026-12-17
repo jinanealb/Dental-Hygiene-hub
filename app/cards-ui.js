@@ -246,7 +246,7 @@ FC.start();
    so a pack file never changes: new cards = a new pack). Each pack is added once, recorded in data/users/<uid>/packs
    (synced, so a card she deletes doesn't come back on another device); note ids are fixed, so nothing is doubled. */
 /* A pack can also list "drop": ids of older pack cards it replaces (deleted once, when the pack is added). */
-const FC_PACKS=[{id:'hs121-quiz1',file:'hs121-quiz1.json'},{id:'hs121-whmis',file:'hs121-whmis.json'},{id:'ge120-test-l1-slides',file:'ge120-test-l1-slides.json'},{id:'dh133-test1-slides',file:'dh133-test1-slides.json'},{id:'ge120-test-l1-barriers',file:'ge120-test-l1-barriers.json'},{id:'sr134-test1-review',file:'sr134-test1-review.json'}];
+const FC_PACKS=[{id:'hs121-quiz1',file:'hs121-quiz1.json'},{id:'hs121-whmis',file:'hs121-whmis.json'},{id:'ge120-test-l1-slides',file:'ge120-test-l1-slides.json'},{id:'dh133-test1-slides',file:'dh133-test1-slides.json'},{id:'ge120-test-l1-barriers',file:'ge120-test-l1-barriers.json'},{id:'sr134-test1-review',file:'sr134-test1-review.json'},{id:'dh150-quiz2-slides',file:'dh150-quiz2-slides.json'}];
 async function fcPacks(){
   if(!S.db||!S.uid||!FC_PACKS.length)return;
   try{
