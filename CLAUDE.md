@@ -184,7 +184,9 @@ notes/history.md          what was built and why, decisions, known issues
 - Dec 17: `dh150-quiz2-slides` = 123 DH150 cards for Quiz 2 (Fri Dec 18, L7–L11), from the Canvas slides (Lec 7 strokes, Lec 8 sickles,
   Lec 9 universal curets, Lec 10 Graceys incl. picture-only slides: traditional pairing G11/G14 facial, G12/G13 lingual; L11 vital signs incl.
   Korotkoff phase chart), ids `d17_dh150_*`, tags `["Quiz 2","L7".."L11"]`. Mocks `dh150q2a|b|c` (30/30/29 q, lookalike, 1 pick-all each).
-  Her ink on those slides was not read yet (needs the X-Chairside-Key route below to be live).
+  Her ink on those slides was not read (cloud sessions can't reach the server: the proxy refuses `*.sslip.io` as an IP-style
+  name, for allowed hosts AND network secrets). A read-only header sign-in + `/api/notes/preview` was written and tested
+  (commit 409fd78, reverted in the next commit); it needs a real domain name for the droplet first.
 - First pack: `hs121-quiz1` = 101 HS121 cards for Quiz 1 (Fri Dec 11), Modules 1a–2b (CDHO IPAC pg 4–57, waste, WHMIS,
   reprocessing, monitoring, environment), ids `d8hs121_001…101`, tags "Quiz 1" + module; none repeat her 20 Dec 2 HS121 cards.
 
