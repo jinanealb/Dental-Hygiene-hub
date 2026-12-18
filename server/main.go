@@ -80,6 +80,7 @@ func main() {
 		log.Fatal("No password yet. Run: chairside -set-password")
 	}
 	load()
+	loadCloudKey()
 	backup()
 	go func() {
 		for range time.Tick(24 * time.Hour) {
@@ -98,23 +99,25 @@ func main() {
 	mux.HandleFunc("/icon-512.png", func(w http.ResponseWriter, r *http.Request) { servePNG(w, icon512) })
 	mux.HandleFunc("/manifest.webmanifest", serveManifest)
 	mux.Handle("/", auth(http.HandlerFunc(serveApp)))
-	mux.Handle("/api/ver", auth(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	mux.Handle("/api/ver", readAuth(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		mu.Lock()
 		v := ver
 		mu.Unlock()
 		writeJSON(w, map[string]any{"v": v, "fc": fcVer.Load()})
 	})))
-	mux.Handle("/api/doc", auth(http.HandlerFunc(handleDoc)))
-	mux.Handle("/api/col", auth(http.HandlerFunc(handleCol)))
+	mux.Handle("/api/doc", readAuth(http.HandlerFunc(handleDoc)))
+	mux.Handle("/api/col", readAuth(http.HandlerFunc(handleCol)))
 	mux.Handle("/api/canvas/sync", auth(http.HandlerFunc(handleCanvasSync)))
 	mux.Handle("/api/assets", auth(http.HandlerFunc(handleAssets)))
-	mux.Handle("/api/ink", auth(http.HandlerFunc(handleInk)))
+	mux.Handle("/api/ink", readAuth(http.HandlerFunc(handleInk)))
 	mux.Handle("/api/appver", auth(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { writeJSON(w, map[string]any{"build": appBuild()}) })))
 	mux.HandleFunc("/sw.js", serveSW)
-	mux.Handle("/api/ink/list", auth(http.HandlerFunc(handleInkList)))
-	mux.Handle("/api/fc/", auth(http.HandlerFunc(handleFC)))
-	mux.Handle("/api/lectures/search", auth(http.HandlerFunc(handleLectureSearch)))
-	mux.Handle("/api/readstat", auth(http.HandlerFunc(handleReadStat)))
+	mux.Handle("/api/cloudkey", auth(http.HandlerFunc(handleCloudKey)))
+	mux.Handle("/api/ink/list", readAuth(http.HandlerFunc(handleInkList)))
+	mux.Handle("/api/notes/preview", readAuth(http.HandlerFunc(handleNotesPreview)))
+	mux.Handle("/api/fc/", readAuth(http.HandlerFunc(handleFC)))
+	mux.Handle("/api/lectures/search", readAuth(http.HandlerFunc(handleLectureSearch)))
+	mux.Handle("/api/readstat", readAuth(http.HandlerFunc(handleReadStat)))
 	mux.Handle("/api/thumb", auth(http.HandlerFunc(handleThumb)))
 	mux.Handle("/api/ai/key", auth(http.HandlerFunc(handleAIKey)))
 	mux.Handle("/api/ai/run", auth(http.HandlerFunc(handleAIRun)))
@@ -131,8 +134,8 @@ func main() {
 	mux.Handle("/api/listen/s/", auth(http.HandlerFunc(serveListen)))
 	mux.Handle("/api/listen/silence.mp3", auth(http.HandlerFunc(serveSilence)))
 	mux.Handle("/api/assets/", auth(http.HandlerFunc(handleAssetDelete)))
-	mux.Handle("/_blob/", auth(http.HandlerFunc(serveBlob)))
-	mux.Handle("/vendor/", auth(http.StripPrefix("/vendor/", http.FileServer(http.Dir(filepath.Join(appDir, "vendor"))))))
+	mux.Handle("/_blob/", readAuth(http.HandlerFunc(serveBlob)))
+	mux.Handle("/vendor/", readAuth(http.StripPrefix("/vendor/", http.FileServer(http.Dir(filepath.Join(appDir, "vendor"))))))
 	handler := secureHeaders(mux)
 
 	if plainHTTP != "" {
@@ -142,7 +145,7 @@ func main() {
 	if domain == "" {
 		log.Fatal("Set -domain (or -http for testing)")
 	}
-	m := &autocert.Manager{Prompt: autocert.AcceptTOS, HostPolicy: autocert.HostWhitelist(domain), Cache: autocert.DirCache(filepath.Join(dataDir, "certs"))}
+	m := &autocert.Manager{Prompt: autocert.AcceptTOS, HostPolicy: hostPolicy(domain, net.DefaultResolver.LookupHost), Cache: autocert.DirCache(filepath.Join(dataDir, "certs"))}
 	go func() {
 		log.Fatal(http.ListenAndServe(":80", m.HTTPHandler(nil)))
 	}()

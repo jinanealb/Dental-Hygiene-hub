@@ -7149,8 +7149,33 @@ function viewCardsSet(){
   return `<div><a class="linkbtn" href="#cards">‹ Cards</a></div><div class="row-head"><h1>Card settings</h1></div>
     <section class="block"><h2>New cards</h2><div class="pcard fcset"><label>New cards a day <select data-fcnew>${[0,5,10,15,20,25,30,40,50,100,999].map(v=>`<option value="${v}" ${v===fcNewPerDay()?'selected':''}>${v===999?'All':v}</option>`).join('')}</select></label><span class="sub">Fewer new cards = fewer reviews later. 20 is a good pace for a semester. Tapping Study inside one class always gives you all its new cards.</span></div></section>
     ${typeof lsnSection==='function'?lsnSection(true):''}
-    ${typeof aiSettings==='function'?aiSettings():''}`;
+    ${typeof aiSettings==='function'?aiSettings():''}
+    <section class="block"><h2>Cloud access key</h2><div class="pcard fcset" id="ckBox"><span class="sub">Loading…</span></div></section>${(setTimeout(ckLoad,0),'')}`;
 }
+/* Cloud access key (Dec 18): lets Claude in a cloud (claude.ai/code) session READ the hub (cards, progress, notes,
+   ink) through a DuckDNS address. Server: server/cloudkey.go. Shown once; only a hash is kept on the server. */
+async function ckLoad(key){
+  const box=$('#ckBox');if(!box)return;
+  let st=null;try{st=await fetch('/api/cloudkey').then(r=>r.ok?r.json():null)}catch(e){}
+  if(!st){box.innerHTML='<span class="sub">Can\'t reach the server right now.</span>';return}
+  const when=t=>new Date(t).toLocaleString('en-CA',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+  box.innerHTML=(key?`<span class="sub"><b>Your new key (shown only once):</b></span>
+      <div class="row" style="gap:6px"><input readonly value="${key}" style="flex:1;font:13px ui-monospace,monospace;user-select:text;-webkit-user-select:text" data-ckval><button class="btn" data-ck="copy">Copy</button></div>
+      <span class="sub">Paste it in the form Claude shows you in the cloud session (it's a “Bearer” token). Don't paste it in the chat.</span>`:'')
+    +(st.on?`<span class="sub">On since ${when(st.at)} · last used by Claude: ${st.used?when(st.used):'never'}. It can only <b>read</b>: nothing can be changed, added or deleted with it.</span>
+      <div class="row" style="gap:6px"><button class="btn" data-ck="new">Make a new key</button><button class="btn ghost" data-ck="off">Turn off</button></div>`
+    :`<span class="sub">Off. A key lets Claude in a cloud session <b>read</b> your cards, progress and notes (never change them).</span>
+      <div class="row"><button class="btn" data-ck="new">Make a key</button></div>`);
+}
+pv.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-ck]');if(!t)return;const a=t.dataset.ck;
+  if(a==='copy'){const i=$('[data-ckval]');if(i){i.select();try{await navigator.clipboard.writeText(i.value)}catch(_){document.execCommand('copy')}toast('Copied',1400)}return}
+  if(a==='new'){if(t.textContent.includes('new')&&!confirm('Make a new key? The old one stops working.'))return;
+    const j=await fetch('/api/cloudkey',{method:'POST'}).then(r=>r.ok?r.json():null).catch(()=>null);
+    if(!j){toast('Could not make a key');return}ckLoad(j.key);return}
+  if(a==='off'){if(!confirm('Turn off the cloud key? Claude in cloud sessions can no longer read the hub.'))return;
+    await fetch('/api/cloudkey',{method:'DELETE'}).catch(()=>{});ckLoad()}
+});
 
 /* ---------- Cram: every card of a class (or one lecture), shuffled; Missed / Got it never touches the schedule ---------- */
 function fcCramSheet(code){

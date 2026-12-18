@@ -196,6 +196,18 @@ notes/history.md          what was built and why, decisions, known issues
 - First pack: `hs121-quiz1` = 101 HS121 cards for Quiz 1 (Fri Dec 11), Modules 1a–2b (CDHO IPAC pg 4–57, waste, WHMIS,
   reprocessing, monitoring, environment), ids `d8hs121_001…101`, tags "Quiz 1" + module; none repeat her 20 Dec 2 HS121 cards.
 
+## Cloud sessions can read the hub (Dec 18 2026, her ask: "so you can always get into the server")
+- The cloud proxy refuses `*.sslip.io` (IP-style name). She made a free **DuckDNS** name ("dentalhygiene", confirm the exact
+  spelling) pointing at 137.184.175.96. `server/cloudkey.go` `hostPolicy`: besides `-domain`, the server answers and gets
+  certificates for any `*.duckdns.org` name resolving to the same IP as `-domain` (no droplet change needed).
+- **Cloud access key**: Cards → ⚙ → "Cloud access key" → Make a key (shown once; server keeps only a SHA-256 in
+  `/var/lib/chairside/cloudkey`; Turn off deletes it). Requests with `Authorization: Bearer <key>` (or `X-Chairside-Key`)
+  may only GET/HEAD, and only on `readAuth` routes: /api/ver, doc, col, ink, ink/list, notes/preview, fc/ (sync, reviews),
+  lectures/search, readstat, /_blob/, /vendor/. Wrong keys count toward the login lockout.
+- In a cloud session: add the DuckDNS host to the environment's allowed hosts and save the key as a network secret for it
+  (request_credential, bearer); the proxy then adds the header. `/api/notes/preview?nb=<id>` = zip of slide text + pictures
+  of the slides she wrote on (back from the reverted 409fd78).
+
 ## Cards tab by class (Dec 7 2026, her choices)
 - `#cards` = ⚙ (→ `#cards-set`: new cards/day, 🎧 voice/pause/nightly, ✦ Claude key + spend + recent jobs), "Study everything"
   (all due + today's new, all classes), then one tile per class (all 11 + "No class" if any): due · new, next test with
