@@ -197,8 +197,8 @@ notes/history.md          what was built and why, decisions, known issues
   reprocessing, monitoring, environment), ids `d8hs121_001…101`, tags "Quiz 1" + module; none repeat her 20 Dec 2 HS121 cards.
 
 ## Cloud sessions can read the hub (Dec 18 2026, her ask: "so you can always get into the server")
-- The cloud proxy refuses `*.sslip.io` (IP-style name). She made a free **DuckDNS** name ("dentalhygiene", confirm the exact
-  spelling) pointing at 137.184.175.96. `server/cloudkey.go` `hostPolicy`: besides `-domain`, the server answers and gets
+- The cloud proxy refuses `*.sslip.io` (IP-style name). She made the free **DuckDNS** name `dentalhygiene.duckdns.org` pointing at
+  137.184.175.96 (works through the cloud proxy, tested Dec 18). Environment "memory" allows it and holds the key as a network secret. `server/cloudkey.go` `hostPolicy`: besides `-domain`, the server answers and gets
   certificates for any `*.duckdns.org` name resolving to the same IP as `-domain` (no droplet change needed).
 - **Cloud access key**: Cards → ⚙ → "Cloud access key" → Make a key (shown once; server keeps only a SHA-256 in
   `/var/lib/chairside/cloudkey`; Turn off deletes it). Requests with `Authorization: Bearer <key>` (or `X-Chairside-Key`)
