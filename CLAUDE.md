@@ -295,6 +295,13 @@ notes/history.md          what was built and why, decisions, known issues
 - Her **Exam sticker** on a slide now reaches Claude (red box in the slide picture + a text line), so she can mark
   "he said this is on the exam" in class.
 
+## Study sessions are saved in the repo (Dec 18 2026, her ask)
+- She wants study sessions (voice calls + chats) kept on GitHub, not only in the chat: `notes/study-sessions/<date>-<class>-<test>.md`
+  = where she stood (hub data), what she missed (mocks + oral quiz) with the right answers, explanations that worked, how she
+  likes to study, and the result once she has it. Write one at the end of every study session. Read the class's earlier ones before
+  quizzing her: they show her repeat mistakes.
+- Quizzing her: English for course material, her own cards/slides (not general knowledge), slow down and explain when she's unsure.
+
 ## Real past tests = style guide for mocks and cards
 - `course-docs/past-tests/`: her real test questions (copied from photos after she wrote them), no answer keys.
   First one: DH110 Test 1 (Dec 7 2026). **Before writing mock exams or flashcards for a class, read that class's file
